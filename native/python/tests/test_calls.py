@@ -442,6 +442,7 @@ class Calls(unittest.TestCase):
         gc.collect()
         self.assertEqual(len(second), 1000)
 
+    @unittest.skipIf(sys.platform == "win32" and sys.version_info < (3, 11), "time.sleep takes 15 ms or more there")
     def test_other_threads_run_meanwhile(self):
         words = "to be or not to be that is the question "
         first, second = words * 1200, words[7:] * 1200
