@@ -1,0 +1,4427 @@
+{
+ "jobs": [
+  {
+   "id": "list",
+   "weight": 30,
+   "name": {
+    "en": "Closest word in a list",
+    "ja": "リストからいちばん近い単語を探す"
+   },
+   "short": {
+    "en": "Closest word",
+    "ja": "リスト検索"
+   }
+  },
+  {
+   "id": "strings",
+   "weight": 15,
+   "name": {
+    "en": "Comparing two strings",
+    "ja": "二つの文字列を比べる"
+   },
+   "short": {
+    "en": "Two strings",
+    "ja": "二つの文字列"
+   }
+  },
+  {
+   "id": "limits",
+   "weight": 15,
+   "name": {
+    "en": "Comparing two strings with a limit",
+    "ja": "上限を決めて二つの文字列を比べる"
+   },
+   "short": {
+    "en": "With a limit",
+    "ja": "上限あり"
+   }
+  },
+  {
+   "id": "scores",
+   "weight": 20,
+   "name": {
+    "en": "Similarity scores",
+    "ja": "類似度のスコアを出す"
+   },
+   "short": {
+    "en": "Scores",
+    "ja": "スコア"
+   }
+  },
+  {
+   "id": "batches",
+   "weight": 10,
+   "name": {
+    "en": "Near-duplicates and batch distances",
+    "ja": "重複の候補探しと、距離の一括計算"
+   },
+   "short": {
+    "en": "Batches",
+    "ja": "一括計算"
+   }
+  },
+  {
+   "id": "edits",
+   "weight": 10,
+   "name": {
+    "en": "Edit operations",
+    "ja": "編集の内容を調べる"
+   },
+   "short": {
+    "en": "Edits",
+    "ja": "編集の内容"
+   }
+  }
+ ],
+ "languages": [
+  {
+   "id": "javascript",
+   "title": "JavaScript/TypeScript",
+   "machine": "Apple M5 Max",
+   "system": "macOS 27.0.1",
+   "runtime": "Node 26.15.1",
+   "date": "2026-12-24",
+   "provisional": false,
+   "counted": [
+    "list",
+    "strings",
+    "limits",
+    "batches"
+   ],
+   "packages": [
+    {
+     "rank": 1,
+     "name": "ludishtein-match",
+     "ours": true,
+     "version": "1.0.0",
+     "written": "TypeScript, WebAssembly",
+     "memory": 7.78,
+     "size": 22.5,
+     "score": 1.02,
+     "jobs": {
+      "list": 1.01,
+      "strings": 1.02,
+      "limits": 1.03,
+      "scores": 1.01,
+      "batches": 1,
+      "edits": 1
+     },
+     "covers": 100,
+     "tests": 203,
+     "of": 203,
+     "fastest": 193
+    },
+    {
+     "rank": 2,
+     "name": "levenjs",
+     "version": "0.2.0",
+     "written": "JavaScript",
+     "size": 1.19,
+     "score": 26.8,
+     "jobs": {
+      "list": 271,
+      "strings": 2.19,
+      "limits": 5.12,
+      "batches": 13.4
+     },
+     "covers": 70,
+     "tests": 118,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "rank": 3,
+     "name": "rapidfuzz-js",
+     "version": "0.13.0",
+     "written": "TypeScript",
+     "memory": 1.61,
+     "size": 19.6,
+     "score": 26.8,
+     "jobs": {
+      "list": 273,
+      "strings": 2.38,
+      "limits": 3.93,
+      "scores": 4.06,
+      "batches": 17.1,
+      "edits": 2.5
+     },
+     "covers": 100,
+     "tests": 202,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "rank": 4,
+     "name": "fastest-levenshtein",
+     "version": "1.0.16",
+     "written": "TypeScript",
+     "size": 1,
+     "score": 49.2,
+     "jobs": {
+      "list": 249,
+      "strings": 2.65,
+      "limits": 81.3,
+      "batches": 14.3
+     },
+     "covers": 70,
+     "tests": 124,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "rank": 5,
+     "name": "ukkonen",
+     "version": "2.2.0",
+     "written": "JavaScript",
+     "size": 0.845,
+     "score": 54.5,
+     "jobs": {
+      "list": 496,
+      "strings": 6.93,
+      "limits": 6.68,
+      "batches": 37.1
+     },
+     "covers": 70,
+     "tests": 118,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "rank": 6,
+     "name": "distance-wasm",
+     "version": "0.0.8",
+     "written": "Rust, WebAssembly",
+     "size": 47.8,
+     "score": 59.2,
+     "jobs": {
+      "list": 306,
+      "strings": 3.42,
+      "limits": 86.2,
+      "batches": 17.4
+     },
+     "covers": 70,
+     "tests": 124,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "rank": 7,
+     "name": "rapid-fuzzy",
+     "version": "2.3.2",
+     "written": "Rust, native",
+     "size": 1137,
+     "score": 66.1,
+     "jobs": {
+      "list": 695,
+      "strings": 2.82,
+      "limits": 23,
+      "scores": 3.83,
+      "batches": 31.2
+     },
+     "covers": 90,
+     "tests": 153,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "rank": 8,
+     "name": "string-metrics-wasm",
+     "version": "0.3.11",
+     "written": "Rust, WebAssembly",
+     "size": 135,
+     "score": 69.8,
+     "jobs": {
+      "list": 735,
+      "strings": 2.74,
+      "limits": 28.3,
+      "scores": 3.78,
+      "batches": 29.7
+     },
+     "covers": 90,
+     "tests": 160,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "rank": 9,
+     "name": "leven",
+     "version": "4.1.0",
+     "written": "JavaScript",
+     "size": 0.603,
+     "score": 85.8,
+     "jobs": {
+      "list": 511,
+      "strings": 10.6,
+      "limits": 34.6,
+      "batches": 36.2
+     },
+     "covers": 70,
+     "tests": 118,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "rank": 10,
+     "name": "js-levenshtein",
+     "version": "1.1.6",
+     "written": "JavaScript",
+     "size": 0.757,
+     "score": 97.4,
+     "jobs": {
+      "list": 586,
+      "strings": 5.26,
+      "limits": 101,
+      "batches": 33.4
+     },
+     "covers": 70,
+     "tests": 118,
+     "of": 203,
+     "fastest": 8
+    },
+    {
+     "rank": 11,
+     "name": "talisman",
+     "version": "1.1.6",
+     "written": "JavaScript",
+     "size": 1.07,
+     "score": 136,
+     "jobs": {
+      "list": 756,
+      "strings": 8.33,
+      "limits": 160,
+      "batches": 42.9
+     },
+     "covers": 70,
+     "tests": 136,
+     "of": 203,
+     "fastest": 1
+    }
+   ],
+   "partial": [
+    {
+     "name": "mnemonist (Pass-Join)",
+     "version": "0.40.8",
+     "written": "JavaScript",
+     "memory": 10.3,
+     "size": 1.98,
+     "jobs": {
+      "list": 15.2,
+      "batches": 14.1
+     },
+     "covers": 40,
+     "tests": 60,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "name": "symspell-ts",
+     "version": "0.0.2",
+     "written": "TypeScript",
+     "memory": 92.6,
+     "size": 5.22,
+     "jobs": {
+      "list": 19.2,
+      "batches": 33.7
+     },
+     "covers": 40,
+     "tests": 62,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "name": "node-symspell",
+     "version": "0.1.0",
+     "written": "JavaScript",
+     "memory": 203,
+     "size": 55.3,
+     "jobs": {
+      "list": 19.8,
+      "batches": 31.6
+     },
+     "covers": 40,
+     "tests": 62,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "name": "mnemonist (SymSpell)",
+     "version": "0.40.8",
+     "written": "JavaScript",
+     "memory": 314,
+     "size": 2.11,
+     "jobs": {
+      "list": 50.5
+     },
+     "covers": 30,
+     "tests": 58,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "name": "spellchecker-wasm",
+     "version": "0.4.0",
+     "written": "Rust, WebAssembly",
+     "memory": 127,
+     "size": 40.9,
+     "jobs": {
+      "list": 50.8
+     },
+     "covers": 30,
+     "tests": 50,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "name": "mnemonist (BK-tree)",
+     "version": "0.40.8",
+     "written": "JavaScript",
+     "memory": 19.9,
+     "size": 0.987,
+     "jobs": {
+      "list": 152
+     },
+     "covers": 30,
+     "tests": 60,
+     "of": 203,
+     "fastest": 0
+    },
+    {
+     "name": "liblevenshtein",
+     "version": "2.0.4",
+     "written": "CoffeeScript",
+     "memory": 12.5,
+     "size": 5.43,
+     "jobs": {
+      "list": 234
+     },
+     "covers": 30,
+     "tests": 61,
+     "of": 203,
+     "fastest": 1
+    },
+    {
+     "name": "didyoumean2",
+     "version": "7.0.4",
+     "written": "TypeScript",
+     "size": 2.88,
+     "jobs": {
+      "list": 1004
+     },
+     "covers": 30,
+     "tests": 65,
+     "of": 203,
+     "fastest": 0
+    }
+   ],
+   "without": [
+    "fastest-damerau-levenshtein",
+    "damerau-levenshtein"
+   ],
+   "others": {
+    "counted": [
+     "list",
+     "strings",
+     "limits",
+     "batches"
+    ],
+    "packages": [
+     {
+      "rank": 1,
+      "name": "levenjs",
+      "version": "0.2.0",
+      "written": "JavaScript",
+      "size": 1.19,
+      "score": 5.67,
+      "jobs": {
+       "list": 20.8,
+       "strings": 1.69,
+       "limits": 1.89,
+       "batches": 3.61
+      },
+      "covers": 70,
+      "tests": 118,
+      "of": 172,
+      "fastest": 17
+     },
+     {
+      "rank": 2,
+      "name": "rapidfuzz-js",
+      "version": "0.13.0",
+      "written": "TypeScript",
+      "memory": 1.61,
+      "size": 19.6,
+      "score": 5.72,
+      "jobs": {
+       "list": 21.4,
+       "strings": 1.84,
+       "limits": 1.45,
+       "scores": 1.53,
+       "batches": 4.59
+      },
+      "covers": 90,
+      "tests": 171,
+      "of": 172,
+      "fastest": 23
+     },
+     {
+      "rank": 3,
+      "name": "fastest-levenshtein",
+      "version": "1.0.16",
+      "written": "TypeScript",
+      "size": 1,
+      "score": 10.6,
+      "jobs": {
+       "list": 20,
+       "strings": 2.05,
+       "limits": 30,
+       "batches": 3.86
+      },
+      "covers": 70,
+      "tests": 124,
+      "of": 172,
+      "fastest": 15
+     },
+     {
+      "rank": 4,
+      "name": "ukkonen",
+      "version": "2.2.0",
+      "written": "JavaScript",
+      "size": 0.845,
+      "score": 11.5,
+      "jobs": {
+       "list": 38.1,
+       "strings": 5.36,
+       "limits": 2.47,
+       "batches": 9.98
+      },
+      "covers": 70,
+      "tests": 118,
+      "of": 172,
+      "fastest": 7
+     },
+     {
+      "rank": 5,
+      "name": "distance-wasm",
+      "version": "0.0.8",
+      "written": "Rust, WebAssembly",
+      "size": 47.8,
+      "score": 12.7,
+      "jobs": {
+       "list": 24.7,
+       "strings": 2.65,
+       "limits": 31.8,
+       "batches": 4.68
+      },
+      "covers": 70,
+      "tests": 124,
+      "of": 172,
+      "fastest": 6
+     },
+     {
+      "rank": 6,
+      "name": "rapid-fuzzy",
+      "version": "2.3.2",
+      "written": "Rust, native",
+      "size": 1137,
+      "score": 14.2,
+      "jobs": {
+       "list": 55.7,
+       "strings": 2.18,
+       "limits": 8.53,
+       "scores": 1.74,
+       "batches": 8.4
+      },
+      "covers": 90,
+      "tests": 153,
+      "of": 172,
+      "fastest": 20
+     },
+     {
+      "rank": 7,
+      "name": "string-metrics-wasm",
+      "version": "0.3.11",
+      "written": "Rust, WebAssembly",
+      "size": 135,
+      "score": 15,
+      "jobs": {
+       "list": 58.9,
+       "strings": 2.12,
+       "limits": 10.4,
+       "scores": 1.73,
+       "batches": 8
+      },
+      "covers": 90,
+      "tests": 160,
+      "of": 172,
+      "fastest": 8
+     },
+     {
+      "rank": 8,
+      "name": "leven",
+      "version": "4.1.0",
+      "written": "JavaScript",
+      "size": 0.603,
+      "score": 18.1,
+      "jobs": {
+       "list": 39.4,
+       "strings": 8.21,
+       "limits": 12.8,
+       "batches": 9.72
+      },
+      "covers": 70,
+      "tests": 118,
+      "of": 172,
+      "fastest": 0
+     },
+     {
+      "rank": 9,
+      "name": "js-levenshtein",
+      "version": "1.1.6",
+      "written": "JavaScript",
+      "size": 0.757,
+      "score": 20.5,
+      "jobs": {
+       "list": 45.1,
+       "strings": 4.07,
+       "limits": 37.4,
+       "batches": 8.99
+      },
+      "covers": 70,
+      "tests": 118,
+      "of": 172,
+      "fastest": 10
+     },
+     {
+      "rank": 10,
+      "name": "talisman",
+      "version": "1.1.6",
+      "written": "JavaScript",
+      "size": 1.07,
+      "score": 29.4,
+      "jobs": {
+       "list": 60.5,
+       "strings": 6.45,
+       "limits": 59.1,
+       "batches": 11.5
+      },
+      "covers": 70,
+      "tests": 136,
+      "of": 172,
+      "fastest": 4
+     }
+    ],
+    "partial": [
+     {
+      "name": "mnemonist (Pass-Join)",
+      "version": "0.40.8",
+      "written": "JavaScript",
+      "memory": 10.3,
+      "size": 1.98,
+      "jobs": {
+       "list": 1.79,
+       "batches": 1
+      },
+      "covers": 40,
+      "tests": 60,
+      "of": 172,
+      "fastest": 29
+     },
+     {
+      "name": "symspell-ts",
+      "version": "0.0.2",
+      "written": "TypeScript",
+      "memory": 92.6,
+      "size": 5.22,
+      "jobs": {
+       "list": 2.34,
+       "batches": 2.37
+      },
+      "covers": 40,
+      "tests": 62,
+      "of": 172,
+      "fastest": 18
+     },
+     {
+      "name": "node-symspell",
+      "version": "0.1.0",
+      "written": "JavaScript",
+      "memory": 203,
+      "size": 55.3,
+      "jobs": {
+       "list": 2.42,
+       "batches": 2.22
+      },
+      "covers": 40,
+      "tests": 62,
+      "of": 172,
+      "fastest": 8
+     },
+     {
+      "name": "mnemonist (SymSpell)",
+      "version": "0.40.8",
+      "written": "JavaScript",
+      "memory": 314,
+      "size": 2.11,
+      "jobs": {
+       "list": 5.93
+      },
+      "covers": 30,
+      "tests": 58,
+      "of": 172,
+      "fastest": 1
+     },
+     {
+      "name": "spellchecker-wasm",
+      "version": "0.4.0",
+      "written": "Rust, WebAssembly",
+      "memory": 127,
+      "size": 40.9,
+      "jobs": {
+       "list": 6.77
+      },
+      "covers": 30,
+      "tests": 50,
+      "of": 172,
+      "fastest": 0
+     },
+     {
+      "name": "mnemonist (BK-tree)",
+      "version": "0.40.8",
+      "written": "JavaScript",
+      "memory": 19.9,
+      "size": 0.987,
+      "jobs": {
+       "list": 18.5
+      },
+      "covers": 30,
+      "tests": 60,
+      "of": 172,
+      "fastest": 2
+     },
+     {
+      "name": "liblevenshtein",
+      "version": "2.0.4",
+      "written": "CoffeeScript",
+      "memory": 12.5,
+      "size": 5.43,
+      "jobs": {
+       "list": 28.5
+      },
+      "covers": 30,
+      "tests": 61,
+      "of": 172,
+      "fastest": 2
+     },
+     {
+      "name": "didyoumean2",
+      "version": "7.0.4",
+      "written": "TypeScript",
+      "size": 2.88,
+      "jobs": {
+       "list": 72.2
+      },
+      "covers": 30,
+      "tests": 65,
+      "of": 172,
+      "fastest": 0
+     }
+    ]
+   },
+   "pairs": {
+    "names": [
+     "ludishtein-match",
+     "levenjs",
+     "rapidfuzz-js",
+     "fastest-levenshtein",
+     "ukkonen",
+     "distance-wasm",
+     "rapid-fuzzy",
+     "string-metrics-wasm",
+     "leven",
+     "js-levenshtein",
+     "talisman",
+     "mnemonist (Pass-Join)",
+     "symspell-ts",
+     "node-symspell",
+     "mnemonist (SymSpell)",
+     "spellchecker-wasm",
+     "mnemonist (BK-tree)",
+     "liblevenshtein",
+     "didyoumean2",
+     "fastest-damerau-levenshtein",
+     "damerau-levenshtein"
+    ],
+    "rows": [
+     [
+      null,
+      [114, 118, 39.4],
+      [202, 202, 17.9],
+      [124, 124, 86.7],
+      [118, 118, 73.8],
+      [124, 124, 58.7],
+      [153, 153, 53.5],
+      [160, 160, 50.4],
+      [118, 118, 123],
+      [110, 118, 160],
+      [132, 136, 151],
+      [60, 60, 15],
+      [62, 62, 19.6],
+      [62, 62, 20.1],
+      [58, 58, 51.4],
+      [50, 50, 50.3],
+      [60, 60, 151],
+      [60, 61, 231],
+      [65, 65, 996],
+      [6, 6, 15.1],
+      [6, 6, 140]
+     ],
+     [
+      [4, 118, -39.4],
+      null,
+      [80, 118, 1.07],
+      [71, 118, 2.25],
+      [108, 118, 1.87],
+      [98, 104, 3.15],
+      [102, 118, 2.76],
+      [106, 118, 3.03],
+      [117, 118, 3.13],
+      [106, 118, 4.05],
+      [112, 118, 5.93],
+      [2, 53, -20.1],
+      [3, 54, -19.9],
+      [4, 54, -19.3],
+      [9, 52, -6.75],
+      [7, 43, -7.2],
+      [27, 54, -1.93],
+      [30, 54, -1.28],
+      [61, 64, 3.63],
+      null,
+      null
+     ],
+     [
+      [0, 202, -17.9],
+      [38, 118, -1.07],
+      null,
+      [60, 124, 2.05],
+      [99, 118, 1.74],
+      [91, 124, 2.71],
+      [116, 153, 2.12],
+      [130, 160, 2.21],
+      [103, 118, 2.92],
+      [86, 118, 3.77],
+      [106, 136, 4.85],
+      [3, 59, -19.7],
+      [7, 61, -16.4],
+      [8, 61, -16],
+      [13, 58, -5.58],
+      [11, 50, -6.01],
+      [20, 60, -2.05],
+      [28, 61, -1.37],
+      [52, 65, 2.89],
+      [3, 6, -1.1],
+      [6, 6, 21.1]
+     ],
+     [
+      [0, 124, -86.7],
+      [47, 118, -2.25],
+      [64, 124, -2.05],
+      null,
+      [79, 118, -1.2],
+      [89, 104, 1.23],
+      [83, 118, 1.22],
+      [83, 118, 1.34],
+      [95, 118, 1.39],
+      [105, 118, 1.79],
+      [105, 118, 2.63],
+      [4, 59, -18.9],
+      [6, 60, -15],
+      [7, 60, -14.6],
+      [12, 58, -5.34],
+      [11, 49, -5.7],
+      [23, 60, -1.96],
+      [31, 60, -1.3],
+      [64, 64, 3.41],
+      null,
+      null
+     ],
+     [
+      [0, 118, -73.8],
+      [10, 118, -1.87],
+      [19, 118, -1.74],
+      [39, 118, 1.2],
+      null,
+      [40, 104, 1.67],
+      [89, 118, 1.47],
+      [99, 118, 1.62],
+      [72, 118, 1.67],
+      [59, 118, 2.16],
+      [73, 118, 3.17],
+      [1, 53, -34.2],
+      [3, 54, -34.1],
+      [3, 54, -33],
+      [8, 52, -11.5],
+      [7, 43, -12.4],
+      [8, 54, -3.29],
+      [24, 54, -2.19],
+      [40, 64, 1.98],
+      null,
+      null
+     ],
+     [
+      [0, 124, -58.7],
+      [6, 104, -3.15],
+      [33, 124, -2.71],
+      [15, 104, -1.23],
+      [64, 104, -1.67],
+      null,
+      [77, 120, -1.11],
+      [75, 120, -1.11],
+      [76, 104, 1.09],
+      [85, 104, 1.46],
+      [89, 110, 2.03],
+      [1, 39, -26.3],
+      [3, 41, -24.3],
+      [3, 41, -24],
+      [8, 39, -7.05],
+      [7, 37, -8.44],
+      [5, 40, -3.34],
+      [16, 41, -2.41],
+      [40, 50, 2.73],
+      [2, 6, -1.54],
+      [2, 2, 3.67]
+     ],
+     [
+      [0, 153, -53.5],
+      [16, 118, -2.76],
+      [37, 153, -2.12],
+      [35, 118, -1.22],
+      [29, 118, -1.47],
+      [43, 120, 1.11],
+      null,
+      [85, 149, 1.09],
+      [48, 118, 1.13],
+      [53, 118, 1.46],
+      [67, 132, 2.06],
+      [0, 53, -56.3],
+      [2, 55, -58.9],
+      [2, 55, -56.9],
+      [6, 52, -18.8],
+      [6, 44, -21.1],
+      [0, 54, -5.48],
+      [23, 55, -3.66],
+      [26, 64, 1.34],
+      [3, 6, -1.5],
+      [2, 2, 4.62]
+     ],
+     [
+      [0, 160, -50.4],
+      [12, 118, -3.03],
+      [30, 160, -2.21],
+      [35, 118, -1.34],
+      [19, 118, -1.62],
+      [45, 120, 1.11],
+      [64, 149, -1.09],
+      null,
+      [42, 118, 1.03],
+      [48, 118, 1.33],
+      [74, 132, 2.05],
+      [0, 53, -59.4],
+      [2, 55, -60.8],
+      [2, 55, -58.7],
+      [6, 52, -20],
+      [5, 44, -21.3],
+      [0, 54, -5.75],
+      [19, 55, -3.78],
+      [30, 64, 1.24],
+      [3, 6, -1.16],
+      [6, 6, 19]
+     ],
+     [
+      [0, 118, -123],
+      [1, 118, -3.13],
+      [15, 118, -2.92],
+      [23, 118, -1.39],
+      [46, 118, -1.67],
+      [28, 104, -1.09],
+      [70, 118, -1.13],
+      [76, 118, -1.03],
+      null,
+      [45, 118, 1.29],
+      [83, 118, 1.89],
+      [0, 53, -38.3],
+      [2, 54, -35.7],
+      [2, 54, -34.5],
+      [6, 52, -12.9],
+      [5, 43, -13.1],
+      [4, 54, -3.45],
+      [23, 54, -2.29],
+      [43, 64, 1.92],
+      null,
+      null
+     ],
+     [
+      [8, 118, -160],
+      [12, 118, -4.05],
+      [32, 118, -3.77],
+      [13, 118, -1.79],
+      [59, 118, -2.16],
+      [19, 104, -1.46],
+      [65, 118, -1.46],
+      [70, 118, -1.33],
+      [73, 118, -1.29],
+      null,
+      [116, 118, 1.46],
+      [1, 53, -45.6],
+      [2, 54, -45.2],
+      [3, 54, -43.7],
+      [2, 52, -15.3],
+      [5, 43, -17],
+      [7, 54, -4.37],
+      [19, 54, -2.9],
+      [49, 64, 1.68],
+      null,
+      null
+     ],
+     [
+      [4, 136, -151],
+      [6, 118, -5.93],
+      [30, 136, -4.85],
+      [13, 118, -2.63],
+      [45, 118, -3.17],
+      [21, 110, -2.03],
+      [65, 132, -2.06],
+      [58, 132, -2.05],
+      [35, 118, -1.89],
+      [2, 118, -1.46],
+      null,
+      [0, 53, -62.9],
+      [1, 55, -64.1],
+      [1, 55, -61.9],
+      [3, 52, -21.1],
+      [5, 44, -24.4],
+      [4, 54, -6.03],
+      [18, 55, -3.98],
+      [32, 64, 1.21],
+      [2, 2, 2.19],
+      [6, 6, 4.88]
+     ],
+     [
+      [0, 60, -15],
+      [50, 53, 20.1],
+      [56, 59, 19.7],
+      [55, 59, 18.9],
+      [52, 53, 34.2],
+      [38, 39, 26.3],
+      [53, 53, 56.3],
+      [53, 53, 59.4],
+      [53, 53, 38.3],
+      [52, 53, 45.6],
+      [53, 53, 62.9],
+      null,
+      [36, 60, 1.39],
+      [36, 60, 1.42],
+      [45, 58, 3.47],
+      [45, 48, 3.63],
+      [55, 59, 10.5],
+      [55, 59, 15.5],
+      [50, 51, 90.3],
+      null,
+      null
+     ],
+     [
+      [0, 62, -19.6],
+      [51, 54, 19.9],
+      [54, 61, 16.4],
+      [54, 60, 15],
+      [51, 54, 34.1],
+      [38, 41, 24.3],
+      [53, 55, 58.9],
+      [53, 55, 60.8],
+      [52, 54, 35.7],
+      [52, 54, 45.2],
+      [54, 55, 64.1],
+      [24, 60, -1.39],
+      null,
+      [32, 62, 1.02],
+      [53, 58, 2.44],
+      [46, 50, 2.59],
+      [51, 60, 7.69],
+      [53, 61, 11.9],
+      [50, 52, 92.9],
+      [1, 1, 553],
+      [1, 1, 1018]
+     ],
+     [
+      [0, 62, -20.1],
+      [50, 54, 19.3],
+      [53, 61, 16],
+      [53, 60, 14.6],
+      [51, 54, 33],
+      [38, 41, 24],
+      [53, 55, 56.9],
+      [53, 55, 58.7],
+      [52, 54, 34.5],
+      [51, 54, 43.7],
+      [54, 55, 61.9],
+      [24, 60, -1.42],
+      [30, 62, -1.02],
+      null,
+      [52, 58, 2.38],
+      [47, 50, 2.54],
+      [50, 60, 7.49],
+      [53, 61, 11.6],
+      [50, 52, 89.4],
+      [1, 1, 516],
+      [1, 1, 949]
+     ],
+     [
+      [0, 58, -51.4],
+      [43, 52, 6.75],
+      [45, 58, 5.58],
+      [46, 58, 5.34],
+      [44, 52, 11.5],
+      [31, 39, 7.05],
+      [46, 52, 18.8],
+      [46, 52, 20],
+      [46, 52, 12.9],
+      [50, 52, 15.3],
+      [49, 52, 21.1],
+      [13, 58, -3.47],
+      [5, 58, -2.44],
+      [6, 58, -2.38],
+      null,
+      [30, 47, -1],
+      [42, 58, 2.94],
+      [46, 58, 4.49],
+      [48, 50, 31.8],
+      null,
+      null
+     ],
+     [
+      [0, 50, -50.3],
+      [36, 43, 7.2],
+      [39, 50, 6.01],
+      [38, 49, 5.7],
+      [36, 43, 12.4],
+      [30, 37, 8.44],
+      [38, 44, 21.1],
+      [39, 44, 21.3],
+      [38, 43, 13.1],
+      [38, 43, 17],
+      [39, 44, 24.4],
+      [3, 48, -3.63],
+      [4, 50, -2.59],
+      [3, 50, -2.54],
+      [17, 47, 1],
+      null,
+      [36, 49, 2.61],
+      [41, 50, 3.72],
+      [38, 43, 34.8],
+      [1, 1, 161],
+      [1, 1, 296]
+     ],
+     [
+      [0, 60, -151],
+      [27, 54, 1.93],
+      [40, 60, 2.05],
+      [37, 60, 1.96],
+      [46, 54, 3.29],
+      [35, 40, 3.34],
+      [54, 54, 5.48],
+      [54, 54, 5.75],
+      [50, 54, 3.45],
+      [47, 54, 4.37],
+      [50, 54, 6.03],
+      [4, 59, -10.5],
+      [9, 60, -7.69],
+      [10, 60, -7.49],
+      [16, 58, -2.94],
+      [13, 49, -2.61],
+      null,
+      [38, 60, 1.5],
+      [49, 52, 8.76],
+      null,
+      null
+     ],
+     [
+      [1, 61, -231],
+      [24, 54, 1.28],
+      [33, 61, 1.37],
+      [29, 60, 1.3],
+      [30, 54, 2.19],
+      [25, 41, 2.41],
+      [32, 55, 3.66],
+      [36, 55, 3.78],
+      [31, 54, 2.29],
+      [35, 54, 2.9],
+      [37, 55, 3.98],
+      [4, 59, -15.5],
+      [8, 61, -11.9],
+      [8, 61, -11.6],
+      [12, 58, -4.49],
+      [9, 50, -3.72],
+      [22, 60, -1.5],
+      null,
+      [42, 52, 5.78],
+      [1, 1, 6.21],
+      [1, 1, 11.4]
+     ],
+     [
+      [0, 65, -996],
+      [3, 64, -3.63],
+      [13, 65, -2.89],
+      [0, 64, -3.41],
+      [24, 64, -1.98],
+      [10, 50, -2.73],
+      [38, 64, -1.34],
+      [34, 64, -1.24],
+      [21, 64, -1.92],
+      [15, 64, -1.68],
+      [32, 64, -1.21],
+      [1, 51, -90.3],
+      [2, 52, -92.9],
+      [2, 52, -89.4],
+      [2, 50, -31.8],
+      [5, 43, -34.8],
+      [3, 52, -8.76],
+      [10, 52, -5.78],
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 6, -15.1],
+      null,
+      [3, 6, 1.1],
+      null,
+      null,
+      [4, 6, 1.54],
+      [3, 6, 1.5],
+      [3, 6, 1.16],
+      null,
+      null,
+      [0, 2, -2.19],
+      null,
+      [0, 1, -553],
+      [0, 1, -516],
+      null,
+      [0, 1, -161],
+      null,
+      [0, 1, -6.21],
+      null,
+      null,
+      [2, 2, 3.33]
+     ],
+     [
+      [0, 6, -140],
+      null,
+      [0, 6, -21.1],
+      null,
+      null,
+      [0, 2, -3.67],
+      [0, 2, -4.62],
+      [0, 6, -19],
+      null,
+      null,
+      [0, 6, -4.88],
+      null,
+      [0, 1, -1018],
+      [0, 1, -949],
+      null,
+      [0, 1, -296],
+      null,
+      [0, 1, -11.4],
+      null,
+      [0, 2, -3.33],
+      null
+     ]
+    ]
+   },
+   "checks": {
+    "equal": {
+     "same": false,
+     "order": [
+      "ludishtein-match",
+      "levenjs",
+      "rapidfuzz-js",
+      "fastest-levenshtein",
+      "ukkonen",
+      "rapid-fuzzy",
+      "distance-wasm",
+      "string-metrics-wasm",
+      "leven",
+      "js-levenshtein",
+      "talisman"
+     ]
+    },
+    "own": {
+     "same": true,
+     "order": [
+      "ludishtein-match",
+      "rapidfuzz-js"
+     ]
+    },
+    "weights": {
+     "sets": 10000,
+     "places": [
+      {
+       "name": "ludishtein-match",
+       "best": 1,
+       "worst": 1
+      },
+      {
+       "name": "levenjs",
+       "best": 2,
+       "worst": 3
+      },
+      {
+       "name": "rapidfuzz-js",
+       "best": 2,
+       "worst": 4
+      },
+      {
+       "name": "fastest-levenshtein",
+       "best": 2,
+       "worst": 8
+      },
+      {
+       "name": "ukkonen",
+       "best": 4,
+       "worst": 10
+      },
+      {
+       "name": "distance-wasm",
+       "best": 5,
+       "worst": 9
+      },
+      {
+       "name": "rapid-fuzzy",
+       "best": 4,
+       "worst": 10
+      },
+      {
+       "name": "string-metrics-wasm",
+       "best": 4,
+       "worst": 10
+      },
+      {
+       "name": "leven",
+       "best": 6,
+       "worst": 11
+      },
+      {
+       "name": "js-levenshtein",
+       "best": 7,
+       "worst": 10
+      },
+      {
+       "name": "talisman",
+       "best": 10,
+       "worst": 11
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "python",
+   "title": "Python",
+   "machine": "Apple M5 Max",
+   "system": "macOS 27.0.1",
+   "date": "2026-12-24",
+   "provisional": false,
+   "counted": [
+    "list",
+    "strings",
+    "limits",
+    "batches"
+   ],
+   "packages": [
+    {
+     "rank": 1,
+     "name": "ludishtein-match",
+     "ours": true,
+     "version": "1.0.0",
+     "written": "C++",
+     "score": 1,
+     "jobs": {
+      "list": 1,
+      "strings": 1,
+      "limits": 1,
+      "scores": 1,
+      "batches": 1,
+      "edits": 1
+     },
+     "covers": 100,
+     "tests": 109,
+     "of": 109,
+     "fastest": 109
+    },
+    {
+     "rank": 2,
+     "name": "RapidFuzz",
+     "version": "4.0.1",
+     "written": "C++",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 2
+      }
+     ],
+     "score": 12.4,
+     "jobs": {
+      "list": 99.5,
+      "strings": 2.19,
+      "limits": 1.85,
+      "scores": 2.8,
+      "batches": 5.86,
+      "edits": 1.92
+     },
+     "covers": 100,
+     "tests": 109,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 3,
+     "name": "Levenshtein",
+     "version": "0.28.0",
+     "written": "C++",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 9
+      }
+     ],
+     "score": 78.6,
+     "jobs": {
+      "list": 2097,
+      "strings": 2.51,
+      "limits": 2.24,
+      "batches": 149,
+      "edits": 4.3
+     },
+     "covers": 80,
+     "tests": 54,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 4,
+     "name": "polyleven",
+     "version": "0.12.0",
+     "written": "C",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 3
+      }
+     ],
+     "score": 87.8,
+     "jobs": {
+      "list": 1329,
+      "strings": 4.44,
+      "limits": 6.56,
+      "batches": 108
+     },
+     "covers": 70,
+     "tests": 25,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 5,
+     "name": "editdistpy",
+     "version": "0.5.0",
+     "written": "Rust",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 8
+      }
+     ],
+     "score": 95.4,
+     "jobs": {
+      "list": 2198,
+      "strings": 3.87,
+      "limits": 3.16,
+      "batches": 158
+     },
+     "covers": 70,
+     "tests": 33,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 6,
+     "name": "rustfuzz",
+     "version": "0.1.38",
+     "written": "Rust",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 16
+      }
+     ],
+     "score": 177,
+     "jobs": {
+      "list": 5085,
+      "strings": 5.78,
+      "limits": 5.9,
+      "scores": 10.3,
+      "batches": 215,
+      "edits": 4.75
+     },
+     "covers": 100,
+     "tests": 94,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 7,
+     "name": "textdistance",
+     "version": "4.6.3",
+     "written": "Python",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 15
+      }
+     ],
+     "score": 375,
+     "jobs": {
+      "list": 13517,
+      "strings": 7.91,
+      "limits": 10.8,
+      "batches": 535
+     },
+     "covers": 70,
+     "tests": 57,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 8,
+     "name": "edlib",
+     "version": "1.3.9.post1",
+     "written": "C++",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 9
+      }
+     ],
+     "score": 435,
+     "jobs": {
+      "list": 11793,
+      "strings": 11.8,
+      "limits": 14.6,
+      "batches": 790,
+      "edits": 18.4
+     },
+     "covers": 80,
+     "tests": 32,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 9,
+     "name": "editdistance",
+     "version": "0.8.1",
+     "written": "C++",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 10
+      }
+     ],
+     "score": 452,
+     "jobs": {
+      "list": 4995,
+      "strings": 31.6,
+      "limits": 47.6,
+      "batches": 535
+     },
+     "covers": 70,
+     "tests": 25,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 10,
+     "name": "jellyfish",
+     "version": "1.3.0",
+     "written": "Rust",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 12
+      }
+     ],
+     "score": 948,
+     "jobs": {
+      "list": 6299,
+      "strings": 105,
+      "limits": 159,
+      "batches": 1257
+     },
+     "covers": 70,
+     "tests": 41,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 11,
+     "name": "nltk",
+     "version": "3.10.4",
+     "written": "Python",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 21
+      }
+     ],
+     "score": 24195,
+     "jobs": {
+      "list": 107533,
+      "strings": 4047,
+      "limits": 6199,
+      "batches": 31070,
+      "edits": 1199
+     },
+     "covers": 80,
+     "tests": 41,
+     "of": 109,
+     "fastest": 0
+    }
+   ],
+   "partial": [
+    {
+     "name": "stringzillas-cpus",
+     "version": "5.3.2",
+     "written": "C++",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 3
+      }
+     ],
+     "jobs": {
+      "list": 575,
+      "batches": 37.6
+     },
+     "covers": 40,
+     "tests": 12,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "name": "symspellpy",
+     "version": "6.10.2",
+     "written": "Python",
+     "jobs": {
+      "list": 52.5
+     },
+     "covers": 30,
+     "tests": 7,
+     "of": 109,
+     "fastest": 0
+    }
+   ],
+   "without": [
+    "pyspellchecker",
+    "SymSpellCppPy",
+    "pyxDamerauLevenshtein",
+    "thefuzz"
+   ],
+   "others": {
+    "counted": [
+     "list",
+     "strings",
+     "limits",
+     "batches"
+    ],
+    "packages": [
+     {
+      "rank": 1,
+      "name": "RapidFuzz",
+      "version": "4.0.1",
+      "written": "C++",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 2
+       }
+      ],
+      "score": 1.72,
+      "jobs": {
+       "list": 3.07,
+       "strings": 1.08,
+       "limits": 1.14,
+       "scores": 1,
+       "batches": 1.11,
+       "edits": 1
+      },
+      "covers": 100,
+      "tests": 107,
+      "of": 107,
+      "fastest": 91
+     },
+     {
+      "rank": 2,
+      "name": "Levenshtein",
+      "version": "0.28.0",
+      "written": "C++",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 9
+       }
+      ],
+      "score": 9.82,
+      "jobs": {
+       "list": 54.3,
+       "strings": 1.31,
+       "limits": 1.39,
+       "batches": 22.3,
+       "edits": 2.23
+      },
+      "covers": 80,
+      "tests": 54,
+      "of": 107,
+      "fastest": 0
+     },
+     {
+      "rank": 3,
+      "name": "polyleven",
+      "version": "0.12.0",
+      "written": "C",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 3
+       }
+      ],
+      "score": 10.9,
+      "jobs": {
+       "list": 34.4,
+       "strings": 2.31,
+       "limits": 4.05,
+       "batches": 16.1
+      },
+      "covers": 70,
+      "tests": 25,
+      "of": 107,
+      "fastest": 4
+     },
+     {
+      "rank": 4,
+      "name": "editdistpy",
+      "version": "0.5.0",
+      "written": "Rust",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 8
+       }
+      ],
+      "score": 13.1,
+      "jobs": {
+       "list": 67.8,
+       "strings": 1.91,
+       "limits": 1.95,
+       "batches": 30
+      },
+      "covers": 70,
+      "tests": 33,
+      "of": 107,
+      "fastest": 0
+     },
+     {
+      "rank": 5,
+      "name": "rustfuzz",
+      "version": "0.1.38",
+      "written": "Rust",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 16
+       }
+      ],
+      "score": 24.5,
+      "jobs": {
+       "list": 156,
+       "strings": 2.86,
+       "limits": 3.65,
+       "scores": 4.2,
+       "batches": 40.8,
+       "edits": 2.46
+      },
+      "covers": 100,
+      "tests": 94,
+      "of": 107,
+      "fastest": 4
+     },
+     {
+      "rank": 6,
+      "name": "textdistance",
+      "version": "4.6.3",
+      "written": "Python",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 15
+       }
+      ],
+      "score": 51.7,
+      "jobs": {
+       "list": 417,
+       "strings": 3.92,
+       "limits": 6.72,
+       "batches": 101
+      },
+      "covers": 70,
+      "tests": 57,
+      "of": 107,
+      "fastest": 0
+     },
+     {
+      "rank": 7,
+      "name": "edlib",
+      "version": "1.3.9.post1",
+      "written": "C++",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 9
+       }
+      ],
+      "score": 54.3,
+      "jobs": {
+       "list": 305,
+       "strings": 6.15,
+       "limits": 9.07,
+       "batches": 118,
+       "edits": 9.49
+      },
+      "covers": 80,
+      "tests": 32,
+      "of": 107,
+      "fastest": 0
+     },
+     {
+      "rank": 8,
+      "name": "editdistance",
+      "version": "0.8.1",
+      "written": "C++",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 10
+       }
+      ],
+      "score": 56.5,
+      "jobs": {
+       "list": 129,
+       "strings": 16.5,
+       "limits": 29.4,
+       "batches": 79.8
+      },
+      "covers": 70,
+      "tests": 25,
+      "of": 107,
+      "fastest": 0
+     },
+     {
+      "rank": 9,
+      "name": "jellyfish",
+      "version": "1.3.0",
+      "written": "Rust",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 12
+       }
+      ],
+      "score": 118,
+      "jobs": {
+       "list": 163,
+       "strings": 55,
+       "limits": 98.8,
+       "batches": 187
+      },
+      "covers": 70,
+      "tests": 41,
+      "of": 107,
+      "fastest": 0
+     },
+     {
+      "rank": 10,
+      "name": "nltk",
+      "version": "3.10.4",
+      "written": "Python",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 21
+       }
+      ],
+      "score": 3022,
+      "jobs": {
+       "list": 2785,
+       "strings": 2109,
+       "limits": 3834,
+       "batches": 4637,
+       "edits": 616
+      },
+      "covers": 80,
+      "tests": 41,
+      "of": 107,
+      "fastest": 0
+     }
+    ],
+    "partial": [
+     {
+      "name": "stringzillas-cpus",
+      "version": "5.3.2",
+      "written": "C++",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 3
+       }
+      ],
+      "jobs": {
+       "list": 14.9,
+       "batches": 5.61
+      },
+      "covers": 40,
+      "tests": 12,
+      "of": 107,
+      "fastest": 2
+     },
+     {
+      "name": "symspellpy",
+      "version": "6.10.2",
+      "written": "Python",
+      "jobs": {
+       "list": 1.34
+      },
+      "covers": 30,
+      "tests": 7,
+      "of": 107,
+      "fastest": 5
+     }
+    ]
+   },
+   "pairs": {
+    "names": [
+     "ludishtein-match",
+     "RapidFuzz",
+     "Levenshtein",
+     "polyleven",
+     "editdistpy",
+     "rustfuzz",
+     "textdistance",
+     "edlib",
+     "editdistance",
+     "jellyfish",
+     "nltk",
+     "stringzillas-cpus",
+     "symspellpy",
+     "pyspellchecker",
+     "SymSpellCppPy",
+     "pyxDamerauLevenshtein",
+     "thefuzz"
+    ],
+    "rows": [
+     [
+      null,
+      [109, 109, 3.55],
+      [54, 54, 12.7],
+      [25, 25, 39.8],
+      [33, 33, 33.6],
+      [94, 94, 18.3],
+      [57, 57, 84.7],
+      [32, 32, 117],
+      [25, 25, 202],
+      [41, 41, 149],
+      [41, 41, 3998],
+      [12, 12, 184],
+      [7, 7, 53.2],
+      [2, 2, 33455],
+      [1, 1, 9.5],
+      [8, 8, 239],
+      [32, 32, 7.14]
+     ],
+     [
+      [0, 109, -3.55],
+      null,
+      [54, 54, 3.38],
+      [21, 25, 5.14],
+      [32, 33, 5.34],
+      [90, 94, 5.33],
+      [57, 57, 19.1],
+      [32, 32, 20.4],
+      [25, 25, 26.1],
+      [41, 41, 27.2],
+      [41, 41, 734],
+      [10, 12, 5.59],
+      [1, 7, -2.89],
+      [2, 2, 257],
+      [0, 1, -15.4],
+      [8, 8, 72.8],
+      [32, 32, 2.06]
+     ],
+     [
+      [0, 54, -12.7],
+      [0, 54, -3.38],
+      null,
+      [9, 25, 1.07],
+      [19, 25, 1.24],
+      [48, 54, 1.71],
+      [37, 37, 4.24],
+      [32, 32, 5.04],
+      [25, 25, 5.48],
+      [37, 37, 10.5],
+      [37, 37, 268],
+      [0, 12, -3.77],
+      [0, 6, -93.9],
+      [1, 1, 20.9],
+      null,
+      null,
+      [3, 7, -3.29]
+     ],
+     [
+      [0, 25, -39.8],
+      [4, 25, -5.14],
+      [16, 25, -1.07],
+      null,
+      [17, 25, 1.15],
+      [17, 25, 1.61],
+      [21, 25, 3.77],
+      [22, 25, 4.92],
+      [25, 25, 5.08],
+      [25, 25, 12.7],
+      [25, 25, 344],
+      [1, 12, -2.53],
+      [0, 6, -59.3],
+      [1, 1, 29.1],
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 33, -33.6],
+      [1, 33, -5.34],
+      [6, 25, -1.24],
+      [8, 25, -1.15],
+      null,
+      [25, 33, 1.89],
+      [32, 33, 3.14],
+      [24, 25, 4.26],
+      [25, 25, 4.4],
+      [25, 25, 11],
+      [25, 25, 298],
+      [0, 12, -4.03],
+      [0, 7, -94.9],
+      [2, 2, 8.53],
+      [0, 1, -567],
+      [8, 8, 18.9],
+      null
+     ],
+     [
+      [0, 94, -18.3],
+      [4, 94, -5.33],
+      [6, 54, -1.71],
+      [8, 25, -1.61],
+      [8, 33, -1.89],
+      null,
+      [48, 57, 2.61],
+      [32, 32, 3.18],
+      [24, 25, 3.14],
+      [37, 41, 4.63],
+      [41, 41, 130],
+      [0, 12, -7.26],
+      [0, 7, -214],
+      [2, 2, 4.29],
+      [0, 1, -1287],
+      [8, 8, 3.86],
+      [7, 19, -1.88]
+     ],
+     [
+      [0, 57, -84.7],
+      [0, 57, -19.1],
+      [0, 37, -4.24],
+      [4, 25, -3.77],
+      [1, 33, -3.14],
+      [9, 57, -2.61],
+      null,
+      [16, 25, 1.3],
+      [9, 25, 1.34],
+      [23, 41, 2.4],
+      [34, 34, 66.5],
+      [0, 12, -19.3],
+      [0, 7, -567],
+      [1, 2, 1.63],
+      [0, 1, -3536],
+      [6, 8, 6.8],
+      null
+     ],
+     [
+      [0, 32, -117],
+      [0, 32, -20.4],
+      [0, 32, -5.04],
+      [3, 25, -4.92],
+      [1, 25, -4.26],
+      [0, 32, -3.18],
+      [9, 25, -1.3],
+      null,
+      [9, 25, 1.03],
+      [12, 25, 2.58],
+      [32, 32, 68.7],
+      [0, 12, -20.7],
+      [0, 6, -561],
+      [1, 1, 5.01],
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 25, -202],
+      [0, 25, -26.1],
+      [0, 25, -5.48],
+      [0, 25, -5.08],
+      [0, 25, -4.4],
+      [1, 25, -3.14],
+      [16, 25, -1.34],
+      [16, 25, -1.03],
+      null,
+      [24, 25, 2.5],
+      [25, 25, 67.7],
+      [0, 12, -10.6],
+      [0, 6, -241],
+      [1, 1, 8.33],
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 41, -149],
+      [0, 41, -27.2],
+      [0, 37, -10.5],
+      [0, 25, -12.7],
+      [0, 25, -11],
+      [4, 41, -4.63],
+      [18, 41, -2.4],
+      [13, 25, -2.58],
+      [1, 25, -2.5],
+      null,
+      [34, 34, 21.7],
+      [0, 12, -17.4],
+      [0, 6, -318],
+      [1, 1, 6],
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 41, -3998],
+      [0, 41, -734],
+      [0, 37, -268],
+      [0, 25, -344],
+      [0, 25, -298],
+      [0, 41, -130],
+      [0, 34, -66.5],
+      [0, 32, -68.7],
+      [0, 25, -67.7],
+      [0, 34, -21.7],
+      null,
+      [0, 12, -347],
+      [0, 6, -5555],
+      [0, 1, -3.28],
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 12, -184],
+      [2, 12, -5.59],
+      [12, 12, 3.77],
+      [11, 12, 2.53],
+      [12, 12, 4.03],
+      [12, 12, 7.26],
+      [12, 12, 19.3],
+      [12, 12, 20.7],
+      [12, 12, 10.6],
+      [12, 12, 17.4],
+      [12, 12, 347],
+      null,
+      [0, 6, -28.3],
+      [1, 1, 47],
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 7, -53.2],
+      [6, 7, 2.89],
+      [6, 6, 93.9],
+      [6, 6, 59.3],
+      [7, 7, 94.9],
+      [7, 7, 214],
+      [7, 7, 567],
+      [6, 6, 561],
+      [6, 6, 241],
+      [6, 6, 318],
+      [6, 6, 5555],
+      [6, 6, 28.3],
+      null,
+      [2, 2, 783],
+      [0, 1, -4.47],
+      [1, 1, 464],
+      null
+     ],
+     [
+      [0, 2, -33455],
+      [0, 2, -257],
+      [0, 1, -20.9],
+      [0, 1, -29.1],
+      [0, 2, -8.53],
+      [0, 2, -4.29],
+      [1, 2, -1.63],
+      [0, 1, -5.01],
+      [0, 1, -8.33],
+      [0, 1, -6],
+      [1, 1, 3.28],
+      [0, 1, -47],
+      [0, 2, -783],
+      null,
+      [0, 1, -2092],
+      [0, 1, -1],
+      null
+     ],
+     [
+      [0, 1, -9.5],
+      [1, 1, 15.4],
+      null,
+      null,
+      [1, 1, 567],
+      [1, 1, 1287],
+      [1, 1, 3536],
+      null,
+      null,
+      null,
+      null,
+      null,
+      [1, 1, 4.47],
+      [1, 1, 2092],
+      null,
+      [1, 1, 2078],
+      null
+     ],
+     [
+      [0, 8, -239],
+      [0, 8, -72.8],
+      null,
+      null,
+      [0, 8, -18.9],
+      [0, 8, -3.86],
+      [2, 8, -6.8],
+      null,
+      null,
+      null,
+      null,
+      null,
+      [0, 1, -464],
+      [1, 1, 1],
+      [0, 1, -2078],
+      null,
+      null
+     ],
+     [
+      [0, 32, -7.14],
+      [0, 32, -2.06],
+      [4, 7, 3.29],
+      null,
+      null,
+      [12, 19, 1.88],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   },
+   "checks": {
+    "equal": {
+     "same": true,
+     "order": [
+      "ludishtein-match",
+      "RapidFuzz",
+      "Levenshtein",
+      "polyleven",
+      "editdistpy",
+      "rustfuzz",
+      "textdistance",
+      "edlib",
+      "editdistance",
+      "jellyfish",
+      "nltk"
+     ]
+    },
+    "weights": {
+     "sets": 10000,
+     "places": [
+      {
+       "name": "ludishtein-match",
+       "best": 1,
+       "worst": 1
+      },
+      {
+       "name": "RapidFuzz",
+       "best": 2,
+       "worst": 2
+      },
+      {
+       "name": "Levenshtein",
+       "best": 3,
+       "worst": 4
+      },
+      {
+       "name": "polyleven",
+       "best": 3,
+       "worst": 6
+      },
+      {
+       "name": "editdistpy",
+       "best": 4,
+       "worst": 5
+      },
+      {
+       "name": "rustfuzz",
+       "best": 5,
+       "worst": 6
+      },
+      {
+       "name": "textdistance",
+       "best": 7,
+       "worst": 10
+      },
+      {
+       "name": "edlib",
+       "best": 8,
+       "worst": 10
+      },
+      {
+       "name": "editdistance",
+       "best": 7,
+       "worst": 9
+      },
+      {
+       "name": "jellyfish",
+       "best": 8,
+       "worst": 10
+      },
+      {
+       "name": "nltk",
+       "best": 11,
+       "worst": 11
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cpp",
+   "title": "C++",
+   "machine": "Apple M5 Max",
+   "system": "macOS 27.0.1",
+   "date": "2026-12-24",
+   "provisional": false,
+   "counted": [
+    "list",
+    "strings",
+    "limits",
+    "batches"
+   ],
+   "packages": [
+    {
+     "rank": 1,
+     "name": "ludishtein-match",
+     "ours": true,
+     "version": "1.0.0",
+     "written": "C++",
+     "score": 1,
+     "jobs": {
+      "list": 1,
+      "strings": 1,
+      "limits": 1,
+      "scores": 1,
+      "batches": 1,
+      "edits": 1
+     },
+     "covers": 100,
+     "tests": 109,
+     "of": 109,
+     "fastest": 109
+    },
+    {
+     "rank": 2,
+     "name": "rapidfuzz-cpp",
+     "version": "4.1.0",
+     "written": "C++",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 2
+      }
+     ],
+     "score": 13.8,
+     "jobs": {
+      "list": 102,
+      "strings": 2.61,
+      "limits": 1.7,
+      "scores": 3.16,
+      "batches": 9.68,
+      "edits": 2.07
+     },
+     "covers": 100,
+     "tests": 109,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 3,
+     "name": "WFA2-lib",
+     "version": "2.3.6",
+     "written": "C",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 2
+      }
+     ],
+     "score": 82.6,
+     "jobs": {
+      "list": 868,
+      "strings": 6.9,
+      "limits": 4.17,
+      "batches": 258,
+      "edits": 2.86
+     },
+     "covers": 80,
+     "tests": 31,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 4,
+     "name": "seqan3",
+     "version": "3.4.2",
+     "written": "C++",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 6
+      }
+     ],
+     "score": 135,
+     "jobs": {
+      "list": 3956,
+      "strings": 4.24,
+      "limits": 5.81,
+      "batches": 111,
+      "edits": 13.6
+     },
+     "covers": 80,
+     "tests": 32,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 5,
+     "name": "levenshtein.c",
+     "version": "2.0.2",
+     "written": "C",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 2
+      }
+     ],
+     "score": 148,
+     "jobs": {
+      "list": 489,
+      "strings": 30.6,
+      "limits": 64.5,
+      "batches": 150
+     },
+     "covers": 70,
+     "tests": 24,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "rank": 6,
+     "name": "edlib",
+     "version": "1.2.7",
+     "written": "C++",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 8
+      }
+     ],
+     "score": 370,
+     "jobs": {
+      "list": 5774,
+      "strings": 15.2,
+      "limits": 26.2,
+      "batches": 621,
+      "edits": 22.4
+     },
+     "covers": 80,
+     "tests": 31,
+     "of": 109,
+     "fastest": 0
+    }
+   ],
+   "partial": [
+    {
+     "name": "StringZilla",
+     "version": "5.3.2",
+     "written": "C++",
+     "notes": [
+      {
+       "note": "slow, so measured on part of the questions",
+       "tests": 3
+      }
+     ],
+     "jobs": {
+      "list": 743,
+      "batches": 39.5
+     },
+     "covers": 40,
+     "tests": 12,
+     "of": 109,
+     "fastest": 0
+    },
+    {
+     "name": "liblevenshtein-cpp",
+     "version": "4.0.0",
+     "written": "C++",
+     "jobs": {
+      "list": 919
+     },
+     "covers": 30,
+     "tests": 8,
+     "of": 109,
+     "fastest": 0
+    }
+   ],
+   "without": [
+    "symspell-c99"
+   ],
+   "others": {
+    "counted": [
+     "list",
+     "strings",
+     "limits",
+     "scores",
+     "batches"
+    ],
+    "packages": [
+     {
+      "rank": 1,
+      "name": "rapidfuzz-cpp",
+      "version": "4.1.0",
+      "written": "C++",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 2
+       }
+      ],
+      "score": 1.26,
+      "jobs": {
+       "list": 1.81,
+       "strings": 1.23,
+       "limits": 1,
+       "scores": 1,
+       "batches": 1.02,
+       "edits": 1.32
+      },
+      "covers": 100,
+      "tests": 33,
+      "of": 33,
+      "fastest": 27
+     },
+     {
+      "rank": 2,
+      "name": "WFA2-lib",
+      "version": "2.3.6",
+      "written": "C",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 2
+       }
+      ],
+      "score": 6.53,
+      "jobs": {
+       "list": 13.8,
+       "strings": 3.48,
+       "limits": 2.44,
+       "scores": 4,
+       "batches": 20.3,
+       "edits": 1.79
+      },
+      "covers": 100,
+      "tests": 31,
+      "of": 33,
+      "fastest": 4
+     },
+     {
+      "rank": 3,
+      "name": "seqan3",
+      "version": "3.4.2",
+      "written": "C++",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 6
+       }
+      ],
+      "score": 7.24,
+      "jobs": {
+       "list": 48.9,
+       "strings": 2.13,
+       "limits": 3.4,
+       "scores": 1.65,
+       "batches": 8.75,
+       "edits": 8.58
+      },
+      "covers": 100,
+      "tests": 32,
+      "of": 33,
+      "fastest": 0
+     },
+     {
+      "rank": 4,
+      "name": "levenshtein.c",
+      "version": "2.0.2",
+      "written": "C",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 2
+       }
+      ],
+      "score": 11.4,
+      "jobs": {
+       "list": 7.8,
+       "strings": 15.4,
+       "limits": 37.8,
+       "scores": 6.42,
+       "batches": 11.9
+      },
+      "covers": 90,
+      "tests": 24,
+      "of": 33,
+      "fastest": 0
+     },
+     {
+      "rank": 5,
+      "name": "edlib",
+      "version": "1.2.7",
+      "written": "C++",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 8
+       }
+      ],
+      "score": 24,
+      "jobs": {
+       "list": 92,
+       "strings": 7.69,
+       "limits": 15.3,
+       "scores": 7.39,
+       "batches": 49,
+       "edits": 14
+      },
+      "covers": 100,
+      "tests": 31,
+      "of": 33,
+      "fastest": 0
+     }
+    ],
+    "partial": [
+     {
+      "name": "StringZilla",
+      "version": "5.3.2",
+      "written": "C++",
+      "notes": [
+       {
+        "note": "slow, so measured on part of the questions",
+        "tests": 3
+       }
+      ],
+      "jobs": {
+       "list": 9.19,
+       "batches": 3.12
+      },
+      "covers": 40,
+      "tests": 12,
+      "of": 33,
+      "fastest": 1
+     },
+     {
+      "name": "liblevenshtein-cpp",
+      "version": "4.0.0",
+      "written": "C++",
+      "jobs": {
+       "list": 11.6
+      },
+      "covers": 30,
+      "tests": 8,
+      "of": 33,
+      "fastest": 0
+     }
+    ]
+   },
+   "pairs": {
+    "names": [
+     "ludishtein-match",
+     "rapidfuzz-cpp",
+     "WFA2-lib",
+     "seqan3",
+     "levenshtein.c",
+     "edlib",
+     "StringZilla",
+     "liblevenshtein-cpp",
+     "symspell-c99"
+    ],
+    "rows": [
+     [
+      null,
+      [109, 109, 4.05],
+      [31, 31, 25.6],
+      [32, 32, 41.4],
+      [24, 24, 83.1],
+      [31, 31, 102],
+      [12, 12, 219],
+      [8, 8, 819],
+      [1, 1, 4.53]
+     ],
+     [
+      [0, 109, -4.05],
+      null,
+      [27, 31, 4.59],
+      [32, 32, 6.52],
+      [24, 24, 11.2],
+      [31, 31, 18.3],
+      [11, 12, 5.8],
+      [8, 8, 4.62],
+      [0, 1, -115]
+     ],
+     [
+      [0, 31, -25.6],
+      [4, 31, -4.59],
+      null,
+      [20, 31, 1.19],
+      [12, 24, 1.71],
+      [27, 31, 3.99],
+      [2, 11, -3.21],
+      [2, 7, -2.21],
+      null
+     ],
+     [
+      [0, 32, -41.4],
+      [0, 32, -6.52],
+      [11, 31, -1.19],
+      null,
+      [12, 24, 2.15],
+      [30, 31, 3.34],
+      [0, 12, -4.07],
+      [2, 7, -3.84],
+      null
+     ],
+     [
+      [0, 24, -83.1],
+      [0, 24, -11.2],
+      [12, 24, -1.71],
+      [12, 24, -2.15],
+      null,
+      [15, 24, 1.91],
+      [2, 11, -1.84],
+      [2, 7, -1.45],
+      null
+     ],
+     [
+      [0, 31, -102],
+      [0, 31, -18.3],
+      [4, 31, -3.99],
+      [1, 31, -3.34],
+      [9, 24, -1.91],
+      null,
+      [0, 11, -13.4],
+      [0, 7, -15.3],
+      null
+     ],
+     [
+      [0, 12, -219],
+      [1, 12, -5.8],
+      [9, 11, 3.21],
+      [12, 12, 4.07],
+      [9, 11, 1.84],
+      [11, 11, 13.4],
+      null,
+      [3, 7, -1.31],
+      null
+     ],
+     [
+      [0, 8, -819],
+      [0, 8, -4.62],
+      [5, 7, 2.21],
+      [5, 7, 3.84],
+      [5, 7, 1.45],
+      [7, 7, 15.3],
+      [4, 7, 1.31],
+      null,
+      [0, 1, -146]
+     ],
+     [
+      [0, 1, -4.53],
+      [1, 1, 115],
+      null,
+      null,
+      null,
+      null,
+      null,
+      [1, 1, 146],
+      null
+     ]
+    ]
+   },
+   "checks": {
+    "equal": {
+     "same": true,
+     "order": [
+      "ludishtein-match",
+      "rapidfuzz-cpp",
+      "WFA2-lib",
+      "seqan3",
+      "levenshtein.c",
+      "edlib"
+     ]
+    },
+    "weights": {
+     "sets": 10000,
+     "places": [
+      {
+       "name": "ludishtein-match",
+       "best": 1,
+       "worst": 1
+      },
+      {
+       "name": "rapidfuzz-cpp",
+       "best": 2,
+       "worst": 2
+      },
+      {
+       "name": "WFA2-lib",
+       "best": 3,
+       "worst": 5
+      },
+      {
+       "name": "seqan3",
+       "best": 3,
+       "worst": 5
+      },
+      {
+       "name": "levenshtein.c",
+       "best": 3,
+       "worst": 6
+      },
+      {
+       "name": "edlib",
+       "best": 5,
+       "worst": 6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rust",
+   "title": "Rust",
+   "machine": "Apple M5 Max",
+   "system": "macOS 27.0.1",
+   "date": "2026-12-24",
+   "provisional": true,
+   "counted": [
+    "list",
+    "strings",
+    "limits"
+   ],
+   "packages": [
+    {
+     "rank": 1,
+     "name": "ludishtein-match",
+     "ours": true,
+     "version": "1.0.0",
+     "written": "Rust",
+     "score": 1.01,
+     "jobs": {
+      "list": 1,
+      "strings": 1,
+      "limits": 1.01,
+      "scores": 1,
+      "batches": 1,
+      "edits": 1
+     },
+     "covers": 100,
+     "tests": 152,
+     "of": 152,
+     "fastest": 151
+    },
+    {
+     "rank": 2,
+     "name": "symspell_rs",
+     "version": "7.0.1",
+     "written": "Rust",
+     "score": 2.78,
+     "jobs": {
+      "list": 3.27,
+      "strings": 1.78,
+      "limits": 3.13,
+      "batches": 8.12
+     },
+     "covers": 70,
+     "tests": 34,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "rank": 3,
+     "name": "rapidfuzz",
+     "version": "0.5.0",
+     "written": "Rust",
+     "score": 28.3,
+     "jobs": {
+      "list": 251,
+      "strings": 2.45,
+      "limits": 4.16,
+      "scores": 3.27,
+      "batches": 63.3
+     },
+     "covers": 90,
+     "tests": 111,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "rank": 4,
+     "name": "levenshtein",
+     "version": "1.0.5",
+     "written": "Rust",
+     "score": 214,
+     "jobs": {
+      "list": 1205,
+      "strings": 18.5,
+      "limits": 79.3,
+      "batches": 426
+     },
+     "covers": 70,
+     "tests": 34,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "rank": 5,
+     "name": "triple_accel",
+     "version": "0.4.0",
+     "written": "Rust",
+     "notes": [
+      {
+       "note": "its SIMD code is only for x86, so this is its plain code",
+       "tests": 86
+      }
+     ],
+     "score": 219,
+     "jobs": {
+      "list": 1198,
+      "strings": 43.5,
+      "limits": 37.1,
+      "batches": 312,
+      "edits": 18.8
+     },
+     "covers": 80,
+     "tests": 86,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "rank": 6,
+     "name": "strsim",
+     "version": "0.11.1",
+     "written": "Rust",
+     "score": 221,
+     "jobs": {
+      "list": 1297,
+      "strings": 18.9,
+      "limits": 74.7,
+      "batches": 375
+     },
+     "covers": 70,
+     "tests": 96,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "rank": 7,
+     "name": "edit-distance",
+     "version": "2.2.2",
+     "written": "Rust",
+     "score": 242,
+     "jobs": {
+      "list": 1278,
+      "strings": 22.3,
+      "limits": 95.1,
+      "batches": 512
+     },
+     "covers": 70,
+     "tests": 34,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "rank": 8,
+     "name": "distance",
+     "version": "0.4.0",
+     "written": "Rust",
+     "score": 565,
+     "jobs": {
+      "list": 3588,
+      "strings": 45.3,
+      "limits": 175
+     },
+     "covers": 60,
+     "tests": 37,
+     "of": 152,
+     "fastest": 0
+    }
+   ],
+   "partial": [
+    {
+     "name": "levenshtein_automata",
+     "version": "0.2.1",
+     "written": "Rust",
+     "jobs": {
+      "list": 213,
+      "batches": 160
+     },
+     "covers": 40,
+     "tests": 24,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "rust-edlib",
+     "version": "0.13.1",
+     "written": "Rust",
+     "jobs": {
+      "strings": 1.71,
+      "limits": 1.69,
+      "edits": 1.57
+     },
+     "covers": 40,
+     "tests": 36,
+     "of": 152,
+     "fastest": 1
+    },
+    {
+     "name": "distance-wasm",
+     "version": "0.0.8",
+     "written": "Rust",
+     "jobs": {
+      "strings": 3.97,
+      "limits": 13.8,
+      "batches": 109
+     },
+     "covers": 40,
+     "tests": 32,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "editdistancek",
+     "version": "1.0.2",
+     "written": "Rust",
+     "jobs": {
+      "strings": 8.63,
+      "limits": 3.41,
+      "batches": 139
+     },
+     "covers": 40,
+     "tests": 32,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "ferrisfuzz-core",
+     "version": "0.1.1",
+     "written": "Rust",
+     "jobs": {
+      "strings": 3.17,
+      "limits": 9.75
+     },
+     "covers": 30,
+     "tests": 56,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "goldenfuzz-core",
+     "version": "0.1.2",
+     "written": "Rust",
+     "jobs": {
+      "scores": 16.3
+     },
+     "covers": 20,
+     "tests": 54,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "verbora-distance",
+     "version": "0.2.0",
+     "written": "Rust",
+     "jobs": {
+      "strings": 2.06
+     },
+     "covers": 15,
+     "tests": 44,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "stringmetrics",
+     "version": "2.2.2",
+     "written": "Rust",
+     "jobs": {
+      "strings": 12.4
+     },
+     "covers": 15,
+     "tests": 28,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "fuzzt",
+     "version": "0.3.1",
+     "written": "Rust",
+     "jobs": {
+      "strings": 19
+     },
+     "covers": 15,
+     "tests": 56,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "fuzzy-score",
+     "version": "0.3.0",
+     "written": "Rust",
+     "jobs": {
+      "strings": 27.2
+     },
+     "covers": 15,
+     "tests": 53,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "textdistance",
+     "version": "1.1.2",
+     "written": "Rust",
+     "jobs": {
+      "strings": 32.5
+     },
+     "covers": 15,
+     "tests": 48,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "natural",
+     "version": "0.5.0",
+     "written": "Rust",
+     "jobs": {
+      "strings": 34.6
+     },
+     "covers": 15,
+     "tests": 18,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "nltk-metrics",
+     "version": "0.4.0",
+     "written": "Rust",
+     "jobs": {
+      "strings": 147
+     },
+     "covers": 15,
+     "tests": 27,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "bk-tree",
+     "version": "0.5.0",
+     "written": "Rust",
+     "jobs": {
+      "batches": 363
+     },
+     "covers": 10,
+     "tests": 10,
+     "of": 152,
+     "fastest": 0
+    },
+    {
+     "name": "seqalign",
+     "version": "0.2.3",
+     "written": "Rust",
+     "jobs": {
+      "edits": 22.5
+     },
+     "covers": 10,
+     "tests": 7,
+     "of": 152,
+     "fastest": 0
+    }
+   ],
+   "without": [
+    "fst",
+    "symspell",
+    "eddie",
+    "levenshtein-diff"
+   ],
+   "others": {
+    "counted": [
+     "list",
+     "strings",
+     "limits"
+    ],
+    "packages": [
+     {
+      "rank": 1,
+      "name": "symspell_rs",
+      "version": "7.0.1",
+      "written": "Rust",
+      "score": 1,
+      "jobs": {
+       "list": 1,
+       "strings": 1.01,
+       "limits": 1,
+       "batches": 1
+      },
+      "covers": 70,
+      "tests": 34,
+      "of": 118,
+      "fastest": 32
+     },
+     {
+      "rank": 2,
+      "name": "rapidfuzz",
+      "version": "0.5.0",
+      "written": "Rust",
+      "score": 4.64,
+      "jobs": {
+       "list": 12.3,
+       "strings": 1.59,
+       "limits": 1.9,
+       "scores": 1.23,
+       "batches": 2.31
+      },
+      "covers": 90,
+      "tests": 107,
+      "of": 118,
+      "fastest": 29
+     },
+     {
+      "rank": 3,
+      "name": "levenshtein",
+      "version": "1.0.5",
+      "written": "Rust",
+      "score": 16,
+      "jobs": {
+       "list": 9.51,
+       "strings": 13.8,
+       "limits": 52.1,
+       "batches": 4.63
+      },
+      "covers": 70,
+      "tests": 34,
+      "of": 118,
+      "fastest": 0
+     },
+     {
+      "rank": 4,
+      "name": "edit-distance",
+      "version": "2.2.2",
+      "written": "Rust",
+      "score": 18,
+      "jobs": {
+       "list": 10,
+       "strings": 16.7,
+       "limits": 62.5,
+       "batches": 5.56
+      },
+      "covers": 70,
+      "tests": 34,
+      "of": 118,
+      "fastest": 0
+     },
+     {
+      "rank": 5,
+      "name": "strsim",
+      "version": "0.11.1",
+      "written": "Rust",
+      "score": 36.2,
+      "jobs": {
+       "list": 63.7,
+       "strings": 12.3,
+       "limits": 34.2,
+       "scores": 5.24,
+       "batches": 13.7
+      },
+      "covers": 90,
+      "tests": 96,
+      "of": 118,
+      "fastest": 0
+     },
+     {
+      "rank": 6,
+      "name": "triple_accel",
+      "version": "0.4.0",
+      "written": "Rust",
+      "notes": [
+       {
+        "note": "its SIMD code is only for x86, so this is its plain code",
+        "tests": 86
+       }
+      ],
+      "score": 41.5,
+      "jobs": {
+       "list": 78.6,
+       "strings": 28.4,
+       "limits": 16.9,
+       "batches": 11.4,
+       "edits": 12
+      },
+      "covers": 80,
+      "tests": 86,
+      "of": 118,
+      "fastest": 4
+     },
+     {
+      "rank": 7,
+      "name": "distance",
+      "version": "0.4.0",
+      "written": "Rust",
+      "score": 42,
+      "jobs": {
+       "list": 28.3,
+       "strings": 34,
+       "limits": 115
+      },
+      "covers": 60,
+      "tests": 37,
+      "of": 118,
+      "fastest": 0
+     }
+    ],
+    "partial": [
+     {
+      "name": "levenshtein_automata",
+      "version": "0.2.1",
+      "written": "Rust",
+      "jobs": {
+       "list": 10.4,
+       "batches": 5.87
+      },
+      "covers": 40,
+      "tests": 24,
+      "of": 118,
+      "fastest": 5
+     },
+     {
+      "name": "rust-edlib",
+      "version": "0.13.1",
+      "written": "Rust",
+      "jobs": {
+       "strings": 1.28,
+       "limits": 1.11,
+       "edits": 1
+      },
+      "covers": 40,
+      "tests": 36,
+      "of": 118,
+      "fastest": 28
+     },
+     {
+      "name": "distance-wasm",
+      "version": "0.0.8",
+      "written": "Rust",
+      "jobs": {
+       "strings": 2.98,
+       "limits": 9.11,
+       "batches": 1.18
+      },
+      "covers": 40,
+      "tests": 32,
+      "of": 118,
+      "fastest": 4
+     },
+     {
+      "name": "editdistancek",
+      "version": "1.0.2",
+      "written": "Rust",
+      "jobs": {
+       "strings": 6.48,
+       "limits": 2.24,
+       "batches": 1.51
+      },
+      "covers": 40,
+      "tests": 32,
+      "of": 118,
+      "fastest": 1
+     },
+     {
+      "name": "fuzzt",
+      "version": "0.3.1",
+      "written": "Rust",
+      "jobs": {
+       "strings": 12.4,
+       "scores": 5.49
+      },
+      "covers": 35,
+      "tests": 56,
+      "of": 118,
+      "fastest": 0
+     },
+     {
+      "name": "fuzzy-score",
+      "version": "0.3.0",
+      "written": "Rust",
+      "jobs": {
+       "strings": 17.7,
+       "scores": 8.87
+      },
+      "covers": 35,
+      "tests": 53,
+      "of": 118,
+      "fastest": 0
+     },
+     {
+      "name": "textdistance",
+      "version": "1.1.2",
+      "written": "Rust",
+      "jobs": {
+       "strings": 21.2,
+       "scores": 13.2
+      },
+      "covers": 35,
+      "tests": 48,
+      "of": 118,
+      "fastest": 0
+     },
+     {
+      "name": "ferrisfuzz-core",
+      "version": "0.1.1",
+      "written": "Rust",
+      "jobs": {
+       "strings": 2.07,
+       "limits": 4.46
+      },
+      "covers": 30,
+      "tests": 56,
+      "of": 118,
+      "fastest": 3
+     },
+     {
+      "name": "goldenfuzz-core",
+      "version": "0.1.2",
+      "written": "Rust",
+      "jobs": {
+       "scores": 3.61
+      },
+      "covers": 20,
+      "tests": 24,
+      "of": 118,
+      "fastest": 2
+     },
+     {
+      "name": "verbora-distance",
+      "version": "0.2.0",
+      "written": "Rust",
+      "jobs": {
+       "strings": 1.34
+      },
+      "covers": 15,
+      "tests": 44,
+      "of": 118,
+      "fastest": 11
+     },
+     {
+      "name": "stringmetrics",
+      "version": "2.2.2",
+      "written": "Rust",
+      "jobs": {
+       "strings": 9.31
+      },
+      "covers": 15,
+      "tests": 28,
+      "of": 118,
+      "fastest": 2
+     },
+     {
+      "name": "natural",
+      "version": "0.5.0",
+      "written": "Rust",
+      "jobs": {
+       "strings": 25.9
+      },
+      "covers": 15,
+      "tests": 18,
+      "of": 118,
+      "fastest": 0
+     },
+     {
+      "name": "nltk-metrics",
+      "version": "0.4.0",
+      "written": "Rust",
+      "jobs": {
+       "strings": 104
+      },
+      "covers": 15,
+      "tests": 27,
+      "of": 118,
+      "fastest": 0
+     },
+     {
+      "name": "bk-tree",
+      "version": "0.5.0",
+      "written": "Rust",
+      "jobs": {
+       "batches": 3.94
+      },
+      "covers": 10,
+      "tests": 10,
+      "of": 118,
+      "fastest": 0
+     },
+     {
+      "name": "seqalign",
+      "version": "0.2.3",
+      "written": "Rust",
+      "jobs": {
+       "edits": 12.7
+      },
+      "covers": 10,
+      "tests": 7,
+      "of": 118,
+      "fastest": 0
+     }
+    ]
+   },
+   "pairs": {
+    "names": [
+     "ludishtein-match",
+     "symspell_rs",
+     "rapidfuzz",
+     "levenshtein",
+     "triple_accel",
+     "strsim",
+     "edit-distance",
+     "distance",
+     "levenshtein_automata",
+     "rust-edlib",
+     "distance-wasm",
+     "editdistancek",
+     "ferrisfuzz-core",
+     "goldenfuzz-core",
+     "verbora-distance",
+     "stringmetrics",
+     "fuzzt",
+     "fuzzy-score",
+     "textdistance",
+     "natural",
+     "nltk-metrics",
+     "bk-tree",
+     "seqalign",
+     "fst",
+     "symspell",
+     "eddie",
+     "levenshtein-diff"
+    ],
+    "rows": [
+     [
+      null,
+      [34, 34, 2.66],
+      [111, 111, 7.65],
+      [34, 34, 106],
+      [86, 86, 66.8],
+      [96, 96, 60.4],
+      [34, 34, 123],
+      [37, 37, 174],
+      [24, 24, 203],
+      [35, 36, 1.68],
+      [32, 32, 20.8],
+      [32, 32, 23.6],
+      [56, 56, 4.7],
+      [54, 54, 16.3],
+      [44, 44, 2.55],
+      [28, 28, 8.35],
+      [56, 56, 17.2],
+      [53, 53, 27.8],
+      [48, 48, 33.5],
+      [18, 18, 34.7],
+      [27, 27, 107],
+      [10, 10, 692],
+      [7, 7, 22.5],
+      [9, 9, 804],
+      [6, 6, 10.4],
+      [12, 12, 20.1],
+      [1, 1, 23.1]
+     ],
+     [
+      [0, 34, -2.66],
+      null,
+      [34, 34, 5.49],
+      null,
+      [32, 32, 47.6],
+      [34, 34, 44.9],
+      null,
+      null,
+      [12, 12, 43],
+      null,
+      null,
+      null,
+      [20, 22, 2.18],
+      null,
+      [13, 14, 1.23],
+      null,
+      [14, 14, 12.4],
+      [14, 14, 16.6],
+      [14, 14, 26.7],
+      null,
+      [4, 4, 75.2],
+      null,
+      null,
+      null,
+      [6, 6, 3.43],
+      null,
+      null
+     ],
+     [
+      [0, 111, -7.65],
+      [0, 34, -5.49],
+      null,
+      [31, 34, 9.1],
+      [72, 76, 9.17],
+      [89, 96, 6.62],
+      [31, 34, 10.5],
+      [37, 37, 18.1],
+      [14, 24, 1.01],
+      [2, 26, -1.42],
+      [23, 32, 2.24],
+      [26, 32, 2.54],
+      [42, 56, 1.63],
+      [21, 23, 3.25],
+      [8, 44, -1.19],
+      [19, 28, 3.06],
+      [54, 56, 5.63],
+      [52, 52, 8.67],
+      [47, 48, 11.3],
+      [18, 18, 14.1],
+      [27, 27, 41.7],
+      [10, 10, 3.88],
+      null,
+      [7, 9, 4.72],
+      [1, 6, -20.3],
+      [12, 12, 3.05],
+      null
+     ],
+     [
+      [0, 34, -106],
+      null,
+      [3, 34, -9.1],
+      null,
+      [22, 32, 1.12],
+      [14, 34, -1.09],
+      [32, 34, 1.15],
+      [33, 33, 2.54],
+      [4, 12, -4.01],
+      [1, 22, -18.3],
+      [0, 32, -4.24],
+      [8, 32, -3.74],
+      [2, 22, -6.59],
+      null,
+      [0, 14, -9.53],
+      [8, 20, -3.5],
+      [5, 14, -1.12],
+      [8, 14, 1.34],
+      [12, 14, 1.19],
+      [14, 14, 1.86],
+      [14, 14, 8.31],
+      [4, 10, -1.26],
+      null,
+      [4, 9, -1.04],
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 86, -66.8],
+      [0, 32, -47.6],
+      [4, 76, -9.17],
+      [10, 32, -1.12],
+      null,
+      [30, 76, -1.26],
+      [13, 32, 1.03],
+      [32, 35, 2.51],
+      [2, 20, -7.59],
+      [0, 36, -17.5],
+      [0, 32, -4.76],
+      [1, 32, -4.19],
+      [0, 52, -9.04],
+      [2, 4, -2.93],
+      [4, 40, -14],
+      [6, 28, -2.65],
+      [8, 40, -1.77],
+      [10, 40, -1.28],
+      [13, 40, -1.09],
+      [8, 18, -1.04],
+      [22, 22, 3.89],
+      [5, 10, -1.44],
+      [3, 7, -1.16],
+      [4, 9, -1.22],
+      [0, 5, -85.3],
+      [4, 4, 6.01],
+      [1, 1, 1.71]
+     ],
+     [
+      [0, 96, -60.4],
+      [0, 34, -44.9],
+      [7, 96, -6.62],
+      [20, 34, 1.09],
+      [46, 76, 1.26],
+      null,
+      [33, 34, 1.27],
+      [37, 37, 2.91],
+      [5, 24, -5.18],
+      [1, 26, -14.4],
+      [0, 32, -3.83],
+      [8, 32, -3.38],
+      [2, 56, -5.75],
+      [4, 16, -1.65],
+      [4, 44, -6.8],
+      [15, 28, -1.85],
+      [33, 56, 1.02],
+      [48, 52, 1.56],
+      [44, 44, 1.8],
+      [18, 18, 2.14],
+      [27, 27, 6.34],
+      [4, 10, -1.27],
+      null,
+      [4, 9, -1.05],
+      [0, 6, -114],
+      [8, 12, 1.36],
+      null
+     ],
+     [
+      [0, 34, -123],
+      null,
+      [3, 34, -10.5],
+      [2, 34, -1.15],
+      [19, 32, -1.03],
+      [1, 34, -1.27],
+      null,
+      [33, 33, 2.2],
+      [4, 12, -4.34],
+      [1, 22, -22.1],
+      [0, 32, -4.94],
+      [6, 32, -4.35],
+      [2, 22, -7.93],
+      null,
+      [0, 14, -11.4],
+      [5, 20, -4.19],
+      [0, 14, -1.35],
+      [7, 14, 1.11],
+      [6, 14, -1],
+      [14, 14, 1.55],
+      [14, 14, 6.89],
+      [4, 10, -1.37],
+      null,
+      [4, 9, -1.12],
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 37, -174],
+      null,
+      [0, 37, -18.1],
+      [0, 33, -2.54],
+      [3, 35, -2.51],
+      [0, 37, -2.91],
+      [0, 33, -2.2],
+      null,
+      [0, 11, -11.9],
+      [0, 22, -43.3],
+      [0, 31, -10.8],
+      [0, 31, -9.58],
+      [0, 22, -15.5],
+      null,
+      [0, 18, -13.8],
+      [1, 24, -6.02],
+      [1, 18, -2.2],
+      [2, 18, -1.59],
+      [2, 18, -1.72],
+      [2, 14, -1.3],
+      [14, 14, 3.39],
+      [0, 9, -3.86],
+      null,
+      [3, 9, -3.22],
+      null,
+      [1, 4, 1.02],
+      null
+     ],
+     [
+      [0, 24, -203],
+      [0, 12, -43],
+      [10, 24, -1.01],
+      [8, 12, 4.01],
+      [18, 20, 7.59],
+      [19, 24, 5.18],
+      [8, 12, 4.34],
+      [11, 11, 11.9],
+      null,
+      null,
+      [7, 10, 1.96],
+      [8, 10, 3.05],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      [9, 10, 4.57],
+      null,
+      [9, 9, 5.77],
+      [0, 6, -11.1],
+      null,
+      null
+     ],
+     [
+      [1, 36, -1.68],
+      null,
+      [24, 26, 1.42],
+      [21, 22, 18.3],
+      [36, 36, 17.5],
+      [25, 26, 14.4],
+      [21, 22, 22.1],
+      [22, 22, 43.3],
+      null,
+      null,
+      [17, 22, 3.66],
+      [20, 22, 3.6],
+      [24, 26, 2.67],
+      [4, 4, 6.45],
+      [11, 18, 1.13],
+      [21, 24, 4.7],
+      [17, 18, 9.34],
+      [18, 18, 14.2],
+      [17, 18, 12.7],
+      [18, 18, 19.8],
+      [18, 18, 87],
+      null,
+      [7, 7, 12.7],
+      null,
+      null,
+      null,
+      [1, 1, 19.2]
+     ],
+     [
+      [0, 32, -20.8],
+      null,
+      [9, 32, -2.24],
+      [32, 32, 4.24],
+      [32, 32, 4.76],
+      [32, 32, 3.83],
+      [32, 32, 4.94],
+      [31, 31, 10.8],
+      [3, 10, -1.96],
+      [5, 22, -3.66],
+      null,
+      [22, 32, 1.13],
+      [12, 22, -1.31],
+      null,
+      [3, 14, -2.04],
+      [11, 20, 1.35],
+      [14, 14, 4.12],
+      [14, 14, 6.25],
+      [14, 14, 5.57],
+      [14, 14, 8.69],
+      [14, 14, 38.6],
+      [8, 10, 2.32],
+      null,
+      [5, 9, 2.73],
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 32, -23.6],
+      null,
+      [6, 32, -2.54],
+      [24, 32, 3.74],
+      [31, 32, 4.19],
+      [24, 32, 3.38],
+      [26, 32, 4.35],
+      [31, 31, 9.58],
+      [2, 10, -3.05],
+      [2, 22, -3.6],
+      [10, 32, -1.13],
+      null,
+      [14, 22, -1.29],
+      null,
+      [2, 14, -4.44],
+      [5, 20, 1.08],
+      [6, 14, 1.9],
+      [7, 14, 2.88],
+      [6, 14, 2.57],
+      [11, 14, 4],
+      [14, 14, 17.8],
+      [7, 10, 1.49],
+      null,
+      [4, 9, 1.71],
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 56, -4.7],
+      [2, 22, -2.18],
+      [14, 56, -1.63],
+      [20, 22, 6.59],
+      [52, 52, 9.04],
+      [54, 56, 5.75],
+      [20, 22, 7.93],
+      [22, 22, 15.5],
+      null,
+      [2, 26, -2.67],
+      [10, 22, 1.31],
+      [8, 22, 1.29],
+      null,
+      [5, 8, 1.22],
+      [4, 36, -1.57],
+      [12, 24, 1.86],
+      [38, 40, 5.17],
+      [40, 40, 7.36],
+      [34, 36, 9.82],
+      [18, 18, 10],
+      [23, 23, 34],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 54, -16.3],
+      null,
+      [2, 23, -3.25],
+      null,
+      [2, 4, 2.93],
+      [12, 16, 1.65],
+      null,
+      null,
+      null,
+      [0, 4, -6.45],
+      null,
+      null,
+      [3, 8, -1.22],
+      null,
+      [0, 8, -6.23],
+      [2, 4, 1.19],
+      [10, 16, 1.26],
+      [11, 13, 2.65],
+      [6, 8, 1.48],
+      [2, 4, 2.94],
+      [5, 5, 12.5],
+      null,
+      null,
+      null,
+      null,
+      [4, 8, -1.04],
+      null
+     ],
+     [
+      [0, 44, -2.55],
+      [1, 14, -1.23],
+      [36, 44, 1.19],
+      [14, 14, 9.53],
+      [36, 40, 14],
+      [40, 44, 6.8],
+      [14, 14, 11.4],
+      [18, 18, 13.8],
+      null,
+      [4, 18, -1.13],
+      [11, 14, 2.04],
+      [12, 14, 4.44],
+      [32, 36, 1.57],
+      [8, 8, 6.23],
+      null,
+      [22, 22, 5.32],
+      [44, 44, 7.04],
+      [44, 44, 10.9],
+      [44, 44, 12.2],
+      [18, 18, 17.5],
+      [22, 22, 70.4],
+      null,
+      null,
+      null,
+      null,
+      [8, 8, 2.95],
+      null
+     ],
+     [
+      [0, 28, -8.35],
+      null,
+      [9, 28, -3.06],
+      [12, 20, 3.5],
+      [22, 28, 2.65],
+      [13, 28, 1.85],
+      [15, 20, 4.19],
+      [23, 24, 6.02],
+      null,
+      [3, 24, -4.7],
+      [9, 20, -1.35],
+      [15, 20, -1.08],
+      [12, 24, -1.86],
+      [2, 4, -1.19],
+      [0, 22, -5.32],
+      null,
+      [8, 22, 1.22],
+      [13, 22, 1.73],
+      [14, 22, 1.58],
+      [18, 18, 2.71],
+      [18, 18, 11.8],
+      null,
+      null,
+      null,
+      null,
+      [4, 4, 1.04],
+      null
+     ],
+     [
+      [0, 56, -17.2],
+      [0, 14, -12.4],
+      [2, 56, -5.63],
+      [9, 14, 1.12],
+      [32, 40, 1.77],
+      [23, 56, -1.02],
+      [14, 14, 1.35],
+      [17, 18, 2.2],
+      null,
+      [1, 18, -9.34],
+      [0, 14, -4.12],
+      [8, 14, -1.9],
+      [2, 40, -5.17],
+      [6, 16, -1.26],
+      [0, 44, -7.04],
+      [14, 22, -1.22],
+      null,
+      [46, 52, 1.52],
+      [42, 44, 1.74],
+      [18, 18, 2.12],
+      [27, 27, 6.3],
+      null,
+      null,
+      null,
+      null,
+      [10, 12, 1.23],
+      null
+     ],
+     [
+      [0, 53, -27.8],
+      [0, 14, -16.6],
+      [0, 52, -8.67],
+      [6, 14, -1.34],
+      [30, 40, 1.28],
+      [4, 52, -1.56],
+      [7, 14, -1.11],
+      [16, 18, 1.59],
+      null,
+      [0, 18, -14.2],
+      [0, 14, -6.25],
+      [7, 14, -2.88],
+      [0, 40, -7.36],
+      [2, 13, -2.65],
+      [0, 44, -10.9],
+      [9, 22, -1.73],
+      [6, 52, -1.52],
+      null,
+      [29, 44, 1.12],
+      [18, 18, 1.39],
+      [25, 27, 4.44],
+      null,
+      null,
+      null,
+      null,
+      [3, 8, -1.68],
+      null
+     ],
+     [
+      [0, 48, -33.5],
+      [0, 14, -26.7],
+      [1, 48, -11.3],
+      [2, 14, -1.19],
+      [27, 40, 1.09],
+      [0, 44, -1.8],
+      [8, 14, 1],
+      [16, 18, 1.72],
+      null,
+      [1, 18, -12.7],
+      [0, 14, -5.57],
+      [8, 14, -2.57],
+      [2, 36, -9.82],
+      [2, 8, -1.48],
+      [0, 44, -12.2],
+      [8, 22, -1.58],
+      [2, 44, -1.74],
+      [14, 44, -1.12],
+      null,
+      [18, 18, 1.56],
+      [22, 22, 5.78],
+      null,
+      null,
+      null,
+      null,
+      [3, 8, -1.47],
+      null
+     ],
+     [
+      [0, 18, -34.7],
+      null,
+      [0, 18, -14.1],
+      [0, 14, -1.86],
+      [10, 18, 1.04],
+      [0, 18, -2.14],
+      [0, 14, -1.55],
+      [12, 14, 1.3],
+      null,
+      [0, 18, -19.8],
+      [0, 14, -8.69],
+      [3, 14, -4],
+      [0, 18, -10],
+      [2, 4, -2.94],
+      [0, 18, -17.5],
+      [0, 18, -2.71],
+      [0, 18, -2.12],
+      [0, 18, -1.39],
+      [0, 18, -1.56],
+      null,
+      [18, 18, 4.37],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 27, -107],
+      [0, 4, -75.2],
+      [0, 27, -41.7],
+      [0, 14, -8.31],
+      [0, 22, -3.89],
+      [0, 27, -6.34],
+      [0, 14, -6.89],
+      [0, 14, -3.39],
+      null,
+      [0, 18, -87],
+      [0, 14, -38.6],
+      [0, 14, -17.8],
+      [0, 23, -34],
+      [0, 5, -12.5],
+      [0, 22, -70.4],
+      [0, 18, -11.8],
+      [0, 27, -6.3],
+      [2, 27, -4.44],
+      [0, 22, -5.78],
+      [0, 18, -4.37],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 10, -692],
+      null,
+      [0, 10, -3.88],
+      [6, 10, 1.26],
+      [5, 10, 1.44],
+      [6, 10, 1.27],
+      [6, 10, 1.37],
+      [9, 9, 3.86],
+      [1, 10, -4.57],
+      null,
+      [2, 10, -2.32],
+      [3, 10, -1.49],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      [5, 9, 1.19],
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 7, -22.5],
+      null,
+      null,
+      null,
+      [4, 7, 1.16],
+      null,
+      null,
+      null,
+      null,
+      [0, 7, -12.7],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      [1, 1, 1.58]
+     ],
+     [
+      [0, 9, -804],
+      null,
+      [2, 9, -4.72],
+      [5, 9, 1.04],
+      [5, 9, 1.22],
+      [5, 9, 1.05],
+      [5, 9, 1.12],
+      [6, 9, 3.22],
+      [0, 9, -5.77],
+      null,
+      [4, 9, -2.73],
+      [5, 9, -1.71],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      [4, 9, -1.19],
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 6, -10.4],
+      [0, 6, -3.43],
+      [5, 6, 20.3],
+      null,
+      [5, 5, 85.3],
+      [6, 6, 114],
+      null,
+      null,
+      [6, 6, 11.1],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 12, -20.1],
+      null,
+      [0, 12, -3.05],
+      null,
+      [0, 4, -6.01],
+      [4, 12, -1.36],
+      null,
+      [3, 4, -1.02],
+      null,
+      null,
+      null,
+      null,
+      null,
+      [4, 8, 1.04],
+      [0, 8, -2.95],
+      [0, 4, -1.04],
+      [2, 12, -1.23],
+      [5, 8, 1.68],
+      [5, 8, 1.47],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      [0, 1, -23.1],
+      null,
+      null,
+      null,
+      [0, 1, -1.71],
+      null,
+      null,
+      null,
+      null,
+      [0, 1, -19.2],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      [0, 1, -1.58],
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   },
+   "checks": {
+    "equal": {
+     "same": false,
+     "order": [
+      "ludishtein-match",
+      "symspell_rs",
+      "rapidfuzz",
+      "levenshtein",
+      "strsim",
+      "triple_accel",
+      "edit-distance",
+      "distance"
+     ]
+    },
+    "weights": {
+     "sets": 10000,
+     "places": [
+      {
+       "name": "ludishtein-match",
+       "best": 1,
+       "worst": 1
+      },
+      {
+       "name": "symspell_rs",
+       "best": 2,
+       "worst": 2
+      },
+      {
+       "name": "rapidfuzz",
+       "best": 3,
+       "worst": 3
+      },
+      {
+       "name": "levenshtein",
+       "best": 4,
+       "worst": 6
+      },
+      {
+       "name": "triple_accel",
+       "best": 4,
+       "worst": 7
+      },
+      {
+       "name": "strsim",
+       "best": 4,
+       "worst": 7
+      },
+      {
+       "name": "edit-distance",
+       "best": 6,
+       "worst": 7
+      },
+      {
+       "name": "distance",
+       "best": 8,
+       "worst": 8
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

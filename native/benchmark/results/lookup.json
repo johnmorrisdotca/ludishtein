@@ -1,0 +1,1135 @@
+{
+ "part": "lookup",
+ "made": "2026-12-24",
+ "machine": "Darwin arm64",
+ "cores": 18,
+ "python": "3.14.11",
+ "ours": "1.0.0",
+ "rapidfuzz": "4.0.1",
+ "load": [
+  2.7,
+  4.0
+ ],
+ "rows": [
+  {
+   "name": "20,377 English words, within 1, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.10459654932032077,
+   "others": {
+    "extractOne": 221.57479500000022,
+    "Matcher": 129.5759733333331
+   },
+   "fastest": "Matcher",
+   "times": 1238.816903380955,
+   "same": true,
+   "spread": 0.014407043363387207
+  },
+  {
+   "name": "20,377 English words, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.1409112638888899,
+   "others": {
+    "Matcher": 36.3481665
+   },
+   "fastest": "Matcher",
+   "times": 257.9507521035432,
+   "same": true,
+   "spread": 0.1465292531196707
+  },
+  {
+   "name": "20,377 English words, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.07132045988637058,
+   "others": {
+    "Matcher": 2.7216458329348825
+   },
+   "fastest": "Matcher",
+   "times": 38.16080038282244,
+   "same": true,
+   "spread": 0.12456477226572764
+  },
+  {
+   "name": "20,377 English words, within 2, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.1848908872458387,
+   "others": {
+    "extractOne": 277.68687500000055,
+    "Matcher": 184.74667
+   },
+   "fastest": "Matcher",
+   "times": 999.2199872693188,
+   "same": true,
+   "spread": 0.015718605374605586
+  },
+  {
+   "name": "20,377 English words, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.24948958064515797,
+   "others": {
+    "Matcher": 44.40403125000003
+   },
+   "fastest": "Matcher",
+   "times": 177.97950172979222,
+   "same": true,
+   "spread": 0.2661282618127927
+  },
+  {
+   "name": "20,377 English words, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.094287759384315,
+   "others": {
+    "Matcher": 3.2693680841475725
+   },
+   "fastest": "Matcher",
+   "times": 34.67436394178903,
+   "same": true,
+   "spread": 0.17111380034312723
+  },
+  {
+   "name": "20,377 English words, no limit, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.24077213483145823,
+   "others": {
+    "extractOne": 309.0574999999962,
+    "Matcher": 215.94562499999802
+   },
+   "fastest": "Matcher",
+   "times": 896.8879440769219,
+   "same": true,
+   "spread": 0.023919888010275996
+  },
+  {
+   "name": "20,377 English words, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.20629063873626502,
+   "others": {
+    "Matcher": 50.26118166666649,
+    "hint 2": 50.4227783333322
+   },
+   "fastest": "Matcher",
+   "times": 243.64257134771663,
+   "same": true,
+   "spread": 0.04416465939397191
+  },
+  {
+   "name": "20,377 English words, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.0794133800630398,
+   "others": {
+    "Matcher": 4.097269191186422,
+    "hint 2": 4.046803687264114
+   },
+   "fastest": "hint 2",
+   "times": 50.95871355748473,
+   "same": true,
+   "spread": 0.3046016814370852
+  },
+  {
+   "name": "20,377 English words, building the index",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.18449565644171448,
+   "others": {
+    "Matcher": 0.0948303091482657
+   },
+   "fastest": "Matcher",
+   "times": 0.5139975161324425,
+   "same": true,
+   "spread": 0.03681393059646733
+  },
+  {
+   "name": "20,377 English words, creating the matcher and 1 lookup within 2",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.37018953658536197,
+   "others": {
+    "extractOne": 0.2829030373831775,
+    "Matcher": 0.2859480190476237
+   },
+   "fastest": "extractOne",
+   "times": 0.7642113280474715,
+   "same": true,
+   "spread": 0.02754986222942569
+  },
+  {
+   "name": "20,377 English words, creating the matcher and 2 lookups within 2",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.3693455365853702,
+   "others": {
+    "extractOne": 0.5238793103448256,
+    "Matcher": 0.40922071621621237
+   },
+   "fastest": "Matcher",
+   "times": 1.107961720613958,
+   "same": true,
+   "spread": 0.03647109608805481
+  },
+  {
+   "name": "20,377 English words, creating the matcher and 5 lookups within 2",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.5049993166666619,
+   "others": {
+    "extractOne": 1.3732461818181914,
+    "Matcher": 0.5182507241379295
+   },
+   "fastest": "Matcher",
+   "times": 1.0262404463410681,
+   "same": true,
+   "spread": 0.040516028666049725
+  },
+  {
+   "name": "20,377 English words, creating the matcher and 10 lookups within 2",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.5144788135593112,
+   "others": {
+    "extractOne": 2.6942222500000077,
+    "Matcher": 0.758715625000006
+   },
+   "fastest": "Matcher",
+   "times": 1.4747266651293078,
+   "same": true,
+   "spread": 0.05140356080987742
+  },
+  {
+   "name": "20,377 English words, creating the matcher and 20 lookups within 2",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.5089173728813412,
+   "others": {
+    "extractOne": 5.356069500000042,
+    "Matcher": 1.1563333461538972
+   },
+   "fastest": "Matcher",
+   "times": 2.27214358906059,
+   "same": true,
+   "spread": 0.031563165960671616
+  },
+  {
+   "name": "20,377 English words, creating the matcher and 50 lookups within 2",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.5277441578947348,
+   "others": {
+    "extractOne": 13.513277666666804,
+    "Matcher": 2.6662222499999424
+   },
+   "fastest": "Matcher",
+   "times": 5.0521113500071255,
+   "same": true,
+   "spread": 0.04119200491031054
+  },
+  {
+   "name": "20,377 English words, one word within 2, without an index",
+   "unit": "us",
+   "cores": 1,
+   "ours": 130.17742916667058,
+   "others": {
+    "extractOne": 269.47395833333644
+   },
+   "fastest": "extractOne",
+   "times": 2.0700513142590933,
+   "same": true,
+   "spread": 0.013643238140722175
+  },
+  {
+   "name": "46,059 Japanese words, within 1, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.12698864155734285,
+   "others": {
+    "extractOne": 674.2837500000043,
+    "Matcher": 436.90790999999507
+   },
+   "fastest": "Matcher",
+   "times": 3440.5274727086944,
+   "same": true,
+   "spread": 0.04622313677291328
+  },
+  {
+   "name": "46,059 Japanese words, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.18629623780486973,
+   "others": {
+    "Matcher": 84.03035424999983
+   },
+   "fastest": "Matcher",
+   "times": 451.0577091632674,
+   "same": true,
+   "spread": 0.15540619406411596
+  },
+  {
+   "name": "46,059 Japanese words, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.07901304994256382,
+   "others": {
+    "Matcher": 5.72994274989469
+   },
+   "fastest": "Matcher",
+   "times": 72.51894154269327,
+   "same": true,
+   "spread": 0.14823050629268086
+  },
+  {
+   "name": "46,059 Japanese words, within 2, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.26006571057192623,
+   "others": {
+    "extractOne": 819.1295800000021,
+    "Matcher": 586.5816699999904
+   },
+   "fastest": "Matcher",
+   "times": 2255.513303580096,
+   "same": true,
+   "spread": 0.09521051331457361
+  },
+  {
+   "name": "46,059 Japanese words, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.42658101388888997,
+   "others": {
+    "Matcher": 99.96109375000017
+   },
+   "fastest": "Matcher",
+   "times": 234.33085509060345,
+   "same": true,
+   "spread": 0.16598265348388827
+  },
+  {
+   "name": "46,059 Japanese words, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.11039767281652209,
+   "others": {
+    "Matcher": 7.23182287401869
+   },
+   "fastest": "Matcher",
+   "times": 65.50702283405721,
+   "same": true,
+   "spread": 0.15673397219704782
+  },
+  {
+   "name": "46,059 Japanese words, no limit, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 3.0821641836732896,
+   "others": {
+    "extractOne": 881.2745799999889,
+    "Matcher": 650.0379099999875
+   },
+   "fastest": "Matcher",
+   "times": 210.90307694941788,
+   "same": true,
+   "spread": 0.14182148742648543
+  },
+  {
+   "name": "46,059 Japanese words, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 1.779958352941189,
+   "others": {
+    "Matcher": 124.15728999999764,
+    "hint 2": 124.05739500000124
+   },
+   "fastest": "hint 2",
+   "times": 69.69679644189976,
+   "same": true,
+   "spread": 0.02859377159436068
+  },
+  {
+   "name": "46,059 Japanese words, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 1.7051136373166544,
+   "others": {
+    "Matcher": 9.84190125564055,
+    "hint 2": 9.741093754200847
+   },
+   "fastest": "hint 2",
+   "times": 5.712870709034064,
+   "same": true,
+   "spread": 0.21890252533242988
+  },
+  {
+   "name": "46,059 Japanese words, building the index",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.45125310447761446,
+   "others": {
+    "Matcher": 0.2410203279999905
+   },
+   "fastest": "Matcher",
+   "times": 0.5341133958047859,
+   "same": true,
+   "spread": 0.07077251701502764
+  },
+  {
+   "name": "46,059 Japanese words, one word within 2, without an index",
+   "unit": "us",
+   "cores": 1,
+   "ours": 410.82291250003067,
+   "others": {
+    "extractOne": 861.7604000000334
+   },
+   "fastest": "extractOne",
+   "times": 2.097644444307787,
+   "same": true,
+   "spread": 0.05199629734661108
+  },
+  {
+   "name": "527,291 words from SCOWL, within 1, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.13232124338624152,
+   "others": {
+    "extractOne": 7059.636250000025,
+    "Matcher": 4289.808750000006
+   },
+   "fastest": "Matcher",
+   "times": 32419.652659083546,
+   "same": true,
+   "spread": 0.015737187303356055
+  },
+  {
+   "name": "527,291 words from SCOWL, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.12445515754560721,
+   "others": {
+    "Matcher": 1104.9952075000035
+   },
+   "fastest": "Matcher",
+   "times": 8878.661433497222,
+   "same": true,
+   "spread": 0.015334079855058169
+  },
+  {
+   "name": "527,291 words from SCOWL, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.06283500841032898,
+   "others": {
+    "Matcher": 78.61124999180902
+   },
+   "fastest": "Matcher",
+   "times": 1251.0740744786262,
+   "same": true,
+   "spread": 0.37702441146196225
+  },
+  {
+   "name": "527,291 words from SCOWL, within 2, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.44422644970404745,
+   "others": {
+    "extractOne": 8909.915839999981,
+    "Matcher": 6155.908750000023
+   },
+   "fastest": "Matcher",
+   "times": 13857.591672223058,
+   "same": true,
+   "spread": 0.01648808094386081
+  },
+  {
+   "name": "527,291 words from SCOWL, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.49074277777786685,
+   "others": {
+    "Matcher": 1424.5946874999938
+   },
+   "fastest": "Matcher",
+   "times": 2902.9356151723787,
+   "same": true,
+   "spread": 0.021706490837385396
+  },
+  {
+   "name": "527,291 words from SCOWL, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.09702579237286961,
+   "others": {
+    "Matcher": 101.33281248272397
+   },
+   "fastest": "Matcher",
+   "times": 1044.390465715575,
+   "same": true,
+   "spread": 0.03771300532243104
+  },
+  {
+   "name": "527,291 words from SCOWL, no limit, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 92.96885499999519,
+   "others": {
+    "extractOne": 10840.163749999974,
+    "Matcher": 8044.726669999989
+   },
+   "fastest": "Matcher",
+   "times": 86.53141603174961,
+   "same": true,
+   "spread": 1.6961706423081429
+  },
+  {
+   "name": "527,291 words from SCOWL, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 104.34135500000608,
+   "others": {
+    "Matcher": 2275.2033300000107,
+    "hint 2": 2308.689999999984
+   },
+   "fastest": "Matcher",
+   "times": 21.805384164312205,
+   "same": true,
+   "spread": 0.09158640885960469
+  },
+  {
+   "name": "527,291 words from SCOWL, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 12.77185749737934,
+   "others": {
+    "Matcher": 160.68707991507836,
+    "hint 2": 160.55062500527129
+   },
+   "fastest": "hint 2",
+   "times": 12.570655837509516,
+   "same": true,
+   "spread": 0.051541543924141904
+  },
+  {
+   "name": "527,291 words from SCOWL, building the index",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 11.581888999998569,
+   "others": {
+    "Matcher": 2.9869848181821688
+   },
+   "fastest": "Matcher",
+   "times": 0.2579013508230426,
+   "same": true,
+   "spread": 0.03730883009918584
+  },
+  {
+   "name": "527,291 words from SCOWL, one word within 2, without an index",
+   "unit": "us",
+   "cores": 1,
+   "ours": 4502.799999999851,
+   "others": {
+    "extractOne": 8796.150000000225
+   },
+   "fastest": "extractOne",
+   "times": 1.95348449853436,
+   "same": true,
+   "spread": 0.04100065369510296
+  },
+  {
+   "name": "1,000 made-up words, within 1, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.12259268571428994,
+   "others": {
+    "extractOne": 11.679930666666394,
+    "Matcher": 8.32106250000031
+   },
+   "fastest": "Matcher",
+   "times": 67.8756848462646,
+   "same": true,
+   "spread": 0.0295689920456485
+  },
+  {
+   "name": "1,000 made-up words, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.1486313333333221,
+   "others": {
+    "Matcher": 1.7265520999998785
+   },
+   "fastest": "Matcher",
+   "times": 11.616339982148284,
+   "same": true,
+   "spread": 0.21264324178576147
+  },
+  {
+   "name": "1,000 made-up words, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.07107124763007171,
+   "others": {
+    "Matcher": 0.14569471162618497
+   },
+   "fastest": "Matcher",
+   "times": 2.0499810610407594,
+   "same": true,
+   "spread": 0.13516623465472172
+  },
+  {
+   "name": "1,000 made-up words, within 2, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.2108039020978598,
+   "others": {
+    "extractOne": 16.778500000000918,
+    "Matcher": 13.291236333330403
+   },
+   "fastest": "Matcher",
+   "times": 63.05023863913259,
+   "same": true,
+   "spread": 0.09967801063317147
+  },
+  {
+   "name": "1,000 made-up words, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.2598372844827595,
+   "others": {
+    "Matcher": 2.360783874999939
+   },
+   "fastest": "Matcher",
+   "times": 9.085624026972848,
+   "same": true,
+   "spread": 0.24322511976257022
+  },
+  {
+   "name": "1,000 made-up words, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.09756967200075167,
+   "others": {
+    "Matcher": 0.18956223757413682
+   },
+   "fastest": "Matcher",
+   "times": 1.9428397542699174,
+   "same": true,
+   "spread": 0.1383049318722544
+  },
+  {
+   "name": "1,000 made-up words, no limit, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.3954627236842163,
+   "others": {
+    "extractOne": 18.818098749999734,
+    "Matcher": 15.36241699999863
+   },
+   "fastest": "Matcher",
+   "times": 38.84668789229748,
+   "same": true,
+   "spread": 0.039916970872603486
+  },
+  {
+   "name": "1,000 made-up words, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.35743551190475525,
+   "others": {
+    "Matcher": 3.4175852272724034,
+    "hint 2": 3.420880681819227
+   },
+   "fastest": "Matcher",
+   "times": 9.56140370345484,
+   "same": true,
+   "spread": 0.07606375490075097
+  },
+  {
+   "name": "1,000 made-up words, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.11882703090071832,
+   "others": {
+    "Matcher": 0.6344110335573113,
+    "hint 2": 0.6953462501836907
+   },
+   "fastest": "Matcher",
+   "times": 5.338945429742925,
+   "same": true,
+   "spread": 0.3056957194261108
+  },
+  {
+   "name": "1,000 made-up words, building the index",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.00787992384453737,
+   "others": {
+    "Matcher": 0.004091293876994542
+   },
+   "fastest": "Matcher",
+   "times": 0.5192047483848167,
+   "same": true,
+   "spread": 0.031840346755307024
+  },
+  {
+   "name": "1,000 made-up words, one word within 2, without an index",
+   "unit": "us",
+   "cores": 1,
+   "ours": 5.993766733067229,
+   "others": {
+    "extractOne": 14.690230582528095
+   },
+   "fastest": "extractOne",
+   "times": 2.4509179680755726,
+   "same": true,
+   "spread": 0.05272913567088676
+  },
+  {
+   "name": "10,000 made-up words, within 1, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.1329620221238971,
+   "others": {
+    "extractOne": 135.58925000000954,
+    "Matcher": 84.35654199999476
+   },
+   "fastest": "Matcher",
+   "times": 634.4408775717127,
+   "same": true,
+   "spread": 0.02187887218047837
+  },
+  {
+   "name": "10,000 made-up words, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.15876842788462234,
+   "others": {
+    "Matcher": 17.85291675000167
+   },
+   "fastest": "Matcher",
+   "times": 112.4462652170081,
+   "same": true,
+   "spread": 0.3368726576937608
+  },
+  {
+   "name": "10,000 made-up words, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.07284134615194768,
+   "others": {
+    "Matcher": 1.2672690839584295
+   },
+   "fastest": "Matcher",
+   "times": 17.39766150552593,
+   "same": true,
+   "spread": 0.14189198515500492
+  },
+  {
+   "name": "10,000 made-up words, within 2, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.25557980508470807,
+   "others": {
+    "extractOne": 187.2036250000093,
+    "Matcher": 136.88695800000517
+   },
+   "fastest": "Matcher",
+   "times": 535.5937960537847,
+   "same": true,
+   "spread": 0.046151338115535886
+  },
+  {
+   "name": "10,000 made-up words, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.32023220833332644,
+   "others": {
+    "Matcher": 24.48548974999909
+   },
+   "fastest": "Matcher",
+   "times": 76.46167097755637,
+   "same": true,
+   "spread": 0.11417879162996783
+  },
+  {
+   "name": "10,000 made-up words, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.10236779628120317,
+   "others": {
+    "Matcher": 1.7055604490451515
+   },
+   "fastest": "Matcher",
+   "times": 16.66110350133939,
+   "same": true,
+   "spread": 0.15913259548350572
+  },
+  {
+   "name": "10,000 made-up words, no limit, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 1.431311476190715,
+   "others": {
+    "extractOne": 213.61812499996802,
+    "Matcher": 162.57666500003154
+   },
+   "fastest": "Matcher",
+   "times": 113.58580414146628,
+   "same": true,
+   "spread": 0.045441259970143894
+  },
+  {
+   "name": "10,000 made-up words, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 1.3875764220185494,
+   "others": {
+    "Matcher": 36.29483400000311,
+    "hint 2": 36.02420899999004
+   },
+   "fastest": "hint 2",
+   "times": 25.96196391661407,
+   "same": true,
+   "spread": 0.026955158411576287
+  },
+  {
+   "name": "10,000 made-up words, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.4835557395635754,
+   "others": {
+    "Matcher": 2.9378044228696334,
+    "hint 2": 2.9197355755828682
+   },
+   "fastest": "hint 2",
+   "times": 6.038053809924836,
+   "same": true,
+   "spread": 0.07257996074239749
+  },
+  {
+   "name": "10,000 made-up words, building the index",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.10179590508477174,
+   "others": {
+    "Matcher": 0.052980453262780086
+   },
+   "fastest": "Matcher",
+   "times": 0.5204576079819713,
+   "same": true,
+   "spread": 0.25598681241669485
+  },
+  {
+   "name": "10,000 made-up words, one word within 2, without an index",
+   "unit": "us",
+   "cores": 1,
+   "ours": 101.32722333333768,
+   "others": {
+    "extractOne": 193.77213125002513
+   },
+   "fastest": "extractOne",
+   "times": 1.9123402860114902,
+   "same": true,
+   "spread": 0.030452757233581724
+  },
+  {
+   "name": "100,000 made-up words, within 1, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.12649013069139783,
+   "others": {
+    "extractOne": 1536.2808300000097,
+    "Matcher": 904.8133299999961
+   },
+   "fastest": "Matcher",
+   "times": 7153.232628144714,
+   "same": true,
+   "spread": 0.03723881919384927
+  },
+  {
+   "name": "100,000 made-up words, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.1433648809523902,
+   "others": {
+    "Matcher": 211.5177919999951
+   },
+   "fastest": "Matcher",
+   "times": 1475.3807947584994,
+   "same": true,
+   "spread": 0.08991493951500112
+  },
+  {
+   "name": "100,000 made-up words, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.06357893670215527,
+   "others": {
+    "Matcher": 13.78952099912567
+   },
+   "fastest": "Matcher",
+   "times": 216.88819779614556,
+   "same": true,
+   "spread": 0.07073536030707406
+  },
+  {
+   "name": "100,000 made-up words, within 2, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.31751102645502355,
+   "others": {
+    "extractOne": 2043.5104099999535,
+    "Matcher": 1422.142500000092
+   },
+   "fastest": "Matcher",
+   "times": 4479.033424061394,
+   "same": true,
+   "spread": 0.04073323691855466
+  },
+  {
+   "name": "100,000 made-up words, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.4793112031249436,
+   "others": {
+    "Matcher": 262.9020414999985
+   },
+   "fastest": "Matcher",
+   "times": 548.4996799281301,
+   "same": true,
+   "spread": 0.754045127118817
+  },
+  {
+   "name": "100,000 made-up words, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.08741497088543161,
+   "others": {
+    "Matcher": 18.804999999701977
+   },
+   "fastest": "Matcher",
+   "times": 215.12333424383692,
+   "same": true,
+   "spread": 0.086363334076625
+  },
+  {
+   "name": "100,000 made-up words, no limit, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 8.58665457142901,
+   "others": {
+    "extractOne": 2372.951669999992,
+    "Matcher": 1763.3366700000863
+   },
+   "fastest": "Matcher",
+   "times": 205.35782071254647,
+   "same": true,
+   "spread": 0.2785312430511656
+  },
+  {
+   "name": "100,000 made-up words, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 7.502270749998985,
+   "others": {
+    "Matcher": 371.9470850000306,
+    "hint 2": 368.5366650000077
+   },
+   "fastest": "hint 2",
+   "times": 49.123349087349,
+   "same": true,
+   "spread": 0.27220599977923543
+  },
+  {
+   "name": "100,000 made-up words, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 1.2652118489275366,
+   "others": {
+    "Matcher": 28.104201677100114,
+    "hint 2": 27.55413249057407
+   },
+   "fastest": "hint 2",
+   "times": 21.778275720331322,
+   "same": true,
+   "spread": 0.08743822992596322
+  },
+  {
+   "name": "100,000 made-up words, building the index",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 2.513732666666139,
+   "others": {
+    "Matcher": 0.6217925102041428
+   },
+   "fastest": "Matcher",
+   "times": 0.24735824873088072,
+   "same": true,
+   "spread": 0.08322338174929728
+  },
+  {
+   "name": "100,000 made-up words, one word within 2, without an index",
+   "unit": "us",
+   "cores": 1,
+   "ours": 1159.0427249998925,
+   "others": {
+    "extractOne": 2086.181250000152
+   },
+   "fastest": "extractOne",
+   "times": 1.799917470687153,
+   "same": true,
+   "spread": 0.05520180457551051
+  },
+  {
+   "name": "10,000 order numbers, within 1, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.11285354135340744,
+   "others": {
+    "extractOne": 121.72449999999913,
+    "Matcher": 74.01466599999651
+   },
+   "fastest": "Matcher",
+   "times": 655.8470838608004,
+   "same": true,
+   "spread": 0.025245287523231127
+  },
+  {
+   "name": "10,000 order numbers, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.12319069354838064,
+   "others": {
+    "Matcher": 61.64088550000102
+   },
+   "fastest": "Matcher",
+   "times": 500.3696604386176,
+   "same": true,
+   "spread": 0.16688471284912218
+  },
+  {
+   "name": "10,000 order numbers, within 1, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.0652471022002156,
+   "others": {
+    "Matcher": 4.338682250818238
+   },
+   "fastest": "Matcher",
+   "times": 66.49616771492269,
+   "same": true,
+   "spread": 0.14592362575853918
+  },
+  {
+   "name": "10,000 order numbers, within 2, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.6280277708334836,
+   "others": {
+    "extractOne": 186.52000000000157,
+    "Matcher": 139.2585410000038
+   },
+   "fastest": "Matcher",
+   "times": 221.73946355140885,
+   "same": true,
+   "spread": 0.07199823755432487
+  },
+  {
+   "name": "10,000 order numbers, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 0.6279088541667477,
+   "others": {
+    "Matcher": 67.18140625000046
+   },
+   "fastest": "Matcher",
+   "times": 106.99229005004563,
+   "same": true,
+   "spread": 0.2193316415374437
+  },
+  {
+   "name": "10,000 order numbers, within 2, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.11961921030426369,
+   "others": {
+    "Matcher": 4.762510376167484
+   },
+   "fastest": "Matcher",
+   "times": 39.8139259074989,
+   "same": true,
+   "spread": 0.1554740383502598
+  },
+  {
+   "name": "10,000 order numbers, no limit, one call for each word",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 5.262873620691169,
+   "others": {
+    "extractOne": 275.75353999999663,
+    "Matcher": 228.52666500000396
+   },
+   "fastest": "Matcher",
+   "times": 43.42241168428281,
+   "same": true,
+   "spread": 0.03930703228855677
+  },
+  {
+   "name": "10,000 order numbers, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 1,
+   "ours": 5.113236166666961,
+   "others": {
+    "Matcher": 76.17541750001067,
+    "hint 2": 76.16833249997512
+   },
+   "fastest": "hint 2",
+   "times": 14.896306373743165,
+   "same": true,
+   "spread": 0.035425337113322235
+  },
+  {
+   "name": "10,000 order numbers, no limit, all in one call",
+   "unit": "us per word",
+   "cores": 18,
+   "ours": 0.867033046108253,
+   "others": {
+    "Matcher": 5.843445385555522,
+    "hint 2": 5.825817307385688
+   },
+   "fastest": "hint 2",
+   "times": 6.719256357684789,
+   "same": true,
+   "spread": 0.16493642773208445
+  },
+  {
+   "name": "10,000 order numbers, building the index",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.14280489573459085,
+   "others": {
+    "Matcher": 0.047809579617839784
+   },
+   "fastest": "Matcher",
+   "times": 0.33478949984106976,
+   "same": true,
+   "spread": 0.14635350468959385
+  },
+  {
+   "name": "10,000 order numbers, one word within 2, without an index",
+   "unit": "us",
+   "cores": 1,
+   "ours": 90.09975588236162,
+   "others": {
+    "extractOne": 176.39004999997115
+   },
+   "fastest": "extractOne",
+   "times": 1.9577195106973886,
+   "same": true,
+   "spread": 0.007305366793742938
+  }
+ ]
+}

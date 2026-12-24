@@ -1,0 +1,3187 @@
+{
+ "part": "tables",
+ "made": "2026-12-24",
+ "machine": "Darwin arm64",
+ "cores": 18,
+ "python": "3.14.11",
+ "ours": "1.0.0",
+ "rapidfuzz": "4.0.1",
+ "load": [
+  3.3,
+  4.3
+ ],
+ "rows": [
+  {
+   "name": "distance, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 27.852736549165098,
+   "others": {
+    "one call": 71.32947505938246
+   },
+   "fastest": "one call",
+   "times": 2.5609503372666125,
+   "same": true,
+   "spread": 0.03528449469815309
+  },
+  {
+   "name": "distance, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 12.5878422818792,
+   "others": {
+    "cpdist": 45.23475150602417
+   },
+   "fastest": "cpdist",
+   "times": 3.59352703132782,
+   "same": true,
+   "spread": 0.0231703330268818
+  },
+  {
+   "name": "distance, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.1116802519451674,
+   "others": {
+    "cdist": 1.7291186635944717
+   },
+   "fastest": "cdist",
+   "times": 1.5554100745865898,
+   "same": true,
+   "spread": 0.04670888655768979
+  },
+  {
+   "name": "distance, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.1426393376320731,
+   "others": {
+    "cdist": 5.057323230148265
+   },
+   "fastest": "cdist",
+   "times": 4.426001331818938,
+   "same": true,
+   "spread": 0.1464026621646408
+  },
+  {
+   "name": "osa_distance, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 27.572428833792515,
+   "others": {
+    "one call": 66.85959465478844
+   },
+   "fastest": "one call",
+   "times": 2.4248714198455357,
+   "same": true,
+   "spread": 0.015694289093029876
+  },
+  {
+   "name": "osa_distance, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 12.973879809770839,
+   "others": {
+    "cpdist": 43.24267435158515
+   },
+   "fastest": "cpdist",
+   "times": 3.3330564939424208,
+   "same": true,
+   "spread": 0.13121683841865317
+  },
+  {
+   "name": "osa_distance, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.293880250107807,
+   "others": {
+    "cdist": 1.7926996415770597
+   },
+   "fastest": "cdist",
+   "times": 1.3855220693164538,
+   "same": true,
+   "spread": 0.05951078153366492
+  },
+  {
+   "name": "osa_distance, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.311325393073746,
+   "others": {
+    "cdist": 4.969412251414163
+   },
+   "fastest": "cdist",
+   "times": 3.789610326820457,
+   "same": true,
+   "spread": 0.15490846745338543
+  },
+  {
+   "name": "damerau_distance, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 27.761948196114623,
+   "others": {
+    "one call": 77.1058743589745
+   },
+   "fastest": "one call",
+   "times": 2.7773942165112793,
+   "same": true,
+   "spread": 0.034497655404372184
+  },
+  {
+   "name": "damerau_distance, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 16.16065320409256,
+   "others": {
+    "cpdist": 49.779091210613714
+   },
+   "fastest": "cpdist",
+   "times": 3.080264800064365,
+   "same": true,
+   "spread": 0.018327453964158864
+  },
+  {
+   "name": "damerau_distance, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 16.224932432432404,
+   "others": {
+    "cdist": 74.96534390243932
+   },
+   "fastest": "cdist",
+   "times": 4.6203794200454915,
+   "same": true,
+   "spread": 0.024774964307905576
+  },
+  {
+   "name": "damerau_distance, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 2.5280197800696835,
+   "others": {
+    "cdist": 13.330788931096452
+   },
+   "fastest": "cdist",
+   "times": 5.2732138554426164,
+   "same": true,
+   "spread": 0.2680844789816062
+  },
+  {
+   "name": "indel_distance, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 24.147626709573768,
+   "others": {
+    "one call": 65.19314967462076
+   },
+   "fastest": "one call",
+   "times": 2.6997746179658204,
+   "same": true,
+   "spread": 0.0513235253902797
+  },
+  {
+   "name": "indel_distance, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 10.475398393854697,
+   "others": {
+    "cpdist": 42.20382137834056
+   },
+   "fastest": "cpdist",
+   "times": 4.028851198929013,
+   "same": true,
+   "spread": 0.02493331522073366
+  },
+  {
+   "name": "indel_distance, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 0.8884944625407055,
+   "others": {
+    "cdist": 1.2686821564482003
+   },
+   "fastest": "cdist",
+   "times": 1.4279010280157787,
+   "same": true,
+   "spread": 0.008181739762753224
+  },
+  {
+   "name": "indel_distance, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 0.932689617810042,
+   "others": {
+    "cdist": 5.303128622883648
+   },
+   "fastest": "cdist",
+   "times": 5.685845024559628,
+   "same": true,
+   "spread": 0.26478219395032615
+  },
+  {
+   "name": "lcs_length, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 23.737045094936693,
+   "others": {
+    "one call": 64.32173447537389
+   },
+   "fastest": "one call",
+   "times": 2.7097616496964165,
+   "same": true,
+   "spread": 0.033836837048270084
+  },
+  {
+   "name": "lcs_length, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 10.386653513326195,
+   "others": {
+    "cpdist": 41.72774687065354
+   },
+   "fastest": "cpdist",
+   "times": 4.017438996796838,
+   "same": true,
+   "spread": 0.015471030128720175
+  },
+  {
+   "name": "lcs_length, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 0.8863454062038242,
+   "others": {
+    "cdist": 0.856786607652771
+   },
+   "fastest": "cdist",
+   "times": 0.9666509259887157,
+   "same": true,
+   "spread": 0.0838930564600786
+  },
+  {
+   "name": "lcs_length, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 0.910612018581067,
+   "others": {
+    "cdist": 4.913631915046228
+   },
+   "fastest": "cdist",
+   "times": 5.395966465172228,
+   "same": true,
+   "spread": 0.24243301600892334
+  },
+  {
+   "name": "hamming_distance, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 15.391089743589468,
+   "others": {
+    "one call": 36.56029232643096
+   },
+   "fastest": "one call",
+   "times": 2.3754193455767916,
+   "same": true,
+   "spread": 0.01181878325661029
+  },
+  {
+   "name": "hamming_distance, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 5.075200270635892,
+   "others": {
+    "cpdist": 11.482937619594418
+   },
+   "fastest": "cpdist",
+   "times": 2.2625585212927324,
+   "same": true,
+   "spread": 0.07240423150134118
+  },
+  {
+   "name": "hamming_distance, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.3831604426002417,
+   "others": {
+    "cdist": 4.637190880989156
+   },
+   "fastest": "cdist",
+   "times": 3.3526051918254485,
+   "same": true,
+   "spread": 0.02456376313317015
+  },
+  {
+   "name": "hamming_distance, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 0.8880154185739053,
+   "others": {
+    "cdist": 8.52689403142325
+   },
+   "fastest": "cdist",
+   "times": 9.602191418159027,
+   "same": true,
+   "spread": 0.8681096328465967
+  },
+  {
+   "name": "similarity, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 37.02599753390931,
+   "others": {
+    "one call": 157.22862303664988
+   },
+   "fastest": "one call",
+   "times": 4.246438543422255,
+   "same": true,
+   "spread": 0.012662087669762989
+  },
+  {
+   "name": "similarity, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 12.679733727810865,
+   "others": {
+    "cpdist": 48.05133279999865
+   },
+   "fastest": "cpdist",
+   "times": 3.7896168666859404,
+   "same": true,
+   "spread": 0.1027764509948013
+  },
+  {
+   "name": "similarity, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.3433396598030134,
+   "others": {
+    "cdist": 2.5496566694987597
+   },
+   "fastest": "cdist",
+   "times": 1.897998507594602,
+   "same": true,
+   "spread": 0.027608770022131964
+  },
+  {
+   "name": "similarity, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.1651165053266488,
+   "others": {
+    "cdist": 5.104917685222515
+   },
+   "fastest": "cdist",
+   "times": 4.381465425890018,
+   "same": true,
+   "spread": 0.20156020990738352
+  },
+  {
+   "name": "jaro, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 42.31905218617682,
+   "others": {
+    "one call": 159.91644680851326
+   },
+   "fastest": "one call",
+   "times": 3.778828649209414,
+   "same": true,
+   "spread": 0.06071781913700113
+  },
+  {
+   "name": "jaro, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 21.777606676342646,
+   "others": {
+    "cpdist": 58.862990196078556
+   },
+   "fastest": "cpdist",
+   "times": 2.702913642940495,
+   "same": true,
+   "spread": 0.02422318288470682
+  },
+  {
+   "name": "jaro, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 2.4209710483871145,
+   "others": {
+    "cdist": 2.696218957771785
+   },
+   "fastest": "cdist",
+   "times": 1.1136931850416156,
+   "same": true,
+   "spread": 0.11964812419587749
+  },
+  {
+   "name": "jaro, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.3366406682343586,
+   "others": {
+    "cdist": 5.243186389720213
+   },
+   "fastest": "cdist",
+   "times": 3.922659630464651,
+   "same": true,
+   "spread": 0.31839091214332704
+  },
+  {
+   "name": "jaro_winkler, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 46.707362363919145,
+   "others": {
+    "one call": 161.79771505376823
+   },
+   "fastest": "one call",
+   "times": 3.464073046838435,
+   "same": true,
+   "spread": 0.017328412458312414
+  },
+  {
+   "name": "jaro_winkler, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 21.460300429183924,
+   "others": {
+    "cpdist": 56.43585526315691
+   },
+   "fastest": "cpdist",
+   "times": 2.629779366294874,
+   "same": true,
+   "spread": 0.009813997146270419
+  },
+  {
+   "name": "jaro_winkler, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 2.815791088180181,
+   "others": {
+    "cdist": 3.1088250517598754
+   },
+   "fastest": "cdist",
+   "times": 1.104068076928633,
+   "same": true,
+   "spread": 0.032193512710906855
+  },
+  {
+   "name": "jaro_winkler, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.8908553875609526,
+   "others": {
+    "cdist": 5.838051167677305
+   },
+   "fastest": "cdist",
+   "times": 3.087518594009407,
+   "same": true,
+   "spread": 0.8330620511313725
+  },
+  {
+   "name": "ratio, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 31.765696296296696,
+   "others": {
+    "one call": 149.45605472636686
+   },
+   "fastest": "one call",
+   "times": 4.7049513202010536,
+   "same": true,
+   "spread": 0.054750373576406705
+  },
+  {
+   "name": "ratio, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 10.692519244476193,
+   "others": {
+    "cpdist": 46.470718266254224
+   },
+   "fastest": "cpdist",
+   "times": 4.346096294403325,
+   "same": true,
+   "spread": 0.03279095444202582
+  },
+  {
+   "name": "ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.225777818627422,
+   "others": {
+    "cdist": 1.726155581127717
+   },
+   "fastest": "cdist",
+   "times": 1.4082124467390007,
+   "same": true,
+   "spread": 0.12454106936242929
+  },
+  {
+   "name": "ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.1417950920195743,
+   "others": {
+    "cdist": 5.303754416942701
+   },
+   "fastest": "cdist",
+   "times": 4.645101782283521,
+   "same": true,
+   "spread": 0.18264328604702218
+  },
+  {
+   "name": "quick_ratio, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 31.163507788163397,
+   "others": {
+    "one call": 148.73535643564662
+   },
+   "fastest": "one call",
+   "times": 4.772741164014266,
+   "same": true,
+   "spread": 0.04536183200784116
+  },
+  {
+   "name": "quick_ratio, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 10.55525255012275,
+   "others": {
+    "cpdist": 46.68474494556657
+   },
+   "fastest": "cpdist",
+   "times": 4.422892273195648,
+   "same": true,
+   "spread": 0.010605455115713886
+  },
+  {
+   "name": "quick_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.2304649856498502,
+   "others": {
+    "cdist": 1.8362963892289297
+   },
+   "fastest": "cdist",
+   "times": 1.492359726318518,
+   "same": true,
+   "spread": 0.0451543032075368
+  },
+  {
+   "name": "quick_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.26855708284591,
+   "others": {
+    "cdist": 5.4086336964607105
+   },
+   "fastest": "cdist",
+   "times": 4.263610813891684,
+   "same": true,
+   "spread": 0.12117577615923969
+  },
+  {
+   "name": "partial_ratio, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 52.65979473684137,
+   "others": {
+    "one call": 248.7079834710667
+   },
+   "fastest": "one call",
+   "times": 4.722919728683786,
+   "same": true,
+   "spread": 0.02941462152481524
+  },
+  {
+   "name": "partial_ratio, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 33.85592784667556,
+   "others": {
+    "cpdist": 142.74308530805493
+   },
+   "fastest": "cpdist",
+   "times": 4.216191798213305,
+   "same": true,
+   "spread": 0.10274021508851099
+  },
+  {
+   "name": "partial_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 27.782339449540903,
+   "others": {
+    "cdist": 111.48642222221989
+   },
+   "fastest": "cdist",
+   "times": 4.0128522086739595,
+   "same": true,
+   "spread": 0.08233832504634417
+  },
+  {
+   "name": "partial_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 3.1372387641690507,
+   "others": {
+    "cdist": 17.44308727295434
+   },
+   "fastest": "cdist",
+   "times": 5.560012668520762,
+   "same": true,
+   "spread": 0.2066272665946738
+  },
+  {
+   "name": "token_sort_ratio, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 57.59101151631364,
+   "others": {
+    "one call": 200.71193999999792
+   },
+   "fastest": "one call",
+   "times": 3.485126145824732,
+   "same": true,
+   "spread": 0.02565350629361338
+  },
+  {
+   "name": "token_sort_ratio, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 41.10702054794543,
+   "others": {
+    "cpdist": 98.85416776315918
+   },
+   "fastest": "cpdist",
+   "times": 2.404800115538902,
+   "same": true,
+   "spread": 0.028369498833044255
+  },
+  {
+   "name": "token_sort_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.6172077047413589,
+   "others": {
+    "cdist": 2.961361735700115
+   },
+   "fastest": "cdist",
+   "times": 1.8311573256904115,
+   "same": true,
+   "spread": 0.0026084564114427357
+  },
+  {
+   "name": "token_sort_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.6853640651213218,
+   "others": {
+    "cdist": 5.769423078163527
+   },
+   "fastest": "cdist",
+   "times": 3.423250321732837,
+   "same": true,
+   "spread": 0.08545385774156855
+  },
+  {
+   "name": "token_set_ratio, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 64.25062312634002,
+   "others": {
+    "one call": 265.27412280702924
+   },
+   "fastest": "one call",
+   "times": 4.12874007907136,
+   "same": true,
+   "spread": 0.06993861622161522
+  },
+  {
+   "name": "token_set_ratio, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 46.89778749999984,
+   "others": {
+    "cpdist": 158.60570526315487
+   },
+   "fastest": "cpdist",
+   "times": 3.3819443030901066,
+   "same": true,
+   "spread": 0.014849775790806024
+  },
+  {
+   "name": "token_set_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 9.187130275228832,
+   "others": {
+    "cdist": 146.49583333332978
+   },
+   "fastest": "cdist",
+   "times": 15.945766408507893,
+   "same": true,
+   "spread": 0.020588136343980365
+  },
+  {
+   "name": "token_set_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.7434751895921416,
+   "others": {
+    "cdist": 16.740416677849783
+   },
+   "fastest": "cdist",
+   "times": 9.601752165894565,
+   "same": true,
+   "spread": 0.1028502230939745
+  },
+  {
+   "name": "token_ratio, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 59.46361386138348,
+   "others": {
+    "one call": 321.313382978713
+   },
+   "fastest": "one call",
+   "times": 5.4035293537276665,
+   "same": true,
+   "spread": 0.026520504611395653
+  },
+  {
+   "name": "token_ratio, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 42.919945636621655,
+   "others": {
+    "cpdist": 215.11339285714217
+   },
+   "fastest": "cpdist",
+   "times": 5.011967971217457,
+   "same": true,
+   "spread": 0.01153092073755651
+  },
+  {
+   "name": "token_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 8.338472222222393,
+   "others": {
+    "cdist": 165.34956315790862
+   },
+   "fastest": "cdist",
+   "times": 19.829719252076515,
+   "same": true,
+   "spread": 0.07179476860429279
+  },
+  {
+   "name": "token_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.6731372914368383,
+   "others": {
+    "cdist": 17.36103120997462
+   },
+   "fastest": "cdist",
+   "times": 10.376333908059335,
+   "same": true,
+   "spread": 0.026135497305940506
+  },
+  {
+   "name": "partial_token_sort_ratio, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 83.2330332410054,
+   "others": {
+    "one call": 306.02525252523856
+   },
+   "fastest": "one call",
+   "times": 3.6767283446120143,
+   "same": true,
+   "spread": 0.026363985377487176
+  },
+  {
+   "name": "partial_token_sort_ratio, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 62.34007468879854,
+   "others": {
+    "cpdist": 195.6306818181813
+   },
+   "fastest": "cpdist",
+   "times": 3.138120748086509,
+   "same": true,
+   "spread": 0.023387064515537456
+  },
+  {
+   "name": "partial_token_sort_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 28.261993457942324,
+   "others": {
+    "cdist": 145.07916666666176
+   },
+   "fastest": "cdist",
+   "times": 5.133366366479393,
+   "same": true,
+   "spread": 0.09645408550271854
+  },
+  {
+   "name": "partial_token_sort_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 3.1713618404413113,
+   "others": {
+    "cdist": 20.73813241842235
+   },
+   "fastest": "cdist",
+   "times": 6.539188355604522,
+   "same": true,
+   "spread": 2.069824790477665
+  },
+  {
+   "name": "partial_token_set_ratio, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 84.58474084506751,
+   "others": {
+    "one call": 351.345930232558
+   },
+   "fastest": "one call",
+   "times": 4.153774389119576,
+   "same": true,
+   "spread": 0.031806620938858485
+  },
+  {
+   "name": "partial_token_set_ratio, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 64.80579481641237,
+   "others": {
+    "cpdist": 241.27133600001116
+   },
+   "fastest": "cpdist",
+   "times": 3.722990153635274,
+   "same": true,
+   "spread": 0.10062803597476608
+  },
+  {
+   "name": "partial_token_set_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 33.65537000000134,
+   "others": {
+    "cdist": 215.45535714285586
+   },
+   "fastest": "cdist",
+   "times": 6.401812166761123,
+   "same": true,
+   "spread": 0.10277838644037784
+  },
+  {
+   "name": "partial_token_set_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 3.5694461349369107,
+   "others": {
+    "cdist": 29.45902844087458
+   },
+   "fastest": "cdist",
+   "times": 8.253109117556487,
+   "same": true,
+   "spread": 0.2032703237661158
+  },
+  {
+   "name": "partial_token_ratio, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 84.15511204481291,
+   "others": {
+    "one call": 365.61195180721137
+   },
+   "fastest": "one call",
+   "times": 4.344500802429229,
+   "same": true,
+   "spread": 0.0242836524092506
+  },
+  {
+   "name": "partial_token_ratio, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 64.27730192719397,
+   "others": {
+    "cpdist": 259.9744999999916
+   },
+   "fastest": "cpdist",
+   "times": 4.0445770467226705,
+   "same": true,
+   "spread": 0.03822714367579655
+  },
+  {
+   "name": "partial_token_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 35.57789176470545,
+   "others": {
+    "cdist": 232.0253230769035
+   },
+   "fastest": "cdist",
+   "times": 6.521615294447575,
+   "same": true,
+   "spread": 0.06608968988456762
+  },
+  {
+   "name": "partial_token_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 3.7795650324661216,
+   "others": {
+    "cdist": 28.390762256678055
+   },
+   "fastest": "cdist",
+   "times": 7.511648036957686,
+   "same": true,
+   "spread": 0.12675638237012812
+  },
+  {
+   "name": "weighted_ratio, two words, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 64.52401290322351,
+   "others": {
+    "one call": 355.4514705882221
+   },
+   "fastest": "one call",
+   "times": 5.508824615749594,
+   "same": true,
+   "spread": 0.08821420485538073
+  },
+  {
+   "name": "weighted_ratio, two words, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 45.27230920060471,
+   "others": {
+    "cpdist": 246.38592622951762
+   },
+   "fastest": "cpdist",
+   "times": 5.442309671851831,
+   "same": true,
+   "spread": 0.017978916790803053
+  },
+  {
+   "name": "weighted_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 13.555086036035584,
+   "others": {
+    "cdist": 209.85194000000246
+   },
+   "fastest": "cdist",
+   "times": 15.481417044651767,
+   "same": true,
+   "spread": 0.014339436862725683
+  },
+  {
+   "name": "weighted_ratio, two words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 2.467903617511375,
+   "others": {
+    "cdist": 21.721163313172543
+   },
+   "fastest": "cdist",
+   "times": 8.801463379301694,
+   "same": true,
+   "spread": 0.0924653535856778
+  },
+  {
+   "name": "distance, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 36.91348954489435,
+   "others": {
+    "one call": 88.39313529411938
+   },
+   "fastest": "one call",
+   "times": 2.394602525632676,
+   "same": true,
+   "spread": 0.0690784833485905
+  },
+  {
+   "name": "distance, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 21.469092989987033,
+   "others": {
+    "cpdist": 58.13265764023586
+   },
+   "fastest": "cpdist",
+   "times": 2.707737009073851,
+   "same": true,
+   "spread": 0.016406836423225817
+  },
+  {
+   "name": "distance, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 3.3253922480617097,
+   "others": {
+    "cdist": 6.362950211864241
+   },
+   "fastest": "cdist",
+   "times": 1.9134435089794446,
+   "same": true,
+   "spread": 0.09815840552339158
+  },
+  {
+   "name": "distance, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 3.3832346098371517,
+   "others": {
+    "cdist": 5.452828130012078
+   },
+   "fastest": "cdist",
+   "times": 1.6117203678862058,
+   "same": true,
+   "spread": 0.47312599121439375
+  },
+  {
+   "name": "osa_distance, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 39.95184287616327,
+   "others": {
+    "one call": 84.1559271708611
+   },
+   "fastest": "one call",
+   "times": 2.1064341745564787,
+   "same": true,
+   "spread": 0.023663248173143282
+  },
+  {
+   "name": "osa_distance, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 24.415073230268415,
+   "others": {
+    "cpdist": 59.4714534653453
+   },
+   "fastest": "cpdist",
+   "times": 2.435849890944254,
+   "same": true,
+   "spread": 0.02324877897261544
+  },
+  {
+   "name": "osa_distance, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 4.367831149927398,
+   "others": {
+    "cdist": 7.341575061124791
+   },
+   "fastest": "cdist",
+   "times": 1.6808284956818493,
+   "same": true,
+   "spread": 0.03574503642289314
+  },
+  {
+   "name": "osa_distance, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 2.1191649009029008,
+   "others": {
+    "cdist": 5.910621652806793
+   },
+   "fastest": "cdist",
+   "times": 2.789127759849405,
+   "same": true,
+   "spread": 0.4221588647273075
+  },
+  {
+   "name": "damerau_distance, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 43.1280531609203,
+   "others": {
+    "one call": 225.58928571428362
+   },
+   "fastest": "one call",
+   "times": 5.230685578886673,
+   "same": true,
+   "spread": 0.05648445297928814
+  },
+  {
+   "name": "damerau_distance, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 32.004797441363664,
+   "others": {
+    "cpdist": 194.39435483871276
+   },
+   "fastest": "cpdist",
+   "times": 6.073912987415864,
+   "same": true,
+   "spread": 0.06785156339098518
+  },
+  {
+   "name": "damerau_distance, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 46.50602615384422,
+   "others": {
+    "cdist": 363.6805555555295
+   },
+   "fastest": "cdist",
+   "times": 7.820073776083477,
+   "same": true,
+   "spread": 0.024875554706935154
+  },
+  {
+   "name": "damerau_distance, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 4.419600000414333,
+   "others": {
+    "cdist": 33.829026964095455
+   },
+   "fastest": "cdist",
+   "times": 7.654318707784419,
+   "same": true,
+   "spread": 0.09399818020153695
+  },
+  {
+   "name": "indel_distance, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 29.398057786485133,
+   "others": {
+    "one call": 72.60557487922354
+   },
+   "fastest": "one call",
+   "times": 2.469740532063372,
+   "same": true,
+   "spread": 0.05730831733165104
+  },
+  {
+   "name": "indel_distance, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 15.835751978892011,
+   "others": {
+    "cpdist": 46.96733176838646
+   },
+   "fastest": "cpdist",
+   "times": 2.9659047344888165,
+   "same": true,
+   "spread": 0.024068858700601967
+  },
+  {
+   "name": "indel_distance, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.6163996230480318,
+   "others": {
+    "cdist": 1.8975611251579219
+   },
+   "fastest": "cdist",
+   "times": 1.1739430633989545,
+   "same": true,
+   "spread": 0.05351171222874026
+  },
+  {
+   "name": "indel_distance, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.6573716177050208,
+   "others": {
+    "cdist": 5.5772304854296895
+   },
+   "fastest": "cdist",
+   "times": 3.3651055839562023,
+   "same": true,
+   "spread": 0.26012726682233894
+  },
+  {
+   "name": "lcs_length, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 29.512045231073696,
+   "others": {
+    "one call": 70.27722482435071
+   },
+   "fastest": "one call",
+   "times": 2.3813064894043574,
+   "same": true,
+   "spread": 0.08945323585889524
+  },
+  {
+   "name": "lcs_length, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 15.828784282700864,
+   "others": {
+    "cpdist": 46.66627682737581
+   },
+   "fastest": "cpdist",
+   "times": 2.948190839796646,
+   "same": true,
+   "spread": 0.011479060706887353
+  },
+  {
+   "name": "lcs_length, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.565469014084538,
+   "others": {
+    "cdist": 1.4950859491780173
+   },
+   "fastest": "cdist",
+   "times": 0.955040269546517,
+   "same": true,
+   "spread": 0.004832602139030622
+  },
+  {
+   "name": "lcs_length, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.4364767832237497,
+   "others": {
+    "cdist": 5.020213207887193
+   },
+   "fastest": "cdist",
+   "times": 3.494809847619535,
+   "same": true,
+   "spread": 0.2682410451381838
+  },
+  {
+   "name": "hamming_distance, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 17.695583136792486,
+   "others": {
+    "one call": 39.80564721485292
+   },
+   "fastest": "one call",
+   "times": 2.2494679552034316,
+   "same": true,
+   "spread": 0.05663052186927036
+  },
+  {
+   "name": "hamming_distance, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 5.186379948141766,
+   "others": {
+    "cpdist": 12.416994207696785
+   },
+   "fastest": "cpdist",
+   "times": 2.394154368143754,
+   "same": true,
+   "spread": 0.0226703979920233
+  },
+  {
+   "name": "hamming_distance, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.5157596464647805,
+   "others": {
+    "cdist": 5.561481481481862
+   },
+   "fastest": "cdist",
+   "times": 3.6691051212855244,
+   "same": true,
+   "spread": 0.2090915482099044
+  },
+  {
+   "name": "hamming_distance, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.772533963919588,
+   "others": {
+    "cdist": 8.676866472515714
+   },
+   "fastest": "cdist",
+   "times": 4.895176424901128,
+   "same": true,
+   "spread": 0.5235465767418679
+  },
+  {
+   "name": "similarity, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 46.27946841294398,
+   "others": {
+    "one call": 173.32471264367166
+   },
+   "fastest": "one call",
+   "times": 3.7451750978884233,
+   "same": true,
+   "spread": 0.03971952457708418
+  },
+  {
+   "name": "similarity, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 21.943713450291924,
+   "others": {
+    "cpdist": 60.5815685483862
+   },
+   "fastest": "cpdist",
+   "times": 2.7607710374827312,
+   "same": true,
+   "spread": 0.009967783592345493
+  },
+  {
+   "name": "similarity, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 3.65571449451878,
+   "others": {
+    "cdist": 7.772609819121877
+   },
+   "fastest": "cdist",
+   "times": 2.126153404697164,
+   "same": true,
+   "spread": 0.04490354717492451
+  },
+  {
+   "name": "similarity, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 3.7539740005740896,
+   "others": {
+    "cdist": 5.988057290562643
+   },
+   "fastest": "cdist",
+   "times": 1.595124870243347,
+   "same": true,
+   "spread": 0.32642097512616725
+  },
+  {
+   "name": "jaro, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 58.77886497064396,
+   "others": {
+    "one call": 171.27935795454877
+   },
+   "fastest": "one call",
+   "times": 2.9139616431874136,
+   "same": true,
+   "spread": 0.030821874360473817
+  },
+  {
+   "name": "jaro, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 36.526763990265714,
+   "others": {
+    "cpdist": 68.90701605504955
+   },
+   "fastest": "cpdist",
+   "times": 1.8864801730975427,
+   "same": true,
+   "spread": 0.06252762055281308
+  },
+  {
+   "name": "jaro, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 5.219768173912805,
+   "others": {
+    "cdist": 8.966492537312895
+   },
+   "fastest": "cdist",
+   "times": 1.7177951661005468,
+   "same": true,
+   "spread": 0.031373061432646177
+  },
+  {
+   "name": "jaro, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 2.157201866459385,
+   "others": {
+    "cdist": 5.902537522784458
+   },
+   "fastest": "cdist",
+   "times": 2.73620082318596,
+   "same": true,
+   "spread": 1.593965022864348
+  },
+  {
+   "name": "jaro_winkler, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 61.733967078184826,
+   "others": {
+    "one call": 176.35501754385854
+   },
+   "fastest": "one call",
+   "times": 2.8566934200180016,
+   "same": true,
+   "spread": 0.02631205177539244
+  },
+  {
+   "name": "jaro_winkler, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 37.532968750007,
+   "others": {
+    "cpdist": 69.6221972157792
+   },
+   "fastest": "cpdist",
+   "times": 1.8549611057815993,
+   "same": true,
+   "spread": 0.04178004305474202
+  },
+  {
+   "name": "jaro_winkler, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 5.73266545801628,
+   "others": {
+    "cdist": 9.387057500001017
+   },
+   "fastest": "cdist",
+   "times": 1.637468219408236,
+   "same": true,
+   "spread": 0.030010544386881183
+  },
+  {
+   "name": "jaro_winkler, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 2.301811733235965,
+   "others": {
+    "cdist": 6.141342944751258
+   },
+   "fastest": "cdist",
+   "times": 2.66804745847635,
+   "same": true,
+   "spread": 0.6089645667349182
+  },
+  {
+   "name": "ratio, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 39.76738410596496,
+   "others": {
+    "one call": 157.67125130890912
+   },
+   "fastest": "one call",
+   "times": 3.9648383934124305,
+   "same": true,
+   "spread": 0.07089150052006672
+  },
+  {
+   "name": "ratio, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 16.03285256410394,
+   "others": {
+    "cpdist": 50.2846867671759
+   },
+   "fastest": "cpdist",
+   "times": 3.1363530953785865,
+   "same": true,
+   "spread": 0.020217076698147693
+  },
+  {
+   "name": "ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 2.005410821643143,
+   "others": {
+    "cdist": 2.452165032679743
+   },
+   "fastest": "cdist",
+   "times": 1.2227744092208246,
+   "same": true,
+   "spread": 0.032253913964627234
+  },
+  {
+   "name": "ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 2.061704395640805,
+   "others": {
+    "cdist": 5.338728595582923
+   },
+   "fastest": "cdist",
+   "times": 2.5894733536344696,
+   "same": true,
+   "spread": 0.3602180659149376
+  },
+  {
+   "name": "quick_ratio, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 39.270560209421234,
+   "others": {
+    "one call": 155.65889637304525
+   },
+   "fastest": "one call",
+   "times": 3.9637554326434534,
+   "same": true,
+   "spread": 0.08103669473876782
+  },
+  {
+   "name": "quick_ratio, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 15.887131286396114,
+   "others": {
+    "cpdist": 50.28266331658883
+   },
+   "fastest": "cpdist",
+   "times": 3.16499325209486,
+   "same": true,
+   "spread": 0.022684045795583363
+  },
+  {
+   "name": "quick_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 2.012891213950044,
+   "others": {
+    "cdist": 2.463543349753426
+   },
+   "fastest": "cdist",
+   "times": 1.2238830060363937,
+   "same": true,
+   "spread": 0.0231042515551237
+  },
+  {
+   "name": "quick_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.6588008846220652,
+   "others": {
+    "cdist": 5.376486021751624
+   },
+   "fastest": "cdist",
+   "times": 3.241188301498032,
+   "same": true,
+   "spread": 0.5252970694635638
+  },
+  {
+   "name": "partial_ratio, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 80.80712365590922,
+   "others": {
+    "one call": 322.9198064516478
+   },
+   "fastest": "one call",
+   "times": 3.9961799386239316,
+   "same": true,
+   "spread": 0.0903091106004148
+  },
+  {
+   "name": "partial_ratio, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 65.68991466083061,
+   "others": {
+    "cpdist": 217.85416666669053
+   },
+   "fastest": "cpdist",
+   "times": 3.316402035099491,
+   "same": true,
+   "spread": 0.11038113727272611
+  },
+  {
+   "name": "partial_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 97.64771612901951,
+   "others": {
+    "cdist": 263.30902500000997
+   },
+   "fastest": "cdist",
+   "times": 2.696520056363697,
+   "same": true,
+   "spread": 0.1431549959982537
+  },
+  {
+   "name": "partial_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 7.26724164413861,
+   "others": {
+    "cdist": 26.171956535266794
+   },
+   "fastest": "cdist",
+   "times": 3.6013604358919,
+   "same": true,
+   "spread": 0.10387726562808842
+  },
+  {
+   "name": "token_sort_ratio, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 81.22252162162279,
+   "others": {
+    "one call": 267.09034513272945
+   },
+   "fastest": "one call",
+   "times": 3.2883779006145204,
+   "same": true,
+   "spread": 0.09775020628780108
+  },
+  {
+   "name": "token_sort_ratio, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 62.32944398340925,
+   "others": {
+    "cpdist": 160.4721497326096
+   },
+   "fastest": "cpdist",
+   "times": 2.5745801578997534,
+   "same": true,
+   "spread": 0.09257484880920895
+  },
+  {
+   "name": "token_sort_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 2.6437958590309245,
+   "others": {
+    "cdist": 4.7183372641510495
+   },
+   "fastest": "cdist",
+   "times": 1.7846829013040901,
+   "same": true,
+   "spread": 0.010381113382662227
+  },
+  {
+   "name": "token_sort_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 2.2981113327772658,
+   "others": {
+    "cdist": 6.3721250471779625
+   },
+   "fastest": "cdist",
+   "times": 2.772766034566852,
+   "same": true,
+   "spread": 0.31013110058704296
+  },
+  {
+   "name": "token_set_ratio, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 91.24810030394772,
+   "others": {
+    "one call": 359.1517857143025
+   },
+   "fastest": "one call",
+   "times": 3.9359919222204813,
+   "same": true,
+   "spread": 0.12206659798591857
+  },
+  {
+   "name": "token_set_ratio, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 73.00436009732293,
+   "others": {
+    "cpdist": 265.34100877197517
+   },
+   "fastest": "cpdist",
+   "times": 3.63459125479966,
+   "same": true,
+   "spread": 0.13878964454899134
+  },
+  {
+   "name": "token_set_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 14.673759999999307,
+   "others": {
+    "cdist": 214.54553571429764
+   },
+   "fastest": "cdist",
+   "times": 14.621033444346082,
+   "same": true,
+   "spread": 0.025355246436163992
+  },
+  {
+   "name": "token_set_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 2.6103296524683093,
+   "others": {
+    "cdist": 20.91105347466914
+   },
+   "fastest": "cdist",
+   "times": 8.010886079042084,
+   "same": true,
+   "spread": 0.018939469829766253
+  },
+  {
+   "name": "token_ratio, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 96.02835463258674,
+   "others": {
+    "one call": 455.21212121207014
+   },
+   "fastest": "one call",
+   "times": 4.74039280328975,
+   "same": true,
+   "spread": 0.11059924182871621
+  },
+  {
+   "name": "token_ratio, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 74.35736386138285,
+   "others": {
+    "cpdist": 338.3043146066943
+   },
+   "fastest": "cpdist",
+   "times": 4.549708287633244,
+   "same": true,
+   "spread": 0.045320042257742964
+  },
+  {
+   "name": "token_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 12.782287234044137,
+   "others": {
+    "cdist": 249.70032307693327
+   },
+   "fastest": "cdist",
+   "times": 19.53487028611636,
+   "same": true,
+   "spread": 0.017869038403654093
+  },
+  {
+   "name": "token_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 2.514703772756781,
+   "others": {
+    "cdist": 23.378197680400728
+   },
+   "fastest": "cdist",
+   "times": 9.296601028586375,
+   "same": true,
+   "spread": 0.10262074787853931
+  },
+  {
+   "name": "partial_token_sort_ratio, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 131.13100436680773,
+   "others": {
+    "one call": 462.011538461564
+   },
+   "fastest": "one call",
+   "times": 3.523282237427213,
+   "same": true,
+   "spread": 0.11096177300976792
+  },
+  {
+   "name": "partial_token_sort_ratio, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 108.02038129495408,
+   "others": {
+    "cpdist": 344.17377272731966
+   },
+   "fastest": "cpdist",
+   "times": 3.1861929073138437,
+   "same": true,
+   "spread": 0.030001803251738148
+  },
+  {
+   "name": "partial_token_sort_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 93.00467272727143,
+   "others": {
+    "cdist": 319.99083000002315
+   },
+   "fastest": "cdist",
+   "times": 3.440588742657802,
+   "same": true,
+   "spread": 0.08983144166878065
+  },
+  {
+   "name": "partial_token_sort_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 7.875142256934636,
+   "others": {
+    "cdist": 30.833078555439656
+   },
+   "fastest": "cdist",
+   "times": 3.9152408362260234,
+   "same": true,
+   "spread": 0.38383663742133317
+  },
+  {
+   "name": "partial_token_set_ratio, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 108.35032851984323,
+   "others": {
+    "one call": 410.2224054054051
+   },
+   "fastest": "one call",
+   "times": 3.7860744033671954,
+   "same": true,
+   "spread": 0.09505327313317716
+  },
+  {
+   "name": "partial_token_set_ratio, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 88.34681176472009,
+   "others": {
+    "cpdist": 300.0058399999972
+   },
+   "fastest": "cpdist",
+   "times": 3.3957743806189034,
+   "same": true,
+   "spread": 0.038962522012374094
+  },
+  {
+   "name": "partial_token_set_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 109.69032857143394,
+   "others": {
+    "cdist": 458.18274285715734
+   },
+   "fastest": "cdist",
+   "times": 4.177056891198696,
+   "same": true,
+   "spread": 0.07727347216915313
+  },
+  {
+   "name": "partial_token_set_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 8.257348899560684,
+   "others": {
+    "cdist": 43.042975719020305
+   },
+   "fastest": "cdist",
+   "times": 5.212687055201255,
+   "same": true,
+   "spread": 0.13413558014855137
+  },
+  {
+   "name": "partial_token_ratio, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 111.1662037037004,
+   "others": {
+    "one call": 424.8462394365549
+   },
+   "fastest": "one call",
+   "times": 3.8217212181584377,
+   "same": true,
+   "spread": 0.1241179448077603
+  },
+  {
+   "name": "partial_token_ratio, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 88.40931470589572,
+   "others": {
+    "cpdist": 309.3625463917352
+   },
+   "fastest": "cpdist",
+   "times": 3.4992076052265206,
+   "same": true,
+   "spread": 0.4515690458244452
+  },
+  {
+   "name": "partial_token_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 103.86982758620006,
+   "others": {
+    "cdist": 436.05774285708776
+   },
+   "fastest": "cdist",
+   "times": 4.198117518729968,
+   "same": true,
+   "spread": 0.14140765524275903
+  },
+  {
+   "name": "partial_token_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 8.303798339265343,
+   "others": {
+    "cdist": 41.672916672218385
+   },
+   "fastest": "cdist",
+   "times": 5.018536694847684,
+   "same": true,
+   "spread": 0.07360415193144028
+  },
+  {
+   "name": "weighted_ratio, two names, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 100.14249999999927,
+   "others": {
+    "one call": 422.3715277776997
+   },
+   "fastest": "one call",
+   "times": 4.217705048083509,
+   "same": true,
+   "spread": 0.08976869911091948
+  },
+  {
+   "name": "weighted_ratio, two names, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 79.39395767196281,
+   "others": {
+    "cpdist": 318.25921052630014
+   },
+   "fastest": "cpdist",
+   "times": 4.00860745399886,
+   "same": true,
+   "spread": 0.06782386499845701
+  },
+  {
+   "name": "weighted_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 59.69803921569581,
+   "others": {
+    "cdist": 369.493977777798
+   },
+   "fastest": "cdist",
+   "times": 6.189382141057837,
+   "same": true,
+   "spread": 0.12661444600682129
+  },
+  {
+   "name": "weighted_ratio, two names, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 5.683806822079615,
+   "others": {
+    "cdist": 33.97069322703971
+   },
+   "fastest": "cdist",
+   "times": 5.976750141309407,
+   "same": true,
+   "spread": 0.2518586559386765
+  },
+  {
+   "name": "distance, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 219.74848175183322,
+   "others": {
+    "one call": 383.5838607594443
+   },
+   "fastest": "one call",
+   "times": 1.7455586391383306,
+   "same": true,
+   "spread": 0.08624723677020382
+  },
+  {
+   "name": "distance, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 198.02659210526858,
+   "others": {
+    "cpdist": 351.9215116279821
+   },
+   "fastest": "cpdist",
+   "times": 1.7771426952644058,
+   "same": true,
+   "spread": 0.014812589080776987
+  },
+  {
+   "name": "distance, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 89.63051470587402,
+   "others": {
+    "cdist": 262.86631666666926
+   },
+   "fastest": "cdist",
+   "times": 2.9327770517582676,
+   "same": true,
+   "spread": 0.005042466006367215
+  },
+  {
+   "name": "distance, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 9.644965393817984,
+   "others": {
+    "cdist": 37.09696545150637
+   },
+   "fastest": "cdist",
+   "times": 3.846251794255681,
+   "same": true,
+   "spread": 0.11640970446090676
+  },
+  {
+   "name": "osa_distance, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 246.47917213115522,
+   "others": {
+    "one call": 413.12499999999744
+   },
+   "fastest": "one call",
+   "times": 1.6761051103343023,
+   "same": true,
+   "spread": 0.05902413529334533
+  },
+  {
+   "name": "osa_distance, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 228.1149015151603,
+   "others": {
+    "cpdist": 389.3365384615667
+   },
+   "fastest": "cpdist",
+   "times": 1.7067562700882641,
+   "same": true,
+   "spread": 0.015455664403499695
+  },
+  {
+   "name": "osa_distance, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 109.62187499998777,
+   "others": {
+    "cdist": 289.84015454550547
+   },
+   "fastest": "cdist",
+   "times": 2.643999243267257,
+   "same": true,
+   "spread": 0.008652888518673869
+  },
+  {
+   "name": "osa_distance, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 12.579131795962393,
+   "others": {
+    "cdist": 35.923560720957106
+   },
+   "fastest": "cdist",
+   "times": 2.855806052726765,
+   "same": true,
+   "spread": 0.585213164645649
+  },
+  {
+   "name": "damerau_distance, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 401.12833333334186,
+   "others": {
+    "one call": 11012.29166666684
+   },
+   "fastest": "one call",
+   "times": 27.453288016719355,
+   "same": true,
+   "spread": 0.06290570763730921
+  },
+  {
+   "name": "damerau_distance, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 387.34134615381043,
+   "others": {
+    "cpdist": 11007.527666665832
+   },
+   "fastest": "cpdist",
+   "times": 28.41815823683027,
+   "same": true,
+   "spread": 0.006037740845135347
+  },
+  {
+   "name": "damerau_distance, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 450.8464285714402,
+   "others": {
+    "cdist": 14894.850000000304
+   },
+   "fastest": "cdist",
+   "times": 33.03752465600401,
+   "same": true,
+   "spread": 0.015936975688651236
+  },
+  {
+   "name": "damerau_distance, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 39.482347385369636,
+   "others": {
+    "cdist": 940.9770755155478
+   },
+   "fastest": "cdist",
+   "times": 23.832855385498966,
+   "same": true,
+   "spread": 0.3786884412248016
+  },
+  {
+   "name": "indel_distance, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 123.73370781893712,
+   "others": {
+    "one call": 161.04411764706677
+   },
+   "fastest": "one call",
+   "times": 1.3015379599124839,
+   "same": true,
+   "spread": 0.03680458954026443
+  },
+  {
+   "name": "indel_distance, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 109.38121090909837,
+   "others": {
+    "cpdist": 137.16533333332438
+   },
+   "fastest": "cpdist",
+   "times": 1.2540118379866547,
+   "same": true,
+   "spread": 0.024124115458123454
+  },
+  {
+   "name": "indel_distance, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 44.10863478259946,
+   "others": {
+    "cdist": 51.981320689657004
+   },
+   "fastest": "cdist",
+   "times": 1.1784840076293466,
+   "same": true,
+   "spread": 0.03192601536128603
+  },
+  {
+   "name": "indel_distance, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 5.181498273833943,
+   "others": {
+    "cdist": 14.392304795116862
+   },
+   "fastest": "cdist",
+   "times": 2.777633810628981,
+   "same": true,
+   "spread": 0.07070247952571236
+  },
+  {
+   "name": "lcs_length, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 124.62327385892155,
+   "others": {
+    "one call": 160.0214999999925
+   },
+   "fastest": "one call",
+   "times": 1.2840418570703185,
+   "same": true,
+   "spread": 0.025760243112996677
+  },
+  {
+   "name": "lcs_length, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 110.66436764705547,
+   "others": {
+    "cpdist": 137.62271689496535
+   },
+   "fastest": "cpdist",
+   "times": 1.2436046021054292,
+   "same": true,
+   "spread": 0.06726393279520586
+  },
+  {
+   "name": "lcs_length, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 43.93164202899063,
+   "others": {
+    "cdist": 50.90444915254493
+   },
+   "fastest": "cdist",
+   "times": 1.1587194741993236,
+   "same": true,
+   "spread": 0.013000916472748678
+  },
+  {
+   "name": "lcs_length, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 5.350876468816463,
+   "others": {
+    "cdist": 14.406857893993838
+   },
+   "fastest": "cdist",
+   "times": 2.6924295445714947,
+   "same": true,
+   "spread": 0.10846711882524089
+  },
+  {
+   "name": "hamming_distance, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 20.075389966555854,
+   "others": {
+    "one call": 45.376635951658194
+   },
+   "fastest": "one call",
+   "times": 2.260311556948701,
+   "same": true,
+   "spread": 0.04869674769460865
+  },
+  {
+   "name": "hamming_distance, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 9.356161209851932,
+   "others": {
+    "cpdist": 21.174252646439946
+   },
+   "fastest": "cpdist",
+   "times": 2.263134652291337,
+   "same": true,
+   "spread": 0.013743415029219469
+  },
+  {
+   "name": "hamming_distance, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 4.335928468207596,
+   "others": {
+    "cdist": 14.065693457945345
+   },
+   "fastest": "cdist",
+   "times": 3.24398650971285,
+   "same": true,
+   "spread": 0.007936353880670483
+  },
+  {
+   "name": "hamming_distance, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.5690485357694626,
+   "others": {
+    "cdist": 9.604805744604205
+   },
+   "fastest": "cdist",
+   "times": 6.121420418581253,
+   "same": true,
+   "spread": 2.239462358375637
+  },
+  {
+   "name": "similarity, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 226.89849624060628,
+   "others": {
+    "one call": 472.0709531249589
+   },
+   "fastest": "one call",
+   "times": 2.0805380421048203,
+   "same": true,
+   "spread": 0.07693640862571959
+  },
+  {
+   "name": "similarity, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 199.28117880790742,
+   "others": {
+    "cpdist": 353.5147058823394
+   },
+   "fastest": "cpdist",
+   "times": 1.7739492911325152,
+   "same": true,
+   "spread": 0.015183595574076302
+  },
+  {
+   "name": "similarity, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 90.70147058823984,
+   "others": {
+    "cdist": 268.8451416666737
+   },
+   "fastest": "cdist",
+   "times": 2.9640659619198235,
+   "same": true,
+   "spread": 0.0805661450023728
+  },
+  {
+   "name": "similarity, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 10.009291669121012,
+   "others": {
+    "cdist": 37.7409375141724
+   },
+   "fastest": "cdist",
+   "times": 3.7705902437236802,
+   "same": true,
+   "spread": 0.12182669303793037
+  },
+  {
+   "name": "jaro, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 225.4850746268532,
+   "others": {
+    "one call": 414.3207671232827
+   },
+   "fastest": "one call",
+   "times": 1.837464265911731,
+   "same": true,
+   "spread": 0.116103354557885
+  },
+  {
+   "name": "jaro, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 191.6504777070286,
+   "others": {
+    "cpdist": 296.5261372548922
+   },
+   "fastest": "cpdist",
+   "times": 1.5472235749299015,
+   "same": true,
+   "spread": 0.029657096779252646
+  },
+  {
+   "name": "jaro, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 112.87376666665502,
+   "others": {
+    "cdist": 284.86590909095486
+   },
+   "fastest": "cdist",
+   "times": 2.523756560124696,
+   "same": true,
+   "spread": 0.13349181193694734
+  },
+  {
+   "name": "jaro, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 13.435900005528572,
+   "others": {
+    "cdist": 45.02935222099855
+   },
+   "fastest": "cdist",
+   "times": 3.3514206121264656,
+   "same": true,
+   "spread": 0.020615843557605023
+  },
+  {
+   "name": "jaro_winkler, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 240.31066400004875,
+   "others": {
+    "one call": 430.69227142861365
+   },
+   "fastest": "one call",
+   "times": 1.7922312071366349,
+   "same": true,
+   "spread": 0.16399183273685522
+  },
+  {
+   "name": "jaro_winkler, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 198.8965231788221,
+   "others": {
+    "cpdist": 302.21042000000864
+   },
+   "fastest": "cpdist",
+   "times": 1.5194354087743405,
+   "same": true,
+   "spread": 0.04681830218757617
+  },
+  {
+   "name": "jaro_winkler, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 111.86034074073505,
+   "others": {
+    "cdist": 290.6507545454608
+   },
+   "fastest": "cdist",
+   "times": 2.5983360377840996,
+   "same": true,
+   "spread": 0.021563430249815402
+  },
+  {
+   "name": "jaro_winkler, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 13.773203675246394,
+   "others": {
+    "cdist": 45.864015136788964
+   },
+   "fastest": "cdist",
+   "times": 3.329945321233949,
+   "same": true,
+   "spread": 0.14879816649738384
+  },
+  {
+   "name": "ratio, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 140.42036448597815,
+   "others": {
+    "one call": 251.5395833333637
+   },
+   "fastest": "one call",
+   "times": 1.7913326478972464,
+   "same": true,
+   "spread": 0.09722974990349141
+  },
+  {
+   "name": "ratio, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 114.784667938918,
+   "others": {
+    "cpdist": 142.1621462264148
+   },
+   "fastest": "cpdist",
+   "times": 1.2385116303343366,
+   "same": true,
+   "spread": 0.15444601220479343
+  },
+  {
+   "name": "ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 44.73388382352163,
+   "others": {
+    "cdist": 55.148105454543895
+   },
+   "fastest": "cdist",
+   "times": 1.232803877975521,
+   "same": true,
+   "spread": 0.03125578767475872
+  },
+  {
+   "name": "ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 5.324822691589568,
+   "others": {
+    "cdist": 15.078020995133558
+   },
+   "fastest": "cdist",
+   "times": 2.8316475248929764,
+   "same": true,
+   "spread": 0.12654692306030704
+  },
+  {
+   "name": "quick_ratio, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 140.5114906541886,
+   "others": {
+    "one call": 247.13148360654796
+   },
+   "fastest": "one call",
+   "times": 1.758799102165678,
+   "same": true,
+   "spread": 0.0639697657188449
+  },
+  {
+   "name": "quick_ratio, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 113.31918113207934,
+   "others": {
+    "cpdist": 141.39084507041764
+   },
+   "fastest": "cpdist",
+   "times": 1.247722086039603,
+   "same": true,
+   "spread": 0.013501075988310265
+  },
+  {
+   "name": "quick_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 44.67359117647409,
+   "others": {
+    "cdist": 55.20901454545424
+   },
+   "fastest": "cdist",
+   "times": 1.2358311273289417,
+   "same": true,
+   "spread": 0.0019051589961949574
+  },
+  {
+   "name": "quick_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 5.292408998827311,
+   "others": {
+    "cdist": 14.978005977657935
+   },
+   "fastest": "cdist",
+   "times": 2.8300923040862402,
+   "same": true,
+   "spread": 0.05477055064940132
+  },
+  {
+   "name": "partial_ratio, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 446.800867647087,
+   "others": {
+    "one call": 1439.303571428598
+   },
+   "fastest": "one call",
+   "times": 3.2213535730316787,
+   "same": true,
+   "spread": 0.11235734178562017
+  },
+  {
+   "name": "partial_ratio, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 410.6137432432158,
+   "others": {
+    "cpdist": 1305.4691739130396
+   },
+   "fastest": "cpdist",
+   "times": 3.179311933404481,
+   "same": true,
+   "spread": 0.014660379794254736
+  },
+  {
+   "name": "partial_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 543.0118000000779,
+   "others": {
+    "cdist": 1350.6652666668137
+   },
+   "fastest": "cdist",
+   "times": 2.487358961014512,
+   "same": true,
+   "spread": 0.024550571460826676
+  },
+  {
+   "name": "partial_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 41.304623280741176,
+   "others": {
+    "cdist": 113.56681848324283
+   },
+   "fastest": "cdist",
+   "times": 2.749494111381833,
+   "same": true,
+   "spread": 0.2541397255691371
+  },
+  {
+   "name": "token_sort_ratio, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 461.96475384618907,
+   "others": {
+    "one call": 894.0392058824517
+   },
+   "fastest": "one call",
+   "times": 1.935297440852212,
+   "same": true,
+   "spread": 0.12253701602201682
+  },
+  {
+   "name": "token_sort_ratio, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 428.6922571428217,
+   "others": {
+    "cpdist": 776.9305641025572
+   },
+   "fastest": "cpdist",
+   "times": 1.8123270275061618,
+   "same": true,
+   "spread": 0.01856553430160193
+  },
+  {
+   "name": "token_sort_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 47.746230158726654,
+   "others": {
+    "cdist": 245.30833076923386
+   },
+   "fastest": "cdist",
+   "times": 5.137752864545233,
+   "same": true,
+   "spread": 0.06932657560039793
+  },
+  {
+   "name": "token_sort_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 12.292295910551081,
+   "others": {
+    "cdist": 32.96657609019388
+   },
+   "fastest": "cdist",
+   "times": 2.681889236159459,
+   "same": true,
+   "spread": 0.17707440660431206
+  },
+  {
+   "name": "token_set_ratio, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 655.5072391304615,
+   "others": {
+    "one call": 1426.467772727268
+   },
+   "fastest": "one call",
+   "times": 2.176128176127384,
+   "same": true,
+   "spread": 0.11114586497297384
+  },
+  {
+   "name": "token_set_ratio, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 627.3576458332523,
+   "others": {
+    "cpdist": 1314.172130434745
+   },
+   "fastest": "cpdist",
+   "times": 2.0947734345203846,
+   "same": true,
+   "spread": 0.09585486661504002
+  },
+  {
+   "name": "token_set_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 322.90832999997576,
+   "others": {
+    "cdist": 913.226024999858
+   },
+   "fastest": "cdist",
+   "times": 2.828127800233356,
+   "same": true,
+   "spread": 0.030817945644948642
+  },
+  {
+   "name": "token_set_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 28.95985576637591,
+   "others": {
+    "cdist": 96.82876454110468
+   },
+   "fastest": "cdist",
+   "times": 3.343551339559106,
+   "same": true,
+   "spread": 0.11672210943392744
+  },
+  {
+   "name": "token_ratio, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 714.0901162791264,
+   "others": {
+    "one call": 1781.2867647058833
+   },
+   "fastest": "one call",
+   "times": 2.494484553276756,
+   "same": true,
+   "spread": 0.11975588464285121
+  },
+  {
+   "name": "token_ratio, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 684.7935454544863,
+   "others": {
+    "cpdist": 1633.0636315792528
+   },
+   "fastest": "cpdist",
+   "times": 2.384753247776912,
+   "same": true,
+   "spread": 0.1475922271436312
+  },
+  {
+   "name": "token_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 313.7562500000257,
+   "others": {
+    "cdist": 1043.1249999998706
+   },
+   "fastest": "cdist",
+   "times": 3.3246349674302427,
+   "same": true,
+   "spread": 0.03549961254272965
+  },
+  {
+   "name": "token_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 28.256814933390682,
+   "others": {
+    "cdist": 101.13625001395121
+   },
+   "fastest": "cdist",
+   "times": 3.579180818940776,
+   "same": true,
+   "spread": 0.13255353876888762
+  },
+  {
+   "name": "partial_token_sort_ratio, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 871.0475999996398,
+   "others": {
+    "one call": 2157.7737857145153
+   },
+   "fastest": "one call",
+   "times": 2.477216842931899,
+   "same": true,
+   "spread": 0.15401278730393367
+  },
+  {
+   "name": "partial_token_sort_ratio, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 805.7379210525464,
+   "others": {
+    "cpdist": 2072.044466667459
+   },
+   "fastest": "cpdist",
+   "times": 2.571610957519188,
+   "same": true,
+   "spread": 0.029816335532138066
+  },
+  {
+   "name": "partial_token_sort_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 565.4333333334687,
+   "others": {
+    "cdist": 1629.0499999996655
+   },
+   "fastest": "cdist",
+   "times": 2.8810646701631946,
+   "same": true,
+   "spread": 0.03674296999362619
+  },
+  {
+   "name": "partial_token_sort_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 45.627715140157804,
+   "others": {
+    "cdist": 139.05151810666376
+   },
+   "fastest": "cdist",
+   "times": 3.0475231485847933,
+   "same": true,
+   "spread": 0.35977404713303424
+  },
+  {
+   "name": "partial_token_set_ratio, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 905.3652058822796,
+   "others": {
+    "one call": 1913.6145624996104
+   },
+   "fastest": "one call",
+   "times": 2.113638286590427,
+   "same": true,
+   "spread": 0.099636820585717
+  },
+  {
+   "name": "partial_token_set_ratio, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 790.5972307691528,
+   "others": {
+    "cpdist": 1725.9791666669837
+   },
+   "fastest": "cpdist",
+   "times": 2.1831333319847586,
+   "same": true,
+   "spread": 0.04818216831561645
+  },
+  {
+   "name": "partial_token_set_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 776.7624999999612,
+   "others": {
+    "cdist": 2111.4458500001374
+   },
+   "fastest": "cdist",
+   "times": 2.718264398706481,
+   "same": true,
+   "spread": 0.05729386808549432
+  },
+  {
+   "name": "partial_token_set_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 61.5966836541739,
+   "others": {
+    "cdist": 182.9245057545931
+   },
+   "fastest": "cdist",
+   "times": 2.969713544670644,
+   "same": true,
+   "spread": 0.10852441446834012
+  },
+  {
+   "name": "partial_token_ratio, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 865.666657142989,
+   "others": {
+    "one call": 1920.953125000402
+   },
+   "fastest": "one call",
+   "times": 2.219044835734158,
+   "same": true,
+   "spread": 0.0949187163204531
+  },
+  {
+   "name": "partial_token_ratio, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 854.5833333333993,
+   "others": {
+    "cpdist": 1827.9510000006799
+   },
+   "fastest": "cpdist",
+   "times": 2.1389967820581632,
+   "same": true,
+   "spread": 0.19546769106218256
+  },
+  {
+   "name": "partial_token_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 793.2072749998298,
+   "others": {
+    "cdist": 2150.7583499996485
+   },
+   "fastest": "cdist",
+   "times": 2.7114707817072277,
+   "same": true,
+   "spread": 0.03412172436239051
+  },
+  {
+   "name": "partial_token_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 60.22366601973771,
+   "others": {
+    "cdist": 193.9416624736623
+   },
+   "fastest": "cdist",
+   "times": 3.22035630328615,
+   "same": true,
+   "spread": 0.28252262515162924
+  },
+  {
+   "name": "weighted_ratio, two sentences, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 959.8698125001804,
+   "others": {
+    "one call": 2044.3528000006002
+   },
+   "fastest": "one call",
+   "times": 2.129822996178678,
+   "same": true,
+   "spread": 0.11630204843765293
+  },
+  {
+   "name": "weighted_ratio, two sentences, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 858.8559714285435,
+   "others": {
+    "cpdist": 1874.7965294118235
+   },
+   "fastest": "cpdist",
+   "times": 2.1828998013409118,
+   "same": true,
+   "spread": 0.027227942947864927
+  },
+  {
+   "name": "weighted_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 755.8770749998445,
+   "others": {
+    "cdist": 1810.454200000322
+   },
+   "fastest": "cdist",
+   "times": 2.3951701405955386,
+   "same": true,
+   "spread": 0.014141948940708842
+  },
+  {
+   "name": "weighted_ratio, two sentences, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 60.35641802009195,
+   "others": {
+    "cdist": 174.7861110036158
+   },
+   "fastest": "cdist",
+   "times": 2.89589933825151,
+   "same": true,
+   "spread": 0.25788475482202056
+  },
+  {
+   "name": "distance, 5 random characters, 1,000 x 1,000 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 0.7424827317074355,
+   "others": {
+    "cdist": 1.3187644782611276
+   },
+   "fastest": "cdist",
+   "times": 1.7761550834030273,
+   "same": true,
+   "spread": 0.01912192127194727
+  },
+  {
+   "name": "distance, 5 random characters, 1,000 x 1,000 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 0.11958980868362722,
+   "others": {
+    "cdist": 0.19542938313755365
+   },
+   "fastest": "cdist",
+   "times": 1.6341641924903376,
+   "same": true,
+   "spread": 0.05536476484962058
+  },
+  {
+   "name": "distance, 10 random characters, 1,000 x 1,000 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.6842685000000301,
+   "others": {
+    "cdist": 3.1450500000005377
+   },
+   "fastest": "cdist",
+   "times": 1.8673091612177521,
+   "same": true,
+   "spread": 0.03351408770169795
+  },
+  {
+   "name": "distance, 10 random characters, 1,000 x 1,000 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 0.21161825349390453,
+   "others": {
+    "cdist": 0.3317916701204952
+   },
+   "fastest": "cdist",
+   "times": 1.5678783122083189,
+   "same": true,
+   "spread": 0.12338235597871298
+  },
+  {
+   "name": "distance, 31 random characters, 500 x 500 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 8.622976285713387,
+   "others": {
+    "cdist": 27.22400000000107
+   },
+   "fastest": "cdist",
+   "times": 3.157146569578998,
+   "same": true,
+   "spread": 0.013590949162432314
+  },
+  {
+   "name": "distance, 31 random characters, 500 x 500 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 0.854494099683584,
+   "others": {
+    "cdist": 2.264543998775617
+   },
+   "fastest": "cdist",
+   "times": 2.650157560612963,
+   "same": true,
+   "spread": 0.19166657970958867
+  },
+  {
+   "name": "distance, 64 random characters, 300 x 300 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 33.38939888888288,
+   "others": {
+    "cdist": 127.84861111112134
+   },
+   "fastest": "cdist",
+   "times": 3.8290180526037862,
+   "same": true,
+   "spread": 0.01760256089964137
+  },
+  {
+   "name": "distance, 64 random characters, 300 x 300 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 3.004124924960967,
+   "others": {
+    "cdist": 9.23246996688402
+   },
+   "fastest": "cdist",
+   "times": 3.073264327382783,
+   "same": true,
+   "spread": 0.12042590478569229
+  },
+  {
+   "name": "distance, 100 random characters, 200 x 200 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 129.4067708333439,
+   "others": {
+    "cdist": 408.62864999997583
+   },
+   "fastest": "cdist",
+   "times": 3.157706875525292,
+   "same": true,
+   "spread": 0.022163797129642972
+  },
+  {
+   "name": "distance, 100 random characters, 200 x 200 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 11.531676136655733,
+   "others": {
+    "cdist": 28.465238870854527
+   },
+   "fastest": "cdist",
+   "times": 2.4684389791673116,
+   "same": true,
+   "spread": 0.021349762072729542
+  },
+  {
+   "name": "distance, 256 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 597.1631833332935,
+   "others": {
+    "cdist": 1066.299999999861
+   },
+   "fastest": "cdist",
+   "times": 1.7856090759780296,
+   "same": true,
+   "spread": 0.004497608552577611
+  },
+  {
+   "name": "distance, 256 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 54.43511961077872,
+   "others": {
+    "cdist": 78.23044874478514
+   },
+   "fastest": "cdist",
+   "times": 1.4371319343862468,
+   "same": true,
+   "spread": 0.07122123152622555
+  },
+  {
+   "name": "distance, 1,000 random characters, 32 x 32 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 9028.625488280428,
+   "others": {
+    "cdist": 14863.464355467648
+   },
+   "fastest": "cdist",
+   "times": 1.6462599290181112,
+   "same": true,
+   "spread": 0.014428928684883388
+  },
+  {
+   "name": "distance, 1,000 random characters, 32 x 32 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 824.8720438549148,
+   "others": {
+    "cdist": 1174.8160943625408
+   },
+   "fastest": "cdist",
+   "times": 1.4242404056660902,
+   "same": true,
+   "spread": 0.14189461506879966
+  },
+  {
+   "name": "distance, 3,000 random characters, 32 x 32 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 87205.40429686673,
+   "others": {
+    "cdist": 148648.39746094038
+   },
+   "fastest": "cdist",
+   "times": 1.704577814408244,
+   "same": true,
+   "spread": 0.010401071020438522
+  },
+  {
+   "name": "distance, 3,000 random characters, 32 x 32 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 6804.833981277625,
+   "others": {
+    "cdist": 11849.243160592474
+   },
+   "fastest": "cdist",
+   "times": 1.741297905752544,
+   "same": true,
+   "spread": 0.13909690367225314
+  }
+ ]
+}

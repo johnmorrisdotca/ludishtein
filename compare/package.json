@@ -1,0 +1,31 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "The packages the benchmarks compare with. Install them with: npm install --prefix compare --ignore-scripts",
+  "dependencies": {
+    "@3leaps/string-metrics-wasm": "0.3.11",
+    "@johnmorrisdotca/jisho": "2.13.0",
+    "@johnmorrisdotca/kotoba": "1.15.1",
+    "@johnmorrisdotca/kuni": "1.23.0",
+    "@johnmorrisdotca/nanori": "0.4.0",
+    "@nlptools/distance-wasm": "0.0.8",
+    "damerau-levenshtein": "1.0.8",
+    "didyoumean2": "7.0.4",
+    "fast-levenshtein": "3.0.0",
+    "fastest-damerau-levenshtein": "2.0.3",
+    "fastest-levenshtein": "1.0.16",
+    "js-levenshtein": "1.1.6",
+    "leven": "4.1.0",
+    "levenjs": "0.2.0",
+    "levenshtein-edit-distance": "3.0.1",
+    "liblevenshtein": "2.0.4",
+    "mnemonist": "0.40.8",
+    "node-symspell": "0.1.0",
+    "rapid-fuzzy": "2.3.2",
+    "rapidfuzz-js": "0.13.0",
+    "spellchecker-wasm": "0.4.0",
+    "symspell-ts": "0.0.2",
+    "talisman": "1.1.6",
+    "ukkonen": "2.2.0"
+  }
+}

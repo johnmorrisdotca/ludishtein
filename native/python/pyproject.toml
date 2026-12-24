@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ludishtein-match"
+version = "1.0.0"
+description = "Did you mean? Fast fuzzy string matching: the closest word in a list, near-duplicates, and the similarity of two strings. No dependencies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "John Morris" }]
+requires-python = ">=3.10"
+keywords = [
+    "did-you-mean", "levenshtein", "levenshtein-distance", "damerau-levenshtein", "jaro-winkler", "hamming",
+    "edit-distance", "string-distance", "string-similarity", "closest-match", "fuzzy", "fuzzy-matching",
+    "fuzzy-search", "approximate-string-matching", "string-matching", "token-sort-ratio", "partial-ratio",
+    "spelling", "spell-check", "suggestions", "typo", "deduplication", "near-duplicates", "record-linkage", "myers",
+    "bit-vector", "simd", "fast", "cpp", "zero-dependencies", "もしかして", "編集距離", "レーベンシュタイン距離", "あいまい検索", "名寄せ",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Text Processing",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://johnmorrisdotca.github.io/ludishtein-match/"
+Documentation = "https://github.com/johnmorrisdotca/ludishtein-match/tree/main/native/python#readme"
+Source = "https://github.com/johnmorrisdotca/ludishtein-match"
+Changelog = "https://github.com/johnmorrisdotca/ludishtein-match/blob/main/native/python/CHANGELOG.md"
+Issues = "https://github.com/johnmorrisdotca/ludishtein-match/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["ludishtein_match"]
+
+[tool.setuptools.package-data]
+ludishtein_match = ["py.typed", "*.pyi"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["A", "B", "BLE", "C4", "E", "F", "FURB", "I", "ISC", "PIE", "PLE", "PLW", "RET", "RUF", "SIM", "UP", "W"]
+# Letters of other alphabets are here on purpose.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+# Functions made in a loop, all of which are called before it goes on.
+"**/tests/*" = ["B023"]
+# The ways to call a package are lambdas, and a slow package answers only the first of the questions.
+"**/benchmark/*" = ["B023", "B905", "E731"]
+# Whole sentences for the READMEs.
+"**/benchmark/fill_readme.py" = ["E501"]
+
+[tool.cibuildwheel]
+build = ["cp310-*", "cp311-*", "cp312-*", "cp313-*", "cp314-*", "cp315-*"]
+skip = ["*t-*", "*-win32", "*_i686"]
+test-command = "python -m unittest discover -s {package}/tests"
+# Newer images compile for x86-64-v2, which not every processor has.
+manylinux-x86_64-image = "manylinux_2_28"
+manylinux-aarch64-image = "manylinux_2_28"
+
+[tool.cibuildwheel.macos]
+environment = { MACOSX_DEPLOYMENT_TARGET = "11.0" }

@@ -1,0 +1,55 @@
+import { isSpace } from "./words.js";
+
+/**
+ * Lower-cases a text and takes off its accents, for matching that ignores both. Full-width letters become ordinary ones
+ * and half-width kana full-width. The marks of Japanese kana stay, because か and が are different letters.
+ *
+ * @param text Any text.
+ * @returns The folded text.
+ * @throws {TypeError} When `text` is not a string.
+ *
+ * @example
+ * ```ts
+ * import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+ *
+ * console.log(fold("Québec"), fold("ＴＯＫＹＯ"));
+ * // quebec tokyo
+ * console.log(matcher(["Montréal", "Québec"], { normalize: fold })("QUEBEC"));
+ * // { word: 'Québec', index: 1, distance: 0 }
+ * ```
+ */
+export function fold(text: string): string {
+  if (typeof text !== "string") throw new TypeError("fold takes a string");
+  return text
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .normalize("NFC")
+    .toLowerCase();
+}
+
+/**
+ * Puts the words of a text in alphabetical order, for matching in which their order makes no difference.
+ *
+ * @param text Any text. Words are what white space separates.
+ * @returns The words in order, with one space between them.
+ * @throws {TypeError} When `text` is not a string.
+ *
+ * @example
+ * ```ts
+ * import { matcher, sortWords } from "@johnmorrisdotca/ludishtein-match";
+ *
+ * const people = matcher(["Ann Lee", "John Smith"], { normalize: sortWords });
+ * console.log(people("Smith Jon", 1)?.word);
+ * // John Smith
+ * ```
+ */
+export function sortWords(text: string): string {
+  if (typeof text !== "string") throw new TypeError("sortWords takes a string");
+  const words: string[] = [];
+  for (let i = 0; i < text.length; i++) {
+    const start = i;
+    while (i < text.length && !isSpace(text.charCodeAt(i))) i++;
+    if (i > start) words.push(text.slice(start, i));
+  }
+  return words.sort().join(" ");
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Did you mean?</title>
+</head>
+<body>
+  <label for="city">City</label>
+  <input id="city" autocomplete="off">
+  <p id="hint" role="status"></p>
+
+  <script type="module">
+    import { fold, matcher } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein-match@1/+esm";
+
+    const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
+    const limitFor = (typed) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
+    const city = document.querySelector("#city");
+    const hint = document.querySelector("#hint");
+
+    city.addEventListener("input", () => {
+      hint.replaceChildren();
+      const found = didYouMean(city.value, limitFor(city.value));
+      if (!found || found.distance === 0) return;
+
+      const use = document.createElement("button");
+      use.type = "button";
+      use.textContent = found.word;
+      use.addEventListener("click", () => {
+        city.value = found.word;
+        hint.replaceChildren();
+        city.focus();
+      });
+      hint.append("Did you mean ", use, "?");
+    });
+  </script>
+</body>
+</html>

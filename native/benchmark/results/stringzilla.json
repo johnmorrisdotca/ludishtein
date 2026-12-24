@@ -1,0 +1,537 @@
+{
+ "part": "stringzilla",
+ "made": "2026-12-24",
+ "machine": "Darwin arm64",
+ "cores": 18,
+ "python": "3.14.11",
+ "ours": "1.0.0",
+ "rapidfuzz": "4.0.1",
+ "stringzilla": "5.3.2",
+ "load": [
+  6.9,
+  13.3
+ ],
+ "rows": [
+  {
+   "name": "5 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 30.04012312312313,
+   "others": {
+    "rapidfuzz": 80.57618498659517,
+    "stringzilla": 129.2322961373389
+   },
+   "fastest": "rapidfuzz",
+   "times": 2.682285443915918,
+   "same": true,
+   "spread": 0.028330651732953727
+  },
+  {
+   "name": "5 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 25.19059613769939,
+   "others": {
+    "rapidfuzz": 59.006139489194545,
+    "stringzilla": 135.01681614349732
+   },
+   "fastest": "rapidfuzz",
+   "times": 2.3423875785491224,
+   "same": true,
+   "spread": 0.04635433463599467
+  },
+  {
+   "name": "10 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 43.91824999999975,
+   "others": {
+    "rapidfuzz": 95.39285714285701,
+    "stringzilla": 162.71959459459524
+   },
+   "fastest": "rapidfuzz",
+   "times": 2.172055060091364,
+   "same": true,
+   "spread": 0.028241056440464186
+  },
+  {
+   "name": "10 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 23.426684621389544,
+   "others": {
+    "rapidfuzz": 62.641093945720044,
+    "stringzilla": 169.35042134831397
+   },
+   "fastest": "rapidfuzz",
+   "times": 2.6739205721208243,
+   "same": true,
+   "spread": 0.031856027802101936
+  },
+  {
+   "name": "20 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 66.70592666666684,
+   "others": {
+    "rapidfuzz": 124.90145228215755,
+    "stringzilla": 231.68493846154135
+   },
+   "fastest": "rapidfuzz",
+   "times": 1.872419116614584,
+   "same": true,
+   "spread": 0.0699635798509185
+  },
+  {
+   "name": "20 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 23.055971582181346,
+   "others": {
+    "rapidfuzz": 65.77297592997753,
+    "stringzilla": 236.8103700787391
+   },
+   "fastest": "rapidfuzz",
+   "times": 2.8527522987064113,
+   "same": true,
+   "spread": 0.040186033043376715
+  },
+  {
+   "name": "31 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 85.97719770773674,
+   "others": {
+    "rapidfuzz": 156.00798963730534,
+    "stringzilla": 304.42550505050633
+   },
+   "fastest": "rapidfuzz",
+   "times": 1.8145275002754226,
+   "same": true,
+   "spread": 0.09020667454952558
+  },
+  {
+   "name": "31 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 22.197146449704366,
+   "others": {
+    "rapidfuzz": 67.05878125000001,
+    "stringzilla": 310.583762886601
+   },
+   "fastest": "rapidfuzz",
+   "times": 3.021054143240702,
+   "same": true,
+   "spread": 0.08217664117496988
+  },
+  {
+   "name": "64 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 155.12779381443463,
+   "others": {
+    "rapidfuzz": 247.41905737704585,
+    "stringzilla": 539.8571428571396
+   },
+   "fastest": "rapidfuzz",
+   "times": 1.594936995449126,
+   "same": true,
+   "spread": 0.07532468143791705
+  },
+  {
+   "name": "64 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 118.26394488189091,
+   "others": {
+    "rapidfuzz": 190.9889240506344,
+    "stringzilla": 548.4401454545368
+   },
+   "fastest": "rapidfuzz",
+   "times": 1.614937876809143,
+   "same": true,
+   "spread": 0.029455402611704658
+  },
+  {
+   "name": "100 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 400.2672266666707,
+   "others": {
+    "rapidfuzz": 662.9393260869498,
+    "stringzilla": 740.6179024390208
+   },
+   "fastest": "rapidfuzz",
+   "times": 1.656241835255285,
+   "same": true,
+   "spread": 0.026476725900056175
+  },
+  {
+   "name": "100 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 124.11466942149,
+   "others": {
+    "rapidfuzz": 468.09038461538023,
+    "stringzilla": 743.538609756105
+   },
+   "fastest": "rapidfuzz",
+   "times": 3.7714348094161068,
+   "same": true,
+   "spread": 0.039946463174419425
+  },
+  {
+   "name": "256 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1134.1404074074303,
+   "others": {
+    "rapidfuzz": 2211.0000000000264,
+    "stringzilla": 2042.3193999999849
+   },
+   "fastest": "stringzilla",
+   "times": 1.8007641617042738,
+   "same": true,
+   "spread": 0.06294964915670681
+  },
+  {
+   "name": "256 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 352.3929302325588,
+   "others": {
+    "rapidfuzz": 1934.8984374999989,
+    "stringzilla": 2049.7555333333157
+   },
+   "fastest": "rapidfuzz",
+   "times": 5.490741361420272,
+   "same": true,
+   "spread": 0.1135310160251403
+  },
+  {
+   "name": "1,000 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 12614.125000000106,
+   "others": {
+    "rapidfuzz": 24159.167000000092,
+    "stringzilla": 56060.500000000065
+   },
+   "fastest": "rapidfuzz",
+   "times": 1.91524715348864,
+   "same": true,
+   "spread": 0.009666628017952369
+  },
+  {
+   "name": "1,000 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 3059.083299999976,
+   "others": {
+    "rapidfuzz": 23185.97950000001,
+    "stringzilla": 56178.58400000042
+   },
+   "fastest": "rapidfuzz",
+   "times": 7.579388080082746,
+   "same": true,
+   "spread": 0.07493123160918437
+  },
+  {
+   "name": "5 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.086478674873246,
+   "others": {
+    "rapidfuzz": 1.6839622895622854,
+    "stringzilla": 11.046568382353124
+   },
+   "fastest": "rapidfuzz",
+   "times": 1.5499266837968493,
+   "same": true,
+   "spread": 0.025162665102274703
+  },
+  {
+   "name": "10 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 2.232927232142814,
+   "others": {
+    "rapidfuzz": 3.5402662735849315,
+    "stringzilla": 18.78158812499975
+   },
+   "fastest": "rapidfuzz",
+   "times": 1.5854821521378188,
+   "same": true,
+   "spread": 0.027690831987058826
+  },
+  {
+   "name": "20 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 6.529076086956781,
+   "others": {
+    "rapidfuzz": 14.549154589372582,
+    "stringzilla": 34.27907159090965
+   },
+   "fastest": "rapidfuzz",
+   "times": 2.228363461476213,
+   "same": true,
+   "spread": 0.016607535440791635
+  },
+  {
+   "name": "31 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 9.767518831169,
+   "others": {
+    "rapidfuzz": 26.458260526317055,
+    "stringzilla": 49.838524590163885
+   },
+   "fastest": "rapidfuzz",
+   "times": 2.7088005647745925,
+   "same": true,
+   "spread": 0.11262602676915248
+  },
+  {
+   "name": "64 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 34.59123563218494,
+   "others": {
+    "rapidfuzz": 123.61716800000266,
+    "stringzilla": 96.88118064516397
+   },
+   "fastest": "stringzilla",
+   "times": 2.8007435662408717,
+   "same": true,
+   "spread": 0.013940879150414571
+  },
+  {
+   "name": "100 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 134.73514347825954,
+   "others": {
+    "rapidfuzz": 393.1083375000144,
+    "stringzilla": 351.7777777777632
+   },
+   "fastest": "stringzilla",
+   "times": 2.610883609846937,
+   "same": true,
+   "spread": 0.024158416634964312
+  },
+  {
+   "name": "256 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 593.35625000001,
+   "others": {
+    "rapidfuzz": 1049.5222333333368,
+    "stringzilla": 1031.3027666666605
+   },
+   "fastest": "stringzilla",
+   "times": 1.7380835992991446,
+   "same": true,
+   "spread": 0.03867276867910058
+  },
+  {
+   "name": "1,000 random characters, 32 x 32 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 8975.412841796815,
+   "others": {
+    "rapidfuzz": 14553.534505208516,
+    "stringzilla": 14003.892903645976
+   },
+   "fastest": "stringzilla",
+   "times": 1.5602505589974058,
+   "same": true,
+   "spread": 0.11932306785772644
+  },
+  {
+   "name": "one word against 10,000",
+   "unit": "us",
+   "cores": 1,
+   "ours": 139.63760000000235,
+   "others": {
+    "rapidfuzz": 223.13981481480923,
+    "stringzilla": 245.79336585365994
+   },
+   "fastest": "rapidfuzz",
+   "times": 1.597992337413458,
+   "same": true,
+   "spread": 0.06252465034737462
+  },
+  {
+   "name": "one word against 100,000",
+   "unit": "us",
+   "cores": 1,
+   "ours": 1574.9583499999885,
+   "others": {
+    "rapidfuzz": 2350.448692307776,
+    "stringzilla": 2748.8939090910044
+   },
+   "fastest": "rapidfuzz",
+   "times": 1.4923878414358025,
+   "same": true,
+   "spread": 0.10268102220177391
+  },
+  {
+   "name": "Japanese words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1.350033738191685,
+   "others": {
+    "rapidfuzz": 1.9037224619290263,
+    "stringzilla": 32.49198064516217
+   },
+   "fastest": "rapidfuzz",
+   "times": 1.410129545709713,
+   "same": true,
+   "spread": 0.151364877032742
+  },
+  {
+   "name": "5 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.1276102212545724,
+   "others": {
+    "rapidfuzz": 4.116232235933844,
+    "stringzilla": 1.4994940018864988
+   },
+   "fastest": "stringzilla",
+   "times": 1.3297981639596799,
+   "same": true
+  },
+  {
+   "name": "10 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.1849575443377227,
+   "others": {
+    "rapidfuzz": 4.4651662175879,
+    "stringzilla": 2.522430000650626
+   },
+   "fastest": "stringzilla",
+   "times": 2.128709178403874,
+   "same": true
+  },
+  {
+   "name": "20 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.815217242523221,
+   "others": {
+    "rapidfuzz": 7.670227554329785,
+    "stringzilla": 3.930028401198187
+   },
+   "fastest": "stringzilla",
+   "times": 2.165045763743021,
+   "same": true
+  },
+  {
+   "name": "31 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 2.0865698871869847,
+   "others": {
+    "rapidfuzz": 11.395281057268608,
+    "stringzilla": 6.684651227568366
+   },
+   "fastest": "stringzilla",
+   "times": 3.2036555634282147,
+   "same": true
+  },
+  {
+   "name": "64 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 4.318483163796955,
+   "others": {
+    "rapidfuzz": 27.100000003990424,
+    "stringzilla": 9.526124127977898
+   },
+   "fastest": "stringzilla",
+   "times": 2.2058958589529873,
+   "same": true
+  },
+  {
+   "name": "100 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 14.08984741696677,
+   "others": {
+    "rapidfuzz": 42.66701969908367,
+    "stringzilla": 25.302661360758005
+   },
+   "fastest": "stringzilla",
+   "times": 1.7958080461743642,
+   "same": true
+  },
+  {
+   "name": "256 random characters, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 57.094103770927994,
+   "others": {
+    "rapidfuzz": 77.77275645938248,
+    "stringzilla": 81.97297299645741
+   },
+   "fastest": "rapidfuzz",
+   "times": 1.3621854328674818,
+   "same": true
+  },
+  {
+   "name": "1,000 random characters, 32 x 32 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 808.6245517264418,
+   "others": {
+    "rapidfuzz": 1114.8410376588597,
+    "stringzilla": 1067.3058038638112
+   },
+   "fastest": "stringzilla",
+   "times": 1.3199027924456113,
+   "same": true
+  },
+  {
+   "name": "one word against 10,000",
+   "unit": "us",
+   "cores": 18,
+   "ours": 19.168236896087624,
+   "others": {
+    "rapidfuzz": 107.1988071739075,
+    "stringzilla": 35.56057465813339
+   },
+   "fastest": "stringzilla",
+   "times": 1.8551823441514104,
+   "same": true
+  },
+  {
+   "name": "one word against 100,000",
+   "unit": "us",
+   "cores": 18,
+   "ours": 142.36143870907395,
+   "others": {
+    "rapidfuzz": 713.2286744647075,
+    "stringzilla": 336.23888901072655
+   },
+   "fastest": "stringzilla",
+   "times": 2.361867736514348,
+   "same": true
+  },
+  {
+   "name": "Japanese words, 100 x 100 table",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1.2763168430847154,
+   "others": {
+    "rapidfuzz": 4.6393933511300265,
+    "stringzilla": 2.3067128349905928
+   },
+   "fastest": "stringzilla",
+   "times": 1.8073199045274098,
+   "same": true
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ludishtein Match: Did you mean?</title>
+  <meta name="description" content="Fast fuzzy matching: the closest word in a long list in microseconds. Near-duplicates, similarity scores and differences too. No dependencies.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Cpath d='M36 36c2-16 30-16 30 2 0 12-16 11-16 24' fill='none' stroke='white' stroke-width='11' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='80' r='7' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="family.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <kazoku-page-header name="Ludishtein Match" what="Did you mean?" meta></kazoku-page-header>
+    <nav id="site" aria-label="Site">
+      <div class="pages">
+        <a href="#compare" data-say="compare">Compare</a>
+        <a data-docs href="docs/" data-say="docs">Docs</a>
+        <a href="#benchmarks" data-say="benchmarks">Benchmarks</a>
+        <a data-guide="learn-edit-distance" href="docs/guides/learn-edit-distance.html" data-say="learn">Learn</a>
+      </div>
+      <kazoku-language-picker languages="en ja" address storage="ludishtein-match.lang"></kazoku-language-picker>
+      <kazoku-menu which="menu" class="fam-menu">
+        <div class="fam-menu-row"><span class="fam-menu-label" data-say="theme">Theme</span><kazoku-theme-switch address storage="johnmorrisdotca.theme"></kazoku-theme-switch></div>
+        <div class="fam-menu-row fam-menu-links"><a href="https://github.com/johnmorrisdotca/ludishtein-match">GitHub</a><a href="https://www.npmjs.com/package/@johnmorrisdotca/ludishtein-match">npm</a></div>
+      </kazoku-menu>
+    </nav>
+  </header>
+
+  <h1 data-say="headline">Fuzzy matching in microseconds, even in a long list.</h1>
+  <p id="intro" data-say="intro">Finds the closest word to a typo. Try it: the search runs in your browser and nothing is sent anywhere.</p>
+  <noscript><p>The search and the benchmarks on this page need JavaScript. The results can be read in <a href="docs/">the documentation</a>.</p></noscript>
+
+  <div class="fam-panels">
+    <div class="fam-tabs" role="tablist">
+      <button type="button" role="tab" id="tab-find" aria-controls="find" data-say="find">Did you mean?</button>
+      <button type="button" role="tab" id="tab-duplicates" aria-controls="duplicates" data-say="duplicates">Duplicates</button>
+      <button type="button" role="tab" id="tab-benchmarks" aria-controls="benchmarks" data-say="benchmarks">Benchmarks</button>
+    </div>
+
+    <section class="fam-panel" id="find" role="tabpanel" aria-labelledby="tab-find">
+      <div class="hero">
+        <div class="search">
+          <div class="box">
+            <div id="marks" aria-hidden="true"></div>
+            <input id="typed" value="ludacrous" data-say-label="typed" aria-label="Type a word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          </div>
+          <div class="result">
+            <div aria-live="polite">
+              <!--answer-->
+            </div>
+            <p id="timing" class="timing"></p>
+          </div>
+          <fieldset class="fam-actions typos" id="typos" data-say-label="typos" aria-label="Words with typos to try"></fieldset>
+        </div>
+        <div class="speed">
+          <h2 data-say="faster">ludishtein-match is this many times faster than</h2>
+          <p class="task" id="task"></p>
+          <p class="task" data-say="longer">A longer bar means a slower package.</p>
+          <ul id="headline" class="headline"></ul>
+          <p class="fam-fine" id="measured"></p>
+          <p class="more-links"><a href="#benchmarks" data-say="allResults">All results</a> <a href="#compare" data-say="allRankings">How all packages compare</a> <a data-guide="comparison" data-anchor="where-other-packages-are-faster" data-anchor-ja="ほかのライブラリのほうが速いテスト" href="docs/guides/comparison.html#where-other-packages-are-faster" data-say="othersFaster">Where others are faster</a></p>
+          <div class="install">
+            <code>npm install @johnmorrisdotca/ludishtein-match</code>
+            <button type="button" class="fam-button" data-primary="true" data-copy="npm install @johnmorrisdotca/ludishtein-match" data-say="copy">Copy</button>
+          </div>
+          <p class="fam-fine also"><span data-say="also">For JavaScript, Python, Rust and C++:</span> <a href="https://www.npmjs.com/package/@johnmorrisdotca/ludishtein-match">npm</a> <a href="https://pypi.org/project/ludishtein-match/">PyPI</a> <a href="https://crates.io/crates/ludishtein-match">crates.io</a> <a href="https://github.com/johnmorrisdotca/ludishtein-match">GitHub</a></p>
+        </div>
+        <div class="more">
+          <div class="quiet">
+            <fieldset class="fam-seg" id="lists" data-say-label="list" aria-label="Word list">
+              <button type="button" data-list="dictionary" data-say="dictionary" aria-pressed="true">English words</button>
+              <button type="button" data-list="japanese" data-say="japanese" aria-pressed="false">Japanese words</button>
+              <button type="button" data-list="countries" data-say="countries" aria-pressed="false">Countries</button>
+              <button type="button" data-list="colours" data-say="colours" aria-pressed="false">CSS colours</button>
+              <button type="button" data-list="commands" data-say="commands" aria-pressed="false">git commands</button>
+            </fieldset>
+            <fieldset class="fam-actions" data-say-label="options" aria-label="Options">
+              <button type="button" class="fam-button" id="swaps" aria-pressed="true" data-say="swaps">Swaps count as one edit</button>
+              <button type="button" class="fam-button" id="fold" aria-pressed="false" data-say="fold">Ignore case and accents</button>
+            </fieldset>
+          </div>
+          <pre><code id="code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="fam-panel" id="duplicates" role="tabpanel" aria-labelledby="tab-duplicates" hidden>
+      <div class="bench">
+        <div class="side">
+          <div class="choice">
+            <label class="fam-label" for="entries" data-say="entries">One entry per line</label>
+            <textarea id="entries" class="fam-field" rows="10" spellcheck="false">Jon Smith
+Mary Jones
+John Smith
+Marie Tremblay
+David Chen
+Marie Tremblay
+Anne Lee
+Ann Lee
+Peter Brown</textarea>
+          </div>
+          <div class="choice">
+            <span class="fam-label" id="limit-label" data-say="limit">Edit distance limit</span>
+            <fieldset class="fam-seg" id="limits" aria-labelledby="limit-label">
+              <button type="button" data-limit="1" aria-pressed="false">1</button>
+              <button type="button" data-limit="2" aria-pressed="true">2</button>
+              <button type="button" data-limit="3" aria-pressed="false">3</button>
+            </fieldset>
+          </div>
+        </div>
+        <div class="side" aria-live="polite">
+          <p class="found" id="found"></p>
+          <ul id="pairs" class="pairs"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="fam-panel" id="benchmarks" role="tabpanel" aria-labelledby="tab-benchmarks" hidden>
+      <p id="benchmarks-intro"></p>
+      <div class="fam-row">
+        <button type="button" class="fam-button" data-primary="true" id="start"></button>
+        <p role="status" id="status"></p>
+      </div>
+      <p class="fam-fine" id="legend"></p>
+      <div class="board-and-chosen">
+        <div id="board"></div>
+        <div id="chosen">
+          <h2 id="chosen-name">Test</h2>
+          <p class="fam-fine" id="chosen-note"></p>
+          <button type="button" class="fam-button" id="start-one"></button>
+          <ul id="factors"></ul>
+          <ul id="bars"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="compare" class="front" aria-labelledby="compare-heading" hidden>
+    <div class="overall-head">
+      <h2 id="compare-heading">How the packages compare</h2>
+      <span id="draft" hidden>Draft</span>
+    </div>
+    <fieldset class="fam-seg" id="languages" aria-label="Programming language">
+      <button type="button" data-language="javascript" aria-pressed="true">JavaScript/TypeScript</button>
+      <button type="button" data-language="python" aria-pressed="false">Python</button>
+      <button type="button" data-language="cpp" aria-pressed="false">C++</button>
+      <button type="button" data-language="rust" aria-pressed="false">Rust</button>
+    </fieldset>
+    <fieldset class="fam-seg" id="compared" aria-label="Packages compared" hidden>
+      <button type="button" data-compared="pairs" aria-pressed="true">Head to head</button>
+      <button type="button" data-compared="all" aria-pressed="false">Overall ranking</button>
+      <button type="button" data-compared="others" aria-pressed="false">Without ludishtein-match</button>
+    </fieldset>
+    <div id="ranking"></div>
+    <p class="fam-fine" id="scored"><span id="scored-text"></span> <a id="scored-how" data-guide="how-the-packages-compare" data-anchor="how-it-is-scored" data-anchor-ja="採点方法" href="docs/guides/how-the-packages-compare.html#how-it-is-scored">How it is scored</a></p>
+  </section>
+
+  <section class="front" aria-labelledby="does">
+    <h2 id="does" data-front="does">What it does</h2>
+    <ul class="jobs">
+      <li>
+        <h3 data-front="twice">Near-duplicates</h3>
+        <ul class="names" id="card-twice" lang="en"></ul>
+        <a data-guide="finding-duplicates" href="docs/guides/finding-duplicates.html" data-front="twiceText">Find near-duplicates in a list</a>
+      </li>
+      <li>
+        <h3 data-front="ratios">Similarity, 0 to 100</h3>
+        <div class="score" id="card-score"></div>
+        <a data-guide="scores-and-ranking" href="docs/guides/scores-and-ranking.html" data-front="ratiosText">Score and rank strings</a>
+      </li>
+      <li>
+        <h3 data-front="changes">Differences</h3>
+        <p class="diff" id="card-diff" lang="en"></p>
+        <a data-guide="showing-differences" href="docs/guides/showing-differences.html" data-front="changesText">Show what changed between two strings</a>
+      </li>
+      <li>
+        <h3 data-front="measures">Every measure</h3>
+        <p class="pair" lang="en">kitten / sitting</p>
+        <dl id="card-measures" class="card-measures"></dl>
+        <a data-guide="choosing-a-measure" href="docs/guides/choosing-a-measure.html" data-front="measuresText">Choose a measure</a>
+      </li>
+      <li>
+        <h3 data-front="forgiving">Case and accents</h3>
+        <p class="example" id="card-fold" lang="en"></p>
+        <a data-guide="forgiving-matching" href="docs/guides/forgiving-matching.html" data-front="forgivingText">Decide what counts as the same</a>
+      </li>
+      <li>
+        <h3 data-front="inJapanese">Japanese</h3>
+        <p class="example" id="card-japanese" lang="ja"></p>
+        <a data-guide="japanese-words" href="docs/guides/japanese-words.html" data-front="inJapaneseText">Search Japanese words</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="front" aria-labelledby="learn-heading">
+    <h2 id="learn-heading" data-front="learnHeading">Learn how it works</h2>
+    <ul class="figures">
+      <li><a data-guide="learn-edit-distance" href="docs/guides/learn-edit-distance.html"><img data-figure="learn-kitten-steps" src="figures/learn-kitten-steps.svg" alt="" loading="lazy"><span data-front="figureDistance">Edit distance: count the letters you add, remove or replace.</span></a></li>
+      <li><a data-guide="learn-damerau-levenshtein" href="docs/guides/learn-damerau-levenshtein.html"><img data-figure="learn-four-mistakes" src="figures/learn-four-mistakes.svg" alt="" loading="lazy"><span data-front="figureSwaps">Why two swapped letters can count as one typo or two.</span></a></li>
+      <li><a data-guide="learn-searching-a-list" href="docs/guides/learn-searching-a-list.html"><img data-figure="learn-pieces" src="figures/learn-pieces.svg" alt="" loading="lazy"><span data-front="figurePieces">How it skips most of the list without missing a word.</span></a></li>
+      <li><a data-guide="learn-jaro-winkler" href="docs/guides/learn-jaro-winkler.html"><img data-figure="learn-jaro-steps" src="figures/learn-jaro-steps.svg" alt="" loading="lazy"><span data-front="figureJaro">How Jaro scores two similar names.</span></a></li>
+    </ul>
+    <p><a class="onward" data-guide="learn-edit-distance" href="docs/guides/learn-edit-distance.html" data-front="allLearn">Start the 11 Learn pages</a></p>
+  </section>
+
+  <section class="front project" aria-labelledby="start-heading">
+    <h2 id="start-heading" data-front="start">In your project</h2>
+    <fieldset class="fam-seg" id="managers" data-say-label="manager" aria-label="Package manager or language">
+      <button type="button" data-way="npm" aria-pressed="true">npm</button>
+      <button type="button" data-way="pnpm" aria-pressed="false">pnpm</button>
+      <button type="button" data-way="yarn" aria-pressed="false">Yarn</button>
+      <button type="button" data-way="bun" aria-pressed="false">Bun</button>
+      <button type="button" data-way="deno" aria-pressed="false">Deno</button>
+      <button type="button" data-way="script" aria-pressed="false" data-front="scriptTag">Script tag</button>
+      <button type="button" data-way="python" aria-pressed="false">Python</button>
+      <button type="button" data-way="rust" aria-pressed="false">Rust</button>
+      <button type="button" data-way="cpp" aria-pressed="false">C++</button>
+    </fieldset>
+    <div class="columns">
+      <div>
+        <div class="command">
+          <pre><code id="command">npm install @johnmorrisdotca/ludishtein-match</code></pre>
+          <button type="button" class="fam-button" id="copy-command" data-copy="npm install @johnmorrisdotca/ludishtein-match" data-say="copy">Copy</button>
+        </div>
+        <p id="way-note"></p>
+        <p><a class="onward" data-guide="languages" href="docs/guides/languages.html" data-front="languages">The same program in each language</a></p>
+      </div>
+      <div id="example-box">
+        <pre><code id="example"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="front" aria-labelledby="read-heading">
+    <h2 id="read-heading" data-front="read">Documentation</h2>
+    <div class="reading">
+      <div>
+        <h3 data-front="groupStart">Get started</h3>
+        <ul>
+          <li><a data-guide="overview" href="docs/guides/overview.html" data-front="overview">Overview</a></li>
+          <li><a data-guide="installation" href="docs/guides/installation.html" data-front="installation">Installation</a></li>
+          <li><a data-guide="coming-from-another-package" href="docs/guides/coming-from-another-package.html" data-front="move">Migrating from another package</a></li>
+          <li><a data-guide="questions" href="docs/guides/questions.html" data-front="questions">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-front="groupUnderstand">Understand it</h3>
+        <ul>
+          <li><a data-guide="how-it-works" href="docs/guides/how-it-works.html" data-front="how">How it works</a></li>
+          <li><a data-guide="learn-edit-distance" href="docs/guides/learn-edit-distance.html" data-front="learn">Learn: edit distance from the start</a></li>
+          <li><a data-guide="platforms" href="docs/guides/platforms.html" data-front="platforms">Platforms</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-front="groupSpeed">Speed</h3>
+        <ul>
+          <li><a data-guide="time-and-memory" href="docs/guides/time-and-memory.html" data-front="time">Complexity and memory use</a></li>
+          <li><a data-guide="comparison" href="docs/guides/comparison.html" data-front="comparison">Benchmarks</a></li>
+          <li><a data-guide="their-benchmarks" href="docs/guides/their-benchmarks.html" data-front="theirs">The other packages’ own benchmarks</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <p class="fam-sr" role="status" id="said"></p>
+  <kazoku-page-credits credits="Written by John Morris. MIT licence."></kazoku-page-credits>
+</main>
+<script type="module" src="kazoku-parts.js"></script>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

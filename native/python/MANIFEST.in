@@ -1,0 +1,5 @@
+include CHANGELOG.md
+include src/cpu.cpp
+recursive-include src/native *.hpp
+recursive-include tests *.py
+global-exclude __pycache__ *.pyc

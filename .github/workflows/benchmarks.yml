@@ -1,0 +1,39 @@
+# The benchmarks on an Intel or AMD processor. Started by hand; the results are an artifact, and nothing is published.
+name: Benchmarks
+on:
+  workflow_dispatch:
+    inputs:
+      benchmarks:
+        description: Names of benchmarks, or empty for all
+        default: ""
+permissions:
+  contents: read
+jobs:
+  x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.15.1
+          cache: pnpm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: npm ci --prefix compare --ignore-scripts --no-audit --no-fund
+      - run: pip install RapidFuzz==4.0.1 numpy==2.5.5
+      - run: lscpu | grep -E "Model name|^CPU\(s\)|Flags" | cut -c1-600
+      - run: |
+          read -ra names <<< "$BENCHMARKS"
+          node compare/bench.mjs --python python3 --save x64.json "${names[@]}"
+        env:
+          BENCHMARKS: ${{ inputs.benchmarks }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: benchmarks-x64
+          path: x64.json

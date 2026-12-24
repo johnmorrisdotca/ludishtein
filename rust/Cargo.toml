@@ -1,0 +1,33 @@
+[package]
+name = "ludishtein-match"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.77"
+description = "Did you mean? Finds the closest word in a list, near-duplicates and the similarity of two strings: Levenshtein, Jaro-Winkler, fuzzy ratios and more. Fast, no dependencies, no unsafe code."
+license = "MIT"
+authors = ["John Morris"]
+repository = "https://github.com/johnmorrisdotca/ludishtein-match"
+homepage = "https://johnmorrisdotca.github.io/ludishtein-match/"
+readme = "README.md"
+keywords = ["levenshtein", "jaro-winkler", "edit-distance", "did-you-mean", "fuzzy"]
+categories = ["text-processing", "algorithms", "no-std"]
+include = ["src/**/*.rs", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = ["std"]
+# Lets a `Matcher` make the index for 3 edits and more once enough lookups need it. Without it, `prepare_for` is the only
+# way to have one.
+std = []
+
+# The documentation is the same on every platform, so docs.rs needs to build it only once.
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+cast_lossless = "warn"
+doc_markdown = "warn"
+semicolon_if_nothing_returned = "warn"
+use_self = "warn"

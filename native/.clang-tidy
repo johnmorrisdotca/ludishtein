@@ -1,0 +1,46 @@
+# The checks that look for mistakes. The style is that of .clang-format. Left out are:
+# - easily-swappable-parameters: two strings with their lengths are the subject here;
+# - signed-bitwise: it counts the 1 in `x >> 1`;
+# - unchecked-optional-access: it does not follow what a constructor has set;
+# - const-correctness: wrong where only one branch of an `if constexpr` changes a variable;
+# - std-exception-baseclass: what the binding throws when Python has an error must not be caught as another one;
+# - exception-escape, throwing-static-initialization, err58, random-generator-seed, msc32, msc51: they are about the
+#   test programs, which may stop at an exception and must have the same random numbers each time;
+# - inefficient-vector-operation: no use in the tests, and the lists of the library are sized;
+# - anonymous-namespace-in-header, dcl59: the headers of the Python binding are parts of one source file;
+# - enum-size: the size of an enum is part of what callers compile;
+# - pragma-once, no-recursion, include-cleaner, definitions-in-headers, and those for open members and for functions
+#   of one file: other styles.
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  concurrency-*,
+  misc-*,
+  performance-*,
+  portability-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-exception-escape,
+  -bugprone-random-generator-seed,
+  -bugprone-signed-bitwise,
+  -bugprone-std-exception-baseclass,
+  -bugprone-throwing-static-initialization,
+  -bugprone-unchecked-optional-access,
+  -cert-dcl59-cpp,
+  -cert-err58-cpp,
+  -cert-msc32-c,
+  -cert-msc51-cpp,
+  -misc-anonymous-namespace-in-header,
+  -misc-const-correctness,
+  -misc-definitions-in-headers,
+  -misc-include-cleaner,
+  -misc-no-recursion,
+  -misc-non-private-member-variables-in-classes,
+  -misc-use-anonymous-namespace,
+  -misc-use-internal-linkage,
+  -performance-enum-size,
+  -performance-inefficient-vector-operation,
+  -portability-avoid-pragma-once
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*'

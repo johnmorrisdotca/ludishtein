@@ -1,0 +1,5 @@
+{
+  "root": false,
+  "extends": "//",
+  "linter": { "rules": { "correctness": { "noUnusedVariables": "off", "useHookAtTopLevel": "off" } } }
+}

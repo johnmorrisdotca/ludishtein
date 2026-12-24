@@ -1,0 +1,3932 @@
+{
+ "computer": {
+  "cpu": "Apple M5 Max",
+  "cores": 18,
+  "system": {
+   "en": "macOS 27.0.1",
+   "ja": "macOS 27.0.1"
+  },
+  "node": "26.15.1",
+  "date": "2026-12-24"
+ },
+ "benchmarks": [
+  {
+   "id": "lists",
+   "unit": {
+    "symbol": "µs",
+    "en": "microseconds for each lookup",
+    "ja": "入力した単語一つにかかる時間（マイクロ秒）"
+   },
+   "provisional": false,
+   "tasks": [
+    {
+     "name": {
+      "en": "English words (20,377), within 2 edits",
+      "ja": "英単語（20,377 語）、2 文字違いまで"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 0.5137,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (all cores)",
+        "ja": "RapidFuzz（全コア）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 3.238,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 6.3
+       }
+      },
+      {
+       "name": {
+        "en": "symspell-ts",
+        "ja": "symspell-ts"
+       },
+       "version": "0.0.2",
+       "language": "TypeScript",
+       "time": 20.05,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 39
+       }
+      },
+      {
+       "name": {
+        "en": "node-symspell",
+        "ja": "node-symspell"
+       },
+       "version": "0.1.0",
+       "language": "JavaScript",
+       "time": 22.59,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 43
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 42.66,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 83
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (Pass-Join)",
+        "ja": "mnemonist (Pass-Join)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 48.52,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 94
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (SymSpell)",
+        "ja": "mnemonist (SymSpell)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 68.45,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 133
+       }
+      },
+      {
+       "name": {
+        "en": "spellchecker-wasm",
+        "ja": "spellchecker-wasm"
+       },
+       "version": "0.4.0",
+       "language": "Rust, WebAssembly",
+       "time": 107.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 210
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 178.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 347
+       }
+      },
+      {
+       "name": {
+        "en": "fastest-levenshtein",
+        "ja": "fastest-levenshtein"
+       },
+       "version": "1.0.16",
+       "language": "TypeScript",
+       "time": 310,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 603
+       }
+      },
+      {
+       "name": {
+        "en": "levenjs",
+        "ja": "levenjs"
+       },
+       "version": "0.2.0",
+       "language": "JavaScript",
+       "time": 357.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 695
+       }
+      },
+      {
+       "name": {
+        "en": "liblevenshtein",
+        "ja": "liblevenshtein"
+       },
+       "version": "2.0.4",
+       "language": "CoffeeScript",
+       "time": 379.7,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 739
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (BK-tree)",
+        "ja": "mnemonist (BK-tree)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 458.8,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 893
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 472.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 920
+       }
+      },
+      {
+       "name": {
+        "en": "distance-wasm",
+        "ja": "distance-wasm"
+       },
+       "version": "0.0.8",
+       "language": "Rust, WebAssembly",
+       "time": 533.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1038
+       }
+      },
+      {
+       "name": {
+        "en": "js-levenshtein",
+        "ja": "js-levenshtein"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 563.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1097
+       }
+      },
+      {
+       "name": {
+        "en": "leven",
+        "ja": "leven"
+       },
+       "version": "4.1.0",
+       "language": "JavaScript",
+       "time": 567.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1104
+       }
+      },
+      {
+       "name": {
+        "en": "didyoumean2",
+        "ja": "didyoumean2"
+       },
+       "version": "7.0.4",
+       "language": "TypeScript",
+       "time": 632.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1231
+       }
+      },
+      {
+       "name": {
+        "en": "ukkonen",
+        "ja": "ukkonen"
+       },
+       "version": "2.2.0",
+       "language": "JavaScript",
+       "time": 682.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1328
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 764.7,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1488
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 1139,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2217
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 1359,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2644
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "French words (14,993), within 2 edits",
+      "ja": "フランス語の単語（14,993 語）、2 文字違いまで"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 0.4538,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (all cores)",
+        "ja": "RapidFuzz（全コア）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 2.437,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 5.3
+       }
+      },
+      {
+       "name": {
+        "en": "symspell-ts",
+        "ja": "symspell-ts"
+       },
+       "version": "0.0.2",
+       "language": "TypeScript",
+       "time": 19.24,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 42
+       }
+      },
+      {
+       "name": {
+        "en": "node-symspell",
+        "ja": "node-symspell"
+       },
+       "version": "0.1.0",
+       "language": "JavaScript",
+       "time": 22.29,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 49
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 31.89,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 70
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (Pass-Join)",
+        "ja": "mnemonist (Pass-Join)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 41.17,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 90
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (SymSpell)",
+        "ja": "mnemonist (SymSpell)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 66.7,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 146
+       }
+      },
+      {
+       "name": {
+        "en": "spellchecker-wasm",
+        "ja": "spellchecker-wasm"
+       },
+       "version": "0.4.0",
+       "language": "Rust, WebAssembly",
+       "time": 106.7,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 235
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 137.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 303
+       }
+      },
+      {
+       "name": {
+        "en": "fastest-levenshtein",
+        "ja": "fastest-levenshtein"
+       },
+       "version": "1.0.16",
+       "language": "TypeScript",
+       "time": 245,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 539
+       }
+      },
+      {
+       "name": {
+        "en": "levenjs",
+        "ja": "levenjs"
+       },
+       "version": "0.2.0",
+       "language": "JavaScript",
+       "time": 270.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 595
+       }
+      },
+      {
+       "name": {
+        "en": "liblevenshtein",
+        "ja": "liblevenshtein"
+       },
+       "version": "2.0.4",
+       "language": "CoffeeScript",
+       "time": 293,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 645
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 358.2,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 789
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (BK-tree)",
+        "ja": "mnemonist (BK-tree)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 369.8,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 814
+       }
+      },
+      {
+       "name": {
+        "en": "distance-wasm",
+        "ja": "distance-wasm"
+       },
+       "version": "0.0.8",
+       "language": "Rust, WebAssembly",
+       "time": 394.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 869
+       }
+      },
+      {
+       "name": {
+        "en": "js-levenshtein",
+        "ja": "js-levenshtein"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 433.8,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 955
+       }
+      },
+      {
+       "name": {
+        "en": "leven",
+        "ja": "leven"
+       },
+       "version": "4.1.0",
+       "language": "JavaScript",
+       "time": 439.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 968
+       }
+      },
+      {
+       "name": {
+        "en": "didyoumean2",
+        "ja": "didyoumean2"
+       },
+       "version": "7.0.4",
+       "language": "TypeScript",
+       "time": 484.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1067
+       }
+      },
+      {
+       "name": {
+        "en": "ukkonen",
+        "ja": "ukkonen"
+       },
+       "version": "2.2.0",
+       "language": "JavaScript",
+       "time": 514.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1133
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 590.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1300
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 820.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1807
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 886.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1953
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "German words (17,616), within 2 edits",
+      "ja": "ドイツ語の単語（17,616 語）、2 文字違いまで"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 0.4614,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (all cores)",
+        "ja": "RapidFuzz（全コア）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 2.802,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 6
+       }
+      },
+      {
+       "name": {
+        "en": "symspell-ts",
+        "ja": "symspell-ts"
+       },
+       "version": "0.0.2",
+       "language": "TypeScript",
+       "time": 17.76,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 38
+       }
+      },
+      {
+       "name": {
+        "en": "node-symspell",
+        "ja": "node-symspell"
+       },
+       "version": "0.1.0",
+       "language": "JavaScript",
+       "time": 19.77,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 42
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 37.63,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 81
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (Pass-Join)",
+        "ja": "mnemonist (Pass-Join)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 42.98,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 93
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (SymSpell)",
+        "ja": "mnemonist (SymSpell)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 58.92,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 127
+       }
+      },
+      {
+       "name": {
+        "en": "spellchecker-wasm",
+        "ja": "spellchecker-wasm"
+       },
+       "version": "0.4.0",
+       "language": "Rust, WebAssembly",
+       "time": 99.74,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 216
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 159.8,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 346
+       }
+      },
+      {
+       "name": {
+        "en": "fastest-levenshtein",
+        "ja": "fastest-levenshtein"
+       },
+       "version": "1.0.16",
+       "language": "TypeScript",
+       "time": 294.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 638
+       }
+      },
+      {
+       "name": {
+        "en": "liblevenshtein",
+        "ja": "liblevenshtein"
+       },
+       "version": "2.0.4",
+       "language": "CoffeeScript",
+       "time": 302.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 655
+       }
+      },
+      {
+       "name": {
+        "en": "levenjs",
+        "ja": "levenjs"
+       },
+       "version": "0.2.0",
+       "language": "JavaScript",
+       "time": 314.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 681
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (BK-tree)",
+        "ja": "mnemonist (BK-tree)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 376.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 816
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 429.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 931
+       }
+      },
+      {
+       "name": {
+        "en": "leven",
+        "ja": "leven"
+       },
+       "version": "4.1.0",
+       "language": "JavaScript",
+       "time": 504.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1092
+       }
+      },
+      {
+       "name": {
+        "en": "js-levenshtein",
+        "ja": "js-levenshtein"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 511.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1108
+       }
+      },
+      {
+       "name": {
+        "en": "didyoumean2",
+        "ja": "didyoumean2"
+       },
+       "version": "7.0.4",
+       "language": "TypeScript",
+       "time": 559.7,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1212
+       }
+      },
+      {
+       "name": {
+        "en": "ukkonen",
+        "ja": "ukkonen"
+       },
+       "version": "2.2.0",
+       "language": "JavaScript",
+       "time": 584.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1265
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 678.7,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1470
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 1131,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2449
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 1279,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2771
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Japanese names in Latin letters (10,000), within 2 edits",
+      "ja": "日本人の名前（ローマ字）（10,000 語）、2 文字違いまで"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 0.5764,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (all cores)",
+        "ja": "RapidFuzz（全コア）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 2.708,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 4.6
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (Pass-Join)",
+        "ja": "mnemonist (Pass-Join)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 7.742,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 13
+       }
+      },
+      {
+       "name": {
+        "en": "symspell-ts",
+        "ja": "symspell-ts"
+       },
+       "version": "0.0.2",
+       "language": "TypeScript",
+       "time": 10.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 18
+       }
+      },
+      {
+       "name": {
+        "en": "node-symspell",
+        "ja": "node-symspell"
+       },
+       "version": "0.1.0",
+       "language": "JavaScript",
+       "time": 10.92,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 18
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (SymSpell)",
+        "ja": "mnemonist (SymSpell)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 28.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 49
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 38.38,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 66
+       }
+      },
+      {
+       "name": {
+        "en": "liblevenshtein",
+        "ja": "liblevenshtein"
+       },
+       "version": "2.0.4",
+       "language": "CoffeeScript",
+       "time": 108.2,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 187
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 139.2,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 241
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (BK-tree)",
+        "ja": "mnemonist (BK-tree)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 196.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 340
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 251.8,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 436
+       }
+      },
+      {
+       "name": {
+        "en": "levenjs",
+        "ja": "levenjs"
+       },
+       "version": "0.2.0",
+       "language": "JavaScript",
+       "time": 281.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 487
+       }
+      },
+      {
+       "name": {
+        "en": "fastest-levenshtein",
+        "ja": "fastest-levenshtein"
+       },
+       "version": "1.0.16",
+       "language": "TypeScript",
+       "time": 332.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 576
+       }
+      },
+      {
+       "name": {
+        "en": "distance-wasm",
+        "ja": "distance-wasm"
+       },
+       "version": "0.0.8",
+       "language": "Rust, WebAssembly",
+       "time": 334,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 579
+       }
+      },
+      {
+       "name": {
+        "en": "ukkonen",
+        "ja": "ukkonen"
+       },
+       "version": "2.2.0",
+       "language": "JavaScript",
+       "time": 386,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 669
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 519,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 900
+       }
+      },
+      {
+       "name": {
+        "en": "leven",
+        "ja": "leven"
+       },
+       "version": "4.1.0",
+       "language": "JavaScript",
+       "time": 530.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 921
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 546.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 947
+       }
+      },
+      {
+       "name": {
+        "en": "js-levenshtein",
+        "ja": "js-levenshtein"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 857.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1488
+       }
+      },
+      {
+       "name": {
+        "en": "didyoumean2",
+        "ja": "didyoumean2"
+       },
+       "version": "7.0.4",
+       "language": "TypeScript",
+       "time": 861.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1494
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 1405,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2437
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Cities of the world (4,788), within 2 edits",
+      "ja": "世界の都市（英語）（4,788 語）、2 文字違いまで"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 0.4776,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (all cores)",
+        "ja": "RapidFuzz（全コア）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 0.7874,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.6
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (Pass-Join)",
+        "ja": "mnemonist (Pass-Join)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 4.398,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 9.2
+       }
+      },
+      {
+       "name": {
+        "en": "symspell-ts",
+        "ja": "symspell-ts"
+       },
+       "version": "0.0.2",
+       "language": "TypeScript",
+       "time": 6.329,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 13
+       }
+      },
+      {
+       "name": {
+        "en": "node-symspell",
+        "ja": "node-symspell"
+       },
+       "version": "0.1.0",
+       "language": "JavaScript",
+       "time": 6.545,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 13
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 10.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 21
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (SymSpell)",
+        "ja": "mnemonist (SymSpell)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 16.14,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 33
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 58.7,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 122
+       }
+      },
+      {
+       "name": {
+        "en": "fastest-levenshtein",
+        "ja": "fastest-levenshtein"
+       },
+       "version": "1.0.16",
+       "language": "TypeScript",
+       "time": 88.31,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 184
+       }
+      },
+      {
+       "name": {
+        "en": "levenjs",
+        "ja": "levenjs"
+       },
+       "version": "0.2.0",
+       "language": "JavaScript",
+       "time": 89.28,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 186
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 98.35,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 205
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (BK-tree)",
+        "ja": "mnemonist (BK-tree)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 117.8,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 246
+       }
+      },
+      {
+       "name": {
+        "en": "ukkonen",
+        "ja": "ukkonen"
+       },
+       "version": "2.2.0",
+       "language": "JavaScript",
+       "time": 135.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 283
+       }
+      },
+      {
+       "name": {
+        "en": "leven",
+        "ja": "leven"
+       },
+       "version": "4.1.0",
+       "language": "JavaScript",
+       "time": 142.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 299
+       }
+      },
+      {
+       "name": {
+        "en": "js-levenshtein",
+        "ja": "js-levenshtein"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 156.2,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 327
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 211.2,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 442
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 219.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 459
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 247,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 517
+       }
+      },
+      {
+       "name": {
+        "en": "liblevenshtein",
+        "ja": "liblevenshtein"
+       },
+       "version": "2.0.4",
+       "language": "CoffeeScript",
+       "time": 252.8,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 529
+       }
+      },
+      {
+       "name": {
+        "en": "didyoumean2",
+        "ja": "didyoumean2"
+       },
+       "version": "7.0.4",
+       "language": "TypeScript",
+       "time": 290.7,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 608
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "A large English dictionary (527,291), within 2 edits",
+      "ja": "大きな英語の辞書（527,291 語）、2 文字違いまで"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 5.293,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "symspell-ts",
+        "ja": "symspell-ts"
+       },
+       "version": "0.0.2",
+       "language": "TypeScript",
+       "time": 50.31,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 9.5
+       }
+      },
+      {
+       "name": {
+        "en": "node-symspell",
+        "ja": "node-symspell"
+       },
+       "version": "0.1.0",
+       "language": "JavaScript",
+       "time": 50.69,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 9.5
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (all cores)",
+        "ja": "RapidFuzz（全コア）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 92.96,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 17
+       }
+      },
+      {
+       "name": {
+        "en": "spellchecker-wasm",
+        "ja": "spellchecker-wasm"
+       },
+       "version": "0.4.0",
+       "language": "Rust, WebAssembly",
+       "time": 185.7,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 35
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (Pass-Join)",
+        "ja": "mnemonist (Pass-Join)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 204.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 38
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 1271,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 240
+       }
+      },
+      {
+       "name": {
+        "en": "liblevenshtein",
+        "ja": "liblevenshtein"
+       },
+       "version": "2.0.4",
+       "language": "CoffeeScript",
+       "time": 2314,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 437
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 5686,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1074
+       }
+      },
+      {
+       "name": {
+        "en": "levenjs",
+        "ja": "levenjs"
+       },
+       "version": "0.2.0",
+       "language": "JavaScript",
+       "time": 9230,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1743
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 9440,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1783
+       }
+      },
+      {
+       "name": {
+        "en": "fastest-levenshtein",
+        "ja": "fastest-levenshtein"
+       },
+       "version": "1.0.16",
+       "language": "TypeScript",
+       "time": 10220,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1930
+       }
+      },
+      {
+       "name": {
+        "en": "ukkonen",
+        "ja": "ukkonen"
+       },
+       "version": "2.2.0",
+       "language": "JavaScript",
+       "time": 13400,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2532
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (BK-tree)",
+        "ja": "mnemonist (BK-tree)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 15250,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2881
+       }
+      },
+      {
+       "name": {
+        "en": "leven",
+        "ja": "leven"
+       },
+       "version": "4.1.0",
+       "language": "JavaScript",
+       "time": 16020,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3026
+       }
+      },
+      {
+       "name": {
+        "en": "js-levenshtein",
+        "ja": "js-levenshtein"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 21080,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3982
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 24380,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 4606
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 30550,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 5771
+       }
+      },
+      {
+       "name": {
+        "en": "didyoumean2",
+        "ja": "didyoumean2"
+       },
+       "version": "7.0.4",
+       "language": "TypeScript",
+       "time": 33140,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 6262
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 37150,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 7018
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Japanese words in kana (23,101), within 2 edits",
+      "ja": "日本語の単語（かな）（23,101 語）、2 文字違いまで"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 0.7441,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (all cores)",
+        "ja": "RapidFuzz（全コア）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 3.597,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 4.8
+       }
+      },
+      {
+       "name": {
+        "en": "symspell-ts",
+        "ja": "symspell-ts"
+       },
+       "version": "0.0.2",
+       "language": "TypeScript",
+       "time": 28.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 38
+       }
+      },
+      {
+       "name": {
+        "en": "node-symspell",
+        "ja": "node-symspell"
+       },
+       "version": "0.1.0",
+       "language": "JavaScript",
+       "time": 35.02,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 47
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 50.37,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 67
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (Pass-Join)",
+        "ja": "mnemonist (Pass-Join)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 54.31,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 72
+       }
+      },
+      {
+       "name": {
+        "en": "spellchecker-wasm",
+        "ja": "spellchecker-wasm"
+       },
+       "version": "0.4.0",
+       "language": "Rust, WebAssembly",
+       "time": 143.7,
+       "wrong": 1,
+       "we": {
+        "kind": "faster",
+        "by": 193
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (SymSpell)",
+        "ja": "mnemonist (SymSpell)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 157.8,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 212
+       }
+      },
+      {
+       "name": {
+        "en": "fastest-levenshtein",
+        "ja": "fastest-levenshtein"
+       },
+       "version": "1.0.16",
+       "language": "TypeScript",
+       "time": 278.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 374
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 313.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 420
+       }
+      },
+      {
+       "name": {
+        "en": "levenjs",
+        "ja": "levenjs"
+       },
+       "version": "0.2.0",
+       "language": "JavaScript",
+       "time": 350.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 471
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (BK-tree)",
+        "ja": "mnemonist (BK-tree)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 426.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 573
+       }
+      },
+      {
+       "name": {
+        "en": "js-levenshtein",
+        "ja": "js-levenshtein"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 451.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 607
+       }
+      },
+      {
+       "name": {
+        "en": "leven",
+        "ja": "leven"
+       },
+       "version": "4.1.0",
+       "language": "JavaScript",
+       "time": 529.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 711
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 563.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 757
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 576.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 775
+       }
+      },
+      {
+       "name": {
+        "en": "ukkonen",
+        "ja": "ukkonen"
+       },
+       "version": "2.2.0",
+       "language": "JavaScript",
+       "time": 686,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 921
+       }
+      },
+      {
+       "name": {
+        "en": "didyoumean2",
+        "ja": "didyoumean2"
+       },
+       "version": "7.0.4",
+       "language": "TypeScript",
+       "time": 711.2,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 955
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 1366,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1836
+       }
+      },
+      {
+       "name": {
+        "en": "liblevenshtein",
+        "ja": "liblevenshtein"
+       },
+       "version": "2.0.4",
+       "language": "CoffeeScript",
+       "time": 1495,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2009
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 2015,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2707
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Japanese words as written (29,518), within 2 edits",
+      "ja": "日本語の単語（漢字かな交じり）（29,518 語）、2 文字違いまで"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 0.51,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (all cores)",
+        "ja": "RapidFuzz（全コア）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 4.444,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 8.7
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 61.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 120
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (SymSpell)",
+        "ja": "mnemonist (SymSpell)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 107,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 209
+       }
+      },
+      {
+       "name": {
+        "en": "node-symspell",
+        "ja": "node-symspell"
+       },
+       "version": "0.1.0",
+       "language": "JavaScript",
+       "time": 189.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 371
+       }
+      },
+      {
+       "name": {
+        "en": "symspell-ts",
+        "ja": "symspell-ts"
+       },
+       "version": "0.0.2",
+       "language": "TypeScript",
+       "time": 195.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 382
+       }
+      },
+      {
+       "name": {
+        "en": "fastest-levenshtein",
+        "ja": "fastest-levenshtein"
+       },
+       "version": "1.0.16",
+       "language": "TypeScript",
+       "time": 282.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 554
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 335.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 657
+       }
+      },
+      {
+       "name": {
+        "en": "levenjs",
+        "ja": "levenjs"
+       },
+       "version": "0.2.0",
+       "language": "JavaScript",
+       "time": 375.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 736
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (Pass-Join)",
+        "ja": "mnemonist (Pass-Join)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 384.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 754
+       }
+      },
+      {
+       "name": {
+        "en": "js-levenshtein",
+        "ja": "js-levenshtein"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 425.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 834
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 473.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 928
+       }
+      },
+      {
+       "name": {
+        "en": "leven",
+        "ja": "leven"
+       },
+       "version": "4.1.0",
+       "language": "JavaScript",
+       "time": 523.8,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1026
+       }
+      },
+      {
+       "name": {
+        "en": "didyoumean2",
+        "ja": "didyoumean2"
+       },
+       "version": "7.0.4",
+       "language": "TypeScript",
+       "time": 664.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1302
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 734.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1440
+       }
+      },
+      {
+       "name": {
+        "en": "spellchecker-wasm",
+        "ja": "spellchecker-wasm"
+       },
+       "version": "0.4.0",
+       "language": "Rust, WebAssembly",
+       "time": 774,
+       "wrong": 2,
+       "we": {
+        "kind": "faster",
+        "by": 1517
+       }
+      },
+      {
+       "name": {
+        "en": "ukkonen",
+        "ja": "ukkonen"
+       },
+       "version": "2.2.0",
+       "language": "JavaScript",
+       "time": 800.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1568
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (BK-tree)",
+        "ja": "mnemonist (BK-tree)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 806.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1581
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 1526,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2992
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 2267,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 4445
+       }
+      },
+      {
+       "name": {
+        "en": "liblevenshtein",
+        "ja": "liblevenshtein"
+       },
+       "version": "2.0.4",
+       "language": "CoffeeScript",
+       "time": 4153,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 8141
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Japanese names in kanji (10,000), within 2 edits",
+      "ja": "日本人の名前（漢字）（10,000 語）、2 文字違いまで"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 0.492,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (all cores)",
+        "ja": "RapidFuzz（全コア）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 1.903,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3.8
+       }
+      },
+      {
+       "name": {
+        "en": "symspell-ts",
+        "ja": "symspell-ts"
+       },
+       "version": "0.0.2",
+       "language": "TypeScript",
+       "time": 6.831,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 13
+       }
+      },
+      {
+       "name": {
+        "en": "node-symspell",
+        "ja": "node-symspell"
+       },
+       "version": "0.1.0",
+       "language": "JavaScript",
+       "time": 8.925,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 18
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (Pass-Join)",
+        "ja": "mnemonist (Pass-Join)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 15.17,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 30
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 25.85,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 52
+       }
+      },
+      {
+       "name": {
+        "en": "spellchecker-wasm",
+        "ja": "spellchecker-wasm"
+       },
+       "version": "0.4.0",
+       "language": "Rust, WebAssembly",
+       "time": 26.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 54
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (SymSpell)",
+        "ja": "mnemonist (SymSpell)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 29.18,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 59
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 132.2,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 268
+       }
+      },
+      {
+       "name": {
+        "en": "fastest-levenshtein",
+        "ja": "fastest-levenshtein"
+       },
+       "version": "1.0.16",
+       "language": "TypeScript",
+       "time": 144.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 294
+       }
+      },
+      {
+       "name": {
+        "en": "levenjs",
+        "ja": "levenjs"
+       },
+       "version": "0.2.0",
+       "language": "JavaScript",
+       "time": 177.8,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 361
+       }
+      },
+      {
+       "name": {
+        "en": "js-levenshtein",
+        "ja": "js-levenshtein"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 230.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 468
+       }
+      },
+      {
+       "name": {
+        "en": "didyoumean2",
+        "ja": "didyoumean2"
+       },
+       "version": "7.0.4",
+       "language": "TypeScript",
+       "time": 238.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 484
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (BK-tree)",
+        "ja": "mnemonist (BK-tree)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 270.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 550
+       }
+      },
+      {
+       "name": {
+        "en": "leven",
+        "ja": "leven"
+       },
+       "version": "4.1.0",
+       "language": "JavaScript",
+       "time": 288.2,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 585
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 295.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 599
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 350.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 712
+       }
+      },
+      {
+       "name": {
+        "en": "ukkonen",
+        "ja": "ukkonen"
+       },
+       "version": "2.2.0",
+       "language": "JavaScript",
+       "time": 405.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 824
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 734.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1492
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 1179,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2396
+       }
+      },
+      {
+       "name": {
+        "en": "liblevenshtein",
+        "ja": "liblevenshtein"
+       },
+       "version": "2.0.4",
+       "language": "CoffeeScript",
+       "time": 1197,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2433
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Cities of the world in Japanese (4,341), within 2 edits",
+      "ja": "世界の都市（日本語）（4,341 語）、2 文字違いまで"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 0.4395,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (all cores)",
+        "ja": "RapidFuzz（全コア）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 0.6918,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.5
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (Pass-Join)",
+        "ja": "mnemonist (Pass-Join)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 6.752,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 15
+       }
+      },
+      {
+       "name": {
+        "en": "symspell-ts",
+        "ja": "symspell-ts"
+       },
+       "version": "0.0.2",
+       "language": "TypeScript",
+       "time": 7.516,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 17
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 9.301,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 21
+       }
+      },
+      {
+       "name": {
+        "en": "node-symspell",
+        "ja": "node-symspell"
+       },
+       "version": "0.1.0",
+       "language": "JavaScript",
+       "time": 9.942,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 22
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (SymSpell)",
+        "ja": "mnemonist (SymSpell)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 27.51,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 62
+       }
+      },
+      {
+       "name": {
+        "en": "fastest-levenshtein",
+        "ja": "fastest-levenshtein"
+       },
+       "version": "1.0.16",
+       "language": "TypeScript",
+       "time": 55.39,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 126
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 57.88,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 131
+       }
+      },
+      {
+       "name": {
+        "en": "levenjs",
+        "ja": "levenjs"
+       },
+       "version": "0.2.0",
+       "language": "JavaScript",
+       "time": 62.01,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 141
+       }
+      },
+      {
+       "name": {
+        "en": "js-levenshtein",
+        "ja": "js-levenshtein"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 83.86,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 190
+       }
+      },
+      {
+       "name": {
+        "en": "leven",
+        "ja": "leven"
+       },
+       "version": "4.1.0",
+       "language": "JavaScript",
+       "time": 92,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 209
+       }
+      },
+      {
+       "name": {
+        "en": "mnemonist (BK-tree)",
+        "ja": "mnemonist (BK-tree)"
+       },
+       "version": "0.40.8",
+       "language": "JavaScript",
+       "time": 94.02,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 213
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 96.57,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 219
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 108.7,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 247
+       }
+      },
+      {
+       "name": {
+        "en": "ukkonen",
+        "ja": "ukkonen"
+       },
+       "version": "2.2.0",
+       "language": "JavaScript",
+       "time": 113.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 257
+       }
+      },
+      {
+       "name": {
+        "en": "didyoumean2",
+        "ja": "didyoumean2"
+       },
+       "version": "7.0.4",
+       "language": "TypeScript",
+       "time": 161.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 366
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 240.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 547
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 312.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 710
+       }
+      },
+      {
+       "name": {
+        "en": "liblevenshtein",
+        "ja": "liblevenshtein"
+       },
+       "version": "2.0.4",
+       "language": "CoffeeScript",
+       "time": 614.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1398
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "measures",
+   "unit": {
+    "symbol": "ns",
+    "en": "nanoseconds for each pair",
+    "ja": "1組にかかる時間（ナノ秒）"
+   },
+   "provisional": false,
+   "tasks": [
+    {
+     "name": {
+      "en": "Levenshtein, names",
+      "ja": "レーベンシュタイン距離、名前"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 38.03,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "levenjs",
+        "ja": "levenjs"
+       },
+       "version": "0.2.0",
+       "language": "JavaScript",
+       "time": 40.34,
+       "wrong": 0,
+       "we": {
+        "kind": "same"
+       }
+      },
+      {
+       "name": {
+        "en": "fastest-levenshtein",
+        "ja": "fastest-levenshtein"
+       },
+       "version": "1.0.16",
+       "language": "TypeScript",
+       "time": 58.28,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.5
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 59.98,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.5
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 69.94,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.8
+       }
+      },
+      {
+       "name": {
+        "en": "distance-wasm",
+        "ja": "distance-wasm"
+       },
+       "version": "0.0.8",
+       "language": "Rust, WebAssembly",
+       "time": 86.42,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2.2
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 86.72,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2.2
+       }
+      },
+      {
+       "name": {
+        "en": "js-levenshtein",
+        "ja": "js-levenshtein"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 102.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2.6
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 118.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3.1
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 135.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3.5
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 176.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 4.6
+       }
+      },
+      {
+       "name": {
+        "en": "leven",
+        "ja": "leven"
+       },
+       "version": "4.1.0",
+       "language": "JavaScript",
+       "time": 182.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 4.7
+       }
+      },
+      {
+       "name": {
+        "en": "ukkonen",
+        "ja": "ukkonen"
+       },
+       "version": "2.2.0",
+       "language": "JavaScript",
+       "time": 253.7,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 6.6
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "OSA (a swap as one edit), names",
+      "ja": "OSA（入れ替えは 1 文字違い）、名前"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 43.49,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 60.01,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.3
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 71.92,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.6
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 82.97,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.9
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 126.4,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2.9
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 330.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 7.5
+       }
+      },
+      {
+       "name": {
+        "en": "damerau-levenshtein",
+        "ja": "damerau-levenshtein"
+       },
+       "version": "1.0.8",
+       "language": "JavaScript",
+       "time": 1688,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 38
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Damerau-Levenshtein, names",
+      "ja": "ダメラウ・レーベンシュタイン距離、名前"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 68.14,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 217.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3.1
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 227.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3.3
+       }
+      },
+      {
+       "name": {
+        "en": "fastest-damerau-levenshtein",
+        "ja": "fastest-damerau-levenshtein"
+       },
+       "version": "2.0.3",
+       "language": "TypeScript",
+       "time": 344.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 5
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 363.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 5.3
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 372,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 5.4
+       }
+      },
+      {
+       "name": {
+        "en": "distance-wasm",
+        "ja": "distance-wasm"
+       },
+       "version": "0.0.8",
+       "language": "Rust, WebAssembly",
+       "time": 409.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 6
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 412.2,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 6
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Indel, names",
+      "ja": "Indel（追加と削除だけ）、名前"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 36.68,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 48.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.3
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 71.18,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.9
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 74.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 110.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 129.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3.5
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "LCSseq, names",
+      "ja": "最長共通部分列、名前"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 35.54,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 48.85,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.3
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 70.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.9
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 73.33,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 107.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3
+       }
+      },
+      {
+       "name": {
+        "en": "distance-wasm",
+        "ja": "distance-wasm"
+       },
+       "version": "0.0.8",
+       "language": "Rust, WebAssembly",
+       "time": 228.2,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 6.4
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Hamming, names",
+      "ja": "ハミング距離、名前"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 13.04,
+       "wrong": 0,
+       "we": {
+        "kind": "slower",
+        "by": 2.1
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 25.07,
+       "wrong": 0,
+       "we": {
+        "kind": "same"
+       }
+      },
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 27.34,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 36.65,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.3
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 38.18,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.3
+       }
+      },
+      {
+       "name": {
+        "en": "distance-wasm",
+        "ja": "distance-wasm"
+       },
+       "version": "0.0.8",
+       "language": "Rust, WebAssembly",
+       "time": 51.39,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.8
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 87.8,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3.2
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Jaro, names",
+      "ja": "ジャロ、名前"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 61.88,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 69.62,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.1
+       }
+      },
+      {
+       "name": {
+        "en": "distance-wasm",
+        "ja": "distance-wasm"
+       },
+       "version": "0.0.8",
+       "language": "Rust, WebAssembly",
+       "time": 145,
+       "wrong": 232,
+       "we": {
+        "kind": "faster",
+        "by": 2.3
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 164,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2.6
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 166.3,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2.6
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 170.6,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2.7
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 228.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3.6
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 240.9,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3.8
+       }
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Jaro-Winkler, names",
+      "ja": "ジャロ・ウィンクラー、名前"
+     },
+     "packages": [
+      {
+       "name": {
+        "en": "ludishtein-match",
+        "ja": "ludishtein-match"
+       },
+       "version": "1.0.0",
+       "language": "TypeScript, WebAssembly",
+       "time": 63.67,
+       "wrong": 0,
+       "ours": true
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (many at once)",
+        "ja": "RapidFuzz（まとめて計算）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 73.11,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 1.1
+       }
+      },
+      {
+       "name": {
+        "en": "distance-wasm",
+        "ja": "distance-wasm"
+       },
+       "version": "0.0.8",
+       "language": "Rust, WebAssembly",
+       "time": 144.2,
+       "wrong": 248,
+       "we": {
+        "kind": "faster",
+        "by": 2.2
+       }
+      },
+      {
+       "name": {
+        "en": "string-metrics-wasm",
+        "ja": "string-metrics-wasm"
+       },
+       "version": "0.3.11",
+       "language": "Rust, WebAssembly",
+       "time": 164.2,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2.5
+       }
+      },
+      {
+       "name": {
+        "en": "rapid-fuzzy",
+        "ja": "rapid-fuzzy"
+       },
+       "version": "2.3.2",
+       "language": "Rust, native",
+       "time": 172.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2.7
+       }
+      },
+      {
+       "name": {
+        "en": "RapidFuzz (one at a time)",
+        "ja": "RapidFuzz（1 組ずつ）"
+       },
+       "version": "4.0.1",
+       "language": "C++, Python",
+       "time": 175.1,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 2.7
+       }
+      },
+      {
+       "name": {
+        "en": "talisman",
+        "ja": "talisman"
+       },
+       "version": "1.1.6",
+       "language": "JavaScript",
+       "time": 228.5,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3.5
+       }
+      },
+      {
+       "name": {
+        "en": "rapidfuzz-js",
+        "ja": "rapidfuzz-js"
+       },
+       "version": "0.13.0",
+       "language": "TypeScript",
+       "time": 245.2,
+       "wrong": 0,
+       "we": {
+        "kind": "faster",
+        "by": 3.8
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2066 @@
+{
+ "cpu": "Apple M5 Max",
+ "cores": 18,
+ "system": "macOS 27.0.1, arm64",
+ "language": "C++",
+ "made": "2026-12-24",
+ "load": [
+  2.6,
+  2.7
+ ],
+ "versions": {
+  "ludishtein-match": "1.0.0",
+  "rapidfuzz-cpp": "4.1.0",
+  "edlib": "1.2.7",
+  "StringZilla": "5.3.2",
+  "WFA2-lib": "2.3.6",
+  "symspell-c99": "1.1.0",
+  "seqan3": "3.4.2",
+  "liblevenshtein-cpp": "4.0.0",
+  "levenshtein.c": "2.0.2"
+ },
+ "written": {
+  "ludishtein-match": "C++",
+  "rapidfuzz-cpp": "C++",
+  "edlib": "C++",
+  "StringZilla": "C++",
+  "WFA2-lib": "C",
+  "symspell-c99": "C",
+  "seqan3": "C++",
+  "liblevenshtein-cpp": "C++",
+  "levenshtein.c": "C"
+ },
+ "jobs": {
+  "list": [
+   {
+    "test": "10,000 made-up words, within 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 172.52,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 18799.64,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 1412332.09,
+      "wrong": 0,
+      "items": 325,
+      "note": "slow, so measured on part of the questions"
+     },
+     "StringZilla": {
+      "time": 253286.04,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 205990.08,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 388262.12,
+      "wrong": 0
+     },
+     "liblevenshtein-cpp": {
+      "time": 110335.17,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 184869.29,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "10,000 made-up words, no limit",
+    "results": {
+     "ludishtein-match": {
+      "time": 1112.73,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 23998.81,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 1772497.45,
+      "wrong": 0,
+      "items": 248,
+      "note": "slow, so measured on part of the questions"
+     },
+     "StringZilla": {
+      "time": 251954.08,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 347189.25,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 619498.96,
+      "wrong": 0
+     },
+     "liblevenshtein-cpp": {
+      "time": 1263017.83,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 225034.46,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "20,377 English words, within 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 139.02,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 34044.77,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 4484774.1,
+      "wrong": 0,
+      "items": 98,
+      "note": "slow, so measured on part of the questions"
+     },
+     "StringZilla": {
+      "time": 265802.67,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 646494.21,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 1375850.91,
+      "wrong": 0,
+      "items": 353,
+      "note": "slow, so measured on part of the questions"
+     },
+     "liblevenshtein-cpp": {
+      "time": 176982.33,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 305759.46,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "20,377 English words, no limit",
+    "results": {
+     "ludishtein-match": {
+      "time": 185.03,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 34262.77,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 4660051.25,
+      "wrong": 0,
+      "items": 98,
+      "note": "slow, so measured on part of the questions"
+     },
+     "StringZilla": {
+      "time": 270662.71,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 692125.83,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 1543966.8,
+      "wrong": 0,
+      "items": 319,
+      "note": "slow, so measured on part of the questions"
+     },
+     "liblevenshtein-cpp": {
+      "time": 305733.33,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 321156.75,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "20,377 English words, within 1",
+    "results": {
+     "ludishtein-match": {
+      "time": 64.48,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 32526.73,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 3801460.49,
+      "wrong": 0,
+      "items": 114,
+      "note": "slow, so measured on part of the questions"
+     },
+     "StringZilla": {
+      "time": 264696.79,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 501870.12,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 965767.42,
+      "wrong": 0
+     },
+     "liblevenshtein-cpp": {
+      "time": 38416.88,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 265373.62,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "20,377 English words, within 2, a swap as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 282.79,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 148237.58,
+      "wrong": 0
+     },
+     "symspell-c99": {
+      "time": 1281.93,
+      "wrong": 0
+     },
+     "liblevenshtein-cpp": {
+      "time": 187640.08,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "20,377 English words, within 2, without an index",
+    "results": {
+     "ludishtein-match": {
+      "time": 76365,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 86381.96,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 4534655,
+      "wrong": 0,
+      "items": 100,
+      "note": "slow, so measured on part of the questions"
+     },
+     "StringZilla": {
+      "time": 264497.42,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 651221.88,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 1372444.52,
+      "wrong": 0,
+      "items": 352,
+      "note": "slow, so measured on part of the questions"
+     },
+     "levenshtein.c": {
+      "time": 308179.12,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "46,059 Japanese words, within 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 225.87,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 83927.67,
+      "wrong": 0
+     },
+     "StringZilla": {
+      "time": 2149973,
+      "wrong": 0,
+      "items": 248,
+      "note": "slow, so measured on part of the questions"
+     },
+     "seqan3": {
+      "time": 123107939.6,
+      "wrong": 0,
+      "items": 20,
+      "note": "slow, so measured on part of the questions"
+     }
+    }
+   }
+  ],
+  "strings": [
+   {
+    "test": "10 random characters",
+    "results": {
+     "ludishtein-match": {
+      "time": 25.83,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 60.77,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 600.72,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 249.34,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 94.32,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 61.72,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "10 characters with typos",
+    "results": {
+     "ludishtein-match": {
+      "time": 5.56,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 20.95,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 434.1,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 47.56,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 85.15,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 64.75,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "10 characters with typos, a swap as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 15.04,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 46.61,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100 random characters",
+    "results": {
+     "ludishtein-match": {
+      "time": 385.6,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 618.56,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 3488.98,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 7622.62,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 647.46,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 8012.81,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100 characters with typos",
+    "results": {
+     "ludishtein-match": {
+      "time": 109.83,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 423.48,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 2867.86,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 194.53,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 508.87,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 8130.02,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100 characters with typos, a swap as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 149.55,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 490.22,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1,000 random characters",
+    "results": {
+     "ludishtein-match": {
+      "time": 12454.55,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 24052.47,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 50770.29,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 372239.25,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 24455.62,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 871987.58,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1,000 characters with typos",
+    "results": {
+     "ludishtein-match": {
+      "time": 3142.23,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 6357.09,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 22884.04,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 3952.3,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 21545.07,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 872937.92,
+      "wrong": 0
+     }
+    }
+   }
+  ],
+  "limits": [
+   {
+    "test": "10 characters, within 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 8.22,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 13.14,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 533.18,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 58.12,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 90.15,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 63.2,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100 characters, within 12",
+    "results": {
+     "ludishtein-match": {
+      "time": 66.3,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 146.75,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 2664.71,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 254.13,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 403.71,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 8022.32,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1,000 characters, within 124",
+    "results": {
+     "ludishtein-match": {
+      "time": 3021.46,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 4245.62,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 20996.04,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 8128.42,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 8914.41,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 873438.33,
+      "wrong": 0
+     }
+    }
+   }
+  ],
+  "scores": [
+   {
+    "test": "distance, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 9.07,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 28.42,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 387.78,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 86.22,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 82.3,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 42.65,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "distance, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 20.29,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 50.14,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 609.19,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 190.2,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 99.89,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 148.43,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "distance, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 188.99,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 297.75,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 2021.04,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 1323.18,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 340.21,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 3802.85,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "distance, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 1540.22,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 3629.08,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 9628.69,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 18248.85,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 4122.46,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 108950.88,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "osa, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 9.28,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 26.37,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "osa, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 23.12,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 51.19,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "osa, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 210.31,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 322.63,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "osa, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 2019.76,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 3905.01,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "damerau_distance, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 9.47,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 37.7,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "damerau_distance, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 27.73,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 200.03,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "damerau_distance, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 324.81,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 9299.77,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "damerau_distance, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 6403.43,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 269713.5,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "indel_distance, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 7.43,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 25.57,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "indel_distance, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 14.18,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 41.09,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "indel_distance, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 92.09,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 115.86,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "indel_distance, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 576.87,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 682,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "lcs_length, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 7.44,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 25.1,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "lcs_length, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 13.94,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 40.33,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "lcs_length, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 92.06,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 114.53,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "lcs_length, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 578.09,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 688.75,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "hamming_distance, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 1.79,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 2.68,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "hamming_distance, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 2.32,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 3.8,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "hamming_distance, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 5.72,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 13.44,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "hamming_distance, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 12.54,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 59.34,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 20.84,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 44.43,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 35.1,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 59.54,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 174.97,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 230.61,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 998.04,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 1889.1,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro_winkler, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 22.28,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 46.36,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro_winkler, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 36.56,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 61.21,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro_winkler, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 174.43,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 231.59,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro_winkler, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 962.91,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 1861.33,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 14.2,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 44.23,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 95.83,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 117.93,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 577.21,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 687.56,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 61.98,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 260.13,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 424.56,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 1292.09,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 4318.06,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 11424.57,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "token_sort_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 53.77,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 150.25,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "token_sort_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 453.11,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 798.41,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "token_sort_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 3202.69,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 5186.19,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "token_set_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 69.88,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 248.87,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "token_set_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 616.36,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 1042.16,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "token_set_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 3951.79,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 6763.16,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "token_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 72.26,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 321.46,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "token_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 665.19,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 1285.27,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "token_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 4441.18,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 7872.93,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_token_sort_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 108.58,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 348.42,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_token_sort_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 889.9,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 2002.74,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_token_sort_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 6789.14,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 16003.33,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_token_set_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 79.53,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 250.42,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_token_set_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 707.68,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 1192.7,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_token_set_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 4078.21,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 7195.02,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_token_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 78.56,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 258.54,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_token_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 709.01,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 1212.65,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_token_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 4254.94,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 7758.25,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "weighted_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 73.39,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 290.67,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "weighted_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 777.76,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 1527.59,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "weighted_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 4111.06,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 7392.34,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "quick_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 14.24,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 41.96,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "quick_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 94.99,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 116.28,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "quick_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 575.12,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 683,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the best of 1,000 names, weighted_ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 1533.87,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 253007.67,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the 5 best of 1,000 names, weighted_ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 34876.46,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 353440.71,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the best of 1,000 names, ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 2583.89,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 11521.4,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the 5 best of 1,000 names, ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 2383.42,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 12599.66,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the best of 1,000 names, similarity",
+    "results": {
+     "ludishtein-match": {
+      "time": 4041.32,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 24532.96,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the 5 best of 1,000 names, similarity",
+    "results": {
+     "ludishtein-match": {
+      "time": 3704.9,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 31025.65,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the best of 10,000 names, weighted_ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 8932.86,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 2355933.03,
+      "wrong": 0,
+      "items": 182,
+      "note": "slow, so measured on part of the questions"
+     }
+    }
+   },
+   {
+    "test": "the 5 best of 10,000 names, weighted_ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 149494.42,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 3516689.89,
+      "wrong": 0,
+      "items": 133,
+      "note": "slow, so measured on part of the questions"
+     }
+    }
+   },
+   {
+    "test": "the best of 10,000 names, ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 18234.49,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 144332.38,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the 5 best of 10,000 names, ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 18611.49,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 147380.25,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the best of 10,000 names, similarity",
+    "results": {
+     "ludishtein-match": {
+      "time": 30454.56,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 256733.71,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the 5 best of 10,000 names, similarity",
+    "results": {
+     "ludishtein-match": {
+      "time": 29533.35,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 311493.17,
+      "wrong": 0
+     }
+    }
+   }
+  ],
+  "batches": [
+   {
+    "test": "near-duplicates in 20,377 English words, within 1",
+    "results": {
+     "ludishtein-match": {
+      "time": 4633276.36,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 696947458,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 63454620411.7,
+      "wrong": 0,
+      "items": 152,
+      "note": "slow, so measured on part of the questions"
+     },
+     "StringZilla": {
+      "time": 2670988168.11,
+      "wrong": 0,
+      "items": 3687,
+      "note": "slow, so measured on part of the questions"
+     },
+     "WFA2-lib": {
+      "time": 8520499492.29,
+      "wrong": 0,
+      "items": 1099,
+      "note": "slow, so measured on part of the questions"
+     },
+     "seqan3": {
+      "time": 11362669679.9,
+      "wrong": 0,
+      "items": 867,
+      "note": "slow, so measured on part of the questions"
+     },
+     "liblevenshtein-cpp": {
+      "time": 927931625,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 3630683988.83,
+      "wrong": 0,
+      "items": 2353,
+      "note": "slow, so measured on part of the questions"
+     }
+    }
+   },
+   {
+    "test": "near-duplicates in 10,000 names, within 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 1878034,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 429319291,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 13174344094.4,
+      "wrong": 0,
+      "items": 361,
+      "note": "slow, so measured on part of the questions"
+     },
+     "StringZilla": {
+      "time": 1736018148.43,
+      "wrong": 0,
+      "items": 2729,
+      "note": "slow, so measured on part of the questions"
+     },
+     "WFA2-lib": {
+      "time": 1642585906.53,
+      "wrong": 0,
+      "items": 2958,
+      "note": "slow, so measured on part of the questions"
+     },
+     "seqan3": {
+      "time": 1869352582.25,
+      "wrong": 0,
+      "items": 2421,
+      "note": "slow, so measured on part of the questions"
+     },
+     "liblevenshtein-cpp": {
+      "time": 3149386750,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 2992004738.25,
+      "wrong": 0,
+      "items": 1568,
+      "note": "slow, so measured on part of the questions"
+     }
+    }
+   },
+   {
+    "test": "10 random characters, 100 x 100 table",
+    "results": {
+     "ludishtein-match": {
+      "time": 22076.55,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 32177.28,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 5907472.22,
+      "wrong": 0
+     },
+     "StringZilla": {
+      "time": 185973.79,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 2529575.05,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 927366.54,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 606997.94,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100 random characters, 100 x 100 table",
+    "results": {
+     "ludishtein-match": {
+      "time": 1347529.61,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 3984339.77,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 26997166.5,
+      "wrong": 0
+     },
+     "StringZilla": {
+      "time": 3526936.27,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 75646917,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 6815671.75,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 80224250,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "names, 100 x 100 table",
+    "results": {
+     "ludishtein-match": {
+      "time": 34390.22,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 85886.58,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 6211467.67,
+      "wrong": 0
+     },
+     "StringZilla": {
+      "time": 284500.22,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 3812997.07,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 1120428.69,
+      "wrong": 0
+     },
+     "levenshtein.c": {
+      "time": 1319428.68,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "names, 100 x 100 table, a swap as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 45127.5,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 100886.88,
+      "wrong": 0
+     }
+    }
+   }
+  ],
+  "edits": [
+   {
+    "test": "10 characters with typos",
+    "results": {
+     "ludishtein-match": {
+      "time": 23.76,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 52.08,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 1154.55,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 60.52,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 588.04,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100 characters with typos",
+    "results": {
+     "ludishtein-match": {
+      "time": 154.53,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 661.5,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 6964.82,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 242.45,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 3826.67,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100 random characters",
+    "results": {
+     "ludishtein-match": {
+      "time": 743.78,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 1003.39,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 7699.96,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 7555.7,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 4690.08,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1,000 characters with typos",
+    "results": {
+     "ludishtein-match": {
+      "time": 3862.27,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 12809.21,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 60233.92,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 4784.98,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 67112.21,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "edit operations, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 33.58,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 71.39,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 1034.69,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 104.4,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 528.44,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "edit operations, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 70.65,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 119.31,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 1603.87,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 213.54,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 806.65,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "edit operations, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 436.19,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 545.39,
+      "wrong": 0
+     },
+     "edlib": {
+      "time": 5003.14,
+      "wrong": 0
+     },
+     "WFA2-lib": {
+      "time": 1447.9,
+      "wrong": 0
+     },
+     "seqan3": {
+      "time": 3197.47,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "edit blocks, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 48.63,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 117.79,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "edit blocks, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 88.05,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 187.08,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "edit blocks, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 472.69,
+      "wrong": 0
+     },
+     "rapidfuzz-cpp": {
+      "time": 720.83,
+      "wrong": 0
+     }
+    }
+   }
+  ]
+ }
+}

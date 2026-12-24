@@ -1,0 +1,2583 @@
+{
+ "cpu": "Apple M5 Max",
+ "cores": 18,
+ "system": "macOS 27.0.1 arm64",
+ "date": "2026-12-24",
+ "busy": 0.15,
+ "versions": {
+  "C++": {
+   "ludishtein-match": "1.0.0",
+   "RapidFuzz, many at once": "4.0.1",
+   "RapidFuzz, all cores": "4.0.1",
+   "StringZilla": "5.3.2"
+  },
+  "Rust": {
+   "ludishtein-match": "1.0.0",
+   "ludishtein-match, closest": "1.0.0",
+   "fst": "0.4.7",
+   "bk-tree": "0.5.0",
+   "rapidfuzz": "0.5.0",
+   "editdistancek": "1.0.2",
+   "triple_accel": "0.4.0",
+   "strsim": "0.11.1",
+   "levenshtein": "1.0.5",
+   "edit-distance": "2.2.2",
+   "distance": "0.4.0",
+   "distance-wasm": "0.0.8",
+   "levenshtein_automata": "0.2.1",
+   "rapidfuzz, with a hint": "0.5.0",
+   "rust-edlib": "0.13.1",
+   "ferrisfuzz-core": "0.1.1",
+   "verbora-distance": "0.2.0",
+   "stringmetrics": "2.2.2",
+   "fuzzt": "0.3.1",
+   "textdistance": "1.1.2",
+   "natural": "0.5.0",
+   "fuzzy-score": "0.3.0",
+   "nltk-metrics": "0.4.0"
+  }
+ },
+ "benchmarks": [
+  {
+   "language": "C++",
+   "unit": "microseconds per lookup",
+   "title": [
+    "The closest word",
+    "いちばん近い単語"
+   ],
+   "tasks": [
+    {
+     "name": "20,377 English words, within 2 edits, 1 core",
+     "label": [
+      "20,377 English words, within 2 edits, 1 core",
+      "20,377語の英単語、2文字違いまで、1コア"
+     ],
+     "size": 20377,
+     "cores": 1
+    },
+    {
+     "name": "46,059 Japanese words, within 2 edits, 1 core",
+     "label": [
+      "46,059 Japanese words, within 2 edits, 1 core",
+      "46,059語の日本語の単語、2文字違いまで、1コア"
+     ],
+     "size": 46059,
+     "cores": 1
+    },
+    {
+     "name": "527,291 words from SCOWL, within 2 edits, 1 core",
+     "label": [
+      "527,291 words from SCOWL, within 2 edits, 1 core",
+      "527,291語のSCOWL の英単語、2文字違いまで、1コア"
+     ],
+     "size": 527291,
+     "cores": 1
+    },
+    {
+     "name": "1,000 made-up words, within 2 edits, 1 core",
+     "label": [
+      "1,000 made-up words, within 2 edits, 1 core",
+      "1,000語の架空の単語、2文字違いまで、1コア"
+     ],
+     "size": 1000,
+     "cores": 1
+    },
+    {
+     "name": "10,000 made-up words, within 2 edits, 1 core",
+     "label": [
+      "10,000 made-up words, within 2 edits, 1 core",
+      "10,000語の架空の単語、2文字違いまで、1コア"
+     ],
+     "size": 10000,
+     "cores": 1
+    },
+    {
+     "name": "100,000 made-up words, within 2 edits, 1 core",
+     "label": [
+      "100,000 made-up words, within 2 edits, 1 core",
+      "100,000語の架空の単語、2文字違いまで、1コア"
+     ],
+     "size": 100000,
+     "cores": 1
+    },
+    {
+     "name": "10,000 order numbers, within 2 edits, 1 core",
+     "label": [
+      "10,000 order numbers, within 2 edits, 1 core",
+      "10,000件の注文番号、2文字違いまで、1コア"
+     ],
+     "size": 10000,
+     "cores": 1
+    },
+    {
+     "name": "20,377 English words, within 2 edits, all cores",
+     "label": [
+      "20,377 English words, within 2 edits, all cores",
+      "20,377語の英単語、2文字違いまで、全コア"
+     ],
+     "size": 20377,
+     "cores": 18
+    },
+    {
+     "name": "46,059 Japanese words, within 2 edits, all cores",
+     "label": [
+      "46,059 Japanese words, within 2 edits, all cores",
+      "46,059語の日本語の単語、2文字違いまで、全コア"
+     ],
+     "size": 46059,
+     "cores": 18
+    },
+    {
+     "name": "527,291 words from SCOWL, within 2 edits, all cores",
+     "label": [
+      "527,291 words from SCOWL, within 2 edits, all cores",
+      "527,291語のSCOWL の英単語、2文字違いまで、全コア"
+     ],
+     "size": 527291,
+     "cores": 18
+    },
+    {
+     "name": "1,000 made-up words, within 2 edits, all cores",
+     "label": [
+      "1,000 made-up words, within 2 edits, all cores",
+      "1,000語の架空の単語、2文字違いまで、全コア"
+     ],
+     "size": 1000,
+     "cores": 18
+    },
+    {
+     "name": "10,000 made-up words, within 2 edits, all cores",
+     "label": [
+      "10,000 made-up words, within 2 edits, all cores",
+      "10,000語の架空の単語、2文字違いまで、全コア"
+     ],
+     "size": 10000,
+     "cores": 18
+    },
+    {
+     "name": "100,000 made-up words, within 2 edits, all cores",
+     "label": [
+      "100,000 made-up words, within 2 edits, all cores",
+      "100,000語の架空の単語、2文字違いまで、全コア"
+     ],
+     "size": 100000,
+     "cores": 18
+    },
+    {
+     "name": "10,000 order numbers, within 2 edits, all cores",
+     "label": [
+      "10,000 order numbers, within 2 edits, all cores",
+      "10,000件の注文番号、2文字違いまで、全コア"
+     ],
+     "size": 10000,
+     "cores": 18
+    }
+   ],
+   "packages": {
+    "ludishtein-match": [
+     {
+      "time": 0.24949,
+      "wrong": 0
+     },
+     {
+      "time": 0.42658,
+      "wrong": 0
+     },
+     {
+      "time": 0.49074,
+      "wrong": 0
+     },
+     {
+      "time": 0.25984,
+      "wrong": 0
+     },
+     {
+      "time": 0.32023,
+      "wrong": 0
+     },
+     {
+      "time": 0.47931,
+      "wrong": 0
+     },
+     {
+      "time": 0.62791,
+      "wrong": 0
+     },
+     {
+      "time": 0.094288,
+      "wrong": 0
+     },
+     {
+      "time": 0.1104,
+      "wrong": 0
+     },
+     {
+      "time": 0.097026,
+      "wrong": 0
+     },
+     {
+      "time": 0.09757,
+      "wrong": 0
+     },
+     {
+      "time": 0.10237,
+      "wrong": 0
+     },
+     {
+      "time": 0.087415,
+      "wrong": 0
+     },
+     {
+      "time": 0.11962,
+      "wrong": 0
+     }
+    ],
+    "RapidFuzz, many at once": [
+     {
+      "time": 44.404,
+      "wrong": 0
+     },
+     {
+      "time": 99.961,
+      "wrong": 0
+     },
+     {
+      "time": 1424.6,
+      "wrong": 0
+     },
+     {
+      "time": 2.3608,
+      "wrong": 0
+     },
+     {
+      "time": 24.485,
+      "wrong": 0
+     },
+     {
+      "time": 262.9,
+      "wrong": 0
+     },
+     {
+      "time": 67.181,
+      "wrong": 0
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     }
+    ],
+    "RapidFuzz, all cores": [
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "time": 3.2694,
+      "wrong": 0
+     },
+     {
+      "time": 7.2318,
+      "wrong": 0
+     },
+     {
+      "time": 101.33,
+      "wrong": 0
+     },
+     {
+      "time": 0.18956,
+      "wrong": 0
+     },
+     {
+      "time": 1.7056,
+      "wrong": 0
+     },
+     {
+      "time": 18.805,
+      "wrong": 0
+     },
+     {
+      "time": 4.7625,
+      "wrong": 0
+     }
+    ]
+   },
+   "shown": 0
+  },
+  {
+   "language": "C++",
+   "unit": "nanoseconds per call",
+   "title": [
+    "Two strings",
+    "二つの文字列"
+   ],
+   "tasks": [
+    {
+     "name": "5 characters, unrelated strings",
+     "label": [
+      "5 characters, unrelated strings",
+      "5文字、共通点のない文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "10 characters, unrelated strings",
+     "label": [
+      "10 characters, unrelated strings",
+      "10文字、共通点のない文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "10 characters, a few typos",
+     "label": [
+      "10 characters, a few typos",
+      "10文字、少し打ち間違えた文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "31 characters, unrelated strings",
+     "label": [
+      "31 characters, unrelated strings",
+      "31文字、共通点のない文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "31 characters, a few typos",
+     "label": [
+      "31 characters, a few typos",
+      "31文字、少し打ち間違えた文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "64 characters, unrelated strings",
+     "label": [
+      "64 characters, unrelated strings",
+      "64文字、共通点のない文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "64 characters, a few typos",
+     "label": [
+      "64 characters, a few typos",
+      "64文字、少し打ち間違えた文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "100 characters, unrelated strings",
+     "label": [
+      "100 characters, unrelated strings",
+      "100文字、共通点のない文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "100 characters, a few typos",
+     "label": [
+      "100 characters, a few typos",
+      "100文字、少し打ち間違えた文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "256 characters, unrelated strings",
+     "label": [
+      "256 characters, unrelated strings",
+      "256文字、共通点のない文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "256 characters, a few typos",
+     "label": [
+      "256 characters, a few typos",
+      "256文字、少し打ち間違えた文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "1,000 characters, unrelated strings",
+     "label": [
+      "1,000 characters, unrelated strings",
+      "1,000文字、共通点のない文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "1,000 characters, a few typos",
+     "label": [
+      "1,000 characters, a few typos",
+      "1,000文字、少し打ち間違えた文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "4,000 characters, unrelated strings",
+     "label": [
+      "4,000 characters, unrelated strings",
+      "4,000文字、共通点のない文字列"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "4,000 characters, a few typos",
+     "label": [
+      "4,000 characters, a few typos",
+      "4,000文字、少し打ち間違えた文字列"
+     ],
+     "cores": 1
+    }
+   ],
+   "packages": {
+    "ludishtein-match": [
+     {
+      "time": 17.413,
+      "wrong": 0
+     },
+     {
+      "time": 29.382,
+      "wrong": 0
+     },
+     {
+      "time": 9.054,
+      "wrong": 0
+     },
+     {
+      "time": 73.769,
+      "wrong": 0
+     },
+     {
+      "time": 10.448,
+      "wrong": 0
+     },
+     {
+      "time": 143.48,
+      "wrong": 0
+     },
+     {
+      "time": 103.72,
+      "wrong": 0
+     },
+     {
+      "time": 394.33,
+      "wrong": 0
+     },
+     {
+      "time": 108.76,
+      "wrong": 0
+     },
+     {
+      "time": 1145.6,
+      "wrong": 0
+     },
+     {
+      "time": 342.7,
+      "wrong": 0
+     },
+     {
+      "time": 12712,
+      "wrong": 0
+     },
+     {
+      "time": 3025.1,
+      "wrong": 0
+     },
+     {
+      "time": 149660,
+      "wrong": 0
+     },
+     {
+      "time": 29272,
+      "wrong": 0
+     }
+    ],
+    "RapidFuzz, many at once": [
+     {
+      "time": 55.545,
+      "wrong": 0
+     },
+     {
+      "time": 71.48,
+      "wrong": 0
+     },
+     {
+      "time": 30.736,
+      "wrong": 0
+     },
+     {
+      "time": 132.77,
+      "wrong": 0
+     },
+     {
+      "time": 33.884,
+      "wrong": 0
+     },
+     {
+      "time": 225.02,
+      "wrong": 0
+     },
+     {
+      "time": 162.56,
+      "wrong": 0
+     },
+     {
+      "time": 626.95,
+      "wrong": 0
+     },
+     {
+      "time": 443.28,
+      "wrong": 0
+     },
+     {
+      "time": 2193.5,
+      "wrong": 0
+     },
+     {
+      "time": 1475.2,
+      "wrong": 0
+     },
+     {
+      "time": 24564,
+      "wrong": 0
+     },
+     {
+      "time": 6522.6,
+      "wrong": 0
+     },
+     {
+      "time": 368620,
+      "wrong": 0
+     },
+     {
+      "time": 37421,
+      "wrong": 0
+     }
+    ]
+   }
+  },
+  {
+   "language": "C++",
+   "unit": "nanoseconds per distance",
+   "title": [
+    "Batch distances, StringZilla too",
+    "たくさんの距離をまとめて（StringZilla とも比較）"
+   ],
+   "tasks": [
+    {
+     "name": "5 characters, 1 core",
+     "label": [
+      "5 characters, 1 core",
+      "5文字、1コア"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "10 characters, 1 core",
+     "label": [
+      "10 characters, 1 core",
+      "10文字、1コア"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "20 characters, 1 core",
+     "label": [
+      "20 characters, 1 core",
+      "20文字、1コア"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "31 characters, 1 core",
+     "label": [
+      "31 characters, 1 core",
+      "31文字、1コア"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "64 characters, 1 core",
+     "label": [
+      "64 characters, 1 core",
+      "64文字、1コア"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "100 characters, 1 core",
+     "label": [
+      "100 characters, 1 core",
+      "100文字、1コア"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "256 characters, 1 core",
+     "label": [
+      "256 characters, 1 core",
+      "256文字、1コア"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "1,000 characters, 1 core",
+     "label": [
+      "1,000 characters, 1 core",
+      "1,000文字、1コア"
+     ],
+     "cores": 1
+    },
+    {
+     "name": "5 characters, all cores",
+     "label": [
+      "5 characters, all cores",
+      "5文字、全コア"
+     ],
+     "cores": 18
+    },
+    {
+     "name": "10 characters, all cores",
+     "label": [
+      "10 characters, all cores",
+      "10文字、全コア"
+     ],
+     "cores": 18
+    },
+    {
+     "name": "20 characters, all cores",
+     "label": [
+      "20 characters, all cores",
+      "20文字、全コア"
+     ],
+     "cores": 18
+    },
+    {
+     "name": "31 characters, all cores",
+     "label": [
+      "31 characters, all cores",
+      "31文字、全コア"
+     ],
+     "cores": 18
+    },
+    {
+     "name": "64 characters, all cores",
+     "label": [
+      "64 characters, all cores",
+      "64文字、全コア"
+     ],
+     "cores": 18
+    },
+    {
+     "name": "100 characters, all cores",
+     "label": [
+      "100 characters, all cores",
+      "100文字、全コア"
+     ],
+     "cores": 18
+    },
+    {
+     "name": "256 characters, all cores",
+     "label": [
+      "256 characters, all cores",
+      "256文字、全コア"
+     ],
+     "cores": 18
+    },
+    {
+     "name": "1,000 characters, all cores",
+     "label": [
+      "1,000 characters, all cores",
+      "1,000文字、全コア"
+     ],
+     "cores": 18
+    }
+   ],
+   "packages": {
+    "ludishtein-match": [
+     {
+      "time": 1.0865,
+      "wrong": 0
+     },
+     {
+      "time": 2.2329,
+      "wrong": 0
+     },
+     {
+      "time": 6.5291,
+      "wrong": 0
+     },
+     {
+      "time": 9.7675,
+      "wrong": 0
+     },
+     {
+      "time": 34.591,
+      "wrong": 0
+     },
+     {
+      "time": 134.74,
+      "wrong": 0
+     },
+     {
+      "time": 593.36,
+      "wrong": 0
+     },
+     {
+      "time": 8975.4,
+      "wrong": 0
+     },
+     {
+      "time": 1.1276,
+      "wrong": 0
+     },
+     {
+      "time": 1.185,
+      "wrong": 0
+     },
+     {
+      "time": 1.8152,
+      "wrong": 0
+     },
+     {
+      "time": 2.0866,
+      "wrong": 0
+     },
+     {
+      "time": 4.3185,
+      "wrong": 0
+     },
+     {
+      "time": 14.09,
+      "wrong": 0
+     },
+     {
+      "time": 57.094,
+      "wrong": 0
+     },
+     {
+      "time": 808.62,
+      "wrong": 0
+     }
+    ],
+    "StringZilla": [
+     {
+      "time": 11.047,
+      "wrong": 0
+     },
+     {
+      "time": 18.782,
+      "wrong": 0
+     },
+     {
+      "time": 34.279,
+      "wrong": 0
+     },
+     {
+      "time": 49.839,
+      "wrong": 0
+     },
+     {
+      "time": 96.881,
+      "wrong": 0
+     },
+     {
+      "time": 351.78,
+      "wrong": 0
+     },
+     {
+      "time": 1031.3,
+      "wrong": 0
+     },
+     {
+      "time": 14004,
+      "wrong": 0
+     },
+     {
+      "time": 1.4995,
+      "wrong": 0
+     },
+     {
+      "time": 2.5224,
+      "wrong": 0
+     },
+     {
+      "time": 3.93,
+      "wrong": 0
+     },
+     {
+      "time": 6.6847,
+      "wrong": 0
+     },
+     {
+      "time": 9.5261,
+      "wrong": 0
+     },
+     {
+      "time": 25.303,
+      "wrong": 0
+     },
+     {
+      "time": 81.973,
+      "wrong": 0
+     },
+     {
+      "time": 1067.3,
+      "wrong": 0
+     }
+    ],
+    "RapidFuzz, many at once": [
+     {
+      "time": 1.684,
+      "wrong": 0
+     },
+     {
+      "time": 3.5403,
+      "wrong": 0
+     },
+     {
+      "time": 14.549,
+      "wrong": 0
+     },
+     {
+      "time": 26.458,
+      "wrong": 0
+     },
+     {
+      "time": 123.62,
+      "wrong": 0
+     },
+     {
+      "time": 393.11,
+      "wrong": 0
+     },
+     {
+      "time": 1049.5,
+      "wrong": 0
+     },
+     {
+      "time": 14554,
+      "wrong": 0
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     }
+    ],
+    "RapidFuzz, all cores": [
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "none": "it was not in this"
+     },
+     {
+      "time": 4.1162,
+      "wrong": 0
+     },
+     {
+      "time": 4.4652,
+      "wrong": 0
+     },
+     {
+      "time": 7.6702,
+      "wrong": 0
+     },
+     {
+      "time": 11.395,
+      "wrong": 0
+     },
+     {
+      "time": 27.1,
+      "wrong": 0
+     },
+     {
+      "time": 42.667,
+      "wrong": 0
+     },
+     {
+      "time": 77.773,
+      "wrong": 0
+     },
+     {
+      "time": 1114.8,
+      "wrong": 0
+     }
+    ]
+   }
+  },
+  {
+   "language": "Rust",
+   "unit": "microseconds per lookup",
+   "title": [
+    "The closest word",
+    "いちばん近い単語"
+   ],
+   "tasks": [
+    {
+     "name": "1,000 made-up words, within 2 edits",
+     "label": [
+      "1,000 made-up words, within 2 edits",
+      "1,000語の架空の単語、2文字違いまで"
+     ],
+     "size": 1000
+    },
+    {
+     "name": "10,000 made-up words, within 2 edits",
+     "label": [
+      "10,000 made-up words, within 2 edits",
+      "10,000語の架空の単語、2文字違いまで"
+     ],
+     "size": 10000
+    },
+    {
+     "name": "100,000 made-up words, within 2 edits",
+     "label": [
+      "100,000 made-up words, within 2 edits",
+      "100,000語の架空の単語、2文字違いまで"
+     ],
+     "size": 100000
+    },
+    {
+     "name": "20,377 English words, within 2 edits",
+     "label": [
+      "20,377 English words, within 2 edits",
+      "20,377語の英単語、2文字違いまで"
+     ],
+     "size": 20377
+    },
+    {
+     "name": "46,056 Japanese words, within 2 edits",
+     "label": [
+      "46,056 Japanese words, within 2 edits",
+      "46,056語の日本語の単語、2文字違いまで"
+     ],
+     "size": 46056
+    }
+   ],
+   "packages": {
+    "ludishtein-match": [
+     {
+      "time": 0.2146,
+      "wrong": 0,
+      "prepare": 0.089292
+     },
+     {
+      "time": 0.2866,
+      "wrong": 0,
+      "prepare": 0.587
+     },
+     {
+      "time": 0.5307,
+      "wrong": 0,
+      "prepare": 6.3453
+     },
+     {
+      "time": 0.1874,
+      "wrong": 0,
+      "prepare": 0.72067
+     },
+     {
+      "time": 0.3477,
+      "wrong": 0,
+      "prepare": 2.1033
+     }
+    ],
+    "ludishtein-match, closest": [
+     {
+      "time": 2.2601,
+      "wrong": 0
+     },
+     {
+      "time": 26.862,
+      "wrong": 0
+     },
+     {
+      "time": 319.67,
+      "wrong": 0
+     },
+     {
+      "time": 26.835,
+      "wrong": 0
+     },
+     {
+      "time": 94.143,
+      "wrong": 0
+     }
+    ],
+    "fst": [
+     {
+      "time": 284.38,
+      "wrong": 0,
+      "prepare": 0.27696
+     },
+     {
+      "time": 284.06,
+      "wrong": 0,
+      "prepare": 2.1073
+     },
+     {
+      "time": 409.01,
+      "wrong": 0,
+      "prepare": 18.609
+     },
+     {
+      "time": 155.08,
+      "wrong": 0,
+      "prepare": 2.2751
+     },
+     {
+      "time": 733.35,
+      "wrong": 75,
+      "prepare": 8.7555
+     }
+    ],
+    "bk-tree": [
+     {
+      "time": 32.558,
+      "wrong": 0,
+      "prepare": 0.54933
+     },
+     {
+      "time": 273.52,
+      "wrong": 0,
+      "prepare": 7.4139
+     },
+     {
+      "time": 2897.5,
+      "wrong": 0,
+      "prepare": 108.16
+     },
+     {
+      "time": 577.42,
+      "wrong": 0,
+      "prepare": 14.247
+     },
+     {
+      "none": "it was not in this"
+     }
+    ],
+    "rapidfuzz": [
+     {
+      "time": 5.6375,
+      "wrong": 0
+     },
+     {
+      "time": 64.289,
+      "wrong": 0
+     },
+     {
+      "time": 628.61,
+      "wrong": 0
+     },
+     {
+      "time": 61.186,
+      "wrong": 0
+     },
+     {
+      "time": 139.51,
+      "wrong": 0
+     }
+    ],
+    "editdistancek": [
+     {
+      "time": 10.954,
+      "wrong": 0
+     },
+     {
+      "time": 113.02,
+      "wrong": 0
+     },
+     {
+      "time": 1269.5,
+      "wrong": 0
+     },
+     {
+      "time": 284.11,
+      "wrong": 0
+     },
+     {
+      "none": "it was not in this"
+     }
+    ],
+    "triple_accel": [
+     {
+      "time": 20.888,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 224.38,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 2401.7,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 564.3,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "none": "it was not in this"
+     }
+    ],
+    "strsim": [
+     {
+      "time": 16.785,
+      "wrong": 0
+     },
+     {
+      "time": 187.98,
+      "wrong": 0
+     },
+     {
+      "time": 2084.5,
+      "wrong": 0
+     },
+     {
+      "time": 337.44,
+      "wrong": 0
+     },
+     {
+      "time": 566.28,
+      "wrong": 0
+     }
+    ],
+    "levenshtein": [
+     {
+      "time": 16.297,
+      "wrong": 0
+     },
+     {
+      "time": 179.51,
+      "wrong": 0
+     },
+     {
+      "time": 2019.2,
+      "wrong": 0
+     },
+     {
+      "time": 377.81,
+      "wrong": 0
+     },
+     {
+      "time": 517.29,
+      "wrong": 0
+     }
+    ],
+    "edit-distance": [
+     {
+      "time": 18.023,
+      "wrong": 0
+     },
+     {
+      "time": 207.13,
+      "wrong": 0
+     },
+     {
+      "time": 2169.1,
+      "wrong": 0
+     },
+     {
+      "time": 372.96,
+      "wrong": 0
+     },
+     {
+      "time": 560.02,
+      "wrong": 0
+     }
+    ],
+    "distance": [
+     {
+      "time": 46.657,
+      "wrong": 0
+     },
+     {
+      "time": 517.73,
+      "wrong": 0
+     },
+     {
+      "time": 6003.6,
+      "wrong": 0
+     },
+     {
+      "time": 1179.7,
+      "wrong": 0
+     },
+     {
+      "time": 1485.1,
+      "wrong": 0
+     }
+    ],
+    "distance-wasm": [
+     {
+      "time": 5.0066,
+      "wrong": 0
+     },
+     {
+      "time": 68.708,
+      "wrong": 0
+     },
+     {
+      "time": 817.85,
+      "wrong": 0
+     },
+     {
+      "time": 150.41,
+      "wrong": 0
+     },
+     {
+      "none": "it was not in this"
+     }
+    ],
+    "levenshtein_automata": [
+     {
+      "time": 21.846,
+      "wrong": 0,
+      "prepare": 0.29746
+     },
+     {
+      "time": 58.447,
+      "wrong": 0,
+      "prepare": 2.1293
+     },
+     {
+      "time": 119.57,
+      "wrong": 0,
+      "prepare": 18.81
+     },
+     {
+      "time": 92.511,
+      "wrong": 0,
+      "prepare": 2.251
+     },
+     {
+      "time": 1107.8,
+      "wrong": 0,
+      "prepare": 8.7692
+     }
+    ]
+   },
+   "shown": 3
+  },
+  {
+   "language": "Rust",
+   "unit": "nanoseconds per call",
+   "title": [
+    "Two strings",
+    "二つの文字列"
+   ],
+   "tasks": [
+    {
+     "name": "4 characters, unrelated strings",
+     "label": [
+      "4 characters, unrelated strings",
+      "4文字、共通点のない文字列"
+     ],
+     "size": 4
+    },
+    {
+     "name": "8 characters, unrelated strings",
+     "label": [
+      "8 characters, unrelated strings",
+      "8文字、共通点のない文字列"
+     ],
+     "size": 8
+    },
+    {
+     "name": "16 characters, unrelated strings",
+     "label": [
+      "16 characters, unrelated strings",
+      "16文字、共通点のない文字列"
+     ],
+     "size": 16
+    },
+    {
+     "name": "31 characters, unrelated strings",
+     "label": [
+      "31 characters, unrelated strings",
+      "31文字、共通点のない文字列"
+     ],
+     "size": 31
+    },
+    {
+     "name": "64 characters, unrelated strings",
+     "label": [
+      "64 characters, unrelated strings",
+      "64文字、共通点のない文字列"
+     ],
+     "size": 64
+    },
+    {
+     "name": "256 characters, unrelated strings",
+     "label": [
+      "256 characters, unrelated strings",
+      "256文字、共通点のない文字列"
+     ],
+     "size": 256
+    },
+    {
+     "name": "1,024 characters, unrelated strings",
+     "label": [
+      "1,024 characters, unrelated strings",
+      "1,024文字、共通点のない文字列"
+     ],
+     "size": 1024
+    },
+    {
+     "name": "4 characters, a few typos",
+     "label": [
+      "4 characters, a few typos",
+      "4文字、少し打ち間違えた文字列"
+     ],
+     "size": 4
+    },
+    {
+     "name": "8 characters, a few typos",
+     "label": [
+      "8 characters, a few typos",
+      "8文字、少し打ち間違えた文字列"
+     ],
+     "size": 8
+    },
+    {
+     "name": "16 characters, a few typos",
+     "label": [
+      "16 characters, a few typos",
+      "16文字、少し打ち間違えた文字列"
+     ],
+     "size": 16
+    },
+    {
+     "name": "31 characters, a few typos",
+     "label": [
+      "31 characters, a few typos",
+      "31文字、少し打ち間違えた文字列"
+     ],
+     "size": 31
+    },
+    {
+     "name": "64 characters, a few typos",
+     "label": [
+      "64 characters, a few typos",
+      "64文字、少し打ち間違えた文字列"
+     ],
+     "size": 64
+    },
+    {
+     "name": "256 characters, a few typos",
+     "label": [
+      "256 characters, a few typos",
+      "256文字、少し打ち間違えた文字列"
+     ],
+     "size": 256
+    },
+    {
+     "name": "1,024 characters, a few typos",
+     "label": [
+      "1,024 characters, a few typos",
+      "1,024文字、少し打ち間違えた文字列"
+     ],
+     "size": 1024
+    }
+   ],
+   "packages": {
+    "ludishtein-match": [
+     {
+      "time": 6.1,
+      "wrong": 0
+     },
+     {
+      "time": 12.1,
+      "wrong": 0
+     },
+     {
+      "time": 27.1,
+      "wrong": 0
+     },
+     {
+      "time": 69.5,
+      "wrong": 0
+     },
+     {
+      "time": 107.4,
+      "wrong": 0
+     },
+     {
+      "time": 1482.6,
+      "wrong": 0
+     },
+     {
+      "time": 15011,
+      "wrong": 0
+     },
+     {
+      "time": 6.6,
+      "wrong": 0
+     },
+     {
+      "time": 4.7,
+      "wrong": 0
+     },
+     {
+      "time": 12.4,
+      "wrong": 0
+     },
+     {
+      "time": 14.4,
+      "wrong": 0
+     },
+     {
+      "time": 93.2,
+      "wrong": 0
+     },
+     {
+      "time": 540.6,
+      "wrong": 0
+     },
+     {
+      "time": 4752.5,
+      "wrong": 0
+     }
+    ],
+    "rapidfuzz": [
+     {
+      "time": 24.8,
+      "wrong": 0
+     },
+     {
+      "time": 65.1,
+      "wrong": 0
+     },
+     {
+      "time": 62.4,
+      "wrong": 0
+     },
+     {
+      "time": 106.3,
+      "wrong": 0
+     },
+     {
+      "time": 199.7,
+      "wrong": 0
+     },
+     {
+      "time": 2318.2,
+      "wrong": 0
+     },
+     {
+      "time": 28872,
+      "wrong": 0
+     },
+     {
+      "time": 18.2,
+      "wrong": 0
+     },
+     {
+      "time": 19.4,
+      "wrong": 0
+     },
+     {
+      "time": 21.2,
+      "wrong": 0
+     },
+     {
+      "time": 28.1,
+      "wrong": 0
+     },
+     {
+      "time": 184.3,
+      "wrong": 0
+     },
+     {
+      "time": 2266.3,
+      "wrong": 0
+     },
+     {
+      "time": 28645,
+      "wrong": 0
+     }
+    ],
+    "rapidfuzz, with a hint": [
+     {
+      "time": 24.8,
+      "wrong": 0
+     },
+     {
+      "time": 64.7,
+      "wrong": 0
+     },
+     {
+      "time": 62.4,
+      "wrong": 0
+     },
+     {
+      "time": 106.3,
+      "wrong": 0
+     },
+     {
+      "time": 199.6,
+      "wrong": 0
+     },
+     {
+      "time": 4138.1,
+      "wrong": 0
+     },
+     {
+      "time": 41386,
+      "wrong": 0
+     },
+     {
+      "time": 18.6,
+      "wrong": 0
+     },
+     {
+      "time": 19.9,
+      "wrong": 0
+     },
+     {
+      "time": 21.5,
+      "wrong": 0
+     },
+     {
+      "time": 28.2,
+      "wrong": 0
+     },
+     {
+      "time": 184.5,
+      "wrong": 0
+     },
+     {
+      "time": 1742.6,
+      "wrong": 0
+     },
+     {
+      "time": 9654.1,
+      "wrong": 0
+     }
+    ],
+    "strsim": [
+     {
+      "time": 17.3,
+      "wrong": 0
+     },
+     {
+      "time": 42.3,
+      "wrong": 0
+     },
+     {
+      "time": 149.3,
+      "wrong": 0
+     },
+     {
+      "time": 519.8,
+      "wrong": 0
+     },
+     {
+      "time": 2407.7,
+      "wrong": 0
+     },
+     {
+      "time": 41483,
+      "wrong": 0
+     },
+     {
+      "time": 684820,
+      "wrong": 0
+     },
+     {
+      "time": 24.6,
+      "wrong": 0
+     },
+     {
+      "time": 52.5,
+      "wrong": 0
+     },
+     {
+      "time": 156.2,
+      "wrong": 0
+     },
+     {
+      "time": 539.2,
+      "wrong": 0
+     },
+     {
+      "time": 2420.9,
+      "wrong": 0
+     },
+     {
+      "time": 41610,
+      "wrong": 0
+     },
+     {
+      "time": 686420,
+      "wrong": 0
+     }
+    ],
+    "rust-edlib": [
+     {
+      "time": 28.5,
+      "wrong": 0
+     },
+     {
+      "time": 37.6,
+      "wrong": 0
+     },
+     {
+      "time": 60.5,
+      "wrong": 0
+     },
+     {
+      "time": 87.2,
+      "wrong": 0
+     },
+     {
+      "time": 143.7,
+      "wrong": 0
+     },
+     {
+      "time": 2902.3,
+      "wrong": 0
+     },
+     {
+      "time": 16393,
+      "wrong": 0
+     },
+     {
+      "time": 7.6,
+      "wrong": 0
+     },
+     {
+      "time": 9.7,
+      "wrong": 0
+     },
+     {
+      "time": 13.9,
+      "wrong": 0
+     },
+     {
+      "time": 20,
+      "wrong": 0
+     },
+     {
+      "time": 97.5,
+      "wrong": 0
+     },
+     {
+      "time": 1432.3,
+      "wrong": 0
+     },
+     {
+      "time": 8034.8,
+      "wrong": 0
+     }
+    ],
+    "ferrisfuzz-core": [
+     {
+      "time": 26.2,
+      "wrong": 0
+     },
+     {
+      "time": 38.4,
+      "wrong": 0
+     },
+     {
+      "time": 61.4,
+      "wrong": 0
+     },
+     {
+      "time": 102.1,
+      "wrong": 0
+     },
+     {
+      "time": 191.9,
+      "wrong": 0
+     },
+     {
+      "time": 2557.3,
+      "wrong": 0
+     },
+     {
+      "time": 24896,
+      "wrong": 0
+     },
+     {
+      "time": 33.1,
+      "wrong": 0
+     },
+     {
+      "time": 38.8,
+      "wrong": 0
+     },
+     {
+      "time": 61.5,
+      "wrong": 0
+     },
+     {
+      "time": 102.8,
+      "wrong": 0
+     },
+     {
+      "time": 192.4,
+      "wrong": 0
+     },
+     {
+      "time": 2567,
+      "wrong": 0
+     },
+     {
+      "time": 25208,
+      "wrong": 0
+     }
+    ],
+    "verbora-distance": [
+     {
+      "time": 7.7,
+      "wrong": 0
+     },
+     {
+      "time": 35.7,
+      "wrong": 0
+     },
+     {
+      "time": 58.3,
+      "wrong": 0
+     },
+     {
+      "time": 99.5,
+      "wrong": 0
+     },
+     {
+      "time": 188.4,
+      "wrong": 0
+     },
+     {
+      "time": 1608.8,
+      "wrong": 0
+     },
+     {
+      "time": 37179,
+      "wrong": 0
+     },
+     {
+      "time": 10.7,
+      "wrong": 0
+     },
+     {
+      "time": 11,
+      "wrong": 0
+     },
+     {
+      "time": 13.9,
+      "wrong": 0
+     },
+     {
+      "time": 19.1,
+      "wrong": 0
+     },
+     {
+      "time": 138,
+      "wrong": 0
+     },
+     {
+      "time": 1472.6,
+      "wrong": 0
+     },
+     {
+      "time": 35870,
+      "wrong": 0
+     }
+    ],
+    "stringmetrics": [
+     {
+      "time": 19.6,
+      "wrong": 0
+     },
+     {
+      "time": 51.7,
+      "wrong": 0
+     },
+     {
+      "time": 210.4,
+      "wrong": 0
+     },
+     {
+      "time": 846.1,
+      "wrong": 0
+     },
+     {
+      "time": 4022.9,
+      "wrong": 0
+     },
+     {
+      "time": 70093,
+      "wrong": 0
+     },
+     {
+      "time": 1146631,
+      "wrong": 0
+     },
+     {
+      "time": 15.2,
+      "wrong": 0
+     },
+     {
+      "time": 17.4,
+      "wrong": 0
+     },
+     {
+      "time": 21.7,
+      "wrong": 0
+     },
+     {
+      "time": 29.3,
+      "wrong": 0
+     },
+     {
+      "time": 1611,
+      "wrong": 0
+     },
+     {
+      "time": 55166,
+      "wrong": 0
+     },
+     {
+      "time": 1076600,
+      "wrong": 0
+     }
+    ],
+    "triple_accel": [
+     {
+      "time": 56.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 120.5,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 352.1,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 1296.7,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 9677.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 196280,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 3395400,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 60.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 123.6,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 385.3,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 1253.9,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 3717,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 17705,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     {
+      "time": 545602,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     }
+    ],
+    "levenshtein": [
+     {
+      "time": 19.4,
+      "wrong": 0
+     },
+     {
+      "time": 46.2,
+      "wrong": 0
+     },
+     {
+      "time": 156.6,
+      "wrong": 0
+     },
+     {
+      "time": 642.7,
+      "wrong": 0
+     },
+     {
+      "time": 3222.8,
+      "wrong": 0
+     },
+     {
+      "time": 55759,
+      "wrong": 0
+     },
+     {
+      "time": 909050,
+      "wrong": 0
+     },
+     {
+      "time": 20.9,
+      "wrong": 0
+     },
+     {
+      "time": 49.2,
+      "wrong": 0
+     },
+     {
+      "time": 152.4,
+      "wrong": 0
+     },
+     {
+      "time": 626.5,
+      "wrong": 0
+     },
+     {
+      "time": 3230.8,
+      "wrong": 0
+     },
+     {
+      "time": 55759,
+      "wrong": 0
+     },
+     {
+      "time": 909650,
+      "wrong": 0
+     }
+    ],
+    "edit-distance": [
+     {
+      "time": 21.2,
+      "wrong": 0
+     },
+     {
+      "time": 52.1,
+      "wrong": 0
+     },
+     {
+      "time": 177.2,
+      "wrong": 0
+     },
+     {
+      "time": 769.7,
+      "wrong": 0
+     },
+     {
+      "time": 3952.8,
+      "wrong": 0
+     },
+     {
+      "time": 69660,
+      "wrong": 0
+     },
+     {
+      "time": 1139900,
+      "wrong": 0
+     },
+     {
+      "time": 26.8,
+      "wrong": 0
+     },
+     {
+      "time": 57.7,
+      "wrong": 0
+     },
+     {
+      "time": 182.8,
+      "wrong": 0
+     },
+     {
+      "time": 774.9,
+      "wrong": 0
+     },
+     {
+      "time": 3955.1,
+      "wrong": 0
+     },
+     {
+      "time": 69658,
+      "wrong": 0
+     },
+     {
+      "time": 1140119,
+      "wrong": 0
+     }
+    ],
+    "editdistancek": [
+     {
+      "time": 46.6,
+      "wrong": 0
+     },
+     {
+      "time": 117.6,
+      "wrong": 0
+     },
+     {
+      "time": 381.1,
+      "wrong": 0
+     },
+     {
+      "time": 1238.2,
+      "wrong": 0
+     },
+     {
+      "time": 4813.3,
+      "wrong": 0
+     },
+     {
+      "time": 65922,
+      "wrong": 0
+     },
+     {
+      "time": 1019400,
+      "wrong": 0
+     },
+     {
+      "time": 35.4,
+      "wrong": 0
+     },
+     {
+      "time": 38.1,
+      "wrong": 0
+     },
+     {
+      "time": 48.2,
+      "wrong": 0
+     },
+     {
+      "time": 59.5,
+      "wrong": 0
+     },
+     {
+      "time": 146.6,
+      "wrong": 0
+     },
+     {
+      "time": 982.1,
+      "wrong": 0
+     },
+     {
+      "time": 9557.6,
+      "wrong": 0
+     }
+    ],
+    "distance": [
+     {
+      "time": 69.2,
+      "wrong": 0
+     },
+     {
+      "time": 142.3,
+      "wrong": 0
+     },
+     {
+      "time": 466.7,
+      "wrong": 0
+     },
+     {
+      "time": 1807.7,
+      "wrong": 0
+     },
+     {
+      "time": 5436.5,
+      "wrong": 0
+     },
+     {
+      "time": 81481,
+      "wrong": 0
+     },
+     {
+      "time": 1452100,
+      "wrong": 0
+     },
+     {
+      "time": 73.3,
+      "wrong": 0
+     },
+     {
+      "time": 152,
+      "wrong": 0
+     },
+     {
+      "time": 475.9,
+      "wrong": 0
+     },
+     {
+      "time": 1880.8,
+      "wrong": 0
+     },
+     {
+      "time": 8886.7,
+      "wrong": 0
+     },
+     {
+      "time": 81728,
+      "wrong": 0
+     },
+     {
+      "time": 1547100,
+      "wrong": 0
+     }
+    ],
+    "distance-wasm": [
+     {
+      "time": 8.7,
+      "wrong": 0
+     },
+     {
+      "time": 16.7,
+      "wrong": 0
+     },
+     {
+      "time": 37.5,
+      "wrong": 0
+     },
+     {
+      "time": 82.9,
+      "wrong": 0
+     },
+     {
+      "time": 676.4,
+      "wrong": 0
+     },
+     {
+      "time": 9979.8,
+      "wrong": 0
+     },
+     {
+      "time": 154550,
+      "wrong": 0
+     },
+     {
+      "time": 12.5,
+      "wrong": 0
+     },
+     {
+      "time": 18,
+      "wrong": 0
+     },
+     {
+      "time": 39.1,
+      "wrong": 0
+     },
+     {
+      "time": 84.1,
+      "wrong": 0
+     },
+     {
+      "time": 494.6,
+      "wrong": 0
+     },
+     {
+      "time": 6484.1,
+      "wrong": 0
+     },
+     {
+      "time": 98954,
+      "wrong": 0
+     }
+    ],
+    "fuzzt": [
+     {
+      "time": 19.9,
+      "wrong": 0
+     },
+     {
+      "time": 43.9,
+      "wrong": 0
+     },
+     {
+      "time": 157.4,
+      "wrong": 0
+     },
+     {
+      "time": 547.8,
+      "wrong": 0
+     },
+     {
+      "time": 2534.8,
+      "wrong": 0
+     },
+     {
+      "time": 41390,
+      "wrong": 0
+     },
+     {
+      "time": 684430,
+      "wrong": 0
+     },
+     {
+      "time": 26.4,
+      "wrong": 0
+     },
+     {
+      "time": 55.5,
+      "wrong": 0
+     },
+     {
+      "time": 165.4,
+      "wrong": 0
+     },
+     {
+      "time": 565,
+      "wrong": 0
+     },
+     {
+      "time": 2534,
+      "wrong": 0
+     },
+     {
+      "time": 41473,
+      "wrong": 0
+     },
+     {
+      "time": 685910,
+      "wrong": 0
+     }
+    ],
+    "textdistance": [
+     {
+      "time": 23.6,
+      "wrong": 0
+     },
+     {
+      "time": 67.7,
+      "wrong": 0
+     },
+     {
+      "time": 293.7,
+      "wrong": 0
+     },
+     {
+      "time": 686.8,
+      "wrong": 0
+     },
+     {
+      "time": 3206.6,
+      "wrong": 0
+     },
+     {
+      "time": 55977,
+      "wrong": 0
+     },
+     {
+      "time": 910260,
+      "wrong": 0
+     },
+     {
+      "time": 28.2,
+      "wrong": 0
+     },
+     {
+      "time": 72,
+      "wrong": 0
+     },
+     {
+      "time": 293.9,
+      "wrong": 0
+     },
+     {
+      "time": 687.7,
+      "wrong": 0
+     },
+     {
+      "time": 3208.7,
+      "wrong": 0
+     },
+     {
+      "time": 55989,
+      "wrong": 0
+     },
+     {
+      "time": 911296,
+      "wrong": 0
+     }
+    ],
+    "natural": [
+     {
+      "time": 54,
+      "wrong": 0
+     },
+     {
+      "time": 143,
+      "wrong": 0
+     },
+     {
+      "time": 333.8,
+      "wrong": 0
+     },
+     {
+      "time": 965.5,
+      "wrong": 0
+     },
+     {
+      "time": 4463.3,
+      "wrong": 0
+     },
+     {
+      "time": 75579,
+      "wrong": 0
+     },
+     {
+      "time": 1231800,
+      "wrong": 0
+     },
+     {
+      "time": 67.8,
+      "wrong": 0
+     },
+     {
+      "time": 155.4,
+      "wrong": 0
+     },
+     {
+      "time": 335.7,
+      "wrong": 0
+     },
+     {
+      "time": 969.2,
+      "wrong": 0
+     },
+     {
+      "time": 4480.1,
+      "wrong": 0
+     },
+     {
+      "time": 75609,
+      "wrong": 0
+     },
+     {
+      "time": 1234100,
+      "wrong": 0
+     }
+    ],
+    "fuzzy-score": [
+     {
+      "time": 41.9,
+      "wrong": 0
+     },
+     {
+      "time": 111.9,
+      "wrong": 0
+     },
+     {
+      "time": 285.7,
+      "wrong": 0
+     },
+     {
+      "time": 744.2,
+      "wrong": 0
+     },
+     {
+      "time": 3064.4,
+      "wrong": 0
+     },
+     {
+      "time": 45199,
+      "wrong": 0
+     },
+     {
+      "time": 698830,
+      "wrong": 0
+     },
+     {
+      "time": 54.8,
+      "wrong": 0
+     },
+     {
+      "time": 122.8,
+      "wrong": 0
+     },
+     {
+      "time": 292.4,
+      "wrong": 0
+     },
+     {
+      "time": 754.2,
+      "wrong": 0
+     },
+     {
+      "time": 2964.3,
+      "wrong": 0
+     },
+     {
+      "time": 44260,
+      "wrong": 0
+     },
+     {
+      "time": 696710,
+      "wrong": 0
+     }
+    ],
+    "nltk-metrics": [
+     {
+      "time": 192.1,
+      "wrong": 0
+     },
+     {
+      "time": 543.8,
+      "wrong": 0
+     },
+     {
+      "time": 2178.3,
+      "wrong": 0
+     },
+     {
+      "time": 7311.1,
+      "wrong": 0
+     },
+     {
+      "time": 24383,
+      "wrong": 0
+     },
+     {
+      "time": 273700,
+      "wrong": 0
+     },
+     {
+      "time": 4176100,
+      "wrong": 0
+     },
+     {
+      "time": 229,
+      "wrong": 0
+     },
+     {
+      "time": 552.5,
+      "wrong": 0
+     },
+     {
+      "time": 1836,
+      "wrong": 0
+     },
+     {
+      "time": 6180.1,
+      "wrong": 0
+     },
+     {
+      "time": 21968,
+      "wrong": 0
+     },
+     {
+      "time": 271950,
+      "wrong": 0
+     },
+     {
+      "time": 4229300,
+      "wrong": 0
+     }
+    ]
+   }
+  }
+ ]
+}

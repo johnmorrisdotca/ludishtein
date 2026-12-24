@@ -1,0 +1,33 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "formatter": {
+    "enabled": true,
+    "lineWidth": 120,
+    "includes": [
+      "**",
+      "!{native,rust,docs,dist,site,coverage}/**",
+      "!**/*.md",
+      "!compare/results/**",
+      "!demo/{headline,recorded}.json",
+      "!**/package-lock.json",
+      "!scripts/check-standard.mjs",
+      "!{package,tsconfig,tsconfig.check}.json",
+      "!vitest.config.mts",
+      "!pnpm-workspace.yaml",
+      "!examples/**/*.{svelte,vue}"
+    ]
+  },
+  "overrides": [
+    {
+      // The reference measures are picked by name, in checks outside the timing, and nothing here is bundled.
+      "includes": ["compare/**", "rust/tests/**"],
+      "linter": { "rules": { "performance": { "noDynamicNamespaceImportAccess": "off" } } }
+    },
+    {
+      // A copy of the family's file, which has to stay as it is there.
+      "includes": ["scripts/check-standard.mjs"],
+      "linter": { "rules": { "style": { "useTemplate": "off" } } }
+    }
+  ]
+}

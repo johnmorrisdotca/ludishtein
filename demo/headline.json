@@ -1,0 +1,47 @@
+{
+ "machine": "Apple M5 Max",
+ "runtime": "Node 26.15.1",
+ "date": "2026-12-24",
+ "task": {
+  "en": "the closest word in a list of English words, within 2 edits",
+  "ja": "英単語のリストから、2文字違いまでの一番近い単語を探す"
+ },
+ "words": 20377,
+ "others": [
+  {
+   "name": "didyoumean2",
+   "factor": 1231,
+   "language": "TypeScript"
+  },
+  {
+   "name": "leven",
+   "factor": 1104,
+   "language": "JavaScript"
+  },
+  {
+   "name": "js-levenshtein",
+   "factor": 1097,
+   "language": "JavaScript"
+  },
+  {
+   "name": "fastest-levenshtein",
+   "factor": 603,
+   "language": "TypeScript"
+  },
+  {
+   "name": "RapidFuzz (one at a time)",
+   "factor": 347,
+   "language": "C++, Python"
+  },
+  {
+   "name": "symspell-ts",
+   "factor": 39,
+   "language": "TypeScript"
+  },
+  {
+   "name": "RapidFuzz (all cores)",
+   "factor": 6.3,
+   "language": "C++, Python"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+name: Rust
+on:
+  push:
+    branches: [main]
+    paths: [rust/**, .github/workflows/rust.yml]
+  pull_request:
+    paths: [rust/**, .github/workflows/rust.yml]
+  workflow_dispatch:
+    inputs:
+      benchmark:
+        description: Run the benchmarks on x86-64 Linux, and no tests
+        type: boolean
+        default: false
+  # A release runs all of it first.
+  workflow_call:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: rust
+# GitHub's machines are free for a public repository only, so every job is skipped while it is private.
+jobs:
+  style:
+    if: ${{ !github.event.repository.private && !inputs.benchmark }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      - run: cargo fmt --check
+      - run: cargo fmt --check --manifest-path benchmark/Cargo.toml
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo clippy --all-targets --no-default-features -- -D warnings
+      - run: cargo clippy --manifest-path benchmark/Cargo.toml -- -D warnings
+      - run: cargo doc --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      # The files that go to crates.io, and a build from the packed crate.
+      - run: cargo package --list
+      - run: cargo package
+  test:
+    if: ${{ !github.event.repository.private && !inputs.benchmark }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+        # The oldest version is rust-version in Cargo.toml.
+        rust: [stable, "1.77"]
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install ${{ matrix.rust }} --profile minimal && rustup default ${{ matrix.rust }}
+      - run: cargo test
+      - run: cargo test --release
+      - run: cargo test --release --no-default-features
+  # This processor has no operating system, so the build fails if the crate needs the standard library. It is 32-bit too.
+  no-std:
+    if: ${{ !github.event.repository.private && !inputs.benchmark }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --target thumbv7em-none-eabi && rustup default stable
+      - run: cargo build --lib --no-default-features --target thumbv7em-none-eabi
+  # Started by hand only. Its times are from another machine than the published ones, so they never go in the same table.
+  benchmark:
+    if: ${{ inputs.benchmark && !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # The fastest build of every crate. triple_accel has its SIMD code for x86 only.
+      RUSTFLAGS: -C target-cpu=native
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo build --release --locked --manifest-path benchmark/Cargo.toml
+      - name: Run the benchmarks
+        run: |
+          mkdir results
+          { lscpu; rustc --version; echo "commit $GITHUB_SHA"; } | tee results/machine.txt
+          gunzip -c ../compare/scowl/words.txt.gz > scowl.txt
+          for group in pairs limits list duplicates "words --words scowl.txt"; do
+            for swaps in "" --swaps; do
+              file="results/${group%% *}$swaps.json"
+              # shellcheck disable=SC2086
+              ./benchmark/target/release/ludishtein-match-benchmark $group $swaps --json > "$file"
+              jq -r '.[] | "\n\(.task)\(if .swaps then ", swaps as one edit" else "" end)", (.results[0].median as $ours | .results[] | "  \(.name): \(.median) ns, \(.median / $ours * 100 | round / 100)x\(if .wrong > 0 then ", \(.wrong) results differ" else "" end)")' "$file"
+            done
+          done
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: rust-benchmarks-x86-64-linux
+          path: rust/results/

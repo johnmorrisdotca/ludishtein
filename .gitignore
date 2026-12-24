@@ -1,0 +1,14 @@
+node_modules/
+.pnpm-store/
+.env*
+!.env.example
+coverage/
+dist/
+build/
+site/
+test-results/
+playwright-report/
+*.tgz
+.DS_Store
+compare/node_modules/
+.usage/

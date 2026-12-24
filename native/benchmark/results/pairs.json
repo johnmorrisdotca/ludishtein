@@ -1,0 +1,1230 @@
+{
+ "part": "pairs",
+ "made": "2026-12-24",
+ "machine": "Darwin arm64",
+ "cores": 18,
+ "python": "3.14.11",
+ "ours": "1.0.0",
+ "rapidfuzz": "4.0.1",
+ "load": [
+  4.0,
+  6.9
+ ],
+ "rows": [
+  {
+   "name": "distance, 5 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 27.976312208760422,
+   "others": {
+    "one call": 79.5147698412702,
+    "hint": 84.73133802816885
+   },
+   "fastest": "one call",
+   "times": 2.842217703603235,
+   "same": true,
+   "spread": 0.022323876301967527
+  },
+  {
+   "name": "distance, 5 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 17.41294254207773,
+   "others": {
+    "cpdist": 55.54543992606307,
+    "hint": 55.58888888888907
+   },
+   "fastest": "cpdist",
+   "times": 3.1898939419250696,
+   "same": true,
+   "spread": 0.012954078206588787
+  },
+  {
+   "name": "distance, 5 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 19.8883006799448,
+   "others": {
+    "cpdist": 88.435661746189,
+    "hint": 72.56531643912935
+   },
+   "fastest": "hint",
+   "times": 3.648643371140483,
+   "same": true,
+   "spread": 0.5940416818760887
+  },
+  {
+   "name": "osa_distance, 5 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 29.187743190661536,
+   "others": {
+    "one call": 74.85515461346571
+   },
+   "fastest": "one call",
+   "times": 2.5646091965553275,
+   "same": true,
+   "spread": 0.01066156058342614
+  },
+  {
+   "name": "osa_distance, 5 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 18.897722921914134,
+   "others": {
+    "cpdist": 55.01816300366356
+   },
+   "fastest": "cpdist",
+   "times": 2.9113646776915925,
+   "same": true,
+   "spread": 0.005539829692972441
+  },
+  {
+   "name": "osa_distance, 5 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 12.373642470284373,
+   "others": {
+    "cpdist": 87.21823772024094
+   },
+   "fastest": "cpdist",
+   "times": 7.048711640868711,
+   "same": true,
+   "spread": 0.918539897125075
+  },
+  {
+   "name": "distance, 10 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 39.77157748344362,
+   "others": {
+    "one call": 94.98536392405084,
+    "hint": 99.98338870431962
+   },
+   "fastest": "one call",
+   "times": 2.3882724783444154,
+   "same": true,
+   "spread": 0.043714332906204856
+  },
+  {
+   "name": "distance, 10 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 29.382135029354362,
+   "others": {
+    "cpdist": 72.01848441247026,
+    "hint": 71.47966190476137
+   },
+   "fastest": "hint",
+   "times": 2.4327592883685707,
+   "same": true,
+   "spread": 0.072708368943849
+  },
+  {
+   "name": "distance, 10 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 31.90807650295283,
+   "others": {
+    "cpdist": 89.08271516993841,
+    "hint": 74.50362029323637
+   },
+   "fastest": "hint",
+   "times": 2.3349455203400202,
+   "same": true,
+   "spread": 0.6474400598982601
+  },
+  {
+   "name": "osa_distance, 10 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 44.78470149253722,
+   "others": {
+    "one call": 91.8418685015275
+   },
+   "fastest": "one call",
+   "times": 2.0507420043166245,
+   "same": true,
+   "spread": 0.016048797861139597
+  },
+  {
+   "name": "osa_distance, 10 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 33.97237895927649,
+   "others": {
+    "cpdist": 71.69222195704107
+   },
+   "fastest": "cpdist",
+   "times": 2.1103091438777444,
+   "same": true,
+   "spread": 0.0223227171996004
+  },
+  {
+   "name": "osa_distance, 10 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 12.883015028263026,
+   "others": {
+    "cpdist": 89.788182079097
+   },
+   "fastest": "cpdist",
+   "times": 6.969500686145116,
+   "same": true,
+   "spread": 1.858514796562181
+  },
+  {
+   "name": "distance, 10 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 21.895818380743872,
+   "others": {
+    "one call": 60.20015030060108,
+    "hint": 64.66864224138028
+   },
+   "fastest": "one call",
+   "times": 2.749390283285492,
+   "same": true,
+   "spread": 0.062005034671049154
+  },
+  {
+   "name": "distance, 10 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 9.054025648762794,
+   "others": {
+    "cpdist": 30.73618219037883,
+    "hint": 30.743298155737545
+   },
+   "fastest": "cpdist",
+   "times": 3.3947531609410495,
+   "same": true,
+   "spread": 0.06597227990989683
+  },
+  {
+   "name": "distance, 10 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 11.56250789208851,
+   "others": {
+    "cpdist": 85.7861914638696,
+    "hint": 69.22897464308184
+   },
+   "fastest": "hint",
+   "times": 5.987366693211153,
+   "same": true,
+   "spread": 0.06692617928548225
+  },
+  {
+   "name": "osa_distance, 10 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 22.021429200293483,
+   "others": {
+    "one call": 57.22483999999977
+   },
+   "fastest": "one call",
+   "times": 2.598597914763731,
+   "same": true,
+   "spread": 0.04292508477286983
+  },
+  {
+   "name": "osa_distance, 10 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 8.932072938374569,
+   "others": {
+    "cpdist": 27.71014127423871
+   },
+   "fastest": "cpdist",
+   "times": 3.102319188996828,
+   "same": true,
+   "spread": 0.011085748997055417
+  },
+  {
+   "name": "osa_distance, 10 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 11.49039333823559,
+   "others": {
+    "cpdist": 85.81940284264938
+   },
+   "fastest": "cpdist",
+   "times": 7.468795916417897,
+   "same": true,
+   "spread": 0.06186574131369398
+  },
+  {
+   "name": "distance, 31 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 84.32947191011183,
+   "others": {
+    "one call": 156.5010833333297,
+    "hint": 162.38040540540783
+   },
+   "fastest": "one call",
+   "times": 1.855829045154543,
+   "same": true,
+   "spread": 0.07171699329609164
+  },
+  {
+   "name": "distance, 31 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 73.76924570024742,
+   "others": {
+    "cpdist": 134.191781249999,
+    "hint": 132.77470353982346
+   },
+   "fastest": "hint",
+   "times": 1.7998652728446989,
+   "same": true,
+   "spread": 0.10699842931909663
+  },
+  {
+   "name": "distance, 31 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 11.523793787769144,
+   "others": {
+    "cpdist": 87.14118258744155,
+    "hint": 76.7273597041506
+   },
+   "fastest": "hint",
+   "times": 6.658168405059946,
+   "same": true,
+   "spread": 0.10750138552738701
+  },
+  {
+   "name": "osa_distance, 31 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 99.7736710963475,
+   "others": {
+    "one call": 159.82712765957567
+   },
+   "fastest": "one call",
+   "times": 1.6018968321335687,
+   "same": true,
+   "spread": 0.03260485362703494
+  },
+  {
+   "name": "osa_distance, 31 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 88.8671094674552,
+   "others": {
+    "cpdist": 137.4731735159825
+   },
+   "fastest": "cpdist",
+   "times": 1.5469522339570159,
+   "same": true,
+   "spread": 0.010487543188687186
+  },
+  {
+   "name": "osa_distance, 31 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 12.413856846884965,
+   "others": {
+    "cpdist": 87.5296384101576
+   },
+   "fastest": "cpdist",
+   "times": 7.0509624438050125,
+   "same": true,
+   "spread": 0.06183681806935559
+  },
+  {
+   "name": "distance, 31 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 21.36696298932431,
+   "others": {
+    "one call": 65.28867608695653,
+    "hint": 69.47820138888846
+   },
+   "fastest": "one call",
+   "times": 3.0555898898489717,
+   "same": true,
+   "spread": 0.03919603114928364
+  },
+  {
+   "name": "distance, 31 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 10.447756963788397,
+   "others": {
+    "cpdist": 34.03599773242745,
+    "hint": 33.883888261850245
+   },
+   "fastest": "hint",
+   "times": 3.243173475348896,
+   "same": true,
+   "spread": 0.006362116660767572
+  },
+  {
+   "name": "distance, 31 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 13.03131785729024,
+   "others": {
+    "cpdist": 88.42083231737728,
+    "hint": 71.18710425132842
+   },
+   "fastest": "hint",
+   "times": 5.462770920863043,
+   "same": true,
+   "spread": 0.4903774297178742
+  },
+  {
+   "name": "osa_distance, 31 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 20.981497902098674,
+   "others": {
+    "one call": 60.595010080646205
+   },
+   "fastest": "one call",
+   "times": 2.8880211681447774,
+   "same": true,
+   "spread": 0.05244928137172785
+  },
+  {
+   "name": "osa_distance, 31 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 10.534497893258703,
+   "others": {
+    "cpdist": 30.77299179487078
+   },
+   "fastest": "cpdist",
+   "times": 2.9211636004562886,
+   "same": true,
+   "spread": 0.013319543411975533
+  },
+  {
+   "name": "osa_distance, 31 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 13.149411918099164,
+   "others": {
+    "cpdist": 86.76938727401154
+   },
+   "fastest": "cpdist",
+   "times": 6.59872759439379,
+   "same": true,
+   "spread": 0.0830813849702895
+  },
+  {
+   "name": "distance, 64 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 155.75690673575872,
+   "others": {
+    "one call": 248.4579917355302,
+    "hint": 253.51155462183434
+   },
+   "fastest": "one call",
+   "times": 1.5951651643739861,
+   "same": true,
+   "spread": 0.023079652809412335
+  },
+  {
+   "name": "distance, 64 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 143.47817619047865,
+   "others": {
+    "cpdist": 225.041664179111,
+    "hint": 225.01865671641644
+   },
+   "fastest": "hint",
+   "times": 1.5683127754404012,
+   "same": true,
+   "spread": 0.03447461557594512
+  },
+  {
+   "name": "distance, 64 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 17.577743399986485,
+   "others": {
+    "cpdist": 94.4220377300696,
+    "hint": 84.81250001159681
+   },
+   "fastest": "hint",
+   "times": 4.824993634374138,
+   "same": true,
+   "spread": 0.07782455064472121
+  },
+  {
+   "name": "osa_distance, 64 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 180.3834850299439,
+   "others": {
+    "one call": 371.1630617284031
+   },
+   "fastest": "one call",
+   "times": 2.057633278716117,
+   "same": true,
+   "spread": 0.04017688298569002
+  },
+  {
+   "name": "osa_distance, 64 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 168.16759776535983,
+   "others": {
+    "cpdist": 349.8531976744073
+   },
+   "fastest": "cpdist",
+   "times": 2.0803841068274576,
+   "same": true,
+   "spread": 0.008559802907364064
+  },
+  {
+   "name": "osa_distance, 64 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 19.537923170294864,
+   "others": {
+    "cpdist": 104.5695867610953
+   },
+   "fastest": "cpdist",
+   "times": 5.352134198177275,
+   "same": true,
+   "spread": 0.25277792800756055
+  },
+  {
+   "name": "distance, 64 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 118.41158267716442,
+   "others": {
+    "one call": 195.08089610388777,
+    "hint": 199.8725165562883
+   },
+   "fastest": "one call",
+   "times": 1.6474815359554262,
+   "same": true,
+   "spread": 0.03442347595094905
+  },
+  {
+   "name": "distance, 64 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 103.72385172413836,
+   "others": {
+    "cpdist": 162.92049729729018,
+    "hint": 162.5560810810817
+   },
+   "fastest": "hint",
+   "times": 1.5672005848125676,
+   "same": true,
+   "spread": 0.05014972520816105
+  },
+  {
+   "name": "distance, 64 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 13.448360372616078,
+   "others": {
+    "cpdist": 90.66993958004427,
+    "hint": 79.43794180247342
+   },
+   "fastest": "hint",
+   "times": 5.9068867580487465,
+   "same": true,
+   "spread": 0.11555229484862536
+  },
+  {
+   "name": "osa_distance, 64 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 133.88592888888854,
+   "others": {
+    "one call": 198.20970394736713
+   },
+   "fastest": "one call",
+   "times": 1.4804371571553323,
+   "same": true,
+   "spread": 0.040509580044093885
+  },
+  {
+   "name": "osa_distance, 64 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 119.9264621513897,
+   "others": {
+    "cpdist": 174.32273410404926
+   },
+   "fastest": "cpdist",
+   "times": 1.4535802272228475,
+   "same": true,
+   "spread": 0.07486505023266364
+  },
+  {
+   "name": "osa_distance, 64 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 14.703637931271402,
+   "others": {
+    "cpdist": 91.12676665553768
+   },
+   "fastest": "cpdist",
+   "times": 6.197566009275235,
+   "same": true,
+   "spread": 0.22647458281249042
+  },
+  {
+   "name": "distance, 100 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 407.1779324324379,
+   "others": {
+    "one call": 666.213760869592,
+    "hint": 1409.8314545453081
+   },
+   "fastest": "one call",
+   "times": 1.6361735443021221,
+   "same": true,
+   "spread": 0.04338937190076353
+  },
+  {
+   "name": "distance, 100 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 394.3306363636383,
+   "others": {
+    "cpdist": 626.9461666666606,
+    "hint": 1331.6069130435994
+   },
+   "fastest": "cpdist",
+   "times": 1.58989971575151,
+   "same": true,
+   "spread": 0.01375361642497068
+  },
+  {
+   "name": "distance, 100 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 40.84982990832099,
+   "others": {
+    "cpdist": 125.29757089699463,
+    "hint": 196.7279411688009
+   },
+   "fastest": "cpdist",
+   "times": 3.0672727690225186,
+   "same": true,
+   "spread": 0.05541749543721543
+  },
+  {
+   "name": "osa_distance, 100 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 468.395507692284,
+   "others": {
+    "one call": 671.1935111110753
+   },
+   "fastest": "one call",
+   "times": 1.4329631691344507,
+   "same": true,
+   "spread": 0.17532280488037003
+  },
+  {
+   "name": "osa_distance, 100 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 452.90485074629044,
+   "others": {
+    "cpdist": 645.2695106383334
+   },
+   "fastest": "cpdist",
+   "times": 1.424735260783953,
+   "same": true,
+   "spread": 0.004082271571979483
+  },
+  {
+   "name": "osa_distance, 100 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 47.76377902352895,
+   "others": {
+    "cpdist": 124.98582566941458
+   },
+   "fastest": "cpdist",
+   "times": 2.6167490978434773,
+   "same": true,
+   "spread": 0.14059601279202358
+  },
+  {
+   "name": "distance, 100 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 123.2383852458935,
+   "others": {
+    "one call": 478.3234126984592,
+    "hint": 489.01612903229363
+   },
+   "fastest": "one call",
+   "times": 3.8812859462908107,
+   "same": true,
+   "spread": 0.04470477827933516
+  },
+  {
+   "name": "distance, 100 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 108.75890942028893,
+   "others": {
+    "cpdist": 443.28002941179994,
+    "hint": 446.11580882350995
+   },
+   "fastest": "cpdist",
+   "times": 4.0758042883529155,
+   "same": true,
+   "spread": 0.013229402047555537
+  },
+  {
+   "name": "distance, 100 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 15.159739771299723,
+   "others": {
+    "cpdist": 115.10344827012426,
+    "hint": 126.26435288263312
+   },
+   "fastest": "cpdist",
+   "times": 7.59270607586794,
+   "same": true,
+   "spread": 0.4847352870703931
+  },
+  {
+   "name": "osa_distance, 100 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 148.1399852216725,
+   "others": {
+    "one call": 495.63388524591744
+   },
+   "fastest": "one call",
+   "times": 3.345713073376272,
+   "same": true,
+   "spread": 0.06946457367692534
+  },
+  {
+   "name": "osa_distance, 100 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 132.14674561403993,
+   "others": {
+    "cpdist": 468.9407499999798
+   },
+   "fastest": "cpdist",
+   "times": 3.5486363876838234,
+   "same": true,
+   "spread": 0.02553896283533798
+  },
+  {
+   "name": "osa_distance, 100 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 16.639096510280964,
+   "others": {
+    "cpdist": 115.589261538564
+   },
+   "fastest": "cpdist",
+   "times": 6.946847232188581,
+   "same": true,
+   "spread": 0.2500418859699012
+  },
+  {
+   "name": "distance, 256 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1155.8637692307736,
+   "others": {
+    "one call": 2214.3630714285428,
+    "hint": 3932.817749999984
+   },
+   "fastest": "one call",
+   "times": 1.9157647556529949,
+   "same": true,
+   "spread": 0.02310954990031818
+  },
+  {
+   "name": "distance, 256 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1145.592592592553,
+   "others": {
+    "cpdist": 2193.4880714287174,
+    "hint": 3826.9947500002568
+   },
+   "fastest": "cpdist",
+   "times": 1.9147191467646507,
+   "same": true,
+   "spread": 0.007735266266894909
+  },
+  {
+   "name": "distance, 256 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 136.13838918941155,
+   "others": {
+    "cpdist": 239.4464286875778,
+    "hint": 377.90676251461264
+   },
+   "fastest": "cpdist",
+   "times": 1.7588457606504517,
+   "same": true,
+   "spread": 0.3293949405307423
+  },
+  {
+   "name": "osa_distance, 256 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1530.0833500001334,
+   "others": {
+    "one call": 2351.0608461537486
+   },
+   "fastest": "one call",
+   "times": 1.5365573686907603,
+   "same": true,
+   "spread": 0.02130877379987527
+  },
+  {
+   "name": "osa_distance, 256 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 1509.6354500000684,
+   "others": {
+    "cpdist": 2322.9070769232862
+   },
+   "fastest": "cpdist",
+   "times": 1.5387205413884397,
+   "same": true,
+   "spread": 0.02184762382616921
+  },
+  {
+   "name": "osa_distance, 256 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 159.43364019101614,
+   "others": {
+    "cpdist": 244.58299186534998
+   },
+   "fastest": "cpdist",
+   "times": 1.5340739355403108,
+   "same": true,
+   "spread": 0.06854357536105889
+  },
+  {
+   "name": "distance, 256 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 352.68459302326335,
+   "others": {
+    "one call": 1939.5676875000322,
+    "hint": 1535.3875000000626
+   },
+   "fastest": "hint",
+   "times": 4.353429467498137,
+   "same": true,
+   "spread": 0.1624261678274913
+  },
+  {
+   "name": "distance, 256 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 342.6955568182066,
+   "others": {
+    "cpdist": 1891.5156249998954,
+    "hint": 1475.1766190475869
+   },
+   "fastest": "hint",
+   "times": 4.304627211230928,
+   "same": true,
+   "spread": 0.2770379594623613
+  },
+  {
+   "name": "distance, 256 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 58.39708740416082,
+   "others": {
+    "cpdist": 218.52445649489275,
+    "hint": 213.48375160782103
+   },
+   "fastest": "hint",
+   "times": 3.6557260147294643,
+   "same": true,
+   "spread": 0.07807627378848203
+  },
+  {
+   "name": "osa_distance, 256 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 678.3287111110623,
+   "others": {
+    "one call": 2046.8083333334162
+   },
+   "fastest": "one call",
+   "times": 3.0174284234274342,
+   "same": true,
+   "spread": 0.1406719476887699
+  },
+  {
+   "name": "osa_distance, 256 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 660.2155869564788,
+   "others": {
+    "cpdist": 2013.6694666665753
+   },
+   "fastest": "cpdist",
+   "times": 3.0500180644770447,
+   "same": true,
+   "spread": 0.08434837037648614
+  },
+  {
+   "name": "osa_distance, 256 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 76.50805849039278,
+   "others": {
+    "cpdist": 219.27585391103406
+   },
+   "fastest": "cpdist",
+   "times": 2.866049122636785,
+   "same": true,
+   "spread": 0.08702784905302027
+  },
+  {
+   "name": "distance, 1,000 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 12779.236000000083,
+   "others": {
+    "one call": 24755.2915,
+    "hint": 36599.83300000036
+   },
+   "fastest": "one call",
+   "times": 1.9371495682527375,
+   "same": true,
+   "spread": 0.07287500532959033
+  },
+  {
+   "name": "distance, 1,000 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 12711.541666667139,
+   "others": {
+    "cpdist": 24563.667000000678,
+    "hint": 36452.041000000434
+   },
+   "fastest": "cpdist",
+   "times": 1.9323908652569495,
+   "same": true,
+   "spread": 0.014432223424760625
+  },
+  {
+   "name": "distance, 1,000 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1072.7663570183463,
+   "others": {
+    "cpdist": 2075.638866517693,
+    "hint": 3110.1874978048727
+   },
+   "fastest": "cpdist",
+   "times": 1.934847092228672,
+   "same": true,
+   "spread": 0.048462307897867665
+  },
+  {
+   "name": "osa_distance, 1,000 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 19924.229000000792,
+   "others": {
+    "one call": 26818.64550000057
+   },
+   "fastest": "one call",
+   "times": 1.3460317837141655,
+   "same": true,
+   "spread": 0.012130331366853757
+  },
+  {
+   "name": "osa_distance, 1,000 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 19706.083500000914,
+   "others": {
+    "cpdist": 26303.833000000053
+   },
+   "fastest": "cpdist",
+   "times": 1.3348077511190306,
+   "same": true,
+   "spread": 0.04905178648299153
+  },
+  {
+   "name": "osa_distance, 1,000 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 1578.962736714043,
+   "others": {
+    "cpdist": 2272.9791422274766
+   },
+   "fastest": "cpdist",
+   "times": 1.439539445343556,
+   "same": true,
+   "spread": 0.04734058052791248
+  },
+  {
+   "name": "distance, 1,000 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 3093.091699999917,
+   "others": {
+    "one call": 23648.166999999277,
+    "hint": 6603.491599999956
+   },
+   "fastest": "hint",
+   "times": 2.134916206978323,
+   "same": true,
+   "spread": 0.04260028889536427
+  },
+  {
+   "name": "distance, 1,000 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 3025.1417000002334,
+   "others": {
+    "cpdist": 23619.978999999348,
+    "hint": 6522.625000000204
+   },
+   "fastest": "hint",
+   "times": 2.1561386694711526,
+   "same": true,
+   "spread": 0.009421046293403977
+  },
+  {
+   "name": "distance, 1,000 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 284.05542444780394,
+   "others": {
+    "cpdist": 1981.1666243185755,
+    "hint": 598.1617643698759
+   },
+   "fastest": "hint",
+   "times": 2.105792436573553,
+   "same": true,
+   "spread": 0.2653962469453726
+  },
+  {
+   "name": "osa_distance, 1,000 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 3683.986111110945,
+   "others": {
+    "one call": 25064.604000000658
+   },
+   "fastest": "one call",
+   "times": 6.803664086681956,
+   "same": true,
+   "spread": 0.05191983321214622
+  },
+  {
+   "name": "osa_distance, 1,000 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 3719.67122222235,
+   "others": {
+    "cpdist": 24984.625000000095
+   },
+   "fastest": "cpdist",
+   "times": 6.716890689353134,
+   "same": true,
+   "spread": 0.0497708937298278
+  },
+  {
+   "name": "osa_distance, 1,000 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 398.5597500822654,
+   "others": {
+    "cpdist": 2185.6934285356792
+   },
+   "fastest": "cpdist",
+   "times": 5.483979323262164,
+   "same": true,
+   "spread": 0.4661362460070436
+  },
+  {
+   "name": "distance, 4,000 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 149844.25000000102,
+   "others": {
+    "one call": 371437.33399999945,
+    "hint": 506152.45799999544
+   },
+   "fastest": "one call",
+   "times": 2.478822737609197,
+   "same": true,
+   "spread": 0.012683498853653101
+  },
+  {
+   "name": "distance, 4,000 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 149656.2499999996,
+   "others": {
+    "cpdist": 368621.4579999998,
+    "hint": 502690.4160000001
+   },
+   "fastest": "cpdist",
+   "times": 2.4631210390478233,
+   "same": true,
+   "spread": 0.01832671900393542
+  },
+  {
+   "name": "distance, 4,000 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 11910.98633959579,
+   "others": {
+    "cpdist": 27189.083499251865,
+    "hint": 37738.29201236367
+   },
+   "fastest": "cpdist",
+   "times": 2.2826895039638297,
+   "same": true,
+   "spread": 0.4012256163786111
+  },
+  {
+   "name": "osa_distance, 4,000 random characters, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 252400.99999999898,
+   "others": {
+    "one call": 383913.66700000165
+   },
+   "fastest": "one call",
+   "times": 1.5210465370581068,
+   "same": true,
+   "spread": 0.010630568024679255
+  },
+  {
+   "name": "osa_distance, 4,000 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 252001.58300000196,
+   "others": {
+    "cpdist": 380813.9169999976
+   },
+   "fastest": "cpdist",
+   "times": 1.5111568445980539,
+   "same": true,
+   "spread": 0.010153252881251443
+  },
+  {
+   "name": "osa_distance, 4,000 random characters, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 18456.833000527695,
+   "others": {
+    "cpdist": 28499.437496066093
+   },
+   "fastest": "cpdist",
+   "times": 1.5441130932512241,
+   "same": true,
+   "spread": 0.1576380956727678
+  },
+  {
+   "name": "distance, 4,000 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 29120.020500002396,
+   "others": {
+    "one call": 366095.792000003,
+    "hint": 37482.2499999965
+   },
+   "fastest": "hint",
+   "times": 1.2871642724287717,
+   "same": true,
+   "spread": 0.01132452842877248
+  },
+  {
+   "name": "distance, 4,000 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 29271.833499997512,
+   "others": {
+    "cpdist": 364734.20800000156,
+    "hint": 37421.29099999403
+   },
+   "fastest": "hint",
+   "times": 1.2784061169245586,
+   "same": true,
+   "spread": 0.028729273142374813
+  },
+  {
+   "name": "distance, 4,000 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 2447.8877693092304,
+   "others": {
+    "cpdist": 27174.478993401863,
+    "hint": 3393.6759993796136
+   },
+   "fastest": "hint",
+   "times": 1.3863691146009014,
+   "same": true,
+   "spread": 0.24534431676868962
+  },
+  {
+   "name": "osa_distance, 4,000 characters with typos, one call for each pair",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 44558.0829999983,
+   "others": {
+    "one call": 381696.62499999645
+   },
+   "fastest": "one call",
+   "times": 8.566271241965481,
+   "same": true,
+   "spread": 0.006319482128002791
+  },
+  {
+   "name": "osa_distance, 4,000 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 1,
+   "ours": 44395.667000003414,
+   "others": {
+    "cpdist": 379083.7499999995
+   },
+   "fastest": "cpdist",
+   "times": 8.538755595224425,
+   "same": true,
+   "spread": 0.018766523228709392
+  },
+  {
+   "name": "osa_distance, 4,000 characters with typos, a list of pairs",
+   "unit": "ns per pair",
+   "cores": 18,
+   "ours": 3523.0416688136756,
+   "others": {
+    "cpdist": 28386.89550117124
+   },
+   "fastest": "cpdist",
+   "times": 8.05749638230366,
+   "same": true,
+   "spread": 0.040628024356094146
+  }
+ ]
+}

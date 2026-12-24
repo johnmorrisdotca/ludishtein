@@ -1,0 +1,98 @@
+name: Release Rust
+# Publishes rust/ to crates.io. Run it by hand from main (Actions > Release Rust > Run workflow), or push a rust-v<version> tag.
+# The tests of this commit run first. Run by hand, it is a dry run unless you turn that off.
+# crates.io trusts this file by name (the crate > Settings > Trusted Publishing: release-rust.yml), so publishing needs no
+# secret. That works from the second version on: the first one has to be published by hand, with a token.
+on:
+  push:
+    tags: ["rust-v*"]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Check and pack everything, and publish nothing
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: release-rust
+  cancel-in-progress: false
+jobs:
+  test:
+    uses: ./.github/workflows/rust.yml
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust
+    env:
+      CRATE: ludishtein-match
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Only from main, or from a version tag
+        run: |
+          case "$GITHUB_REF" in
+            refs/heads/main|refs/tags/rust-v*) ;;
+            *) echo "::error::Run the release from main, or push a rust-v<version> tag, not from $GITHUB_REF"; exit 1 ;;
+          esac
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: The tag is the version in Cargo.toml
+        run: |
+          VERSION="$(cargo metadata --no-deps --format-version 1 | jq -er '.packages[0].version')"
+          TAG="rust-v$VERSION"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$TAG" ]; then
+            echo "::error::The tag $GITHUB_REF_NAME is not $TAG, the version in rust/Cargo.toml"
+            exit 1
+          fi
+          # A tag that exists must be on this commit. An annotated tag lists its commit last.
+          SHA="$(git ls-remote origin "refs/tags/$TAG" "refs/tags/$TAG^{}" | tail -n 1 | cut -f1)"
+          if [ -n "$SHA" ] && [ "$SHA" != "$GITHUB_SHA" ]; then
+            echo "::error::$TAG is already on another commit ($SHA). This is $GITHUB_SHA"
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+      - name: Is this version already on crates.io?
+        id: registry
+        run: |
+          INDEX="$RUNNER_TEMP/index.jsonl"
+          CODE="$(curl -sS --retry 3 -o "$INDEX" -w '%{http_code}' "https://index.crates.io/${CRATE:0:2}/${CRATE:2:2}/$CRATE")"
+          case "$CODE" in
+            200) ;;
+            404) echo "::error::$CRATE is not on crates.io yet. The first version is published by hand, with a token"; exit 1 ;;
+            *) echo "::error::crates.io answered $CODE"; exit 1 ;;
+          esac
+          if jq -e --arg version "$VERSION" 'select(.vers == $version)' "$INDEX" > /dev/null; then
+            echo "on-registry=yes" >> "$GITHUB_OUTPUT"
+            echo "$CRATE $VERSION is already on crates.io. There is nothing to publish."
+          else
+            echo "on-registry=no" >> "$GITHUB_OUTPUT"
+          fi
+      - run: cargo package --list
+      - run: cargo publish --locked --dry-run
+      - name: Get a short-lived token from crates.io
+        id: auth
+        if: steps.registry.outputs.on-registry == 'no' && inputs.dry-run != true
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+      - name: Publish to crates.io
+        if: steps.registry.outputs.on-registry == 'no' && inputs.dry-run != true
+        run: cargo publish --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+      # It is not marked as the latest release: that is the npm package's.
+      - name: Make the tag and the GitHub release
+        if: inputs.dry-run != true
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "The release $TAG is already there."
+            exit 0
+          fi
+          awk -v heading="## $VERSION" '/^## / { on = $0 == heading; next } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "Rust $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --latest=false

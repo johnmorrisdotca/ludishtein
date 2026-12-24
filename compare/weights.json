@@ -1,0 +1,47 @@
+{
+  "set": "2026-12-23",
+  "jobs": [
+    {
+      "id": "list",
+      "weight": 30,
+      "name": { "en": "Closest word in a list", "ja": "リストからいちばん近い単語を探す" },
+      "short": { "en": "Closest word", "ja": "リスト検索" },
+      "tests": ["real-lists", "list", "word-length", "edits", "unlucky", "modes", "break-even"]
+    },
+    {
+      "id": "strings",
+      "weight": 15,
+      "name": { "en": "Comparing two strings", "ja": "二つの文字列を比べる" },
+      "short": { "en": "Two strings", "ja": "二つの文字列" },
+      "tests": ["short", "long"]
+    },
+    {
+      "id": "limits",
+      "weight": 15,
+      "name": { "en": "Comparing two strings with a limit", "ja": "上限を決めて二つの文字列を比べる" },
+      "short": { "en": "With a limit", "ja": "上限あり" },
+      "tests": ["limit"]
+    },
+    {
+      "id": "scores",
+      "weight": 20,
+      "name": { "en": "Similarity scores", "ja": "類似度のスコアを出す" },
+      "short": { "en": "Scores", "ja": "スコア" },
+      "tests": ["measures", "ratios", "ranking", "records"]
+    },
+    {
+      "id": "batches",
+      "weight": 10,
+      "name": { "en": "Near-duplicates and batch distances", "ja": "重複の候補探しと、距離の一括計算" },
+      "short": { "en": "Batches", "ja": "一括計算" },
+      "tests": ["duplicates", "batches"]
+    },
+    {
+      "id": "edits",
+      "weight": 10,
+      "name": { "en": "Edit operations", "ja": "編集の内容を調べる" },
+      "short": { "en": "Edits", "ja": "編集の内容" },
+      "tests": ["edit-operations"]
+    }
+  ]
+}

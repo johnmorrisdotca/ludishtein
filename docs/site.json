@@ -1,0 +1,25 @@
+{
+  "title": "Ludishtein Match",
+  "kana": "ルーディシュタイン・マッチ",
+  "job": "did you mean?",
+  "home": "overview",
+  "script": "graphs.js",
+  "pitch": {
+    "en": "Finds the closest word in a long list, in microseconds.",
+    "ja": "長いリストから、いちばん近い単語を数マイクロ秒で探します。"
+  },
+  "name": {
+    "en": "The name is \"ludicrous\" plus \"Levenshtein\".",
+    "ja": "名前は、ludicrous（とんでもない）と Levenshtein（レーベンシュタイン）を合わせたものです。"
+  },
+  "entries": {
+    ".": {
+      "en": "Every main function",
+      "ja": "おもな関数"
+    },
+    "./extra": {
+      "en": "Extra measures",
+      "ja": "追加の計算方法"
+    }
+  }
+}

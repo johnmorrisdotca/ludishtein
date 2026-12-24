@@ -1,0 +1,156 @@
+name: Release Python
+# Publishes native/python to PyPI. Run it by hand from main (Actions > Release Python > Run workflow), or push a
+# python-v<version> tag. The tests of this commit run first. Run by hand, it is a dry run unless you turn that off: it
+# builds, tests and checks every package, and publishes nothing.
+# PyPI trusts this file by name, together with the environment pypi (the project > Settings > Publishing), so publishing
+# needs no token and no secret.
+on:
+  push:
+    tags: ["python-v*"]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Build and check everything, and publish nothing
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: release-python
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  # GitHub's machines are free for a public repository only. While it is private these are skipped, and all that needs them.
+  test:
+    uses: ./.github/workflows/native.yml
+  source:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Only from main, or from a version tag
+        run: |
+          case "$GITHUB_REF" in
+            refs/heads/main|refs/tags/python-v*) ;;
+            *) echo "::error::Run the release from main, or push a python-v<version> tag, not from $GITHUB_REF"; exit 1 ;;
+          esac
+      - name: The tag is the version in pyproject.toml
+        id: version
+        run: |
+          VERSION="$(python -c 'import tomllib; print(tomllib.load(open("native/python/pyproject.toml", "rb"))["project"]["version"])')"
+          TAG="python-v$VERSION"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$TAG" ]; then
+            echo "::error::The tag $GITHUB_REF_NAME is not $TAG, the version in native/python/pyproject.toml"
+            exit 1
+          fi
+          # A tag that exists must be on this commit. An annotated tag lists its commit last.
+          SHA="$(git ls-remote origin "refs/tags/$TAG" "refs/tags/$TAG^{}" | tail -n 1 | cut -f1)"
+          if [ -n "$SHA" ] && [ "$SHA" != "$GITHUB_SHA" ]; then
+            echo "::error::$TAG is already on another commit ($SHA). This is $GITHUB_SHA"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - run: python -m pip install build==1.6.1
+      - run: python -m build --sdist --outdir dist native/python
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages-source
+          path: dist/*.tar.gz
+          if-no-files-found: error
+  wheels:
+    needs: source
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-15-intel, macos-latest, windows-latest]
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages-source
+          path: dist
+      - run: python -m pip install cibuildwheel==4.4.0
+      # Built from the source package, which shows that it has everything in it. Its pyproject.toml says which wheels to
+      # build, and how to test each.
+      - run: python -m cibuildwheel --output-dir wheels dist/*.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages-${{ matrix.os }}
+          path: wheels/*.whl
+          if-no-files-found: error
+  check:
+    needs: wheels
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: packages-*
+          path: dist
+          merge-multiple: true
+      - run: ls -l dist
+      # Six versions of Python, each for manylinux and musllinux on two processors, macOS on two and Windows on one.
+      - name: Every wheel is here
+        run: |
+          COUNT="$(find dist -name '*.whl' | wc -l)"
+          [ "$COUNT" -eq 42 ] || { echo "::error::There are $COUNT wheels, not 42"; exit 1; }
+      - run: python -m pip install twine==7.0.0
+      - run: python -m twine check --strict dist/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checked
+          path: dist/*
+          if-no-files-found: error
+  publish:
+    if: inputs.dry-run != true
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: checked
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          # So that a run that stopped halfway can be run again.
+          skip-existing: true
+  # It is not marked as the latest release: that is the npm package's.
+  release:
+    needs: [source, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.source.outputs.version }}
+      TAG: python-v${{ needs.source.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Make the tag and the GitHub release
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "The release $TAG is already there."
+            exit 0
+          fi
+          awk -v heading="## $VERSION" '/^## / { on = $0 == heading; next } on' native/python/CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "Python $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --latest=false

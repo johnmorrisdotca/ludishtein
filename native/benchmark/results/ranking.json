@@ -1,0 +1,999 @@
+{
+ "part": "ranking",
+ "made": "2026-12-24",
+ "machine": "Darwin arm64",
+ "cores": 18,
+ "python": "3.14.11",
+ "ours": "1.0.0",
+ "rapidfuzz": "4.0.1",
+ "load": [
+  4.3,
+  3.2
+ ],
+ "rows": [
+  {
+   "name": "weighted_ratio, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 11.74311523437499,
+   "others": {
+    "Matcher": 2585.4718750000006,
+    "extract": 2630.7114500000007
+   },
+   "fastest": "Matcher",
+   "times": 220.16916494455302,
+   "same": true,
+   "spread": 0.020794076516496552
+  },
+  {
+   "name": "weighted_ratio, 10,000 names, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 162.72187500000035,
+   "others": {
+    "Matcher": 3479.5146,
+    "extract": 3477.0468750000005
+   },
+   "fastest": "extract",
+   "times": 21.368035950913132,
+   "same": true,
+   "spread": 0.035183607219236974
+  },
+  {
+   "name": "weighted_ratio, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 3.7098572647664696,
+   "others": {
+    "Matcher": 212.971612563706
+   },
+   "fastest": "Matcher",
+   "times": 57.4069559458138,
+   "same": true,
+   "spread": 0.3223519985742142
+  },
+  {
+   "name": "ratio, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 7.920153421052678,
+   "others": {
+    "Matcher": 42.6962375,
+    "extract": 253.9524250000036
+   },
+   "fastest": "Matcher",
+   "times": 5.390834650564785,
+   "same": true,
+   "spread": 0.04777797783711057
+  },
+  {
+   "name": "ratio, 10,000 names, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 20.06946250000004,
+   "others": {
+    "Matcher": 44.16412083333309,
+    "extract": 233.89114374999798
+   },
+   "fastest": "Matcher",
+   "times": 2.200563210565953,
+   "same": true,
+   "spread": 0.08078899845047627
+  },
+  {
+   "name": "ratio, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 0.9376484376844019,
+   "others": {
+    "Matcher": 4.827183492568274
+   },
+   "fastest": "Matcher",
+   "times": 5.148180595799201,
+   "same": true,
+   "spread": 0.030924243894599787
+  },
+  {
+   "name": "token_ratio, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 11.03002426470604,
+   "others": {
+    "Matcher": 2319.33230000001,
+    "extract": 2363.872924999999
+   },
+   "fastest": "Matcher",
+   "times": 210.27445129213615,
+   "same": true,
+   "spread": 0.03525200069711705
+  },
+  {
+   "name": "token_ratio, 10,000 names, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 37.22986071428608,
+   "others": {
+    "Matcher": 2564.8812500000063,
+    "extract": 2600.043750000003
+   },
+   "fastest": "Matcher",
+   "times": 68.89311968378634,
+   "same": true,
+   "spread": 0.05045594161601679
+  },
+  {
+   "name": "token_ratio, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 2.839477169371368,
+   "others": {
+    "Matcher": 151.64770986302756
+   },
+   "fastest": "Matcher",
+   "times": 53.40691289889851,
+   "same": true,
+   "spread": 0.025175490455479375
+  },
+  {
+   "name": "token_sort_ratio, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 11.306016791044822,
+   "others": {
+    "Matcher": 68.87888181818059,
+    "extract": 779.3937500000236
+   },
+   "fastest": "Matcher",
+   "times": 6.092232400781291,
+   "same": true,
+   "spread": 0.018260544827204867
+  },
+  {
+   "name": "token_sort_ratio, 10,000 names, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 21.093836805556133,
+   "others": {
+    "Matcher": 71.3864590909113,
+    "extract": 761.3437499999875
+   },
+   "fastest": "Matcher",
+   "times": 3.3842330226100947,
+   "same": true,
+   "spread": 0.01888195501293033
+  },
+  {
+   "name": "token_sort_ratio, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 2.7886617114701653,
+   "others": {
+    "Matcher": 7.062529202302588
+   },
+   "fastest": "Matcher",
+   "times": 2.5325872884665044,
+   "same": true,
+   "spread": 0.10328998429797201
+  },
+  {
+   "name": "token_set_ratio, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 11.292879477612024,
+   "others": {
+    "Matcher": 2028.0000000000075,
+    "extract": 2059.519775000007
+   },
+   "fastest": "Matcher",
+   "times": 179.58218752094976,
+   "same": true,
+   "spread": 0.17378909005315238
+  },
+  {
+   "name": "token_set_ratio, 10,000 names, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 38.8472399999995,
+   "others": {
+    "Matcher": 2311.95207499999,
+    "extract": 2360.816674999988
+   },
+   "fastest": "Matcher",
+   "times": 59.51393393713478,
+   "same": true,
+   "spread": 0.03530545474233479
+  },
+  {
+   "name": "token_set_ratio, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 2.8513336170969223,
+   "others": {
+    "Matcher": 132.43923749541864
+   },
+   "fastest": "Matcher",
+   "times": 46.44817312898702,
+   "same": true,
+   "spread": 0.08694241734216791
+  },
+  {
+   "name": "partial_ratio, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 18.219469047618478,
+   "others": {
+    "Matcher": 2158.9604000000318,
+    "extract": 2205.4676999999856
+   },
+   "fastest": "Matcher",
+   "times": 118.49743778797088,
+   "same": true,
+   "spread": 0.02664063091725411
+  },
+  {
+   "name": "partial_ratio, 10,000 names, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 173.2633349999979,
+   "others": {
+    "Matcher": 2239.237499999991,
+    "extract": 2278.0708500000023
+   },
+   "fastest": "Matcher",
+   "times": 12.923897026454085,
+   "same": true,
+   "spread": 0.040126192509720854
+  },
+  {
+   "name": "partial_ratio, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 3.3506928567866066,
+   "others": {
+    "Matcher": 168.28374995384365
+   },
+   "fastest": "Matcher",
+   "times": 50.22356782508312,
+   "same": true,
+   "spread": 0.10580469051078302
+  },
+  {
+   "name": "jaro_winkler, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 8.7067408045977,
+   "others": {
+    "Matcher": 100.0364593750025,
+    "extract": 225.85754999999708
+   },
+   "fastest": "Matcher",
+   "times": 11.489541450708746,
+   "same": true,
+   "spread": 0.03156271118276562
+  },
+  {
+   "name": "jaro_winkler, 10,000 names, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 48.53431093750083,
+   "others": {
+    "Matcher": 128.4664916666678,
+    "extract": 272.7371583333286
+   },
+   "fastest": "Matcher",
+   "times": 2.6469210994279524,
+   "same": true,
+   "spread": 0.03663852195109766
+  },
+  {
+   "name": "jaro_winkler, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 2.21022360432578,
+   "others": {
+    "Matcher": 9.362319749161992
+   },
+   "fastest": "Matcher",
+   "times": 4.2359151946610085,
+   "same": true,
+   "spread": 0.27735365719528987
+  },
+  {
+   "name": "similarity, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 7.822244010416424,
+   "others": {
+    "Matcher": 106.84895624999413,
+    "extract": 295.52500000000015
+   },
+   "fastest": "Matcher",
+   "times": 13.659629654573502,
+   "same": true,
+   "spread": 0.017149667205552607
+  },
+  {
+   "name": "similarity, 10,000 names, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 31.63077187500196,
+   "others": {
+    "Matcher": 108.79464285715099,
+    "extract": 382.02031249996435
+   },
+   "fastest": "Matcher",
+   "times": 3.4395190634956405,
+   "same": true,
+   "spread": 0.01067960554361192
+  },
+  {
+   "name": "similarity, 10,000 names, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 0.918561291257934,
+   "others": {
+    "Matcher": 9.711939100480567
+   },
+   "fastest": "Matcher",
+   "times": 10.57298973177984,
+   "same": true,
+   "spread": 0.02590297634728661
+  },
+  {
+   "name": "weighted_ratio, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 24.50060483871179,
+   "others": {
+    "Matcher": 2987.1072999999806,
+    "extract": 3010.1666500000233
+   },
+   "fastest": "Matcher",
+   "times": 121.91973707033752,
+   "same": true,
+   "spread": 0.054931203843922874
+  },
+  {
+   "name": "weighted_ratio, 20,377 English words, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 38.77552125000072,
+   "others": {
+    "Matcher": 3339.3781250000034,
+    "extract": 3450.543750000001
+   },
+   "fastest": "Matcher",
+   "times": 86.12077974322372,
+   "same": true,
+   "spread": 0.031471208140134634
+  },
+  {
+   "name": "weighted_ratio, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 3.8485897433323166,
+   "others": {
+    "Matcher": 222.5856749646482
+   },
+   "fastest": "Matcher",
+   "times": 57.83564625205323,
+   "same": true,
+   "spread": 0.04509614704595631
+  },
+  {
+   "name": "ratio, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 21.711637142858923,
+   "others": {
+    "Matcher": 71.715720454548,
+    "extract": 356.1857666666649
+   },
+   "fastest": "Matcher",
+   "times": 3.3031005438544603,
+   "same": true,
+   "spread": 0.021470504897804336
+  },
+  {
+   "name": "ratio, 20,377 English words, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 23.393718181815874,
+   "others": {
+    "Matcher": 78.28176999999492,
+    "extract": 427.2515625000306
+   },
+   "fastest": "Matcher",
+   "times": 3.346273105950467,
+   "same": true,
+   "spread": 0.07914201601082659
+  },
+  {
+   "name": "ratio, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 3.6381442033166094,
+   "others": {
+    "Matcher": 7.027287849999755
+   },
+   "fastest": "Matcher",
+   "times": 1.9315583597795631,
+   "same": true,
+   "spread": 0.06038888279393536
+  },
+  {
+   "name": "token_ratio, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 21.94788714285626,
+   "others": {
+    "Matcher": 2468.2125,
+    "extract": 2565.9572999999546
+   },
+   "fastest": "Matcher",
+   "times": 112.45786366289795,
+   "same": true,
+   "spread": 0.021421163807399588
+  },
+  {
+   "name": "token_ratio, 20,377 English words, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 31.90347291666488,
+   "others": {
+    "Matcher": 2640.003124999968,
+    "extract": 2760.1948000000043
+   },
+   "fastest": "Matcher",
+   "times": 82.74970978538684,
+   "same": true,
+   "spread": 0.02795571433027728
+  },
+  {
+   "name": "token_ratio, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 3.0931327161436646,
+   "others": {
+    "Matcher": 174.57958500017412
+   },
+   "fastest": "Matcher",
+   "times": 56.44102630611649,
+   "same": true,
+   "spread": 0.028111591362964504
+  },
+  {
+   "name": "token_sort_ratio, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 22.402512500000405,
+   "others": {
+    "Matcher": 93.15902777778322,
+    "extract": 841.1322749999783
+   },
+   "fastest": "Matcher",
+   "times": 4.158418738870541,
+   "same": true,
+   "spread": 0.16245340246858195
+  },
+  {
+   "name": "token_sort_ratio, 20,377 English words, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 25.117291666667544,
+   "others": {
+    "Matcher": 96.51158750000333,
+    "extract": 924.9218749999955
+   },
+   "fastest": "Matcher",
+   "times": 3.8424360707679788,
+   "same": true,
+   "spread": 0.040969562333620015
+  },
+  {
+   "name": "token_sort_ratio, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 3.606926079905511,
+   "others": {
+    "Matcher": 8.637943099675722
+   },
+   "fastest": "Matcher",
+   "times": 2.3948212157156283,
+   "same": true,
+   "spread": 0.1286071343784326
+  },
+  {
+   "name": "token_set_ratio, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 22.555208823528325,
+   "others": {
+    "Matcher": 2205.388525000007,
+    "extract": 2331.773974999951
+   },
+   "fastest": "Matcher",
+   "times": 97.77734900416749,
+   "same": true,
+   "spread": 0.05281145416316883
+  },
+  {
+   "name": "token_set_ratio, 20,377 English words, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 33.35534456521417,
+   "others": {
+    "Matcher": 2190.1666749999827,
+    "extract": 2317.0749999999352
+   },
+   "fastest": "Matcher",
+   "times": 65.6616414415361,
+   "same": true,
+   "spread": 0.040019790844336885
+  },
+  {
+   "name": "token_set_ratio, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 3.3013294964085182,
+   "others": {
+    "Matcher": 142.81388745682005
+   },
+   "fastest": "Matcher",
+   "times": 43.25950730219016,
+   "same": true,
+   "spread": 0.023613920635380262
+  },
+  {
+   "name": "partial_ratio, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 28.31234537037046,
+   "others": {
+    "Matcher": 1362.1885500000096,
+    "extract": 1434.446875000006
+   },
+   "fastest": "Matcher",
+   "times": 48.11288263760629,
+   "same": true,
+   "spread": 0.05084753593328175
+  },
+  {
+   "name": "partial_ratio, 20,377 English words, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 42.082697222224475,
+   "others": {
+    "Matcher": 1891.798950000023,
+    "extract": 2010.301049999974
+   },
+   "fastest": "Matcher",
+   "times": 44.95431792335157,
+   "same": true,
+   "spread": 0.04461836419828442
+  },
+  {
+   "name": "partial_ratio, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 4.204702092882235,
+   "others": {
+    "Matcher": 146.4149291374876
+   },
+   "fastest": "Matcher",
+   "times": 34.82171290692398,
+   "same": true,
+   "spread": 0.19384508831862018
+  },
+  {
+   "name": "jaro_winkler, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 30.46958399999866,
+   "others": {
+    "Matcher": 128.49444583333815,
+    "extract": 293.9302083333336
+   },
+   "fastest": "Matcher",
+   "times": 4.217138174034269,
+   "same": true,
+   "spread": 0.07183512772392986
+  },
+  {
+   "name": "jaro_winkler, 20,377 English words, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 73.28664772727352,
+   "others": {
+    "Matcher": 140.76389166666203,
+    "extract": 326.54409999999245
+   },
+   "fastest": "Matcher",
+   "times": 1.9207303926698363,
+   "same": true,
+   "spread": 0.03748203543835237
+  },
+  {
+   "name": "jaro_winkler, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 5.519240253574133,
+   "others": {
+    "Matcher": 10.022139002103359
+   },
+   "fastest": "Matcher",
+   "times": 1.8158548172664257,
+   "same": true,
+   "spread": 0.08915285645439922
+  },
+  {
+   "name": "similarity, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 28.134953703704312,
+   "others": {
+    "Matcher": 94.11705624999823,
+    "extract": 385.7770874999389
+   },
+   "fastest": "Matcher",
+   "times": 3.345200324164975,
+   "same": true,
+   "spread": 0.032415128802037674
+  },
+  {
+   "name": "similarity, 20,377 English words, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 24.61270161290597,
+   "others": {
+    "Matcher": 96.13112187498717,
+    "extract": 482.77291249991805
+   },
+   "fastest": "Matcher",
+   "times": 3.9057525413861782,
+   "same": true,
+   "spread": 0.10386607692967932
+  },
+  {
+   "name": "similarity, 20,377 English words, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 5.1451412642339545,
+   "others": {
+    "Matcher": 8.593430398336336
+   },
+   "fastest": "Matcher",
+   "times": 1.6702030045458407,
+   "same": true,
+   "spread": 0.14404355077675307
+  },
+  {
+   "name": "weighted_ratio, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 115.15654999999673,
+   "others": {
+    "Matcher": 4309.7083499997525,
+    "extract": 4325.893749999921
+   },
+   "fastest": "Matcher",
+   "times": 37.42477826923327,
+   "same": true,
+   "spread": 0.013019546902772062
+  },
+  {
+   "name": "weighted_ratio, 2,000 sentences, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 343.922089999964,
+   "others": {
+    "Matcher": 4585.65414999974,
+    "extract": 4586.927100000083
+   },
+   "fastest": "Matcher",
+   "times": 13.333409755681062,
+   "same": true,
+   "spread": 0.016491618103102453
+  },
+  {
+   "name": "weighted_ratio, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 18.757057496259222,
+   "others": {
+    "Matcher": 382.93646248348523
+   },
+   "fastest": "Matcher",
+   "times": 20.415593573771122,
+   "same": true,
+   "spread": 0.07496620927826682
+  },
+  {
+   "name": "ratio, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 22.75716515151857,
+   "others": {
+    "Matcher": 27.83356481481976,
+    "extract": 99.93255312499284
+   },
+   "fastest": "Matcher",
+   "times": 1.2230681910291645,
+   "same": true,
+   "spread": 0.044563464997838684
+  },
+  {
+   "name": "ratio, 2,000 sentences, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 24.338675806449963,
+   "others": {
+    "Matcher": 28.08279351851597,
+    "extract": 114.65684642857354
+   },
+   "fastest": "Matcher",
+   "times": 1.1538340763417285,
+   "same": true,
+   "spread": 0.04904051258689196
+  },
+  {
+   "name": "ratio, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 5.879394535668325,
+   "others": {
+    "Matcher": 7.717361022980931
+   },
+   "fastest": "Matcher",
+   "times": 1.3126115242245229,
+   "same": true,
+   "spread": 0.04815439143315769
+  },
+  {
+   "name": "token_ratio, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 2.4531454248364524,
+   "others": {
+    "Matcher": 996.4791750000757,
+    "extract": 1001.6395750000129
+   },
+   "fastest": "Matcher",
+   "times": 406.20468925787776,
+   "same": true,
+   "spread": 0.02479491058151587
+  },
+  {
+   "name": "token_ratio, 2,000 sentences, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 133.7036458333311,
+   "others": {
+    "Matcher": 1802.0791499999689,
+    "extract": 1817.9687499998208
+   },
+   "fastest": "Matcher",
+   "times": 13.478160141170413,
+   "same": true,
+   "spread": 0.02070064458618341
+  },
+  {
+   "name": "token_ratio, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 0.8183715215808444,
+   "others": {
+    "Matcher": 99.89310001401464
+   },
+   "fastest": "Matcher",
+   "times": 122.0632651305505,
+   "same": true,
+   "spread": 0.809587983693328
+  },
+  {
+   "name": "token_sort_ratio, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 16.150268817200956,
+   "others": {
+    "Matcher": 61.966916000002925,
+    "extract": 779.7666749999266
+   },
+   "fastest": "Matcher",
+   "times": 3.836896877778569,
+   "same": true,
+   "spread": 0.07439147184528457
+  },
+  {
+   "name": "token_sort_ratio, 2,000 sentences, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 28.125424074075685,
+   "others": {
+    "Matcher": 61.799833999998555,
+    "extract": 779.7031249999975
+   },
+   "fastest": "Matcher",
+   "times": 2.1972942998915315,
+   "same": true,
+   "spread": 0.041966907494865
+  },
+  {
+   "name": "token_sort_ratio, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 3.7632414781987986,
+   "others": {
+    "Matcher": 11.56302884247942
+   },
+   "fastest": "Matcher",
+   "times": 3.0726247330835217,
+   "same": true,
+   "spread": 0.024462996384748175
+  },
+  {
+   "name": "token_set_ratio, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 2.3988851437697227,
+   "others": {
+    "Matcher": 846.1197749999983,
+    "extract": 858.0448000000018
+   },
+   "fastest": "Matcher",
+   "times": 352.71375005072787,
+   "same": true,
+   "spread": 0.05492379302353384
+  },
+  {
+   "name": "token_set_ratio, 2,000 sentences, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 148.6149590909233,
+   "others": {
+    "Matcher": 1539.1604499999544,
+    "extract": 1544.1021000000887
+   },
+   "fastest": "Matcher",
+   "times": 10.356699348537916,
+   "same": true,
+   "spread": 0.08934929428553937
+  },
+  {
+   "name": "token_set_ratio, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 0.8069134215639443,
+   "others": {
+    "Matcher": 91.96041766485638
+   },
+   "fastest": "Matcher",
+   "times": 113.96565629881387,
+   "same": true,
+   "spread": 0.30090631305199766
+  },
+  {
+   "name": "partial_ratio, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 432.5744750000027,
+   "others": {
+    "Matcher": 1569.385450000027,
+    "extract": 1581.031250000109
+   },
+   "fastest": "Matcher",
+   "times": 3.6280121475036577,
+   "same": true,
+   "spread": 0.014454389617111119
+  },
+  {
+   "name": "partial_ratio, 2,000 sentences, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 495.23073750004085,
+   "others": {
+    "Matcher": 1600.2000000000294,
+    "extract": 1609.9187500000057
+   },
+   "fastest": "Matcher",
+   "times": 3.2312210830812926,
+   "same": true,
+   "spread": 0.012567429071272654
+  },
+  {
+   "name": "partial_ratio, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 63.918056245408174,
+   "others": {
+    "Matcher": 138.09678176502612
+   },
+   "fastest": "Matcher",
+   "times": 2.1605284934637994,
+   "same": true,
+   "spread": 0.19209756631248068
+  },
+  {
+   "name": "jaro_winkler, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 89.99215588236144,
+   "others": {
+    "Matcher": 124.09295000000388,
+    "extract": 243.463992857126
+   },
+   "fastest": "Matcher",
+   "times": 1.3789307388326077,
+   "same": true,
+   "spread": 0.05065389053195089
+  },
+  {
+   "name": "jaro_winkler, 2,000 sentences, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 72.06735952380649,
+   "others": {
+    "Matcher": 123.79326923075075,
+    "extract": 243.5425571428697
+   },
+   "fastest": "Matcher",
+   "times": 1.717743928024133,
+   "same": true,
+   "spread": 0.01652749232968615
+  },
+  {
+   "name": "jaro_winkler, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 15.710742187972452,
+   "others": {
+    "Matcher": 15.804144740717387
+   },
+   "fastest": "Matcher",
+   "times": 1.0059451394229129,
+   "same": true,
+   "spread": 0.03241610232217957
+  },
+  {
+   "name": "similarity, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 32.34534574468376,
+   "others": {
+    "Matcher": 150.69396000001234,
+    "extract": 249.12053571429942
+   },
+   "fastest": "Matcher",
+   "times": 4.658907070881448,
+   "same": true,
+   "spread": 0.05485863722970272
+  },
+  {
+   "name": "similarity, 2,000 sentences, best five",
+   "unit": "us per query",
+   "cores": 1,
+   "ours": 40.48037368421345,
+   "others": {
+    "Matcher": 158.5439599999816,
+    "extract": 311.9287500000212
+   },
+   "fastest": "Matcher",
+   "times": 3.9165636472820076,
+   "same": true,
+   "spread": 0.011655675564872514
+  },
+  {
+   "name": "similarity, 2,000 sentences, best one",
+   "unit": "us per query",
+   "cores": 18,
+   "ours": 7.3225121367022,
+   "others": {
+    "Matcher": 17.214725564620245
+   },
+   "fastest": "Matcher",
+   "times": 2.35093165340565,
+   "same": true,
+   "spread": 0.10234514375891073
+  }
+ ]
+}

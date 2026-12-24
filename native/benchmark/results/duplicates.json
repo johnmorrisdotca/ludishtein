@@ -1,0 +1,275 @@
+{
+ "part": "duplicates",
+ "made": "2026-12-24",
+ "machine": "Darwin arm64",
+ "cores": 18,
+ "python": "3.14.11",
+ "ours": "1.0.0",
+ "rapidfuzz": "4.0.1",
+ "load": [
+  2.3,
+  3.3
+ ],
+ "rows": [
+  {
+   "name": "20,377 English words, pairs within 1",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 6.490400000000007,
+   "others": {
+    "Matcher": 286.3262499999999
+   },
+   "fastest": "Matcher",
+   "times": 44.11534728213971,
+   "same": true,
+   "spread": 0.021794774317758295
+  },
+  {
+   "name": "20,377 English words, pairs within 1",
+   "unit": "ms",
+   "cores": 18,
+   "ours": 2.9365303661589595,
+   "others": {
+    "Matcher": 23.095125012332574
+   },
+   "fastest": "Matcher",
+   "times": 7.864766282850145,
+   "same": true,
+   "spread": 0.015023635392431239
+  },
+  {
+   "name": "20,377 English words, pairs within 2",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 103.48995799999994,
+   "others": {
+    "Matcher": 334.7628330000001
+   },
+   "fastest": "Matcher",
+   "times": 3.2347373549035576,
+   "same": true,
+   "spread": 0.01923174033948626
+  },
+  {
+   "name": "20,377 English words, pairs within 2",
+   "unit": "ms",
+   "cores": 18,
+   "ours": 32.75066701462492,
+   "others": {
+    "Matcher": 38.56233399710618
+   },
+   "fastest": "Matcher",
+   "times": 1.1774518662440077,
+   "same": true,
+   "spread": 0.03415835724797474
+  },
+  {
+   "name": "1,000 made-up words, pairs within 1",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.08727374127907055,
+   "others": {
+    "Matcher": 0.5508651454545347
+   },
+   "fastest": "Matcher",
+   "times": 6.311923121217673,
+   "same": true,
+   "spread": 0.032570169348915094
+  },
+  {
+   "name": "1,000 made-up words, pairs within 1",
+   "unit": "ms",
+   "cores": 18,
+   "ours": 0.08845477936762002,
+   "others": {
+    "Matcher": 0.140460864526533
+   },
+   "fastest": "Matcher",
+   "times": 1.5879397985130295,
+   "same": true,
+   "spread": 0.14633266347760499
+  },
+  {
+   "name": "1,000 made-up words, pairs within 2",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.37392592592593255,
+   "others": {
+    "Matcher": 0.7334705121951159
+   },
+   "fastest": "Matcher",
+   "times": 1.9615396027404695,
+   "same": true,
+   "spread": 0.1386833203594018
+  },
+  {
+   "name": "1,000 made-up words, pairs within 2",
+   "unit": "ms",
+   "cores": 18,
+   "ours": 0.2990334158150092,
+   "others": {
+    "Matcher": 0.2640171756195885
+   },
+   "fastest": "Matcher",
+   "times": 0.8829019154933414,
+   "same": true,
+   "spread": 0.04042803748666032
+  },
+  {
+   "name": "10,000 made-up words, pairs within 1",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 1.3399909565217374,
+   "others": {
+    "Matcher": 51.896292000000344
+   },
+   "fastest": "Matcher",
+   "times": 38.7288374950749,
+   "same": true,
+   "spread": 0.103378456619794
+  },
+  {
+   "name": "10,000 made-up words, pairs within 1",
+   "unit": "ms",
+   "cores": 18,
+   "ours": 0.7497063169267211,
+   "others": {
+    "Matcher": 4.466398714742224
+   },
+   "fastest": "Matcher",
+   "times": 5.95753112105468,
+   "same": true,
+   "spread": 0.01806345012383091
+  },
+  {
+   "name": "10,000 made-up words, pairs within 2",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 12.51304166666678,
+   "others": {
+    "Matcher": 70.11820900000032
+   },
+   "fastest": "Matcher",
+   "times": 5.603610286600954,
+   "same": true,
+   "spread": 0.029349352175897302
+  },
+  {
+   "name": "10,000 made-up words, pairs within 2",
+   "unit": "ms",
+   "cores": 18,
+   "ours": 4.354785716194393,
+   "others": {
+    "Matcher": 7.80067724554101
+   },
+   "fastest": "Matcher",
+   "times": 1.7912884247167848,
+   "same": true,
+   "spread": 0.005559041180327932
+  },
+  {
+   "name": "10,000 order numbers, pairs within 1",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 1.6069407894736543,
+   "others": {
+    "Matcher": 267.54083299999996
+   },
+   "fastest": "Matcher",
+   "times": 166.49078469632454,
+   "same": true,
+   "spread": 0.0821748973636553
+  },
+  {
+   "name": "10,000 order numbers, pairs within 1",
+   "unit": "ms",
+   "cores": 18,
+   "ours": 0.5885664997129845,
+   "others": {
+    "Matcher": 20.555937502649613
+   },
+   "fastest": "Matcher",
+   "times": 34.92542900874201,
+   "same": true,
+   "spread": 0.09437749296824605
+  },
+  {
+   "name": "10,000 order numbers, pairs within 2",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 55.840207999999336,
+   "others": {
+    "Matcher": 269.13516699999997
+   },
+   "fastest": "Matcher",
+   "times": 4.819737902838814,
+   "same": true,
+   "spread": 0.004845683955887524
+  },
+  {
+   "name": "10,000 order numbers, pairs within 2",
+   "unit": "ms",
+   "cores": 18,
+   "ours": 6.871391797903925,
+   "others": {
+    "Matcher": 20.992583493352868
+   },
+   "fastest": "Matcher",
+   "times": 3.0550700805267024,
+   "same": true,
+   "spread": 0.2521820397814064
+  },
+  {
+   "name": "10,000 names, pairs within 1",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 0.885487764705892,
+   "others": {
+    "Matcher": 90.38054200000012
+   },
+   "fastest": "Matcher",
+   "times": 102.06865142853705,
+   "same": true,
+   "spread": 0.10840927916111338
+  },
+  {
+   "name": "10,000 names, pairs within 1",
+   "unit": "ms",
+   "cores": 18,
+   "ours": 0.5281154911867098,
+   "others": {
+    "Matcher": 7.205399998929352
+   },
+   "fastest": "Matcher",
+   "times": 13.643606595857188,
+   "same": true,
+   "spread": 0.05508588409612301
+  },
+  {
+   "name": "10,000 names, pairs within 2",
+   "unit": "ms",
+   "cores": 1,
+   "ours": 1.8889739999999877,
+   "others": {
+    "Matcher": 130.685291999999
+   },
+   "fastest": "Matcher",
+   "times": 69.18321374460415,
+   "same": true,
+   "spread": 0.0571821660859648
+  },
+  {
+   "name": "10,000 names, pairs within 2",
+   "unit": "ms",
+   "cores": 18,
+   "ours": 0.7043313952487741,
+   "others": {
+    "Matcher": 10.247555668077743
+   },
+   "fastest": "Matcher",
+   "times": 14.549338191091488,
+   "same": true,
+   "spread": 0.0919752003332901
+  }
+ ]
+}

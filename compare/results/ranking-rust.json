@@ -1,0 +1,5947 @@
+{
+ "cpu": "Apple M5 Max",
+ "cores": 18,
+ "system": "macOS 27.0.1 arm64",
+ "language": "Rust",
+ "made": "2026-12-24",
+ "load": [
+  3.15,
+  1.95
+ ],
+ "versions": {
+  "ludishtein-match": "1.0.0",
+  "fst": "0.4.7",
+  "bk-tree": "0.5.0",
+  "rapidfuzz": "0.5.0",
+  "editdistancek": "1.0.2",
+  "triple_accel": "0.4.0",
+  "strsim": "0.11.1",
+  "levenshtein": "1.0.5",
+  "edit-distance": "2.2.2",
+  "distance": "0.4.0",
+  "distance-wasm": "0.0.8",
+  "levenshtein_automata": "0.2.1",
+  "rust-edlib": "0.13.1",
+  "ferrisfuzz-core": "0.1.1",
+  "verbora-distance": "0.2.0",
+  "stringmetrics": "2.2.2",
+  "fuzzt": "0.3.1",
+  "textdistance": "1.1.2",
+  "natural": "0.5.0",
+  "fuzzy-score": "0.3.0",
+  "nltk-metrics": "0.4.0",
+  "goldenfuzz-core": "0.1.2",
+  "eddie": "0.4.2",
+  "str-distance": "0.1.0",
+  "jaro_winkler": "0.2.1",
+  "fuzzywuzzy": "0.0.2",
+  "levenshtein-diff": "0.2.4",
+  "seqalign": "0.2.3",
+  "symspell_rs": "7.0.1",
+  "symspell": "0.5.2"
+ },
+ "jobs": {
+  "list": [
+   {
+    "test": "1000 words, within 1",
+    "results": {
+     "ludishtein-match": {
+      "time": 110.8,
+      "wrong": 0
+     },
+     "fst": {
+      "time": 46137.7,
+      "wrong": 0
+     },
+     "bk-tree": {
+      "time": 9889.2,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 1616.4,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 6664.4,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 13272.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 12549.9,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 12475.8,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 13484.8,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 34490.9,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 3652,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 5785.8,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1000 words, within 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 218.7,
+      "wrong": 0
+     },
+     "fst": {
+      "time": 269731.8,
+      "wrong": 0
+     },
+     "bk-tree": {
+      "time": 33172.9,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 5707.9,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 10926.8,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 21302.4,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 17232.9,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 16897.1,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 18361.5,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 47493.2,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 5128.1,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 22120.1,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "10000 words, within 1",
+    "results": {
+     "ludishtein-match": {
+      "time": 120.1,
+      "wrong": 0
+     },
+     "fst": {
+      "time": 54769.9,
+      "wrong": 0
+     },
+     "bk-tree": {
+      "time": 51167,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 24550.9,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 71233.1,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 147804.7,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 147088.5,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 140022.1,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 150247.4,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 428625,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 50923.2,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 9949,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "10000 words, within 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 283.5,
+      "wrong": 0
+     },
+     "fst": {
+      "time": 297098.9,
+      "wrong": 0
+     },
+     "bk-tree": {
+      "time": 264067.7,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 65166,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 114279.3,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 226442.7,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 192773.4,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 185668,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 207393.2,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 533609.4,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 69039.7,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 60248.7,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100000 words, within 1",
+    "results": {
+     "ludishtein-match": {
+      "time": 172.8,
+      "wrong": 0
+     },
+     "fst": {
+      "time": 64399.1,
+      "wrong": 0
+     },
+     "bk-tree": {
+      "time": 318015.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 272890.6,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 721145.9,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 1617052.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 1629760.5,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 1545041.8,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 1641573,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 4672312.5,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 611880.2,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 13859.3,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100000 words, within 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 533.2,
+      "wrong": 0
+     },
+     "fst": {
+      "time": 375273.4,
+      "wrong": 0
+     },
+     "bk-tree": {
+      "time": 3073000,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 641375,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 1270072.8,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 2464854,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 2186792,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 2027166.8,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 2181062.5,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 7092958,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 833916.6,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 122118.5,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "20377 words of english.txt, within 1",
+    "results": {
+     "ludishtein-match": {
+      "time": 101.9,
+      "wrong": 0
+     },
+     "fst": {
+      "time": 43649.1,
+      "wrong": 0
+     },
+     "bk-tree": {
+      "time": 116699.9,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 35358.1,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 223321.6,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 476039.1,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 296968.8,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 345005.2,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 330554.7,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 1152697.8,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 127322.9,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 13205.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "20377 words of english.txt, within 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 189.8,
+      "wrong": 0
+     },
+     "fst": {
+      "time": 151632.8,
+      "wrong": 0
+     },
+     "bk-tree": {
+      "time": 561541.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 62119.8,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 283815.1,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 547552.1,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 336549.5,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 363789.1,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 366994.8,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 1245406.2,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 156498.7,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 92888.7,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "46056 words of japanese.txt, within 1",
+    "results": {
+     "ludishtein-match": {
+      "time": 162.1,
+      "wrong": 0
+     },
+     "fst": {
+      "time": 213850.2,
+      "wrong": 200
+     },
+     "rapidfuzz": {
+      "time": 92594.4,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 496588.6,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 486380.2,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 514770.8,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 1115645.8,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 539598.9,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "46056 words of japanese.txt, within 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 356.2,
+      "wrong": 0
+     },
+     "fst": {
+      "time": 703708.4,
+      "wrong": 75
+     },
+     "rapidfuzz": {
+      "time": 140954.4,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 563770.9,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 525104.1,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 575177.1,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 1510250,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 1138718.8,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1000 words, within 1, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 152.1,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 204.4,
+      "wrong": 0
+     },
+     "symspell": {
+      "time": 971.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 3250.3,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 20455.7,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 16896.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein_automata": {
+      "time": 5879.1,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1000 words, within 2, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 390.9,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 592.1,
+      "wrong": 0
+     },
+     "symspell": {
+      "time": 2452,
+      "wrong": 119
+     },
+     "rapidfuzz": {
+      "time": 4388.8,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 27985.5,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 28313.6,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein_automata": {
+      "time": 22734,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "10000 words, within 1, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 163.8,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 249.1,
+      "wrong": 0
+     },
+     "symspell": {
+      "time": 1181.9,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 43155.3,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 231516.9,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 190352.8,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein_automata": {
+      "time": 10032,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "10000 words, within 2, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 443.9,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 1185.9,
+      "wrong": 0
+     },
+     "symspell": {
+      "time": 3970.3,
+      "wrong": 90
+     },
+     "rapidfuzz": {
+      "time": 56911.5,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 336291.7,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 317679.7,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein_automata": {
+      "time": 59878.9,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100000 words, within 1, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 240,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 649.4,
+      "wrong": 0
+     },
+     "symspell": {
+      "time": 2514.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 540755.2,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 2733500,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 2117312.5,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein_automata": {
+      "time": 13927,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100000 words, within 2, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 732.5,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 3950.8,
+      "wrong": 0
+     },
+     "symspell": {
+      "time": 12584.4,
+      "wrong": 18
+     },
+     "rapidfuzz": {
+      "time": 648364.5,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 3622062.5,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 3413437.5,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein_automata": {
+      "time": 125661.5,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "20377 words of english.txt, within 1, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 140.4,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 357,
+      "wrong": 0
+     },
+     "symspell": {
+      "time": 1451.3,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 93839.8,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 558682.2,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 562531.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein_automata": {
+      "time": 13445.4,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "20377 words of english.txt, within 2, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 277.9,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 1623.5,
+      "wrong": 0
+     },
+     "symspell": {
+      "time": 5541.3,
+      "wrong": 31
+     },
+     "rapidfuzz": {
+      "time": 107905.6,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 623125,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 686744.8,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein_automata": {
+      "time": 93989.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "46056 words of japanese.txt, within 1, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 231,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 1650.8,
+      "wrong": 0
+     },
+     "symspell": {
+      "time": 3447.3,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 172408.8,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 700937.5,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 552854.1,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "46056 words of japanese.txt, within 2, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 503.2,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 5538.8,
+      "wrong": 0
+     },
+     "symspell": {
+      "time": 11275.1,
+      "wrong": 9
+     },
+     "rapidfuzz": {
+      "time": 184450.5,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 815479.1,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 1157323,
+      "wrong": 0
+     }
+    }
+   }
+  ],
+  "strings": [
+   {
+    "test": "4 letters, random",
+    "results": {
+     "ludishtein-match": {
+      "time": 6.1,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 25,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 17.5,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 28.7,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 26.2,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 7.9,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 20.4,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 57.5,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 19.6,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 21.4,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 48.2,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 69.4,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 8.9,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 19.9,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 23.7,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 56.3,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 43,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 195.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "8 letters, random",
+    "results": {
+     "ludishtein-match": {
+      "time": 12.2,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 65.2,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 43.8,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 37.3,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 38.5,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 36.1,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 52.7,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 122.6,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 47,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 53.5,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 121.3,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 146,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 16.9,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 45.1,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 68.1,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 147.4,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 117.6,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 552.9,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "16 letters, random",
+    "results": {
+     "ludishtein-match": {
+      "time": 27,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 62.4,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 152.4,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 60.4,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 61.4,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 58.8,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 210.9,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 379.4,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 160.4,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 180.3,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 396.4,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 477,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 37.6,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 160.8,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 294.5,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 340.4,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 293.3,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 2212.2,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "31 letters, random",
+    "results": {
+     "ludishtein-match": {
+      "time": 69.5,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 106.4,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 530,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 86.9,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 102.2,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 100.1,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 855.1,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 1347.9,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 644.6,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 770.1,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 1256.6,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 1806.3,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 82.8,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 535.5,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 687.1,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 976.9,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 768.2,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 7388.3,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "64 letters, random",
+    "results": {
+     "ludishtein-match": {
+      "time": 108.1,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 199.6,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 2419.8,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 143.3,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 192.1,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 189,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 4074,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 10363.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 3227.4,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 3960.2,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 4883,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 5580.4,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 676.4,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 2443,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 3209.9,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 4492.8,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 3103.3,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 24707.4,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "256 letters, random",
+    "results": {
+     "ludishtein-match": {
+      "time": 1500.2,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 2371.1,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 42100.6,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 2953.5,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 2641.6,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 1609.8,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 70153,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 191070.9,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 55828.1,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 69626.9,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 68358.2,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 82919.2,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 9987.6,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 41721.7,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 55995.1,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 75642.4,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 44395.2,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 277926.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1024 letters, random",
+    "results": {
+     "ludishtein-match": {
+      "time": 15095.3,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 28851.6,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 691451.5,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 16466,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 25310.2,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 37069.7,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 1148785.7,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 3318494,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 909396.1,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 1140821.4,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 1031488,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 1514529.9,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 154656.7,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 691287.3,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 912809.4,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 1229375,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 706779.9,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 4253726.1,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "4 letters, typing mistakes",
+    "results": {
+     "ludishtein-match": {
+      "time": 6.7,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 17.4,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 25.1,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 7.2,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 32.2,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 10.6,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 14.6,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 59.6,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 20.9,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 26.2,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 34.4,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 73.5,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 12.6,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 25.5,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 26.4,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 64,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 52.2,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 211.5,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "8 letters, typing mistakes",
+    "results": {
+     "ludishtein-match": {
+      "time": 4.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 19.6,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 54.1,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 9.6,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 38.8,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 11,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 17.1,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 121.4,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 48.5,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 58.3,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 36.4,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 154.4,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 18.2,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 55.2,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 70,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 157.4,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 125.7,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 562.2,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "16 letters, typing mistakes",
+    "results": {
+     "ludishtein-match": {
+      "time": 12.4,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 21.1,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 165.4,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 14.1,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 61.6,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 14.8,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 21.7,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 366.6,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 155.9,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 186.9,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 51.4,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 490.8,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 39.2,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 159.7,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 291.3,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 345.2,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 298.3,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 1881,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "31 letters, typing mistakes",
+    "results": {
+     "ludishtein-match": {
+      "time": 14.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 28.2,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 573.2,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 20.6,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 104.2,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 20.6,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 29.5,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 1373.5,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 642.3,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 789.4,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 61.9,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 1907.8,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 84.3,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 553.1,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 697.2,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 990.2,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 795,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 6406.5,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "64 letters, typing mistakes",
+    "results": {
+     "ludishtein-match": {
+      "time": 93.7,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 184.1,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 2476.4,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 97.1,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 192.5,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 139.5,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 1605,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 4184.7,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 3232,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 3956.4,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 150.6,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 8894.3,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 494.5,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 2479.5,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 3212.1,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 4488,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 2996.2,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 22346.8,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "256 letters, typing mistakes",
+    "results": {
+     "ludishtein-match": {
+      "time": 541.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 1775.3,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 42461.6,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 1431.3,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 2670.9,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 1503.2,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 54998.7,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 18448.1,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 55842.8,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 69710.8,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 1011.3,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 82783,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 6482.5,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 41607.4,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 55984.7,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 75589.6,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 44440.4,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 276245,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1024 letters, typing mistakes",
+    "results": {
+     "ludishtein-match": {
+      "time": 4836.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 9880.8,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 696419.8,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 8378,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 25592.8,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 36068.7,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 1082958.3,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 527343.3,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein": {
+      "time": 909835.2,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 1140023.9,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 9868.3,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 1504142.9,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 98279.2,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 693924.1,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 910929.7,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 1227887,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 708789.2,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 4271256,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "4 letters, random, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 7.1,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 25.6,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 36.9,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 69.9,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 20.3,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 27,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 25.9,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 37.3,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 95,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 52.3,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 200.6,
+      "wrong": 45
+     }
+    }
+   },
+   {
+    "test": "8 letters, random, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 14.3,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 39.4,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 81,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 176.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 30.4,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 40.2,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 39.1,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 79.8,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 216,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 135.3,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 568.1,
+      "wrong": 246
+     }
+    }
+   },
+   {
+    "test": "16 letters, random, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 30.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 66.2,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 252.3,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 660.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 53.9,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 65.4,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 64.1,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 246.7,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 558.5,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 362,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 2274.5,
+      "wrong": 176
+     }
+    }
+   },
+   {
+    "test": "31 letters, random, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 77,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 113.9,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 858.2,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 2641.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 99.2,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 109.6,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 109.1,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 886,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 1718,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 1070,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 7854.9,
+      "wrong": 190
+     }
+    }
+   },
+   {
+    "test": "64 letters, random, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 148.3,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 216,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 3737.8,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 19226.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 196.2,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 207,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 205.8,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 3725.5,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 6680.9,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 4500.5,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 27678.5,
+      "wrong": 112
+     }
+    }
+   },
+   {
+    "test": "256 letters, random, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 1897.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 2214,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 56303.1,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 379274.9,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 2027.7,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 3396.8,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 2265.7,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 55718.8,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 92587.7,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 72857,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 339632.5,
+      "wrong": 125
+     }
+    }
+   },
+   {
+    "test": "1024 letters, random, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 19037.3,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 42314.1,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 884810.9,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 6445392.9,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 32065.8,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 28737.8,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 32165.7,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 869545.4,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 2671214.3,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 1168720.3,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 5443660.7,
+      "wrong": 43
+     }
+    }
+   },
+   {
+    "test": "4 letters, typing mistakes, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 7.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 23.8,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 45.9,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 78.9,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 10.4,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 32.8,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 31.8,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 46.5,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 108.1,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 66.4,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 214.2,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "8 letters, typing mistakes, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 5.2,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 27.1,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 91.2,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 189.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 12.6,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 40.8,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 17.9,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 92,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 233.4,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 153.6,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 573.9,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "16 letters, typing mistakes, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 12.3,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 30.2,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 320.2,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 746.9,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 16.3,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 65.3,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 21.7,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 332,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 610,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 414,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 1938,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "31 letters, typing mistakes, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 13,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 35.9,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 1054.3,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 2381.9,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 23.4,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 110.2,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 25.7,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 1072.7,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 1911.1,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 1181.7,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 6711,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "64 letters, typing mistakes, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 115.4,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 192.6,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 3988.4,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 7288.3,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 139.3,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 207.7,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 148,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 3951,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 7042.7,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 4623.2,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 25262.4,
+      "wrong": 22
+     }
+    }
+   },
+   {
+    "test": "256 letters, typing mistakes, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 798.2,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 2219.7,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 56901,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 34807.6,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 1836.3,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 3395.1,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 2063.9,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 56275.4,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 93338.3,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 73704.6,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 337246.9,
+      "wrong": 40
+     }
+    }
+   },
+   {
+    "test": "1024 letters, typing mistakes, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 6565.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 42100.9,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 886252.5,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 765906.7,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "symspell_rs": {
+      "time": 30919.8,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 28835.9,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 30726.7,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 876995,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 2496226.1,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 1177458.4,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 5502297.6,
+      "wrong": 12
+     }
+    }
+   }
+  ],
+  "limits": [
+   {
+    "test": "8 letters, random, no more than 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 12.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 65.6,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 76.9,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "editdistancek": {
+      "time": 34.9,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 33.1,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 16.3,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 38.6,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 43.8,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 47.4,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 47.2,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 155.3,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 16.9,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "31 letters, random, no more than 3",
+    "results": {
+     "ludishtein-match": {
+      "time": 23.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 75.4,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 304.9,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "editdistancek": {
+      "time": 42.1,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 48.7,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 41.5,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 102.7,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 531.9,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 644.9,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 774.8,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 1818.8,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 82.8,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "256 letters, random, no more than 16",
+    "results": {
+     "ludishtein-match": {
+      "time": 86.4,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 136.3,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 11145.7,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "editdistancek": {
+      "time": 423,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 99.6,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 345.9,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 2621.9,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 42359.4,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 55836.9,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 69602,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 84621.3,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 10010,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1024 letters, random, no more than 64",
+    "results": {
+     "ludishtein-match": {
+      "time": 672.3,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 1203.2,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 168511.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "editdistancek": {
+      "time": 5670.9,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 1128.5,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 1298,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 25226.2,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 696993.2,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 909531.7,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 1140988.1,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 1505000,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 154635.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "8 letters, typing mistakes, no more than 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 4.7,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 20.1,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 79.4,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "editdistancek": {
+      "time": 37.9,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 12,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 17.7,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 39.1,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 53.2,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 49.2,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 58.9,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 160.1,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 18.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "31 letters, typing mistakes, no more than 3",
+    "results": {
+     "ludishtein-match": {
+      "time": 13.4,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 33,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 285,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "editdistancek": {
+      "time": 43.2,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 21.4,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 31.4,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 103.5,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 549.5,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 634.4,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 778.2,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 1890.1,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 84.1,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "256 letters, typing mistakes, no more than 16",
+    "results": {
+     "ludishtein-match": {
+      "time": 472.5,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 590.7,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 11439.5,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "editdistancek": {
+      "time": 733.2,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 422.7,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 333.5,
+      "wrong": 40755
+     },
+     "ferrisfuzz-core": {
+      "time": 2631.2,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 42569.7,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 55864.6,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 69715.8,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 83534.8,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 6491.5,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1024 letters, typing mistakes, no more than 64",
+    "results": {
+     "ludishtein-match": {
+      "time": 3417.9,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 7925.5,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 174502.5,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "editdistancek": {
+      "time": 6860.6,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 5489.5,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 1311.3,
+      "wrong": 1440
+     },
+     "ferrisfuzz-core": {
+      "time": 25304.8,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 700763.7,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 911267.4,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 1140642.9,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 1524750,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 98477,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "8 letters, random, no more than 2, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 14.5,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 39.4,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 26.2,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 101,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 81.3,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 40.3,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "31 letters, random, no more than 3, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 26.1,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 114.1,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 43.8,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 450.1,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 864.3,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 110.3,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "256 letters, random, no more than 16, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 97,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 2248.5,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 546.5,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 18364.6,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 56090.8,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 3373.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1024 letters, random, no more than 64, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 765.3,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 42329.4,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 6326.4,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 292364.4,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 882166.7,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 66453.4,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "8 letters, typing mistakes, no more than 2, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 4.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 25.3,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 11.8,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 112.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 90.8,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 40.7,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "31 letters, typing mistakes, no more than 3, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 13.3,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 34.5,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 23.5,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 446.7,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 1066.2,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 110.7,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "256 letters, typing mistakes, no more than 16, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 802.5,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 2213,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 1914.1,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 20033.9,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 57068.4,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 3396.4,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1024 letters, typing mistakes, no more than 64, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 4943.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 41818,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 30439.8,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 287198.4,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 889884.3,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 66391.2,
+      "wrong": 0
+     }
+    }
+   }
+  ],
+  "scores": [
+   {
+    "test": "distance, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 5.7,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 22.7,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 52.1,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 113.4,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "rust-edlib": {
+      "time": 13.3,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 21.4,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 53,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 76.5,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 204.2,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 41.5,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 13.3,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 153,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 505.6,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 122.2,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "osa, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 26.4,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 83.1,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 162.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "fuzzt": {
+      "time": 85.3,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 224.8,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 43,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 21.6,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 497.4,
+      "wrong": 30
+     },
+     "fuzzy-score": {
+      "time": 145.9,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "damerau_distance, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 9,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 62.4,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 329.7,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 129.3,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 572.2,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 402.9,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 24,
+      "wrong": 0
+     },
+     "eddie": {
+      "time": 119.6,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 658.2,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "indel_distance, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 7.4,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 16.2,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "lcs_length, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 7.2,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 16.1,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 229.5,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "hamming_distance, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 1.5,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 3.1,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 2.7,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 2.3,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "distance": {
+      "time": 7.5,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 6.6,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 7.3,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 6.7,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 3.7,
+      "wrong": 0
+     },
+     "eddie": {
+      "time": 6.9,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 6.7,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 18,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 40.8,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 47.8,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 46.9,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 103.3,
+      "wrong": 105
+     },
+     "verbora-distance": {
+      "time": 25.6,
+      "wrong": 675
+     },
+     "eddie": {
+      "time": 66,
+      "wrong": 675
+     },
+     "nltk-metrics": {
+      "time": 142.1,
+      "wrong": 0
+     },
+     "str-distance": {
+      "time": 105.6,
+      "wrong": 675
+     },
+     "fuzzy-score": {
+      "time": 146.2,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro_winkler, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 18.4,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 40.4,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 46.3,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 45.8,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 100.7,
+      "wrong": 330
+     },
+     "goldenfuzz-core": {
+      "time": 32.6,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 22.9,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 27,
+      "wrong": 855
+     },
+     "jaro_winkler": {
+      "time": 19.7,
+      "wrong": 705
+     },
+     "eddie": {
+      "time": 63.5,
+      "wrong": 855
+     },
+     "nltk-metrics": {
+      "time": 142.1,
+      "wrong": 225
+     },
+     "fuzzy-score": {
+      "time": 144.4,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "distance, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 16.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 39.3,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 133,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 301.6,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "rust-edlib": {
+      "time": 32,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 97,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 135.6,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 199.4,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 338.2,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 62.1,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 32,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 334.5,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 1781.8,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 278.8,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "osa, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 17.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 44.2,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 263,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 654.4,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "fuzzt": {
+      "time": 278.3,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 557.6,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 64.8,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 38.5,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 1809.6,
+      "wrong": 75
+     },
+     "fuzzy-score": {
+      "time": 370.3,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "damerau_distance, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 23.1,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 200.9,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 1491.9,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 406.7,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 1893.7,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 1568.7,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 139.9,
+      "wrong": 0
+     },
+     "eddie": {
+      "time": 771.2,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 2380.1,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "indel_distance, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 11.7,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 27.5,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "lcs_length, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 11.2,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 27.2,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 551.7,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "hamming_distance, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 2,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 5.5,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 3.2,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 2.8,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "distance": {
+      "time": 11.9,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 11.1,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 10.6,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 13.3,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 5.4,
+      "wrong": 0
+     },
+     "eddie": {
+      "time": 11.6,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 12.3,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 26.9,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 56.8,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 140,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 140.4,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 233.7,
+      "wrong": 4530
+     },
+     "verbora-distance": {
+      "time": 77,
+      "wrong": 3480
+     },
+     "eddie": {
+      "time": 127.3,
+      "wrong": 3480
+     },
+     "nltk-metrics": {
+      "time": 290.3,
+      "wrong": 0
+     },
+     "str-distance": {
+      "time": 230.6,
+      "wrong": 3480
+     },
+     "fuzzy-score": {
+      "time": 313.1,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro_winkler, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 27.2,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 59.6,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 138.8,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 146,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 235.6,
+      "wrong": 4710
+     },
+     "goldenfuzz-core": {
+      "time": 42.6,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 55.9,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 80.5,
+      "wrong": 3720
+     },
+     "jaro_winkler": {
+      "time": 59.6,
+      "wrong": 2685
+     },
+     "eddie": {
+      "time": 141.6,
+      "wrong": 3720
+     },
+     "nltk-metrics": {
+      "time": 285.8,
+      "wrong": 315
+     },
+     "fuzzy-score": {
+      "time": 316.9,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 11.9,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 29.8,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 34.8,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 1638.2,
+      "wrong": 2025
+     },
+     "fuzzy-score": {
+      "time": 1193.4,
+      "wrong": 2190
+     }
+    }
+   },
+   {
+    "test": "partial_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 52.7,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 3084,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 5985.4,
+      "wrong": 6210
+     },
+     "fuzzy-score": {
+      "time": 4596.8,
+      "wrong": 6255
+     }
+    }
+   },
+   {
+    "test": "token_sort_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 76.3,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 379.7,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 1618.3,
+      "wrong": 1440
+     },
+     "fuzzy-score": {
+      "time": 1320.6,
+      "wrong": 1560
+     }
+    }
+   },
+   {
+    "test": "token_set_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 88.7,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 504.8,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 1887.5,
+      "wrong": 5520
+     },
+     "fuzzy-score": {
+      "time": 2442.1,
+      "wrong": 1425
+     }
+    }
+   },
+   {
+    "test": "token_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 92.3,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 885.2,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_token_sort_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 116.2,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 3216.1,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 5926,
+      "wrong": 5040
+     },
+     "fuzzy-score": {
+      "time": 4937.2,
+      "wrong": 5010
+     }
+    }
+   },
+   {
+    "test": "partial_token_set_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 91.8,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 1098.5,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 6080.7,
+      "wrong": 4830
+     },
+     "fuzzy-score": {
+      "time": 6645.5,
+      "wrong": 3120
+     }
+    }
+   },
+   {
+    "test": "partial_token_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 90.2,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 1155.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "weighted_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 87,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 1317.1,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 5898.3,
+      "wrong": 2625
+     },
+     "fuzzy-score": {
+      "time": 5991.3,
+      "wrong": 2385
+     }
+    }
+   },
+   {
+    "test": "quick_ratio, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 12.1,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 30,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 1808.8,
+      "wrong": 2025
+     },
+     "fuzzy-score": {
+      "time": 1196.9,
+      "wrong": 2190
+     }
+    }
+   },
+   {
+    "test": "distance, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 165.1,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 325.5,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 2953.9,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 6741.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "rust-edlib": {
+      "time": 251.8,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 4040.6,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 2909.9,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 3916,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 1060.4,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 563.2,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 277.6,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 5403.1,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 25210.1,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 3554.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "osa, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 196.5,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 335.3,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 4919,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 14968,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "fuzzt": {
+      "time": 4956.9,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 8381.3,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 590,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 344.3,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 28960,
+      "wrong": 63
+     },
+     "fuzzy-score": {
+      "time": 5741.8,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "damerau_distance, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 320.4,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 6642.4,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 25526,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 8048.7,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 27089.4,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 25350.9,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 6211.4,
+      "wrong": 0
+     },
+     "eddie": {
+      "time": 21371.7,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 39015.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "indel_distance, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 94.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 160.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "lcs_length, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 94.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 161.8,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 6490.8,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "hamming_distance, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 4.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 27.3,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 9.2,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 5.3,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "distance": {
+      "time": 52.2,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 47.3,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 47.2,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 50.4,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 20.1,
+      "wrong": 0
+     },
+     "eddie": {
+      "time": 51.8,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 51.3,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 151.9,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 318.7,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 2603.2,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 2611,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 2606.5,
+      "wrong": 13815
+     },
+     "verbora-distance": {
+      "time": 359.8,
+      "wrong": 7200
+     },
+     "eddie": {
+      "time": 2550,
+      "wrong": 7200
+     },
+     "nltk-metrics": {
+      "time": 3335.4,
+      "wrong": 0
+     },
+     "str-distance": {
+      "time": 2406.8,
+      "wrong": 7200
+     },
+     "fuzzy-score": {
+      "time": 2602.1,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro_winkler, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 156.3,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 313.1,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 2574.5,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 2592.5,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 2594.4,
+      "wrong": 13815
+     },
+     "goldenfuzz-core": {
+      "time": 635.2,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 1955.2,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 366.9,
+      "wrong": 7335
+     },
+     "jaro_winkler": {
+      "time": 1600.7,
+      "wrong": 3615
+     },
+     "eddie": {
+      "time": 2560.4,
+      "wrong": 7335
+     },
+     "nltk-metrics": {
+      "time": 3306.5,
+      "wrong": 285
+     },
+     "fuzzy-score": {
+      "time": 2548.7,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 96.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 162.2,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 412.8,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 227764.9,
+      "wrong": 248
+     },
+     "fuzzy-score": {
+      "time": 16207.7,
+      "wrong": 950
+     }
+    }
+   },
+   {
+    "test": "partial_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 486.2,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 43698.2,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 1909931.6,
+      "wrong": 562
+     },
+     "fuzzy-score": {
+      "time": 112717,
+      "wrong": 562
+     }
+    }
+   },
+   {
+    "test": "token_sort_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 698.7,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 1732,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 223735.7,
+      "wrong": 281
+     },
+     "fuzzy-score": {
+      "time": 17255.7,
+      "wrong": 1103
+     }
+    }
+   },
+   {
+    "test": "token_set_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 890.1,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 2235.6,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 153907.3,
+      "wrong": 338
+     },
+     "fuzzy-score": {
+      "time": 28739.9,
+      "wrong": 1176
+     }
+    }
+   },
+   {
+    "test": "token_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 927.7,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 3924.4,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_token_sort_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 1181.1,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 44362,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 1919317.6,
+      "wrong": 58
+     },
+     "fuzzy-score": {
+      "time": 120922.9,
+      "wrong": 492
+     }
+    }
+   },
+   {
+    "test": "partial_token_set_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 970.2,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 10764.9,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 1241541.6,
+      "wrong": 30
+     },
+     "fuzzy-score": {
+      "time": 126126.2,
+      "wrong": 232
+     }
+    }
+   },
+   {
+    "test": "partial_token_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 959.2,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 11480.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "weighted_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 1057.1,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 11650,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 1040018,
+      "wrong": 259
+     },
+     "fuzzy-score": {
+      "time": 93046,
+      "wrong": 258
+     }
+    }
+   },
+   {
+    "test": "quick_ratio, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 96.3,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 421.5,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 228883.1,
+      "wrong": 248
+     },
+     "fuzzy-score": {
+      "time": 15922.7,
+      "wrong": 950
+     }
+    }
+   },
+   {
+    "test": "distance, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 1576.7,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 4341.7,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 80205.2,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 167194.7,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "rust-edlib": {
+      "time": 2806.1,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 126216.4,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 80479.5,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 105306,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 7120.4,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 4395,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 4209,
+      "wrong": 0
+     },
+     "natural": {
+      "time": 141209,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 507470.8,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 84169.8,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "osa, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 1912,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 4673.3,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 118962.7,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 357034.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "fuzzt": {
+      "time": 119822.8,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 225639.9,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 5353.6,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 4797.2,
+      "wrong": 0
+     },
+     "nltk-metrics": {
+      "time": 624771.8,
+      "wrong": 110
+     },
+     "fuzzy-score": {
+      "time": 141163.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "damerau_distance, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 6454.9,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 200656.7,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 564938.4,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 211350.7,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 589271.8,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 551365,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 195296,
+      "wrong": 0
+     },
+     "eddie": {
+      "time": 420962.7,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 940763.1,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "indel_distance, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 700.5,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 1197.7,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "lcs_length, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 703.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 1187.9,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 133667.3,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "hamming_distance, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 12.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 118.6,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 43,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 22.6,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "distance": {
+      "time": 194.7,
+      "wrong": 0
+     },
+     "stringmetrics": {
+      "time": 242.8,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 241.7,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 241.6,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 89.1,
+      "wrong": 0
+     },
+     "eddie": {
+      "time": 243.1,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 224.3,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 702.5,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 2377.8,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 50382.5,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 48880.5,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 39287.1,
+      "wrong": 1870
+     },
+     "verbora-distance": {
+      "time": 2549.5,
+      "wrong": 7275
+     },
+     "eddie": {
+      "time": 29804.7,
+      "wrong": 1872
+     },
+     "nltk-metrics": {
+      "time": 63469.5,
+      "wrong": 0
+     },
+     "str-distance": {
+      "time": 25734.7,
+      "wrong": 1872
+     },
+     "fuzzy-score": {
+      "time": 25685.4,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "jaro_winkler, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 702.2,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 2366.1,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 51509.8,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 48816.4,
+      "wrong": 0
+     },
+     "textdistance": {
+      "time": 39352.9,
+      "wrong": 1870
+     },
+     "goldenfuzz-core": {
+      "time": 4542.9,
+      "wrong": 0
+     },
+     "ferrisfuzz-core": {
+      "time": 25552.2,
+      "wrong": 0
+     },
+     "verbora-distance": {
+      "time": 2561.1,
+      "wrong": 7275
+     },
+     "jaro_winkler": {
+      "time": 2212.1,
+      "wrong": 2055
+     },
+     "eddie": {
+      "time": 29816.9,
+      "wrong": 1872
+     },
+     "nltk-metrics": {
+      "time": 63389.9,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 25601.1,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 714,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 1182.2,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 4178.2,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 35607059.4,
+      "wrong": 26
+     },
+     "fuzzy-score": {
+      "time": 16974.9,
+      "wrong": 3268
+     }
+    }
+   },
+   {
+    "test": "partial_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 4704.3,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 1539011.9,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 976797297.7,
+      "wrong": 63
+     },
+     "fuzzy-score": {
+      "time": 147382.5,
+      "wrong": 935
+     }
+    }
+   },
+   {
+    "test": "token_sort_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 3958.2,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 10702.5,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 34862791.7,
+      "wrong": 38
+     },
+     "fuzzy-score": {
+      "time": 20150.6,
+      "wrong": 3265
+     }
+    }
+   },
+   {
+    "test": "token_set_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 4823,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 11802.7,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 27138833.3,
+      "wrong": 46
+     },
+     "fuzzy-score": {
+      "time": 33236.2,
+      "wrong": 2524
+     }
+    }
+   },
+   {
+    "test": "token_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 5348.8,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 21519.4,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "partial_token_sort_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 7781.8,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 1580803.6,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 1377580595.3,
+      "wrong": 60
+     },
+     "fuzzy-score": {
+      "time": 133644.9,
+      "wrong": 878
+     }
+    }
+   },
+   {
+    "test": "partial_token_set_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 4897,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 143095.1,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 926488375,
+      "wrong": 5
+     },
+     "fuzzy-score": {
+      "time": 136041.7,
+      "wrong": 89
+     }
+    }
+   },
+   {
+    "test": "partial_token_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 4950.7,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 197967.7,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "weighted_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 5122.7,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 107681,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 125923119,
+      "wrong": 26
+     },
+     "fuzzy-score": {
+      "time": 100230.1,
+      "wrong": 631
+     }
+    }
+   },
+   {
+    "test": "quick_ratio, two paragraphs",
+    "results": {
+     "ludishtein-match": {
+      "time": 693.4,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 4052.9,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 35665619.1,
+      "wrong": 26
+     },
+     "fuzzy-score": {
+      "time": 16765.1,
+      "wrong": 3268
+     }
+    }
+   },
+   {
+    "test": "the best of 1,000 names, weighted_ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 2157.3,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 1605645.8,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 5636792,
+      "wrong": 0
+     },
+     "fuzzywuzzy": {
+      "time": 9455958,
+      "wrong": 1
+     }
+    }
+   },
+   {
+    "test": "the 5 best of 1,000 names, weighted_ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 25137.5,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 1575854.2,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 5611667,
+      "wrong": 12
+     }
+    }
+   },
+   {
+    "test": "the best of 1,000 names, ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 2152.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 9790.8,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 60466.8,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 1373760.5,
+      "wrong": 6
+     },
+     "fuzzywuzzy": {
+      "time": 2860896,
+      "wrong": 1
+     }
+    }
+   },
+   {
+    "test": "the 5 best of 1,000 names, ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 4130.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 8962.6,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 60365.9,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 1397739.5,
+      "wrong": 43
+     }
+    }
+   },
+   {
+    "test": "the best of 1,000 names, similarity",
+    "results": {
+     "ludishtein-match": {
+      "time": 5256.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 24882.6,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 82862.6,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 133550.8,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 134632.8,
+      "wrong": 0
+     },
+     "eddie": {
+      "time": 140420.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the 5 best of 1,000 names, similarity",
+    "results": {
+     "ludishtein-match": {
+      "time": 15293.6,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 28434.6,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 82800.8,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 131718.8,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 133855.5,
+      "wrong": 0
+     },
+     "eddie": {
+      "time": 140144.5,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the best of 10,000 names, weighted_ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 11227.5,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 15991750,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 61570875,
+      "wrong": 3
+     },
+     "fuzzywuzzy": {
+      "time": 83266833,
+      "wrong": 2
+     }
+    }
+   },
+   {
+    "test": "the 5 best of 10,000 names, weighted_ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 87523.4,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 15629375,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 64088541,
+      "wrong": 15
+     }
+    }
+   },
+   {
+    "test": "the best of 10,000 names, ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 12439.5,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 116212.2,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 601072.9,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 13498583,
+      "wrong": 2
+     },
+     "fuzzywuzzy": {
+      "time": 25136458,
+      "wrong": 2
+     }
+    }
+   },
+   {
+    "test": "the 5 best of 10,000 names, ratio",
+    "results": {
+     "ludishtein-match": {
+      "time": 21770.8,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 109985,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 609390.6,
+      "wrong": 0
+     },
+     "fuzzy-score": {
+      "time": 14826459,
+      "wrong": 11
+     }
+    }
+   },
+   {
+    "test": "the best of 10,000 names, similarity",
+    "results": {
+     "ludishtein-match": {
+      "time": 20054.4,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 241825.5,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 824880.2,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 1249791.8,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 1279437.5,
+      "wrong": 0
+     },
+     "eddie": {
+      "time": 1321937.5,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "the 5 best of 10,000 names, similarity",
+    "results": {
+     "ludishtein-match": {
+      "time": 51024.1,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 280791.7,
+      "wrong": 0
+     },
+     "goldenfuzz-core": {
+      "time": 823119.9,
+      "wrong": 0
+     },
+     "strsim": {
+      "time": 1252291.5,
+      "wrong": 0
+     },
+     "fuzzt": {
+      "time": 1282947.8,
+      "wrong": 0
+     },
+     "eddie": {
+      "time": 1324895.8,
+      "wrong": 0
+     }
+    }
+   }
+  ],
+  "batches": [
+   {
+    "test": "1000 names, every pair within 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 189515.1,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 5852334,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 9032791,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 24877167,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 27852792,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 27668167,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 33217500,
+      "wrong": 0
+     },
+     "distance": {
+      "time": 82399250,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 6738667,
+      "wrong": 0
+     },
+     "fst": {
+      "time": 1210527167,
+      "wrong": 0
+     },
+     "bk-tree": {
+      "time": 27020291,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 34432167,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "10000 names, every pair within 2",
+    "results": {
+     "ludishtein-match": {
+      "time": 2272354,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 624218334,
+      "wrong": 0
+     },
+     "editdistancek": {
+      "time": 927080792,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 2552582750,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 2905755875,
+      "wrong": 0
+     },
+     "levenshtein": {
+      "time": 2837114833,
+      "wrong": 0
+     },
+     "edit-distance": {
+      "time": 3410035083,
+      "wrong": 0
+     },
+     "distance-wasm": {
+      "time": 765592292,
+      "wrong": 0
+     },
+     "bk-tree": {
+      "time": 2107296542,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 735991875,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1000 names, every pair within 2, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 448972.2,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 3447291.5,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 6388583,
+      "wrong": 0
+     },
+     "symspell": {
+      "time": 7696041,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 38077375,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 48615708,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 35408333,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "10000 names, every pair within 2, swaps as one edit",
+    "results": {
+     "ludishtein-match": {
+      "time": 5160291,
+      "wrong": 0
+     },
+     "symspell_rs": {
+      "time": 44326875,
+      "wrong": 0
+     },
+     "rapidfuzz": {
+      "time": 686939750,
+      "wrong": 0
+     },
+     "symspell": {
+      "time": 109843792,
+      "wrong": 1614
+     },
+     "triple_accel": {
+      "time": 3932847125,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "strsim": {
+      "time": 5056469500,
+      "wrong": 0
+     },
+     "levenshtein_automata": {
+      "time": 738871417,
+      "wrong": 0
+     }
+    }
+   }
+  ],
+  "edits": [
+   {
+    "test": "10 characters, typing mistakes",
+    "results": {
+     "ludishtein-match": {
+      "time": 23.2,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 27.8,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 313.5,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein-diff": {
+      "time": 536.3,
+      "wrong": 0
+     },
+     "seqalign": {
+      "time": 339,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100 characters, typing mistakes",
+    "results": {
+     "ludishtein-match": {
+      "time": 315.5,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 820.7,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 10811.4,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein-diff": {
+      "time": 61743.5,
+      "wrong": 1514
+     },
+     "seqalign": {
+      "time": 14307.4,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "100 characters, random",
+    "results": {
+     "ludishtein-match": {
+      "time": 874.9,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 1846.7,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 57421.5,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein-diff": {
+      "time": 62023.4,
+      "wrong": 1920
+     },
+     "seqalign": {
+      "time": 14331.5,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "1000 characters, typing mistakes",
+    "results": {
+     "ludishtein-match": {
+      "time": 6639.4,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 9499.3,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 857707.7,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein-diff": {
+      "time": 7864964.3,
+      "wrong": 105
+     },
+     "seqalign": {
+      "time": 1842565.6,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "edit operations, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 32.5,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 55,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 236.1,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein-diff": {
+      "time": 324.6,
+      "wrong": 1365
+     },
+     "seqalign": {
+      "time": 229.2,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "edit operations, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 64.6,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 133.4,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 692.4,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein-diff": {
+      "time": 1005,
+      "wrong": 5130
+     },
+     "seqalign": {
+      "time": 580,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "edit operations, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 503.6,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 825.4,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 13956.3,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     },
+     "levenshtein-diff": {
+      "time": 32357.4,
+      "wrong": 1282
+     },
+     "seqalign": {
+      "time": 7727.9,
+      "wrong": 0
+     }
+    }
+   },
+   {
+    "test": "edit blocks, two words",
+    "results": {
+     "ludishtein-match": {
+      "time": 50.6,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 55.3,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 232.2,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     }
+    }
+   },
+   {
+    "test": "edit blocks, two names",
+    "results": {
+     "ludishtein-match": {
+      "time": 103.7,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 132.4,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 680.4,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     }
+    }
+   },
+   {
+    "test": "edit blocks, two sentences",
+    "results": {
+     "ludishtein-match": {
+      "time": 642.6,
+      "wrong": 0
+     },
+     "rust-edlib": {
+      "time": 779,
+      "wrong": 0
+     },
+     "triple_accel": {
+      "time": 14337.4,
+      "wrong": 0,
+      "note": "its SIMD code is only for x86, so this is its plain code"
+     }
+    }
+   }
+  ]
+ }
+}

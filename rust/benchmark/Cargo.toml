@@ -1,0 +1,54 @@
+[package]
+name = "ludishtein-match-benchmark"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Benchmarks of ludishtein-match and the other crates that do the same jobs."
+
+[dependencies]
+ludishtein-match = { path = ".." }
+
+bk-tree = "0.5.0"
+distance = "0.4.0"
+distance-wasm = "0.0.8"
+eddie = "0.4.2"
+edit-distance = "2.2.2"
+editdistancek = "1.0.2"
+ferrisfuzz-core = "0.1.1"
+fst = { version = "0.4.7", features = ["levenshtein"] }
+fuzzt = "0.3.1"
+fuzzy-score = "0.3.0"
+fuzzywuzzy = "0.0.2"
+goldenfuzz-core = "0.1.2"
+jaro_winkler = "0.2.1"
+levenshtein = "1.0.5"
+levenshtein-diff = "0.2.4"
+levenshtein_automata = { version = "0.2.1", features = ["fst_automaton"] }
+natural = "0.5.0"
+nltk-metrics = "0.4.0"
+rapidfuzz = "0.5.0"
+rust-edlib = { version = "0.13.1", features = ["avx2", "avx512", "neon"] }
+seqalign = "0.2.3"
+str-distance = "0.1.0"
+stringmetrics = "2.2.2"
+strsim = "0.11.1"
+symspell = "0.5.2"
+symspell_rs = "7.0.1"
+textdistance = "1.1.2"
+triple_accel = "0.4.0"
+verbora-distance = "0.2.0"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# The fastest hash of symspell_rs needs the AES instructions: always there on Apple chips, elsewhere with
+# -C target-cpu=native.
+[target.'cfg(target_feature = "aes")'.dependencies]
+symspell_rs = { version = "7.0.1", features = ["gxhash"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[workspace]
