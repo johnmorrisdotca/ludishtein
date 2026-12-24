@@ -95,8 +95,7 @@
     "notApplicable": {
       "embed": "functions on strings: there is nothing to draw in another page",
       "embed-panel": "no embed page, so there is no code for one to copy",
-      "iframe": "no embed page to frame",
-      "family-files": "the shared styles, parts and docs site come from kazoku-ui, but its family list does not hold this package yet, so the shared header cannot be drawn"
+      "iframe": "no embed page to frame"
     }
   },
   "packageManager": "pnpm@10.34.10",
@@ -131,7 +130,7 @@
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
     "@johnmorrisdotca/jisho": "2.13.0",
-    "@johnmorrisdotca/kazoku-ui": "^1.18.0",
+    "@johnmorrisdotca/kazoku-ui": "^1.19.0",
     "@johnmorrisdotca/kotoba": "1.15.1",
     "@playwright/test": "1.64.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
