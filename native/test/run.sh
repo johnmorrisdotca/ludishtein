@@ -36,7 +36,8 @@ fi
 for way in "$@"; do
     case $way in
         plain) flags="-O3" ;;
-        address) flags="-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all" ;;
+        # With these sanitizers GCC warns of values that may not be set, where they are. Clang does not know that warning.
+        address) flags="-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -Wno-unknown-warning-option -Wno-maybe-uninitialized" ;;
         thread) flags="-O2 -g -fsanitize=thread" ;;
         *) echo "unknown way: $way" >&2; exit 2 ;;
     esac

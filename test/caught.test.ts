@@ -238,12 +238,15 @@ describe("no room", () => {
     gotoh: ({ gotoh }, ...texts) => gotoh(...texts),
     mongeElkan: ({ mongeElkan }, ...texts) => mongeElkan(...texts, { symmetric: true }),
   };
+  // These fill a whole table, which takes long, and their buffers are as long as a string at least.
+  const ALIGNMENTS = ["smithWaterman", "needlemanWunsch", "gotoh"];
 
   for (const [name, call] of Object.entries(CALLS)) {
     test(`for one of the buffers of ${name}: the next answer is right`, async () => {
+      const length = ALIGNMENTS.includes(name) ? 1200 : 3000;
       const pairs = [
-        [first, second],
-        [second.slice(5), first.slice(9)],
+        [first.slice(-length), second.slice(-length - 100)],
+        [second.slice(-length - 95), first.slice(9 - length)],
         [`${kanji}${kanji}`, `x${kanji}y${kanji}`],
       ] as const;
       const right = pairs.map(([one, other]) => call({ ...main, ...extra }, one, other));
