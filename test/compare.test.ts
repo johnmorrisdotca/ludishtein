@@ -46,7 +46,7 @@ const computers = readdirSync(FOLDER)
 describe("the results of the benchmarks", () => {
   const main = existsSync(FILE);
 
-  test.skipIf(!main)("the graphs and the tables show what the results say", { timeout: 60_000 }, async () => {
+  test.skipIf(!main)("the graphs and the tables show what the results say", async () => {
     for (const script of ["scripts/charts.mjs", "scripts/tables.mjs"]) {
       const { code, errors } = await run(script, "--check");
       assert.equal(code, 0, errors);
@@ -445,9 +445,7 @@ describe("the benchmark script itself", () => {
     assert.equal(within.wrong, 1);
   });
 
-  test("catches a wrong answer, keeps what a package says when it fails, and goes on", {
-    timeout: 60_000,
-  }, async () => {
+  test("catches a wrong answer, keeps what a package says when it fails, and goes on", async () => {
     const folder = mkdtempSync(join(tmpdir(), "bench-test-"));
     try {
       const [mine, save] = [join(folder, "mine.mjs"), join(folder, "results.json")];
@@ -482,7 +480,7 @@ describe("the benchmark script itself", () => {
     }
   });
 
-  test("counts the memory of a list as it is, for every size", { timeout: 60_000 }, async () => {
+  test("counts the memory of a list as it is, for every size", async () => {
     const folder = mkdtempSync(join(tmpdir(), "bench-test-"));
     try {
       const [mine, save] = [join(folder, "mine.mjs"), join(folder, "results.json")];
@@ -511,9 +509,7 @@ describe("the benchmark script itself", () => {
     }
   });
 
-  test("adds the tests that are not in the file yet, and leaves the others as they are", {
-    timeout: 60_000,
-  }, async () => {
+  test("adds the tests that are not in the file yet, and leaves the others as they are", async () => {
     const folder = mkdtempSync(join(tmpdir(), "bench-test-"));
     try {
       const [mine, save] = [join(folder, "mine.mjs"), join(folder, "results.json")];
