@@ -3,6 +3,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { COMMON_WORDS } from "@johnmorrisdotca/jisho/words-common";
+import { FAMILY_WORDS, familyFooter } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { EN_WORDS } from "@johnmorrisdotca/kotoba/words-en";
 import { build } from "esbuild";
 import { read } from "../compare/results.mjs";
@@ -22,9 +23,20 @@ const answer = `<p class="mean" id="mean" data-count="${dictionary.length}" data
                 .slice(1)
                 .map(({ word, distance }) => `<li><b>${word}</b> <span>${distance} edits</span></li>`)
                 .join("")}</ol>`;
+// The family's footer, with its words in both languages for the page to choose from.
+const footer = familyFooter({ id: "ludishtein-match" })
+  .replace('<span data-say="foot"></span>', "")
+  .replace(/data-say="(\w+)">[^<]*/g, (_, key) => {
+    const [english, japanese] = [FAMILY_WORDS.en[key], FAMILY_WORDS.ja[key]].map((text) =>
+      text.replaceAll("&", "&amp;"),
+    );
+    return `data-en="${english}" data-ja="${japanese}">${english}`;
+  });
 writeFileSync(
   "site/index.html",
-  readFileSync("demo/index.html", "utf8").replace("<!--answer-->", () => answer),
+  readFileSync("demo/index.html", "utf8")
+    .replace("<!--answer-->", () => answer)
+    .replace("<!--family:footer-->", () => footer),
 );
 // The overall ranking. OVERALL names another file to draft the page with; with neither, the page leaves the ranking out.
 const overall = process.env.OVERALL ?? "compare/results/overall.json";

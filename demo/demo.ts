@@ -269,6 +269,8 @@ function speak() {
     node.setAttribute("aria-label", say(node.dataset.sayLabel as Word));
   for (const node of document.querySelectorAll<HTMLElement>("[data-front]"))
     node.textContent = FRONT_WORDS[language()][node.dataset.front as keyof typeof FRONT_WORDS.en];
+  for (const node of document.querySelectorAll<HTMLElement>("[data-en]"))
+    node.textContent = node.dataset[language()] ?? "";
   $("site").setAttribute("aria-label", say("site"));
   const folder = language() === "ja" ? "ja/" : "";
   for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-docs]"))
