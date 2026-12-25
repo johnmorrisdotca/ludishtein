@@ -1,12 +1,12 @@
 {
  "date": "2026-12-25",
- "cpu": "Apple M1 Ultra",
- "cores": 20,
- "system": "macOS 27.2.1",
+ "cpu": "Apple M5 Max",
+ "cores": 18,
+ "system": "macOS 27.0.1",
  "node": "26.15.1",
- "busy": 0.13,
+ "busy": 0.1,
  "versions": {
-  "ludishtein": "1.0.1",
+  "ludishtein": "1.1.0",
   "symspell-ts": "0.0.2",
   "node-symspell": "0.1.0"
  },
@@ -18,176 +18,176 @@
   {
    "name": "ludishtein",
    "limit": 1,
-   "ready": 119.2,
+   "ready": 54.69,
    "texts": [
     {
      "whole": 0.955,
      "words": 0.9885,
-     "time": 0.2022
+     "time": 0.08561
     },
     {
      "whole": 0.51,
      "words": 0.8985,
-     "time": 0.2245
+     "time": 0.09284
     },
     {
      "whole": 0.143,
      "words": 0.7281,
-     "time": 0.1853
+     "time": 0.09969
     }
    ]
   },
   {
    "name": "ludishtein",
    "limit": 2,
-   "ready": 106,
+   "ready": 51.49,
    "texts": [
     {
      "whole": 0.955,
      "words": 0.9885,
-     "time": 0.4349
+     "time": 0.229
     },
     {
      "whole": 0.53,
      "words": 0.9036,
-     "time": 0.5442
+     "time": 0.2873
     },
     {
      "whole": 0.205,
      "words": 0.7641,
-     "time": 0.7508
+     "time": 0.3548
     }
    ]
   },
   {
    "name": "symspell-ts",
    "limit": 0,
-   "ready": 559.6,
+   "ready": 285.5,
    "texts": [
     {
      "whole": 0.955,
      "words": 0.9885,
-     "time": 0.1549
+     "time": 0.07616
     },
     {
      "whole": 0.02,
      "words": 0.6881,
-     "time": 0.1842
+     "time": 0.08329
     },
     {
      "whole": 0.008,
      "words": 0.4616,
-     "time": 0.174
+     "time": 0.09267
     }
    ]
   },
   {
    "name": "symspell-ts",
    "limit": 1,
-   "ready": 676.1,
+   "ready": 274.8,
    "texts": [
     {
      "whole": 0.764,
      "words": 0.9353,
-     "time": 1.024
+     "time": 0.4801
     },
     {
      "whole": 0.334,
      "words": 0.8086,
-     "time": 0.9391
+     "time": 0.4902
     },
     {
      "whole": 0.075,
      "words": 0.6302,
-     "time": 1.049
+     "time": 0.515
     }
    ]
   },
   {
    "name": "symspell-ts",
    "limit": 2,
-   "ready": 1509,
+   "ready": 996.5,
    "texts": [
     {
      "whole": 0.763,
      "words": 0.9352,
-     "time": 4.509
+     "time": 2.413
     },
     {
      "whole": 0.331,
      "words": 0.8088,
-     "time": 4.389
+     "time": 2.43
     },
     {
      "whole": 0.104,
      "words": 0.6501,
-     "time": 4.724
+     "time": 2.397
     }
    ]
   },
   {
    "name": "node-symspell",
    "limit": 0,
-   "ready": 551.5,
+   "ready": 251.1,
    "texts": [
     {
      "whole": 0.955,
      "words": 0.9885,
-     "time": 0.1901
+     "time": 0.08188
     },
     {
      "whole": 0.02,
      "words": 0.6792,
-     "time": 0.1916
+     "time": 0.0881
     },
     {
      "whole": 0.008,
      "words": 0.4482,
-     "time": 0.2003
+     "time": 0.0973
     }
    ]
   },
   {
    "name": "node-symspell",
    "limit": 1,
-   "ready": 588.8,
+   "ready": 292.6,
    "texts": [
     {
      "whole": 0.764,
      "words": 0.9353,
-     "time": 0.8856
+     "time": 0.464
     },
     {
      "whole": 0.334,
      "words": 0.8086,
-     "time": 0.9244
+     "time": 0.482
     },
     {
      "whole": 0.075,
      "words": 0.6302,
-     "time": 0.9213
+     "time": 0.4808
     }
    ]
   },
   {
    "name": "node-symspell",
    "limit": 2,
-   "ready": 1604,
+   "ready": 750.7,
    "texts": [
     {
      "whole": 0.763,
      "words": 0.9352,
-     "time": 4.219
+     "time": 2.388
     },
     {
      "whole": 0.331,
      "words": 0.8088,
-     "time": 4.226
+     "time": 2.355
     },
     {
      "whole": 0.104,
      "words": 0.6501,
-     "time": 4.535
+     "time": 2.37
     }
    ]
   }
@@ -195,57 +195,57 @@
  "word": [
   {
    "name": "ludishtein without counts",
-   "ready": 62.44,
+   "ready": 37.76,
    "typed": [
     {
      "right": 0.6606,
-     "time": 0.001136
+     "time": 0.0005081
     },
     {
      "right": 0.4304,
-     "time": 0.004773
+     "time": 0.001921
     }
    ]
   },
   {
    "name": "ludishtein",
-   "ready": 73.33,
+   "ready": 43.27,
    "typed": [
     {
      "right": 0.8478,
-     "time": 0.0007507
+     "time": 0.0004225
     },
     {
      "right": 0.6406,
-     "time": 0.002629
+     "time": 0.001511
     }
    ]
   },
   {
    "name": "symspell-ts",
-   "ready": 1528,
+   "ready": 844.2,
    "typed": [
     {
      "right": 0.8478,
-     "time": 0.009363
+     "time": 0.004205
     },
     {
      "right": 0.6406,
-     "time": 0.0191
+     "time": 0.01046
     }
    ]
   },
   {
    "name": "node-symspell",
-   "ready": 1359,
+   "ready": 685.5,
    "typed": [
     {
      "right": 0.8478,
-     "time": 0.007856
+     "time": 0.00388
     },
     {
      "right": 0.6406,
-     "time": 0.01861
+     "time": 0.009851
     }
    ]
   }

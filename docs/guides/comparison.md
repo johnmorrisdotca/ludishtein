@@ -753,46 +753,44 @@ A batch can be shared over cores: [`/parallel`](api.md#many-at-once-on-every-cor
 
 Time for the whole batch, in ms. Lower is better. The columns are the most threads that may be used: in TypeScript, workers. Compare within one language. Closest words are within 2 edits.
 
-| Language | Batch | Package | 1 thread | 4 threads | 20 threads |
+| Language | Batch | Package | 1 thread | 4 threads | 18 threads |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| TypeScript | 1 × 20,377 | **ludishtein** | 0.641 | 0.992 | 0.976 |
-| TypeScript | 100 × 20,377 | **ludishtein** | 8.50 | 7.51 | 7.03 |
-| TypeScript | 1,000 × 20,377 | **ludishtein** | 62.9 | 29.3 | 42.7 |
-| TypeScript | 200,000 pairs | **ludishtein** | 14.7 | 13.8 | 13.3 |
-| TypeScript | closest of 20,377 for each of 1,000 | **ludishtein** | 3.53 | 3.40 | 3.14 |
-| TypeScript | closest of 20,377 for each of 100,000 | **ludishtein** | 54.1 | 53.5 | 48.2 |
-| Python | 1 × 20,377 | **ludishtein** | 0.308 | 0.117 | 0.129 |
-| Python | 1 × 20,377 | RapidFuzz | 0.509 | 0.248 | 0.389 |
-| Python | 100 × 20,377 | **ludishtein** | 2.91 | 0.934 | 0.647 |
-| Python | 100 × 20,377 | RapidFuzz | 5.93 | 1.70 | 0.823 |
-| Python | 1,000 × 20,377 | **ludishtein** | 24.7 | 6.94 | 2.29 |
-| Python | 1,000 × 20,377 | RapidFuzz | 54.9 | 14.3 | 4.05 |
-| Python | 200,000 pairs | **ludishtein** | 8.25 | 3.23 | 2.15 |
-| Python | 200,000 pairs | RapidFuzz | 21.6 | 8.14 | 4.61 |
-| Python | closest of 20,377 for each of 1,000 | **ludishtein** | 0.241 | 0.180 | 0.204 |
-| Python | closest of 20,377 for each of 1,000 | RapidFuzz | 83.1 | 21.2 | 5.85 |
-| Python | closest of 20,377 for each of 100,000 | **ludishtein** | 30.8 | 13.8 | 10.5 |
-| Python | closest of 20,377 for each of 100,000 | RapidFuzz | 8,239 | 2,104 | 655 |
-| Rust | 1 × 20,377 | **ludishtein** | 0.375 | 0.371 | 0.370 |
-| Rust | 1 × 20,377 | rapidfuzz | 0.407 | 0.281 | 0.622 |
-| Rust | 100 × 20,377 | **ludishtein** | 4.09 | 3.09 | 4.09 |
-| Rust | 100 × 20,377 | rapidfuzz | 40.2 | 11.8 | 6.09 |
-| Rust | 1,000 × 20,377 | **ludishtein** | 31.3 | 14.4 | 11.8 |
-| Rust | 1,000 × 20,377 | rapidfuzz | 458 | 124 | 47.2 |
-| Rust | closest of 20,377 for each of 1,000 | **ludishtein** | 0.181 | 0.178 | 0.166 |
-| Rust | closest of 20,377 for each of 100,000 | **ludishtein** | 21.7 | 7.31 | 4.02 |
+| TypeScript | 1 × 20,377 | **ludishtein** | 0.886 | 0.549 | 0.806 |
+| TypeScript | 100 × 20,377 | **ludishtein** | 4.73 | 4.28 | 4.08 |
+| TypeScript | 1,000 × 20,377 | **ludishtein** | 32.2 | 18.4 | 31.9 |
+| TypeScript | 200,000 pairs | **ludishtein** | 8.55 | 8.16 | 8.13 |
+| TypeScript | closest of 20,377 for each of 1,000 | **ludishtein** | 2.05 | 1.80 | 2.00 |
+| TypeScript | closest of 20,377 for each of 100,000 | **ludishtein** | 30.1 | 29.7 | 28.7 |
+| Python | 1 × 20,377 | **ludishtein** | 0.176 | 0.059 | 0.080 |
+| Python | 1 × 20,377 | RapidFuzz | 0.298 | 0.135 | 0.195 |
+| Python | 100 × 20,377 | **ludishtein** | 1.88 | 0.583 | 0.335 |
+| Python | 100 × 20,377 | RapidFuzz | 3.02 | 0.876 | 0.480 |
+| Python | 1,000 × 20,377 | **ludishtein** | 17.2 | 4.93 | 1.65 |
+| Python | 1,000 × 20,377 | RapidFuzz | 27.8 | 7.97 | 2.47 |
+| Python | 200,000 pairs | **ludishtein** | 5.26 | 2.13 | 1.24 |
+| Python | 200,000 pairs | RapidFuzz | 12.4 | 4.43 | 2.50 |
+| Python | closest of 20,377 for each of 1,000 | **ludishtein** | 0.138 | 0.091 | 0.093 |
+| Python | closest of 20,377 for each of 1,000 | RapidFuzz | 46.0 | 11.9 | 3.55 |
+| Python | closest of 20,377 for each of 100,000 | **ludishtein** | 17.9 | 7.78 | 4.98 |
+| Python | closest of 20,377 for each of 100,000 | RapidFuzz | 4,570 | 1,192 | 342 |
+| Rust | 1 × 20,377 | **ludishtein** | 0.190 | 0.192 | 0.210 |
+| Rust | 1 × 20,377 | rapidfuzz | 0.210 | 0.104 | 0.256 |
+| Rust | 100 × 20,377 | **ludishtein** | 2.16 | 1.39 | 1.32 |
+| Rust | 100 × 20,377 | rapidfuzz | 20.7 | 5.45 | 2.09 |
+| Rust | 1,000 × 20,377 | **ludishtein** | 16.9 | 7.89 | 5.20 |
+| Rust | 1,000 × 20,377 | rapidfuzz | 208 | 55.3 | 19.9 |
+| Rust | closest of 20,377 for each of 1,000 | **ludishtein** | 0.067 | 0.069 | 0.070 |
+| Rust | closest of 20,377 for each of 100,000 | **ludishtein** | 11.5 | 3.39 | 1.18 |
 
 The first call in TypeScript, which has its workers to start:
 
 | Batch | 1 thread | First call, workers as needed |
 | --- | ---: | ---: |
-| 1 × 20,377 | 0.641 | 2.42 |
-| 100 × 20,377 | 8.50 | 30.1 |
-| 1,000 × 20,377 | 62.9 | 55.2 |
+| 1 × 20,377 | 0.886 | 4.51 |
+| 100 × 20,377 | 4.73 | 26.9 |
+| 1,000 × 20,377 | 32.2 | 59.7 |
 
-Provisional: the computer was busy with other work.
-
-Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. rapidfuzz 4.0.1, rapidfuzz (Rust) 0.5.0, kotoba 1.15.1. rapidfuzz's Rust crate has no threads of its own, so its rows are shared over the same number of threads by the benchmark.
+Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 25 December 2026. rapidfuzz 4.0.1, rapidfuzz (Rust) 0.5.0, kotoba 1.15.1. rapidfuzz's Rust crate has no threads of its own, so its rows are shared over the same number of threads by the benchmark.
 
 <!-- /bench:many -->
 
@@ -800,11 +798,11 @@ In this run the answers of every row were the same. In Python this package took 
 
 In a large table, TypeScript and Rust now compare many words in each step, as the C++ and Python versions do: in TypeScript with the 128-bit vectors of WebAssembly, for words of up to 64 characters. On one core that is several times faster than one word at a time. In Rust it is also well ahead of RapidFuzz's crate on large tables; for one word against the whole list, which of the two is faster depends on the number of threads.
 
-TypeScript on one core takes about as long as RapidFuzz's `cdist` does from Python. On all cores `cdist` is many times faster for a large table, because each worker has to be sent its strings and make them ready for itself. For that job on many cores, use RapidFuzz.
+TypeScript on one core takes about as long for a large table as RapidFuzz's `cdist` does from Python. On all cores `cdist` is many times faster for a large table, because each worker has to be sent its strings and make them ready for itself. For that job on many cores, use RapidFuzz.
 
-In TypeScript, more cores pay only for large batches. The calling thread does the first part and times it, and shares out the rest only when the time saved is likely to be more than twice what sharing costs. On this computer, a table was shared from about 10 ms of one-thread work with workers already running, which is a few million comparisons, and gained clearly only from several tens of ms. When the workers have to be started first, it began at about 100 ms. One word against a list is never shared, and closest words are shared only when there is much more work, such as 400,000 queries against 20,000 words, because each worker has to make its own index.
+In TypeScript, more cores pay only for large batches. The calling thread does the first part and times it, and shares out the rest only when the time saved is likely to be more than twice what sharing costs. Separate runs on the same computer showed where that happens. With workers already running, a table was shared every time from about 2,000 queries against 20,000 words (40 million comparisons, about 60 ms on one thread) and then took about two thirds as long; with 8,000 queries it took under a third as long. With 1,000 queries (about 35 ms) it was shared only now and then, although sharing would already have saved time. When workers had to be started first, sharing began at about 4,000 queries (about 130 ms) and happened every time from 8,000. One word against a list is never shared, and lists of pairs, up to four million, were almost never shared. Closest words were shared every time from 200,000 queries against 20,000 words (about 100 ms) with workers running, and from 400,000 when they had to be started, because each worker has to make its own index. One other program kept one of the 18 cores busy during all these runs.
 
-On a quiet computer this decides well. On one that is busy with other work it can misjudge, and sharing may then take longer than one thread; `threads: 1` rules that out.
+For batches far above or below the point where sharing starts to pay, this decides well on a computer with nothing else to do. Near that point it can go either way: now and then a batch that takes 10 to 40 ms on one thread was shared and took longer, once several times as long. On a computer busy with other work this happens more. `threads: 1` rules it out.
 
 ## C++, Python and Rust versions
 
@@ -1523,7 +1521,7 @@ You can also run benchmarks in your browser. The [demo](https://johnmorrisdotca.
 
 ## The small import
 
-`@johnmorrisdotca/ludishtein/small` has `distance` and `closest` alone, for a web page where every kilobyte counts: its size is in [the table of sizes](#bundle-size). Here is its time beside the main import and the packages that compare two words. A figure in bold is that of the small import. It is not the fastest everywhere: in this table fastest-levenshtein is faster on unrelated words of 4 letters, and ukkonen on strings of 1,024 letters with a few typing mistakes. On most of the tests the main import is faster than both.
+`@johnmorrisdotca/ludishtein/small` has `distance` and `closest` alone, for a web page where every kilobyte counts: its size is in [the table of sizes](#bundle-size). Here is its time beside the main import and the packages that compare two words. A figure in bold is that of the small import. It is not the fastest everywhere: in this table fastest-levenshtein is faster on unrelated words of 4 letters, ukkonen on strings of 1,024 letters with a few typing mistakes, and js-levenshtein, by a little, on strings of 16 letters with a few typing mistakes. On most of the tests the main import is faster than fastest-levenshtein and ukkonen.
 
 <!-- bench:small -->
 
@@ -1531,21 +1529,19 @@ Time for one call. Lower is better.
 
 | Test | ludishtein/small | ludishtein | fastest-levenshtein | js-levenshtein | leven | levenjs | ukkonen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Unrelated, 4 letters (ns) | **36.2** | 28.6 | 31.4 | 53.3 | 109 | 41.6 | 187 |
-| Unrelated, 8 letters (ns) | **55.1** | 49.6 | 68.6 | 117 | 207 | 75.1 | 434 |
-| Unrelated, 16 letters (ns) | **99.0** | 86.6 | 133 | 398 | 832 | 146 | 1,281 |
-| Unrelated, 32 letters (ns) | **191** | 164 | 282 | 1,500 | 3,187 | 305 | 4,081 |
-| Unrelated, 64 letters (ns) | **725** | 456 | 1,191 | 5,620 | 11,650 | 1,330 | 14,180 |
-| Unrelated, 256 letters (ns) | **8,372** | 3,750 | 16,450 | 84,690 | 180,700 | 17,740 | 205,600 |
-| Unrelated, 1024 letters (ns) | **117,900** | 32,870 | 250,500 | 1,331,000 | 2,814,000 | 264,300 | 3,207,000 |
-| Typing mistakes, 16 letters (ns) | **62.3** | 77.5 | 110 | 62.3 | 87.5 | 67.2 | 122 |
-| Typing mistakes, 64 letters (ns) | **504** | 387 | 883 | 2,197 | 3,909 | 595 | 650 |
-| Typing mistakes, 1024 letters (ns) | **82,030** | 17,180 | 145,000 | 886,700 | 1,637,000 | 144,400 | 42,330 |
-| Closest of 10,000 words, within 2 (µs) | **130** | 124 | 276 | 522 | 478 | 260 | 443 |
+| Unrelated, 4 letters (ns) | **20.6** | 15.0 | 17.1 | 28.8 | 65.6 | 22.3 | 102 |
+| Unrelated, 8 letters (ns) | **34.4** | 28.4 | 38.0 | 64.6 | 134 | 42.5 | 216 |
+| Unrelated, 16 letters (ns) | **57.9** | 50.2 | 77.5 | 203 | 485 | 98.1 | 609 |
+| Unrelated, 32 letters (ns) | **118** | 104 | 155 | 963 | 2,134 | 228 | 2,181 |
+| Unrelated, 64 letters (ns) | **443** | 268 | 711 | 3,898 | 8,361 | 848 | 7,956 |
+| Unrelated, 256 letters (ns) | **5,736** | 2,178 | 11,800 | 60,640 | 128,500 | 12,260 | 114,800 |
+| Unrelated, 1024 letters (ns) | **84,030** | 19,700 | 181,700 | 950,300 | 2,021,000 | 187,000 | 1,834,000 |
+| Typing mistakes, 16 letters (ns) | **33.2** | 39.4 | 62.2 | 31.0 | 52.0 | 37.8 | 72.3 |
+| Typing mistakes, 64 letters (ns) | **307** | 229 | 578 | 1,319 | 2,368 | 363 | 322 |
+| Typing mistakes, 1024 letters (ns) | **55,740** | 10,200 | 105,100 | 569,700 | 987,800 | 101,000 | 25,520 |
+| Closest of 10,000 words, within 2 (µs) | **84.7** | 77.7 | 179 | 334 | 291 | 179 | 257 |
 
-Provisional: the computer was busy with other work.
-
-Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludishtein/small 1.0.1, ludishtein 1.0.1, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0. Each uses one core.
+Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 25 December 2026. ludishtein/small 1.1.0, ludishtein 1.1.0, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0. Each uses one core.
 
 <!-- /bench:small -->
 
@@ -1563,16 +1559,16 @@ With edits its counts are multiplied by 300, the factor that was right most ofte
 
 | Package and edits | Sentences right, mistakes none | Sentences right, mistakes 1 in 20 | Sentences right, mistakes 1 in 8 | Words right, mistakes none | Words right, mistakes 1 in 20 | Words right, mistakes 1 in 8 | ms a sentence, mistakes none | ms a sentence, mistakes 1 in 20 | ms to get ready |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein**, 1 edit | 95.5% | 51.0% | 14.3% | 98.9% | 89.8% | 72.8% | 0.202 | 0.225 | 119 |
-| **ludishtein**, 2 edits | 95.5% | 53.0% | 20.5% | 98.9% | 90.4% | 76.4% | 0.435 | 0.544 | 106 |
-| symspell-ts, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 68.8% | 46.2% | 0.155 | 0.184 | 560 |
-| symspell-ts, 1 edit, counts × 300 | 76.4% | 33.4% | 7.5% | 93.5% | 80.9% | 63.0% | 1.02 | 0.939 | 676 |
-| symspell-ts, 2 edits, counts × 300 | 76.3% | 33.1% | 10.4% | 93.5% | 80.9% | 65.0% | 4.51 | 4.39 | 1,509 |
-| node-symspell, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 67.9% | 44.8% | 0.190 | 0.192 | 552 |
-| node-symspell, 1 edit, counts × 300 | 76.4% | 33.4% | 7.5% | 93.5% | 80.9% | 63.0% | 0.886 | 0.924 | 589 |
-| node-symspell, 2 edits, counts × 300 | 76.3% | 33.1% | 10.4% | 93.5% | 80.9% | 65.0% | 4.22 | 4.23 | 1,604 |
+| **ludishtein**, 1 edit | 95.5% | 51.0% | 14.3% | 98.9% | 89.8% | 72.8% | 0.086 | 0.093 | 54.7 |
+| **ludishtein**, 2 edits | 95.5% | 53.0% | 20.5% | 98.9% | 90.4% | 76.4% | 0.229 | 0.287 | 51.5 |
+| symspell-ts, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 68.8% | 46.2% | 0.076 | 0.083 | 286 |
+| symspell-ts, 1 edit, counts × 300 | 76.4% | 33.4% | 7.5% | 93.5% | 80.9% | 63.0% | 0.480 | 0.490 | 275 |
+| symspell-ts, 2 edits, counts × 300 | 76.3% | 33.1% | 10.4% | 93.5% | 80.9% | 65.0% | 2.41 | 2.43 | 997 |
+| node-symspell, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 67.9% | 44.8% | 0.082 | 0.088 | 251 |
+| node-symspell, 1 edit, counts × 300 | 76.4% | 33.4% | 7.5% | 93.5% | 80.9% | 63.0% | 0.464 | 0.482 | 293 |
+| node-symspell, 2 edits, counts × 300 | 76.3% | 33.1% | 10.4% | 93.5% | 80.9% | 65.0% | 2.39 | 2.35 | 751 |
 
-Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludishtein 1.0.1, symspell-ts 0.0.2, node-symspell 0.1.0. Each uses one core.
+Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 25 December 2026. ludishtein 1.1.0, symspell-ts 0.0.2, node-symspell 0.1.0. Each uses one core.
 
 <!-- /bench:split -->
 
@@ -1592,12 +1588,12 @@ The second table is for single words.
 
 | Package | Right, one mistake | Right, two | µs, one mistake | µs, two | ms to get ready |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein**, without counts | 66.1% | 43.0% | 1.14 | 4.77 | 62.4 |
-| **ludishtein**, with counts | 84.8% | 64.1% | 0.751 | 2.63 | 73.3 |
-| symspell-ts | 84.8% | 64.1% | 9.36 | 19.1 | 1,528 |
-| node-symspell | 84.8% | 64.1% | 7.86 | 18.6 | 1,359 |
+| **ludishtein**, without counts | 66.1% | 43.0% | 0.508 | 1.92 | 37.8 |
+| **ludishtein**, with counts | 84.8% | 64.1% | 0.423 | 1.51 | 43.3 |
+| symspell-ts | 84.8% | 64.1% | 4.21 | 10.5 | 844 |
+| node-symspell | 84.8% | 64.1% | 3.88 | 9.85 | 686 |
 
-Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludishtein 1.0.1, symspell-ts 0.0.2, node-symspell 0.1.0. Each uses one core.
+Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 25 December 2026. ludishtein 1.1.0, symspell-ts 0.0.2, node-symspell 0.1.0. Each uses one core.
 
 <!-- /bench:common -->
 
