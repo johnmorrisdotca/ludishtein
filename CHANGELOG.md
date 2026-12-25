@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+Faster in places, with the same answers.
+
+- `matcher`: in a list whose words of one length all start alike, such as order numbers, that start is compared once for each query. Lookups in 10,000 order numbers take about half the time.
+- `distance` with a limit of 1: strings of 256 letters or more take about a quarter less time.
+- `lengthSimilarity`: faster when it is called for many pairs.
+
 ## [1.1.0] - 2026-12-25
 
 New: a small import, splitting of words written without spaces, common words first, and many distances at once on every core. The answers of what was there before are the same.
