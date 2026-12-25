@@ -85,7 +85,7 @@ const RUN = 8;
  * @returns The split.
  * @throws {TypeError} When `words` is not an array of strings, the text is not a string, or `counts` or `maxDistance`
  * is of the wrong type.
- * @throws {RangeError} When `maxDistance` or one of `counts` is below zero or `NaN`.
+ * @throws {RangeError} When `maxDistance` or one of `counts` is below zero or `NaN`, or the sum of `counts` is not finite.
  *
  * @example
  * ```ts
@@ -112,6 +112,7 @@ export function splitter(words: readonly string[], options: SplitOptions = {}): 
     largest = Math.max(largest, count);
     all += count;
   }
+  if (!Number.isFinite(all)) throw new RangeError("splitter needs finite counts");
   // One more than each count, so that a word never used still has a price.
   const total = all + list.length + 1;
   const priceOf = (index: number): number => Math.log(total / ((counts === undefined ? 1 : counts[index]) + 1));

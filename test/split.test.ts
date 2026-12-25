@@ -152,6 +152,8 @@ describe("splitter", () => {
     assert.throws(() => splitter(["a"])(text), { name: "TypeError", message: "the text must be a string" });
     assert.throws(() => splitter("a" as unknown as string[]), TypeError);
     assert.throws(() => splitter(["a"], { maxDistance: -1 }), RangeError);
+    assert.throws(() => splitter(["a", "b"], { counts: [Number.POSITIVE_INFINITY, 1] }), RangeError);
+    assert.throws(() => splitter(["a", "b"], { counts: [1e308, 1e308] }), RangeError);
     assert.throws(() => splitter(["a"], { maxDistance: "1" as unknown as number }), TypeError);
     assert.throws(() => splitter(["a"], { counts: [] }), TypeError);
   });
