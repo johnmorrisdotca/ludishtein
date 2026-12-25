@@ -798,7 +798,7 @@ Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. rapi
 
 In this run the answers of every row were the same. In Python this package took less time than RapidFuzz in every row. In Rust it took less on large tables, and RapidFuzz's crate took less for one word against the whole list on 4 and on all cores. TypeScript is far behind RapidFuzz's `cdist` for a large table: its workers compute one distance at a time, without the many-at-once instructions that the C++ and Python versions use, and each has to be sent its strings. For that job on many cores, use RapidFuzz.
 
-In TypeScript, more cores pay only for large batches. The calling thread does the first part and times it, and shares out the rest only when the time saved is likely to be more than twice what sharing costs. On this computer, with workers already running, that began at about 2 to 4 ms of one-thread work for a table, around 100,000 comparisons. When the workers have to be started first, it began at about 50 ms. One word against a list is never shared, and closest words are shared only when there is much more work, such as 400,000 queries against 20,000 words, because each worker has to make its own index. The estimate can be wrong on a computer that is busy with other work, where sharing may take longer than one thread.
+In TypeScript, more cores pay only for large batches. The calling thread does the first part and times it, and shares out the rest only when the time saved is likely to be more than twice what sharing costs. On this computer, with workers already running, that began at about 2 to 4 ms of one-thread work for a table, around 100,000 comparisons. When the workers have to be started first, it began at about 100 ms. One word against a list is never shared, and closest words are shared only when there is much more work, such as 400,000 queries against 20,000 words, because each worker has to make its own index. On a quiet computer this decides well. On one that is busy with other work it can misjudge, and sharing may then take longer than one thread; `threads: 1` rules that out.
 
 ## C++, Python and Rust versions
 
@@ -1537,7 +1537,11 @@ Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludi
 
 ## Splitting words and common words
 
-`splitter` splits words written without spaces, with typing mistakes allowed, and the `counts` option chooses between words equally close by how common they are. SymSpell does both. Here are its two JavaScript ports beside this package, all with the same words and counts. SymSpell is shown with 0, 1 and 2 edits, because it splits best with a different number for typed text with and without mistakes. With edits its counts are multiplied by 300, the factor that was right most often on other sentences: its method depends on how large the counts are, and with the counts as they come it got under half of the sentences with no mistakes right.
+`splitter` splits words written without spaces, with typing mistakes allowed, and the `counts` option chooses between words equally close by how common they are.
+
+SymSpell does both. Here are its two JavaScript ports beside this package, all with the same words and counts. SymSpell is shown with 0, 1 and 2 edits, because it splits best with a different number for typed text with and without mistakes.
+
+With edits its counts are multiplied by 300, the factor that was right most often on other sentences: its method depends on how large the counts are, and with the counts as they come it got under half of the sentences with no mistakes right.
 
 <!-- bench:split -->
 
@@ -1560,7 +1564,11 @@ Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludi
 
 With no mistakes, every package at its best splits the same share of the sentences correctly. There symspell-ts with 0 edits takes a little less time than this package, and it also does with mistakes, but it cannot correct one. The sentences come from technical writing about this package, so other texts will give other figures. All the words in them are in the dictionary.
 
-With edits, SymSpell stays behind this package in these sentences, because it changes words that were typed correctly. With 1 edit and the counts multiplied by 300, `tryityourselfsection` becomes "try it your self section", and `thereisnofourthcase` becomes "the re is no fourth case". With the counts as they come, it drops short words instead: in `makestwowordsthesamealookupreturnsthefirst` the "a" before "lookup" is lost. The likely reason is that its method weighs each count against a fixed total: large counts favour more words, and small counts favour fewer.
+With edits, SymSpell stays behind this package in these sentences, because it changes words that were typed correctly.
+
+With 1 edit and the counts multiplied by 300, `tryityourselfsection` becomes "try it your self section", and `thereisnofourthcase` becomes "the re is no fourth case". With the counts as they come, it drops short words instead: in `makestwowordsthesamealookupreturnsthefirst` the "a" before "lookup" is lost.
+
+The likely reason is that its method weighs each count against a fixed total: large counts favour more words, and small counts favour fewer.
 
 The second table is for single words.
 

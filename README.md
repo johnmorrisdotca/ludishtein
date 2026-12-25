@@ -35,6 +35,7 @@ Finding the closest of 20,377 English words, within 2 edits. RapidFuzz, fastest-
 - **Search and compare.** Finds the closest words, the best matches by score and near-duplicates in a list, and compares two strings by Levenshtein, Damerau-Levenshtein, Jaro-Winkler, the RapidFuzz ratios and [other measures](#distances-and-scores--計算方法).
 - **Fast.** An index lets a search skip most of the list. Making one for 10,000 words takes about 2 ms.
 - **No index for a small list.** `closest` compares the words directly. `matcher` is for a longer list, or one that is searched often.
+- **Many at once.** [`/parallel`](docs/guides/api.md#many-at-once-on-every-core) computes a large batch of distances or lookups on every core.
 - **No dependencies.** ES modules with TypeScript types, for Node, Bun, Deno and browsers. WebAssembly only speeds up long strings: where a page does not allow it, JavaScript gives the same results.
 - **The same results in every language.** The Python, C++ and Rust versions are tested against the results of the TypeScript version. Only [emoji and rare characters](docs/guides/languages.md#what-counts-as-a-character) can be counted differently.
 - **Unicode.** Works with text in any script, counted in [UTF-16 units](docs/guides/notes-and-limits.md#what-counts-as-a-character), and has a guide for [Japanese words](docs/guides/japanese-words.md).
@@ -44,6 +45,7 @@ Finding the closest of 20,377 English words, within 2 edits. RapidFuzz, fastest-
 - **検索と比較。** リストの中から、いちばん近い単語、スコアがいちばん高いもの、二重に登録されていそうな項目を見つけます。二つの文字列を、レーベンシュタイン距離、ダメラウ・レーベンシュタイン距離、ジャロ・ウィンクラー、RapidFuzz と同じスコアなど、[いろいろな計算方法](#distances-and-scores--計算方法)で比べることもできます。
 - **速い。** 索引を使って、リストの大部分を省きます。10,000 語の索引は、約 2 ミリ秒で作れます。
 - **短いリストなら索引は不要。** `closest` は、索引を作らずに単語を直接比べます。長いリストや、何度も検索するリストには `matcher` を使います。
+- **まとめて計算。** [`/parallel`](docs/guides/ja/api.md#たくさんの計算を全コアで行う) は、たくさんの距離や検索を、全コアで計算します。
 - **依存パッケージなし。** TypeScript の型が付いた ES モジュールで、Node、Bun、Deno、ブラウザーで動きます。WebAssembly は、長い文字列を速く比べるためだけに使います。WebAssembly を許可していないページでは、代わりに JavaScript が同じ結果を出します。
 - **どの版でも同じ結果。** Python、C++、Rust 版は、TypeScript 版の結果と一致するかをテストしています。版によって数え方が違うことがあるのは、[絵文字とまれな文字](docs/guides/ja/languages.md#1-文字の数え方)だけです。
 - **Unicode に対応。** どの言語の文字でも使えます。文字は [UTF-16 のコード単位](docs/guides/ja/notes-and-limits.md#1-文字の数え方)で数えます。[日本語の単語を探す](docs/guides/ja/japanese-words.md)ためのガイドもあります。

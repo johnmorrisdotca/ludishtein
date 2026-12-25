@@ -125,7 +125,7 @@ console.log(distances);
 // Int32Array(4) [ 1, 5, 6, 1 ]
 ```
 
-The options are `limit` (or `maxDistance` for `closestMany`), `swaps`, `normalize`, `counts` (`closestMany`), `threads`, `share` and `worker`. `threads` is the most workers, never more than the cores; with 1, all is done on the calling thread. More workers are used only when that is likely to save time, so a small batch costs what it did: [when more cores pay](comparison.md#many-at-once-on-every-core). `share: "always"` shares even then, for measuring. The answers and their order are those of one thread. `normalize` runs on the calling thread.
+The options are `limit` (or `maxDistance` for `closestMany`), `swaps`, `normalize`, `counts` (`closestMany`), `threads`, `share` and `worker`. `threads` is the most workers, never more than the cores; with 1, all is done on the calling thread. More workers are used only when that is likely to save time: [when more cores pay](comparison.md#many-at-once-on-every-core). On a quiet computer that is decided well. On a busy one it can be misjudged, and a batch can then take longer than on one thread; `threads: 1` rules that out. `share: "always"` shares even then, for measuring. The answers and their order are those of one thread. `normalize` runs on the calling thread.
 
 Node, Bun and Deno use their worker threads; browsers use Web Workers. Where workers cannot be started, the calling thread does the work. A bundler has to see the worker being made: Vite finds it by itself, and with another bundler you can pass `worker: () => new Worker(new URL("@johnmorrisdotca/ludishtein/parallel-worker", import.meta.url), { type: "module" })`. An idle worker does not keep a program running, and ends after ten seconds.
 

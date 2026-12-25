@@ -137,9 +137,9 @@ A `Matcher` has the indexes for 1 and 2 edits from the start. It builds those fo
 
 ### Many at once / まとめて計算
 
-With the `threads` feature (`cargo add ludishtein --features threads`), `score_table` computes every query with every choice, and `Matcher::closest_many` looks up many words. Both share the work over cores only when that pays, and the answers are those of one thread, in the same order.
+With the `threads` feature (`cargo add ludishtein --features threads`), `score_table` computes every query with every choice, and `Matcher::closest_many` looks up many words. Both share the work over cores only when that is likely to save time, and the answers are those of one thread, in the same order. On a busy computer that can be misjudged; 1 thread rules it out.
 
-`threads` 機能を有効にすると（`cargo add ludishtein --features threads`）、`score_table` はすべての検索語とすべての候補を計算し、`Matcher::closest_many` はたくさんの単語をまとめて調べます。どちらも、速くなる場合だけ複数のコアに分けます。答えと順番は、1 スレッドのときと同じです。
+`threads` 機能を有効にすると（`cargo add ludishtein --features threads`）、`score_table` は検索語と候補のすべての組み合わせを計算し、`Matcher::closest_many` はたくさんの単語をまとめて調べます。どちらも、速くなりそうな場合だけ複数のコアに分けます。答えと順番は、1 スレッドのときと同じです。忙しいパソコンでは判断が外れることがあります。スレッド数を 1 にすれば、分けません。
 
 ```rust,ignore
 use ludishtein::{distance, score_table, Matcher};

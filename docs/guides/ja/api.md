@@ -112,7 +112,7 @@ console.log(split("thequikcbrownfox").text);
 
 | 呼び出し | 返る Promise の中身 |
 |---|---|
-| `distanceTable(queries, choices, options?)` | `{ rows, columns, distances }`。すべての検索語とすべての候補の距離を、行ごとに並べた `Int32Array` |
+| `distanceTable(queries, choices, options?)` | `{ rows, columns, distances }`。検索語と候補のすべての組み合わせの距離を、行ごとに並べた `Int32Array` |
 | `distancePairs(first, second, options?)` | `first[i]` と `second[i]` の距離を並べた `Int32Array` |
 | `closestMany(queries, words, options?)` | 検索語ごとの、`matcher(words, options)(query, maxDistance)` の結果 |
 | `stopWorkers()` | 何も返しません。ワーカーをすぐに終了します |
@@ -125,11 +125,11 @@ console.log(distances);
 // Int32Array(4) [ 1, 5, 6, 1 ]
 ```
 
-オプションは、`limit`（`closestMany` では `maxDistance`）、`swaps`、`normalize`、`counts`（`closestMany`）、`threads`、`share`、`worker` です。`threads` はワーカーの最大数で、コア数を超えることはありません。1 にすると、すべて呼び出し元のスレッドで計算します。ワーカーを増やすのは時間を節約できそうなときだけなので、小さい処理は遅くなりません（[コアを増やすと速くなる場合](comparison.md#たくさんの計算を全コアで行う)）。`share: "always"` は、測定のために、いつでも分けます。答えと順番は、1 スレッドのときと同じです。`normalize` は呼び出し元のスレッドで実行します。
+オプションは、`limit`（`closestMany` では `maxDistance`）、`swaps`、`normalize`、`counts`（`closestMany` のみ）、`threads`、`share`、`worker` です。`threads` はワーカーの最大数で、コア数を超えることはありません。1 にすると、すべて呼び出し元のスレッドで計算します。ワーカーを使うのは、時間を節約できそうなときだけです（[コアを増やすと速くなる場合](comparison.md#たくさんの計算を全コアで行う)）。ほかの処理がないパソコンでは、この判断はうまくいきます。忙しいパソコンでは判断が外れて、1 スレッドより時間がかかることがあります。`threads: 1` を指定すれば、そうなりません。`share: "always"` を指定すると、その場合でもワーカーに分けます（測定用）。答えと順番は、1 スレッドのときと同じです。`normalize` は呼び出し元のスレッドで実行します。
 
-Node、Bun、Deno ではそれぞれのワーカースレッドを、ブラウザーでは Web Worker を使います。ワーカーを起動できない環境では、呼び出し元のスレッドで計算します。バンドルツールには、ワーカーを作るコードが見える必要があります。Vite は自動で見つけます。ほかのツールでは、`worker: () => new Worker(new URL("@johnmorrisdotca/ludishtein/parallel-worker", import.meta.url), { type: "module" })` を渡せます。待機中のワーカーがあっても、プログラムは終了できます。ワーカーは 10 秒後に終了します。
+Node、Bun、Deno ではそれぞれのワーカースレッドを、ブラウザーでは Web Worker を使います。ワーカーを起動できない環境では、呼び出し元のスレッドで計算します。バンドルツールを使う場合は、ワーカーを作るコードをツールが認識できる必要があります。Vite は自動で見つけます。ほかのツールでは、`worker: () => new Worker(new URL("@johnmorrisdotca/ludishtein/parallel-worker", import.meta.url), { type: "module" })` を渡せます。待機中のワーカーはプログラムの終了を妨げず、10 秒たつと終了します。
 
-呼び出し元のスレッドも自分の分を計算するので、ページで大きな処理を行うときは、ワーカーの中から呼び出してください。
+呼び出し元のスレッドは、自分の分を計算している間、ほかのことができません。そのため、ページで大きな処理を行うときは、ワーカーの中から呼び出してください。
 
 ## 文字列を整える
 

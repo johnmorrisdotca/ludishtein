@@ -259,7 +259,7 @@ export const factBlocks = {
     return join2(
       t(
         "Time for the whole batch, in ms. Lower is better. The columns are the most threads that may be used: in TypeScript, workers. Compare within one language. Closest words are within 2 edits.",
-        "全体にかかった時間（ミリ秒）です。小さいほど速いです。列の数は、使えるスレッドの最大数です。TypeScript ではワーカーの数です。同じ言語の中で比べてください。いちばん近い単語は、2 文字違いまでで探します。",
+        "処理全体にかかった時間（ミリ秒）です。小さいほど速いです。列の見出しは、使ってよいスレッドの最大数です。TypeScript ではワーカーの数です。同じ言語の中で比べてください。いちばん近い単語は、2 文字違いまでで探します。",
       ),
       table(
         [
@@ -272,7 +272,7 @@ export const factBlocks = {
       ),
       t(
         "The first call in TypeScript, which has its workers to start:",
-        "TypeScript で最初に呼び出すときは、ワーカーの起動も必要です。",
+        "次の表は、TypeScript で最初に呼び出したときの時間です。ワーカーを起動する時間も含まれます。",
       ),
       table(
         [
@@ -290,7 +290,7 @@ export const factBlocks = {
         : [],
       t(
         `${parallel.cpu} with ${parallel.cores} cores, ${parallel.system}, Node ${parallel.node}, ${dateIn(parallel.date, t)}. ${listed.join(", ")}. rapidfuzz's Rust crate has no threads of its own, so its rows are shared over the same number of threads by the benchmark.`,
-        `${parallel.cpu}（${parallel.cores} コア）、${parallel.system}、Node ${parallel.node}、${dateIn(parallel.date, t)}。${listed.join("、")}。Rust の rapidfuzz には自分でスレッドに分ける機能がないので、測定側で同じ数のスレッドに分けています。`,
+        `${parallel.cpu}（${parallel.cores} コア）、${parallel.system}、Node ${parallel.node}、${dateIn(parallel.date, t)}。${listed.join("、")}。Rust の rapidfuzz には自分でスレッドに分ける機能がないので、測定プログラムの側で同じ数のスレッドに分けています。`,
       ),
     );
   },
