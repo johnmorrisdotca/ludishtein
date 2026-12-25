@@ -7,6 +7,7 @@ use File::Temp ();
 
 open my $in, '<:raw', 'README.md' or plan skip_all => 'no README.md here';
 my $readme = do { local $/ = undef; <$in> };
+$readme =~ s/\r//g;    # a checkout on Windows
 my @examples = $readme =~ /^```perl\n(.*?)^```\n\n```text\n(.*?)^```$/gms;
 ok(@examples >= 6, 'the examples are there');
 
