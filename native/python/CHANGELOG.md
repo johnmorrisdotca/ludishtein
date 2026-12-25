@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+The package has a new name, `ludishtein`. The code is the same as in 1.0.0, and the README has a table in place of a graph.
+
+- `ludishtein-match` 1.0.1 only passes on this package, and warns that the name has changed.
+- To move, install `ludishtein`, and change `import ludishtein_match` to `import ludishtein`.
+
 ## 1.0.0
 
 The first release of the Python version. It returns the same results as the TypeScript version, and its scores are the same as those of RapidFuzz.

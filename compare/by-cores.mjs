@@ -45,7 +45,7 @@ const lookups = tests(lookup.rows, ({ name, ours, others }) => {
       label: both((t) => t(`${size} ${list}`, `${LISTS[list]}${size}${list === "order numbers" ? "件" : "語"}`)),
       size: number(size),
       ...(limit ? { limit: Number(limit) } : {}),
-      times: { "ludishtein": ours, RapidFuzz: Math.min(...Object.values(others)) },
+      times: { ludishtein: ours, RapidFuzz: Math.min(...Object.values(others)) },
     }
   );
 }).sort((one, other) => one.size - other.size);
@@ -67,7 +67,7 @@ const pairs = tests(zilla.rows, ({ name, ours, others }) => {
           : t(`Japanese words, ${table}`, `日本語の単語、${table}`),
     ),
     times: {
-      "ludishtein": ours * each,
+      ludishtein: ours * each,
       RapidFuzz: others.rapidfuzz * each,
       StringZilla: others.stringzilla * each,
     },
@@ -82,7 +82,7 @@ const all = {
   date: lookup.made,
   busy: Math.max(...[lookup, zilla].map(({ load }) => load[0] / cores)),
   versions: {
-    "ludishtein": lookup.ours,
+    ludishtein: lookup.ours,
     RapidFuzz: lookup.rapidfuzz,
     StringZilla: zilla.stringzilla,
     Python: lookup.python,

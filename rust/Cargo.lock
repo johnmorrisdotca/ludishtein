@@ -3,5 +3,5 @@
 version = 3
 
 [[package]]
-name = "ludishtein-match"
-version = "1.0.0"
+name = "ludishtein"
+version = "1.0.1"

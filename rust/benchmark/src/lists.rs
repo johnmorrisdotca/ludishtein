@@ -81,8 +81,7 @@ pub fn list<'a>(
     add(
         "ludishtein",
         &|| {
-            let matcher =
-                ludishtein::Matcher::with_options(words, ludishtein::MatchOptions::new().swaps(swaps));
+            let matcher = ludishtein::Matcher::with_options(words, ludishtein::MatchOptions::new().swaps(swaps));
             each!(move |typed: &str| matcher.closest(typed, limit).map(|found| (found.index, found.distance)))
         },
         true,

@@ -68,8 +68,7 @@ int fill_module(PyObject* module) {
         if (!PyType_HasFeature(&values_type, Py_TPFLAGS_READY)) {
             set_up_holder<MatcherState>(matcher_type, "ludishtein.Matcher", docs::matcher, matcher_new,
                                         matcher_methods);
-            set_up_holder<RankerState>(ranker_type, "ludishtein.Ranker", docs::ranker, ranker_new,
-                                       ranker_methods);
+            set_up_holder<RankerState>(ranker_type, "ludishtein.Ranker", docs::ranker, ranker_new, ranker_methods);
             set_up_edits<lm::EditOperation>("ludishtein.EditOperations", docs::edits);
             set_up_edits<lm::EditBlock>("ludishtein.EditBlocks", docs::edits);
             set_up_values();

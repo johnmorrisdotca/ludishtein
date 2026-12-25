@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+The crate has a new name, `ludishtein`. The code is the same as in 1.0.0.
+
+- `ludishtein-match` 1.0.1 only passes on this crate, so that code which uses the old name goes on compiling.
+- To move, change `ludishtein-match` to `ludishtein` in `Cargo.toml`, and `ludishtein_match::` to `ludishtein::` in your code.
+
 ## 1.0.0
 
 The first release of the Rust version. It returns the same results as the TypeScript version.

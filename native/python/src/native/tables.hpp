@@ -200,8 +200,7 @@ PyObject* score_many(PyObject*, PyObject* const* args, Py_ssize_t count, PyObjec
             {"score", Whole ? "rows" : "first", Whole ? "columns" : "second", "threads"}, 3, 3, args, count, keywords);
         const int kind = kind_of(score);
         if (kind < 0)
-            raise(PyExc_TypeError,
-                  "score must be one of the measures of ludishtein, such as ludishtein.ratio");
+            raise(PyExc_TypeError, "score must be one of the measures of ludishtein, such as ludishtein.ratio");
         const unsigned cores = to_threads(threads);
         if (const Ref values = long_lists(Whole, kind, first, second, cores))
             return checked(PyMemoryView_FromObject(values.get()));

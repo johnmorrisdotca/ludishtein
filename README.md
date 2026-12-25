@@ -14,10 +14,26 @@ Ludishtein is a fuzzy string matching library for JavaScript, TypeScript, Python
 
 Ludishtein は、入力にいちばん近い単語をリストの中から探す、JavaScript、TypeScript、Python、C++、Rust 用のあいまい検索ライブラリです。検索欄やコマンドラインの「もしかして」機能に使えます。
 
+<!-- bench:at-a-glance -->
+
+| Package / ライブラリ | Cores / コア数 | One lookup / 1 回の検索時間 | ludishtein is faster by / ludishtein は何倍速いか |
+| --- | ---: | ---: | ---: |
+| **ludishtein** | 1 | 0.514 µs |  |
+| RapidFuzz (C++) | 18 | 3.24 µs | **6.3×** |
+| symspell-ts | 1 | 20.0 µs | **39×** |
+| fastest-levenshtein | 1 | 310 µs | **603×** |
+| leven | 1 | 567 µs | **1,104×** |
+
+Finding the closest of 20,377 English words, within 2 edits. RapidFuzz, fastest-levenshtein and leven have no index, so each lookup goes through the whole list; ludishtein and SymSpell make an index once and skip most of it. [Every package in this test](#benchmarks--ベンチマーク), and [the tests where another package is faster](docs/guides/comparison.md#where-other-packages-are-faster).
+
+英単語 20,377 語から、2 文字違いまでの範囲でいちばん近い単語を探す時間です。RapidFuzz、fastest-levenshtein、leven には索引がないので、毎回リスト全体を調べます。ludishtein と SymSpell は、最初に一度だけ索引を作り、リストの大部分を省きます。[このテストのすべてのライブラリ](#benchmarks--ベンチマーク)と、[ほかのライブラリのほうが速いテスト](docs/guides/ja/comparison.md#ほかのライブラリのほうが速いテスト)もご覧ください。
+
+<!-- /bench:at-a-glance -->
+
 ## Key features / 主な機能
 
 - **Search and compare.** Finds the closest words, the best matches by score and near-duplicates in a list, and compares two strings by Levenshtein, Damerau-Levenshtein, Jaro-Winkler, the RapidFuzz ratios and [other measures](#distances-and-scores--計算方法).
-- **Fast.** An index lets a search skip most of the list; the [benchmarks](docs/guides/comparison.md) include the tests where other packages are faster.
+- **Fast.** An index lets a search skip most of the list. Making one for 10,000 words takes about 2 ms.
 - **No index for a small list.** `closest` compares the words directly. `matcher` is for a longer list, or one that is searched often.
 - **No dependencies.** ES modules with TypeScript types, for Node, Bun, Deno and browsers. WebAssembly only speeds up long strings: where a page does not allow it, JavaScript gives the same results.
 - **The same results in every language.** The Python, C++ and Rust versions are tested against the results of the TypeScript version. Only [emoji and rare characters](docs/guides/languages.md#what-counts-as-a-character) can be counted differently.
@@ -26,7 +42,7 @@ Ludishtein は、入力にいちばん近い単語をリストの中から探す
 <!-- -->
 
 - **検索と比較。** リストの中から、いちばん近い単語、スコアがいちばん高いもの、二重に登録されていそうな項目を見つけます。二つの文字列を、レーベンシュタイン距離、ダメラウ・レーベンシュタイン距離、ジャロ・ウィンクラー、RapidFuzz と同じスコアなど、[いろいろな計算方法](#distances-and-scores--計算方法)で比べることもできます。
-- **速い。** 索引を使って、リストの大部分を省きます。[ベンチマーク](docs/guides/ja/comparison.md)には、ほかのライブラリのほうが速いテストも載せています。
+- **速い。** 索引を使って、リストの大部分を省きます。10,000 語の索引は、約 2 ミリ秒で作れます。
 - **短いリストなら索引は不要。** `closest` は、索引を作らずに単語を直接比べます。長いリストや、何度も検索するリストには `matcher` を使います。
 - **依存パッケージなし。** TypeScript の型が付いた ES モジュールで、Node、Bun、Deno、ブラウザーで動きます。WebAssembly は、長い文字列を速く比べるためだけに使います。WebAssembly を許可していないページでは、代わりに JavaScript が同じ結果を出します。
 - **どの版でも同じ結果。** Python、C++、Rust 版は、TypeScript 版の結果と一致するかをテストしています。版によって数え方が違うことがあるのは、[絵文字とまれな文字](docs/guides/ja/languages.md#1-文字の数え方)だけです。
@@ -70,7 +86,7 @@ Against the npm packages: faster in 401 of 425 tests, about the same in 19 and s
 | ほかのライブラリのベンチマーク | `███████████████████░` 96% | `███████████████░░░░░` 73% |
 | **全テスト** | `███████████████████░` 94% | `█████████████░░░░░░░` 65% |
 
-npm のライブラリとの比較：425 件のうち、速かったのが 401 件、ほぼ同じだったのが 19 件、遅かったのが 5 件。RapidFuzz も加えた比較：428 件のうち、速かったのが 279 件、ほぼ同じだったのが 40 件、遅かったのが 109 件。差が 10% 未満なら「ほぼ同じ」に数えています。
+npm のライブラリとの比較：425 件のテストのうち、速かったのが 401 件、ほぼ同じだったのが 19 件、遅かったのが 5 件。RapidFuzz も加えた比較：428 件のテストのうち、速かったのが 279 件、ほぼ同じだったのが 40 件、遅かったのが 109 件。差が 10% 未満なら「ほぼ同じ」に数えています。
 
 <!-- /bench:every-test:ja -->
 
@@ -645,10 +661,10 @@ The algorithms are by Gene Myers, Heikki Hyyrö, and Guoliang Li and his co-auth
 ## The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
-Ludishtein is one of fifty packages, all made for the same site. Each is at
+Ludishtein is one of fifty-one packages, all made for the same site. Each is at
 [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). Each is MIT unless it says otherwise.
 
-Ludishtein は、同じサイトのために作られた 50 個のパッケージの一つです。どのパッケージも上の2つのアカウントのどちらかにあります。特に書かれていなければ、ライセンスは MIT です。
+Ludishtein は、同じサイトのために作られた 51 個のパッケージの一つです。どのパッケージも上の2つのアカウントのどちらかにあります。特に書かれていなければ、ライセンスは MIT です。
 
 **Games — board / ボードゲーム**
 
@@ -712,6 +728,8 @@ Ludishtein は、同じサイトのために作られた 50 個のパッケー�
   日本語の文章に使える小さなツール。
 - [Jisho](https://github.com/johnmorrisdotca/jisho) (辞書), [demo](https://johnmorrisdotca.github.io/jisho/): Japanese words and kanji.
   日本語の単語と漢字。
+- [Kirimoji](https://github.com/johnmorrisdotca/kirimoji) (切り文字), [demo](https://johnmorrisdotca.github.io/kirimoji/): a Japanese word splitter, with readings.
+  日本語の文章の分かち書きと読み。
 - [Kotoba](https://github.com/johnmorrisdotca/kotoba) (言葉), [demo](https://johnmorrisdotca.github.io/kotoba/): word lists and word-game rules.
   単語リストとことば遊びのルール。
 - [Ludishtein](https://github.com/johnmorrisdotca/ludishtein) (ルーディシュタイン), [demo](https://johnmorrisdotca.github.io/ludishtein/): the closest word in a list.
@@ -784,9 +802,9 @@ Ludishtein は、同じサイトのために作られた 50 個のパッケー�
   チケットとテレメトリーのクライアント。
 
 
-**This package is Ludishtein.** All fifty demos share one header and footer and link to each other.
+**This package is Ludishtein.** All fifty-one demos share one header and footer and link to each other.
 
-**このパッケージは Ludishtein です。** 50 個のデモはすべて同じヘッダーとフッターを使い、どのデモからもほかのデモに移れます。
+**このパッケージは Ludishtein です。** 51 個のデモはすべて同じヘッダーとフッターを使い、どのデモからもほかのデモに移れます。
 <!-- family:end -->
 
 ## Licence / ライセンス

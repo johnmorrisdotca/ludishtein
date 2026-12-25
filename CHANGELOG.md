@@ -2,11 +2,20 @@
 
 ## [Unreleased]
 
-- `@johnmorrisdotca/ludishtein-match/small`: `distance` and `closest` in under 2 kB, minified and gzipped, with the same answers and errors as the main import.
+- `@johnmorrisdotca/ludishtein/small`: `distance` and `closest` in under 2 kB, minified and gzipped, with the same answers and errors as the main import.
+
+## [1.0.1] - 2026-12-25
+
+The package has a new name, and better documentation. The code is the same as in 1.0.0.
+
+- The package is now `@johnmorrisdotca/ludishtein`. `@johnmorrisdotca/ludishtein-match` stays at 1.0.0 and points here.
+- To move, change the name in your imports: `@johnmorrisdotca/ludishtein-match` to `@johnmorrisdotca/ludishtein`, and `@johnmorrisdotca/ludishtein-match/extra` to `@johnmorrisdotca/ludishtein/extra`.
+- For C++: include `ludishtein.hpp`, use the namespace `ludishtein`, and in CMake `find_package(ludishtein)` and the target `ludishtein::ludishtein`. Macros that began `LUDISHTEIN_MATCH_` begin `LUDISHTEIN_`.
 - The site and the README list the other packages of the family.
 - The guide to the measures says how `jaro` rounds.
 - The README and the overview point to the other text processing packages.
 - The READMEs have tables in the place of their pictures.
+- The README starts with a benchmark.
 - The README says when no index is needed, and that the package works where WebAssembly is not allowed.
 - The figures of the guides are drawn in the page: they follow its colours, and their words can be selected.
 

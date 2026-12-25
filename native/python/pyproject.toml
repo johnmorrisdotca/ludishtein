@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ludishtein"
-version = "1.0.0"
+version = "1.0.1"
 description = "Did you mean? Fast fuzzy string matching: the closest word in a list, near-duplicates, and the similarity of two strings. No dependencies."
 readme = "README.md"
 license = "MIT"

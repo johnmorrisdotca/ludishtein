@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/ludishtein",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ludishtein ルーディシュタイン — did you mean? Finds the closest word in a list, near-duplicates and the similarity of two strings: Levenshtein, Jaro-Winkler, fuzzy ratios and more. Fast, zero dependencies. Also for Python, C++ and Rust.",
   "keywords": [
     "did-you-mean",
@@ -134,7 +134,7 @@
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
     "@johnmorrisdotca/jisho": "2.13.0",
-    "@johnmorrisdotca/kazoku-ui": "^1.19.0",
+    "@johnmorrisdotca/kazoku-ui": "^1.20.0",
     "@johnmorrisdotca/kotoba": "1.15.1",
     "@playwright/test": "1.64.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
