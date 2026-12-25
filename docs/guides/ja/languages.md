@@ -1,11 +1,11 @@
 ---
-title: "対応言語：JavaScript、C++、Python、Rust"
+title: "対応言語：JavaScript、C++、Python、Rust、Perl"
 section: how-to
 order: 15
-description: "JavaScript、C++、Python、Rust の各版のインストール方法、同じプログラムの例、使える機能の一覧、1 文字の数え方。"
+description: "JavaScript、C++、Python、Rust、Perl の各版のインストール方法、同じプログラムの例、使える機能の一覧、1 文字の数え方。"
 ---
 
-四つの言語の版があり、同じ文字列には同じ結果を返します。違うのは [1 文字の数え方](#1-文字の数え方)だけで、影響があるのは、絵文字、まれな文字、C++ で UTF-8 を使う場合です。基準は JavaScript 版です。C++ と Rust のコードは、JavaScript 版の結果と一致するかをテストしています。Python 版は、C++ のコードをもとに作られています。
+五つの言語の版があり、同じ文字列には同じ結果を返します。違うのは [1 文字の数え方](#1-文字の数え方)だけで、影響があるのは、絵文字、まれな文字、C++ で UTF-8 を使う場合です。基準は JavaScript 版です。C++ と Rust のコードは、JavaScript 版の結果と一致するかをテストしています。Python 版と Perl 版は、C++ のコードをもとに作られています。
 
 | 言語 | 公開先 | インストール |
 |---|---|---|
@@ -15,7 +15,7 @@ description: "JavaScript、C++、Python、Rust の各版のインストール方
 | C++20 | [GitHub](https://github.com/johnmorrisdotca/ludishtein/tree/main/native) | ヘッダーファイルのみ。[CMake で追加する](installation.md#c) |
 | Perl 5.16 以降 | [GitHub](https://github.com/johnmorrisdotca/ludishtein/tree/main/perl)（CPAN では未公開） | [リポジトリのコピーから](installation.md#perl) |
 
-## 同じプログラムを四つの言語で
+## 同じプログラムを五つの言語で
 
 三つのコマンドが入ったリストから、打ち間違えた名前に近いものを探します。上限は 2 です。
 

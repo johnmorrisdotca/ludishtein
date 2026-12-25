@@ -1,11 +1,11 @@
 ---
-title: "Languages: JavaScript, C++, Python and Rust"
+title: "Languages: JavaScript, C++, Python, Rust and Perl"
 section: how-to
 order: 15
-description: "The JavaScript, C++, Python and Rust versions: how to install each, the same program in each, what each one has, and what it counts as a character."
+description: "The JavaScript, C++, Python, Rust and Perl versions: how to install each, the same program in each, what each one has, and what it counts as a character."
 ---
 
-There are four versions, and they return the same results for the same characters. Only [what counts as a character](#what-counts-as-a-character) differs, for emoji, rare characters and UTF-8 in C++. The JavaScript version is the reference: the C++ and Rust code is tested against its results, and the Python version is built on the C++ code.
+There are five versions, and they return the same results for the same characters. Only [what counts as a character](#what-counts-as-a-character) differs, for emoji, rare characters and UTF-8 in C++. The JavaScript version is the reference: the C++ and Rust code is tested against its results, and the Python and Perl versions are built on the C++ code.
 
 | Language | Published on | Install |
 |---|---|---|
