@@ -170,7 +170,7 @@ description: "紙と鉛筆で解く問題から、短い JavaScript のプログ
 ### 答え 9
 
 ```js
-import { distance } from "@johnmorrisdotca/ludishtein-match";
+import { distance } from "@johnmorrisdotca/ludishtein";
 
 function editDistance(first, second) {
   let above = Array.from({ length: second.length + 1 }, (_, j) => j);
@@ -202,7 +202,7 @@ console.log(editDistance("kitten", "sitting"), different);
 ### 答え 10
 
 ```js
-import { damerauDistance, osaDistance } from "@johnmorrisdotca/ludishtein-match";
+import { damerauDistance, osaDistance } from "@johnmorrisdotca/ludishtein";
 
 function withSwaps(first, second) {
   let before = [];

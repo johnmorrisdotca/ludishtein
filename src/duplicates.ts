@@ -6,7 +6,7 @@ import { prepare, search, searchAcrossCuts } from "./pieces.js";
  *
  * @example
  * ```ts
- * import { nearDuplicates, type Pair } from "@johnmorrisdotca/ludishtein-match";
+ * import { nearDuplicates, type Pair } from "@johnmorrisdotca/ludishtein";
  *
  * const pairs: Pair[] = nearDuplicates(["Jon Smith", "Mary Jones", "John Smith"], 1);
  * console.log(pairs);
@@ -34,7 +34,7 @@ export interface Pair {
  *
  * @example
  * ```ts
- * import { nearDuplicates } from "@johnmorrisdotca/ludishtein-match";
+ * import { nearDuplicates } from "@johnmorrisdotca/ludishtein";
  *
  * const names = ["Jon Smith", "Mary Jones", "John Smith"];
  * for (const { first, second } of nearDuplicates(names, 1)) console.log(names[first], "/", names[second]);

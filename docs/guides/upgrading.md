@@ -23,4 +23,4 @@ These count as part of the public API:
 
 The text of an error message does not. Check for `RangeError`, not for the message.
 
-The [changelog](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/CHANGELOG.md) lists every change.
+The [changelog](https://github.com/johnmorrisdotca/ludishtein/blob/main/CHANGELOG.md) lists every change.

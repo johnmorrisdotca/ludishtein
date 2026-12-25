@@ -79,20 +79,19 @@ pub fn list<'a>(
     }
 
     add(
-        "ludishtein-match",
+        "ludishtein",
         &|| {
-            let matcher =
-                ludishtein_match::Matcher::with_options(words, ludishtein_match::MatchOptions::new().swaps(swaps));
+            let matcher = ludishtein::Matcher::with_options(words, ludishtein::MatchOptions::new().swaps(swaps));
             each!(move |typed: &str| matcher.closest(typed, limit).map(|found| (found.index, found.distance)))
         },
         true,
     );
     // The same question with nothing made ready, to set beside the crates that go through the list as well.
     add(
-        "ludishtein-match, closest",
+        "ludishtein, closest",
         &|| {
-            let options = ludishtein_match::MatchOptions::new().swaps(swaps);
-            each!(move |typed: &str| ludishtein_match::closest_with(typed, words, limit, &options)
+            let options = ludishtein::MatchOptions::new().swaps(swaps);
+            each!(move |typed: &str| ludishtein::closest_with(typed, words, limit, &options)
                 .map(|found| (found.index, found.distance)))
         },
         false,

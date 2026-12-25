@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::ops::Range;
 
-use ludishtein_match as lm;
+use ludishtein as lm;
 use rapidfuzz::distance as rapid;
 
 use crate::measure::{worked, Package};
@@ -61,11 +61,11 @@ pub fn ranking<'a>(
     let ranker = lm::Ranker::with_options(list, lm::RankOptions::new().score(scorer));
     let ready = Some(worked() - started);
     if count == 1 {
-        add!("ludishtein-match", ready, move |typed: &str| {
+        add!("ludishtein", ready, move |typed: &str| {
             ranker.best(typed, None).map(|one| (one.index, one.score)).into_iter().collect::<Best>()
         });
     } else {
-        add!("ludishtein-match", ready, move |typed: &str| {
+        add!("ludishtein", ready, move |typed: &str| {
             ranker.search(typed, count, None).iter().map(|one| (one.index, one.score)).collect::<Best>()
         });
     }

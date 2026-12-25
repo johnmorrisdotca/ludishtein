@@ -1,6 +1,6 @@
 # Benchmarks of the Rust version
 
-These compare ludishtein-match with the other Rust crates that do the same jobs. Run them from the `rust` folder:
+These compare ludishtein with the other Rust crates that do the same jobs. Run them from the `rust` folder:
 
 ```sh
 cargo run --release --manifest-path benchmark/Cargo.toml -- pairs limits list duplicates scores ranking edits

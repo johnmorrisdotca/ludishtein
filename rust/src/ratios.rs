@@ -28,7 +28,7 @@ fn score_two(scorer: Scorer, first: &str, second: &str) -> f64 {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::ratio;
+/// use ludishtein::ratio;
 ///
 /// assert_eq!(format!("{:.1}", ratio("Saskatchewan", "Saskatchewen")), "91.7");
 /// assert_eq!(ratio("same", "same"), 100.0);
@@ -46,7 +46,7 @@ pub fn ratio(first: &str, second: &str) -> f64 {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{quick_ratio, ratio};
+/// use ludishtein::{quick_ratio, ratio};
 ///
 /// assert_eq!(quick_ratio("abcd", "abxd"), 75.0);
 /// assert_eq!((ratio("", ""), quick_ratio("", "")), (100.0, 0.0));
@@ -63,7 +63,7 @@ pub fn quick_ratio(first: &str, second: &str) -> f64 {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{partial_ratio, ratio};
+/// use ludishtein::{partial_ratio, ratio};
 ///
 /// assert_eq!(partial_ratio("Blue Jays", "Toronto Blue Jays"), 100.0);
 /// assert_eq!(format!("{:.1}", ratio("Blue Jays", "Toronto Blue Jays")), "69.2");
@@ -80,7 +80,7 @@ pub fn partial_ratio(first: &str, second: &str) -> f64 {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{partial_match, Which};
+/// use ludishtein::{partial_match, Which};
 ///
 /// assert_eq!(partial_match("Blue Jays", "Toronto Blue Jays").within, Which::Second);
 /// ```
@@ -100,7 +100,7 @@ pub enum Which {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{partial_match, PartialMatch, Which};
+/// use ludishtein::{partial_match, PartialMatch, Which};
 ///
 /// let found = partial_match("Blue Jays", "Toronto Blue Jays");
 /// assert_eq!(found, PartialMatch { score: 100.0, within: Which::Second, start: 8, end: 17 });
@@ -125,7 +125,7 @@ pub struct PartialMatch {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::partial_match;
+/// use ludishtein::partial_match;
 ///
 /// let title = "The Hockey Sweater, by Roch Carrier";
 /// let found = partial_match("Hockey Swaeter", title);
@@ -152,7 +152,7 @@ pub fn partial_match(first: &str, second: &str) -> PartialMatch {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{ratio, token_sort_ratio};
+/// use ludishtein::{ratio, token_sort_ratio};
 ///
 /// assert_eq!(token_sort_ratio("Margaret Atwood", "Atwood Margaret"), 100.0);
 /// assert_eq!(format!("{:.1}", ratio("Margaret Atwood", "Atwood Margaret")), "53.3");
@@ -176,7 +176,7 @@ pub fn token_sort_ratio(first: &str, second: &str) -> f64 {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::token_set_ratio;
+/// use ludishtein::token_set_ratio;
 ///
 /// assert_eq!(token_set_ratio("University of Toronto", "Toronto University of of"), 100.0);
 /// assert_eq!(token_set_ratio("Montreal Canadiens", "Canadiens de Montreal"), 100.0);
@@ -195,7 +195,7 @@ pub fn token_set_ratio(first: &str, second: &str) -> f64 {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::token_ratio;
+/// use ludishtein::token_ratio;
 ///
 /// assert_eq!(token_ratio("Banff National Park", "National Park Banff Alberta"), 100.0);
 /// ```
@@ -213,7 +213,7 @@ pub fn token_ratio(first: &str, second: &str) -> f64 {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{partial_ratio, partial_token_sort_ratio};
+/// use ludishtein::{partial_ratio, partial_token_sort_ratio};
 ///
 /// let (name, title) = ("Ontario Lake", "map of Lake Ontario");
 /// assert_eq!(partial_token_sort_ratio(name, title), 100.0);
@@ -236,7 +236,7 @@ pub fn partial_token_sort_ratio(first: &str, second: &str) -> f64 {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::partial_token_set_ratio;
+/// use ludishtein::partial_token_set_ratio;
 ///
 /// assert_eq!(partial_token_set_ratio("Port Moody", "Moody Blues"), 100.0);
 /// assert_eq!(format!("{:.1}", partial_token_set_ratio("Regina", "Virginia Woolf")), "66.7");
@@ -255,7 +255,7 @@ pub fn partial_token_set_ratio(first: &str, second: &str) -> f64 {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::partial_token_ratio;
+/// use ludishtein::partial_token_ratio;
 ///
 /// assert_eq!(partial_token_ratio("Port Moody", "Moody Blues"), 100.0);
 /// ```
@@ -283,7 +283,7 @@ pub fn partial_token_ratio(first: &str, second: &str) -> f64 {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::weighted_ratio;
+/// use ludishtein::weighted_ratio;
 ///
 /// assert_eq!(weighted_ratio("Atwood Margaret", "Margaret Atwood"), 95.0);
 /// assert_eq!(weighted_ratio("Blue Jays", "Toronto Blue Jays"), 90.0);

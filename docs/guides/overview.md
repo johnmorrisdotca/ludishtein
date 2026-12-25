@@ -5,7 +5,7 @@ order: 1
 description: "What the package does, how to install it, a first example, its speed, and where to read next."
 ---
 
-Ludishtein Match (LDM) is a fuzzy string matching library for JavaScript and TypeScript that finds the closest word in a list, with versions for [C++, Python and Rust](languages.md). If somebody types `comit` and your program knows `commit`, it finds `commit` and tells you how far apart the two are.
+Ludishtein is a fuzzy string matching library for JavaScript and TypeScript that finds the closest word in a list, with versions for [C++, Python and Rust](languages.md). If somebody types `comit` and your program knows `commit`, it finds `commit` and tells you how far apart the two are.
 
 The name is a joke: Levenshtein distance in [ludicrous mode](questions.md#why-the-name).
 
@@ -30,7 +30,7 @@ You do not need a fast computer, several cores or a graphics card (GPU). These s
 
 <!-- bench:everyday -->
 
-| Job | ludishtein-match | fastest-levenshtein | ludishtein-match is | Would you notice? |
+| Job | ludishtein | fastest-levenshtein | ludishtein is | Would you notice? |
 | --- | ---: | ---: | ---: | ---: |
 | Compare two words | **under 0.01 ms** | under 0.01 ms | 1.6× faster | No, both feel instant |
 | Find the closest of 20,377 English words | **under 0.01 ms** | 0.502 ms | 682× faster | No, both feel instant |
@@ -49,7 +49,7 @@ For a short list, any package is fast enough, so choose by [what it can do](comp
 ## Installation
 
 ```sh
-npm install @johnmorrisdotca/ludishtein-match
+npm install @johnmorrisdotca/ludishtein
 ```
 
 [Installation](installation.md) has the commands for the other languages, and for a page without a build step.
@@ -57,7 +57,7 @@ npm install @johnmorrisdotca/ludishtein-match
 ## Usage
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["add", "commit", "push", "pull"]);
 
@@ -79,9 +79,9 @@ The task is to find the closest word in a list of about 20,000 English words, wi
 
 The closest of 20,377 English words to a misspelled one, within 2 edits. The time is for one lookup.
 
-| Package | Written in | Time | ludishtein-match is |
+| Package | Written in | Time | ludishtein is |
 | --- | --- | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | 0.514 µs |  |
+| **ludishtein** | TypeScript, WebAssembly | 0.514 µs |  |
 | RapidFuzz (all cores) | C++, Python | 3.24 µs | **6.3× faster** |
 | symspell-ts | TypeScript | 20.0 µs | **39× faster** |
 | node-symspell | JavaScript | 22.6 µs | **43× faster** |
@@ -104,7 +104,7 @@ The closest of 20,377 English words to a misspelled one, within 2 edits. The tim
 | string-metrics-wasm | Rust, WebAssembly | 1,139 µs | **2,217× faster** |
 | rapid-fuzzy | Rust, native | 1,359 µs | **2,644× faster** |
 
-On 23,101 Japanese words in kana, ludishtein-match is again the fastest, 4.8× faster than RapidFuzz (all cores).
+On 23,101 Japanese words in kana, ludishtein is again the fastest, 4.8× faster than RapidFuzz (all cores).
 
 Words: English words: SCOWL (its own licence), from `@johnmorrisdotca/kotoba` 1.15.1; Japanese words in kana: JMdict (CC BY-SA 4.0), from `@johnmorrisdotca/jisho` 2.13.0.
 

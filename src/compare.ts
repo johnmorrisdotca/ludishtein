@@ -28,7 +28,7 @@ import { sift4 } from "./sift.js";
  *
  * @example
  * ```ts
- * import { compare, type CompareOptions } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { compare, type CompareOptions } from "@johnmorrisdotca/ludishtein/extra";
  *
  * const pairs: CompareOptions = { size: 2 };
  * console.log(compare("night", "nacht", "dice", pairs));
@@ -106,7 +106,7 @@ const byName = new Map<string, Likeness>(Object.entries(MEASURES));
  *
  * @example
  * ```ts
- * import { compare, type Measure } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { compare, type Measure } from "@johnmorrisdotca/ludishtein/extra";
  *
  * const tried: Measure[] = ["distance", "jaro", "dice"];
  * console.log(tried.map((name) => compare("night", "nacht", name).toFixed(2)));
@@ -134,7 +134,7 @@ export type Measure = keyof typeof MEASURES;
  *
  * @example
  * ```ts
- * import { compare } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { compare } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(compare("Quebec", "Quebeck", "distance").toFixed(3), compare("Quebec", "Quebeck", "smithWaterman").toFixed(3));
  * // 0.857 0.857

@@ -12,7 +12,7 @@ A distance says how many characters changed. `editBlocks` and `editOperations` s
 `editBlocks` divides both strings into blocks. Each block is `equal`, `replace`, `insert` or `delete`.
 
 ```ts
-import { editBlocks } from "@johnmorrisdotca/ludishtein-match";
+import { editBlocks } from "@johnmorrisdotca/ludishtein";
 
 const from = "Winnepeg MB";
 const to = "Winnipeg";
@@ -35,7 +35,7 @@ The blocks cover both strings from start to end. The `to` parts of all the block
 HTML has two elements for this: `<del>` for what was removed and `<ins>` for what was added. Browsers strike through the first and underline the second, so nobody has to tell red from green.
 
 ```ts
-import { editBlocks } from "@johnmorrisdotca/ludishtein-match";
+import { editBlocks } from "@johnmorrisdotca/ludishtein";
 
 const safe = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 
@@ -61,7 +61,7 @@ If you add colour, keep the lines: many people cannot see the difference between
 `editOperations` lists the edits one character at a time. The number of edits is the `distance`.
 
 ```ts
-import { distance, editOperations } from "@johnmorrisdotca/ludishtein-match";
+import { distance, editOperations } from "@johnmorrisdotca/ludishtein";
 
 const edits = editOperations("kitten", "sitting");
 
@@ -84,7 +84,7 @@ console.log(edits.length === distance("kitten", "sitting"));
 `applyEdits` applies a list of edits. With all of them, the result is the second string. With only the first few, it is one of the strings in between.
 
 ```ts
-import { applyEdits, editOperations } from "@johnmorrisdotca/ludishtein-match";
+import { applyEdits, editOperations } from "@johnmorrisdotca/ludishtein";
 
 const edits = editOperations("kitten", "sitting");
 
@@ -111,7 +111,7 @@ These functions compare characters. For source code or long documents, people wa
 
 Nanoseconds for each pair. Lower is better.
 
-| Task | ludishtein-match | The others, and how ludishtein-match compares |
+| Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
 | One by one, words | **69.2** | RapidFuzz (one at a time) 117 (1.6× faster), rapidfuzz-js 159 (2.3× faster) |
 | One by one, names | **134** | RapidFuzz (one at a time) 161 (1.2× faster), rapidfuzz-js 267 (1.9× faster) |

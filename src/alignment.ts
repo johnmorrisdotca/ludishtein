@@ -6,7 +6,7 @@ import { lines, linesLocal } from "./gaps.js";
  *
  * @example
  * ```ts
- * import { type Scoring, smithWaterman } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { type Scoring, smithWaterman } from "@johnmorrisdotca/ludishtein/extra";
  *
  * const strict: Scoring = { match: 2, mismatch: -1, gap: -2 };
  * console.log(smithWaterman("ACACACTA", "AGCACACA", strict));
@@ -26,7 +26,7 @@ export interface Scoring {
  *
  * @example
  * ```ts
- * import { gotoh, type GapScoring } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { gotoh, type GapScoring } from "@johnmorrisdotca/ludishtein/extra";
  *
  * const longGaps: GapScoring = { gapOpen: -2, gapExtend: 0 };
  * console.log(gotoh("Port Moody", "Port of Moody", longGaps));
@@ -68,7 +68,7 @@ function checkScores(match: number, mismatch: number, ...gaps: number[]): void {
  *
  * @example
  * ```ts
- * import { smithWaterman } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { smithWaterman } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(smithWaterman("maple", "a maple leaf"), smithWaterman("maple", "staple"));
  * // 5 4
@@ -97,7 +97,7 @@ export function smithWaterman(first: string, second: string, scoring?: Scoring):
  *
  * @example
  * ```ts
- * import { needlemanWunsch } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { needlemanWunsch } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(needlemanWunsch("GATTACA", "GCATGCU", { match: 1, mismatch: -1, gap: -1 }));
  * // 0
@@ -129,7 +129,7 @@ export function needlemanWunsch(first: string, second: string, scoring?: Scoring
  *
  * @example
  * ```ts
- * import { gotoh, needlemanWunsch } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { gotoh, needlemanWunsch } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(gotoh("Anne Shirley", "Anne of Green Gables Shirley"));
  * // 3.5

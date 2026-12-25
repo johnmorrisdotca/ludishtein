@@ -9,7 +9,7 @@ description: "このライブラリを速く使う方法。matcher を作ると�
 
 <!-- bench:machine -->
 
-Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 24 日。ludishtein-match 1.0.0、RapidFuzz 4.0.1（Python 3.15.3）、fastest-levenshtein 1.0.16、js-levenshtein 1.1.6、leven 4.1.0、levenjs 0.2.0、ukkonen 2.2.0、talisman 1.1.6、rapidfuzz-js 0.13.0、rapid-fuzzy 2.3.2、@3leaps/string-metrics-wasm 0.3.11、@nlptools/distance-wasm 0.0.8、didyoumean2 7.0.4、symspell-ts 0.0.2、node-symspell 0.1.0、mnemonist 0.40.8、spellchecker-wasm 0.4.0、liblevenshtein 2.0.4、fastest-damerau-levenshtein 2.0.3、damerau-levenshtein 1.0.8、fast-levenshtein 3.0.0、levenshtein-edit-distance 3.0.1。
+Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 24 日。ludishtein 1.0.0、RapidFuzz 4.0.1（Python 3.15.3）、fastest-levenshtein 1.0.16、js-levenshtein 1.1.6、leven 4.1.0、levenjs 0.2.0、ukkonen 2.2.0、talisman 1.1.6、rapidfuzz-js 0.13.0、rapid-fuzzy 2.3.2、@3leaps/string-metrics-wasm 0.3.11、@nlptools/distance-wasm 0.0.8、didyoumean2 7.0.4、symspell-ts 0.0.2、node-symspell 0.1.0、mnemonist 0.40.8、spellchecker-wasm 0.4.0、liblevenshtein 2.0.4、fastest-damerau-levenshtein 2.0.3、damerau-levenshtein 1.0.8、fast-levenshtein 3.0.0、levenshtein-edit-distance 3.0.1。
 
 <!-- /bench:machine -->
 
@@ -21,14 +21,14 @@ Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 24 �
 
 架空の単語 10,000 語のリストを、2 文字違いまでの範囲で何回か検索します。
 
-索引を作る時間を含む合計時間（ミリ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein-match が何倍速いか、何倍遅いかです。
+索引を作る時間を含む合計時間（ミリ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein が何倍速いか、何倍遅いかです。
 
 | ライブラリ | 言語 | 1 回 | 3 回 | 10 回 | 100 回 | 1,000 回 | 10,000 回 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | RapidFuzz（全コア） | C++, Python | 0.108 · 2.7 倍速い | 0.127 · 1.1 倍速い | 0.176 · 3.8 倍遅い | 0.373 · 2.1 倍遅い | 1.87 · 1.7 倍速い | 16.1 · 2.8 倍速い |
-| **ludishtein-match matcher** | TypeScript, WebAssembly | **0.743** | **0.744** | **0.745** | **0.775** | **1.09** | **5.66** |
+| **ludishtein matcher** | TypeScript, WebAssembly | **0.743** | **0.744** | **0.745** | **0.775** | **1.09** | **5.66** |
 | RapidFuzz（まとめて計算） | C++, Python | 0.137 · 3.5 倍速い | 0.259 · 2.2 倍速い | 0.512 · 1.3 倍遅い | 2.86 · 3.6 倍速い | 23.9 · 21 倍速い | 229 · 40 倍速い |
-| **ludishtein-match closest** | TypeScript, WebAssembly | **0.039** | **0.113** | **0.661** | **8.33** | **83.3** | **824** |
+| **ludishtein closest** | TypeScript, WebAssembly | **0.039** | **0.113** | **0.661** | **8.33** | **83.3** | **824** |
 | mnemonist (Pass-Join) | JavaScript | 2.10 · 53 倍速い | 2.09 · 18 倍速い | 2.15 · 3.2 倍速い | 3.16 · 4.0 倍速い | 12.3 · 11 倍速い | 106 · 18 倍速い |
 | RapidFuzz（1 組ずつ） | C++, Python | 0.136 · 3.5 倍速い | 0.309 · 2.7 倍速い | 1.19 · 1.7 倍速い | 12.8 · 16 倍速い | 127 · 116 倍速い | 1,267 · 223 倍速い |
 | rapidfuzz-js | TypeScript | 0.416 · 10 倍速い | 0.970 · 8.5 倍速い | 3.26 · 4.9 倍速い | 32.7 · 42 倍速い | 343 · 314 倍速い | 3,428 · 605 倍速い |
@@ -53,11 +53,11 @@ Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 24 �
 
 <!-- bench:growth -->
 
-2 文字違いまで。入力した単語一つにかかる時間（マイクロ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein-match が何倍速いか、何倍遅いかです。
+2 文字違いまで。入力した単語一つにかかる時間（マイクロ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein が何倍速いか、何倍遅いかです。
 
 | ライブラリ | 言語 | 100 語 | 1,000 語 | 10,000 語 | 100,000 語 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.199** | **0.401** | **0.520** | **1.14** |
+| **ludishtein** | TypeScript, WebAssembly | **0.199** | **0.401** | **0.520** | **1.14** |
 | RapidFuzz（全コア） | C++, Python | 0.068 · 3.0 倍遅い | 0.205 · 2.0 倍遅い | 1.65 · 3.1 倍速い | 17.3 · 15 倍速い |
 | mnemonist (Pass-Join) | JavaScript | 1.49 · 7.5 倍速い | 2.57 · 6.4 倍速い | 10.3 · 19 倍速い | 67.6 · 59 倍速い |
 | symspell-ts | TypeScript | 3.28 · 16 倍速い | 4.38 · 10 倍速い | 8.00 · 15 倍速い | 26.5 · 23 倍速い |
@@ -90,11 +90,11 @@ Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 24 �
 
 <!-- bench:word-length -->
 
-入力した単語一つにかかる時間（マイクロ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein-match が何倍速いか、何倍遅いかです。
+入力した単語一つにかかる時間（マイクロ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein が何倍速いか、何倍遅いかです。
 
 | ライブラリ | 言語 | 3 文字 | 4 文字 | 6 文字 | 8 文字 | 12 文字 | 16 文字 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.220** | **0.315** | **0.365** | **0.358** | **0.342** | **0.362** |
+| **ludishtein** | TypeScript, WebAssembly | **0.220** | **0.315** | **0.365** | **0.358** | **0.342** | **0.362** |
 | RapidFuzz（全コア） | C++, Python | 1.01 · 4.5 倍速い | 0.934 · 2.9 倍速い | 0.955 · 2.6 倍速い | 0.973 · 2.7 倍速い | 1.12 · 3.2 倍速い | 1.22 · 3.3 倍速い |
 | mnemonist (Pass-Join) | JavaScript | 3.17 · 14 倍速い | 3.78 · 11 倍速い | 2.78 · 7.6 倍速い | 1.97 · 5.5 倍速い | 1.72 · 5.0 倍速い | 1.57 · 4.3 倍速い |
 | symspell-ts | TypeScript | 5.52 · 25 倍速い | 3.79 · 12 倍速い | 4.07 · 11 倍速い | 5.91 · 16 倍速い | 5.40 · 15 倍速い | 5.63 · 15 倍速い |
@@ -119,7 +119,7 @@ Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 24 �
 
 | ライブラリ | 言語 | 24 文字 | 32 文字 | 33 文字 | 48 文字 | 64 文字 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.425** | **0.451** | **0.458** | **0.489** | **0.437** |
+| **ludishtein** | TypeScript, WebAssembly | **0.425** | **0.451** | **0.458** | **0.489** | **0.437** |
 | mnemonist (Pass-Join) | JavaScript | 1.70 · 4.0 倍速い | 1.82 · 4.0 倍速い | 2.05 · 4.4 倍速い | 2.43 · 4.9 倍速い | 2.11 · 4.8 倍速い |
 | RapidFuzz（全コア） | C++, Python | 1.91 · 4.5 倍速い | 2.34 · 5.1 倍速い | 3.83 · 8.3 倍速い | 5.53 · 11 倍速い | 4.58 · 10 倍速い |
 | node-symspell | JavaScript | 5.29 · 12 倍速い | 5.07 · 11 倍速い | 5.35 · 11 倍速い | 5.55 · 11 倍速い | 5.28 · 12 倍速い |
@@ -154,11 +154,11 @@ Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 24 �
 
 <!-- bench:edits -->
 
-入力した単語一つにかかる時間（マイクロ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein-match が何倍速いか、何倍遅いかです。
+入力した単語一つにかかる時間（マイクロ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein が何倍速いか、何倍遅いかです。
 
 | ライブラリ | 言語 | 0 文字違いまで | 1 文字違いまで | 2 文字違いまで | 3 文字違いまで | 上限なし |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.033** | **0.314** | **0.458** | **0.456** | **0.460** |
+| **ludishtein** | TypeScript, WebAssembly | **0.033** | **0.314** | **0.458** | **0.456** | **0.460** |
 | RapidFuzz（全コア） | C++, Python | 1.84 · 55 倍速い | 2.62 · 8.3 倍速い | 3.22 · 7.0 倍速い | 3.31 · 7.2 倍速い | 3.37 · 7.3 倍速い |
 | symspell-ts | TypeScript | 0.034 · ほぼ同じ | 1.46 · 4.6 倍速い | 18.0 · 39 倍速い | 199 · 436 倍速い | – |
 | node-symspell | JavaScript | 0.035 · ほぼ同じ | 1.47 · 4.6 倍速い | 19.8 · 43 倍速い | 228 · 500 倍速い | – |
@@ -201,13 +201,13 @@ Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 24 �
 
 <!-- bench:memory -->
 
-2 文字違いまでの検索に使う索引のメモリー（メガバイト）。単語そのものは含みません。小さいほどよく、「倍」は ludishtein-match との比較です。
+2 文字違いまでの検索に使う索引のメモリー（メガバイト）。単語そのものは含みません。小さいほどよく、「倍」は ludishtein との比較です。
 
 | ライブラリ | 1,000 語 | 10,000 語 | 100,000 語 |
 | --- | ---: | ---: | ---: |
 | rapidfuzz-js | 0.019 · 0.23 倍 | 0.161 · 0.21 倍 | 1.61 · 0.21 倍 |
 | RapidFuzz（まとめて計算） | 0.058 · 0.73 倍 | 0.574 · 0.74 倍 | 5.60 · 0.72 倍 |
-| **ludishtein-match** | **0.079** | **0.772** | **7.78** |
+| **ludishtein** | **0.079** | **0.772** | **7.78** |
 | mnemonist (Pass-Join) | 0.276 · 3.5 倍 | 1.82 · 2.4 倍 | 10.3 · 1.3 倍 |
 | mnemonist (BK-tree) | 0.198 · 2.5 倍 | 1.97 · 2.5 倍 | 19.9 · 2.6 倍 |
 | liblevenshtein | 0.395 · 5.0 倍 | 2.49 · 3.2 倍 | 12.5 · 1.6 倍 |
@@ -229,7 +229,7 @@ Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 24 �
 二つの文字列が近いかどうかだけを知りたいときは、`distance` の 3 番目の引数に上限を渡します。上限を超えた時点で計算をやめ、上限より 1 大きい値を返します。
 
 ```ts
-import { distance } from "@johnmorrisdotca/ludishtein-match";
+import { distance } from "@johnmorrisdotca/ludishtein";
 
 console.log(distance("kitten", "sitting", 5), distance("kitten", "sitting", 1));
 // 3 2

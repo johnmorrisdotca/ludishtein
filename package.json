@@ -1,7 +1,7 @@
 {
-  "name": "@johnmorrisdotca/ludishtein-match",
+  "name": "@johnmorrisdotca/ludishtein",
   "version": "1.0.1",
-  "description": "Ludishtein Match ルーディシュタイン・マッチ — did you mean? Finds the closest word in a list, near-duplicates and the similarity of two strings: Levenshtein, Jaro-Winkler, fuzzy ratios and more. Fast, zero dependencies. Also for Python, C++ and Rust.",
+  "description": "Ludishtein ルーディシュタイン — did you mean? Finds the closest word in a list, near-duplicates and the similarity of two strings: Levenshtein, Jaro-Winkler, fuzzy ratios and more. Fast, zero dependencies. Also for Python, C++ and Rust.",
   "keywords": [
     "did-you-mean",
     "didyoumean",
@@ -44,13 +44,13 @@
     "あいまい検索",
     "名寄せ"
   ],
-  "homepage": "https://johnmorrisdotca.github.io/ludishtein-match/",
+  "homepage": "https://johnmorrisdotca.github.io/ludishtein/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/johnmorrisdotca/ludishtein-match.git"
+    "url": "git+https://github.com/johnmorrisdotca/ludishtein.git"
   },
   "bugs": {
-    "url": "https://github.com/johnmorrisdotca/ludishtein-match/issues"
+    "url": "https://github.com/johnmorrisdotca/ludishtein/issues"
   },
   "author": "John Morris",
   "license": "MIT",
@@ -130,7 +130,7 @@
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
     "@johnmorrisdotca/jisho": "2.13.0",
-    "@johnmorrisdotca/kazoku-ui": "^1.19.0",
+    "@johnmorrisdotca/kazoku-ui": "^1.20.0",
     "@johnmorrisdotca/kotoba": "1.15.1",
     "@playwright/test": "1.64.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",

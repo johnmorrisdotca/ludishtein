@@ -4,7 +4,7 @@ import { FRONT_WORDS } from "./front-words.js";
 
 // ---- In your project ----
 
-const PACKAGE = "@johnmorrisdotca/ludishtein-match";
+const PACKAGE = "@johnmorrisdotca/ludishtein";
 const FIRST = `import { matcher } from "${PACKAGE}";
 
 const didYouMean = matcher(["add", "commit", "push"]);
@@ -24,8 +24,8 @@ const WAYS: Record<string, Way> = {
     note: "startText",
   },
   python: {
-    command: "pip install ludishtein-match",
-    example: `from ludishtein_match import Matcher
+    command: "pip install ludishtein",
+    example: `from ludishtein import Matcher
 
 did_you_mean = Matcher(["add", "commit", "push"])
 print(did_you_mean.closest("comit", 2))
@@ -33,8 +33,8 @@ print(did_you_mean.closest("comit", 2))
     note: "pythonText",
   },
   rust: {
-    command: "cargo add ludishtein-match",
-    example: `use ludishtein_match::Matcher;
+    command: "cargo add ludishtein",
+    example: `use ludishtein::Matcher;
 
 fn main() {
     let words = ["add", "commit", "push"];
@@ -48,15 +48,15 @@ fn main() {
   },
   cpp: {
     command:
-      "git clone https://github.com/johnmorrisdotca/ludishtein-match\nc++ -std=c++20 -O3 -I ludishtein-match/native/include my-program.cpp",
+      "git clone https://github.com/johnmorrisdotca/ludishtein\nc++ -std=c++20 -O3 -I ludishtein/native/include my-program.cpp",
     example: `#include <iostream>
 #include <string_view>
 #include <vector>
-#include "ludishtein_match.hpp"
+#include "ludishtein.hpp"
 
 int main() {
     const std::vector<std::string_view> words{"add", "commit", "push"};
-    const ludishtein_match::Matcher did_you_mean(words);
+    const ludishtein::Matcher did_you_mean(words);
     if (const auto found = did_you_mean.closest("comit", 2)) std::cout << found->word << ' ' << found->distance << '\\n';
     // commit 1
 }`,

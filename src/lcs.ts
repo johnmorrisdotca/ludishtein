@@ -237,7 +237,7 @@ export function commonOf(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { lcsLength } from "@johnmorrisdotca/ludishtein-match";
+ * import { lcsLength } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(lcsLength("Saskatoon", "Saskatchewan"));
  * // 7
@@ -259,7 +259,7 @@ export function lcsLength(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { distance, indelDistance } from "@johnmorrisdotca/ludishtein-match";
+ * import { distance, indelDistance } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(indelDistance("kitten", "sitting"), distance("kitten", "sitting"));
  * // 5 3

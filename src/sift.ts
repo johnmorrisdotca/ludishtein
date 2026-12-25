@@ -15,7 +15,7 @@ import { checkNumber, checkTexts } from "./checks.js";
  *
  * @example
  * ```ts
- * import { sift4 } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { sift4 } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(sift4("kitten", "sitting"), sift4("Winnipeg", "Winipeg"));
  * // 3 1

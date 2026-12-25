@@ -103,7 +103,7 @@ listCharts["break-even"] = (results, t) => {
   const benchmark = results.benchmarks["break-even"];
   if (!benchmark) return undefined;
   const { size } = benchmark.tasks[0];
-  const [once, prepared] = ["closest", "matcher"].map((name) => benchmark.packages[`ludishtein-match, ${name}`]);
+  const [once, prepared] = ["closest", "matcher"].map((name) => benchmark.packages[`ludishtein, ${name}`]);
   const pays = benchmark.tasks.find((_task, at) => prepared[at].time < once[at].time);
   return lines(results, t, {
     benchmark,

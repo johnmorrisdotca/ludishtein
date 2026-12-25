@@ -41,8 +41,8 @@ All of the code was written for this package. The methods come from published pa
 
 The benchmarks use word lists from other packages: [Kotoba](https://github.com/johnmorrisdotca/kotoba), [Jisho](https://github.com/johnmorrisdotca/jisho), [Nanori](https://github.com/johnmorrisdotca/nanori) and [Kuni](https://github.com/johnmorrisdotca/kuni). Those lists have licences of their own, and none of them are copied here. [Benchmarks](comparison.md#where-the-words-come-from) says which list comes from where. If you use one of them in your own project, read its notice.
 
-One list is in the repository, and not in the package you install: the large English dictionary for the benchmarks. It is from SCOWL by Kevin Atkinson, and [its notice](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/compare/scowl/Copyright) is beside it.
+One list is in the repository, and not in the package you install: the large English dictionary for the benchmarks. It is from SCOWL by Kevin Atkinson, and [its notice](https://github.com/johnmorrisdotca/ludishtein/blob/main/compare/scowl/Copyright) is beside it.
 
 ## Contributing
 
-What you send us is released under the same licence. [Contributing](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/CONTRIBUTING.md) has the rest.
+What you send us is released under the same licence. [Contributing](https://github.com/johnmorrisdotca/ludishtein/blob/main/CONTRIBUTING.md) has the rest.

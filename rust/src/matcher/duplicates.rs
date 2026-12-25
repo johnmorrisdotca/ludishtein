@@ -16,7 +16,7 @@ use crate::units::Unit;
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{near_duplicates, Pair};
+/// use ludishtein::{near_duplicates, Pair};
 ///
 /// let names = ["Jon Smith", "Mary Jones", "John Smith"];
 /// assert_eq!(near_duplicates(&names, 1), [Pair { first: 0, second: 2, distance: 1 }]);
@@ -39,7 +39,7 @@ pub struct Pair {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::near_duplicates;
+/// use ludishtein::near_duplicates;
 ///
 /// let names = ["Jon Smith", "Mary Jones", "John Smith"];
 /// let pairs = near_duplicates(&names, 1);
@@ -63,7 +63,7 @@ pub fn near_duplicates<S: AsRef<str>>(words: &[S], max: usize) -> Vec<Pair> {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{near_duplicates_with, sort_words, MatchOptions};
+/// use ludishtein::{near_duplicates_with, sort_words, MatchOptions};
 ///
 /// let names = ["Smith John", "Mary Jones", "Jon Smith"];
 /// let pairs = near_duplicates_with(&names, 1, &MatchOptions::new().normalize(sort_words));

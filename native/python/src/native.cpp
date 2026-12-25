@@ -44,7 +44,7 @@ PyTypeObject matcher_type = {PyVarObject_HEAD_INIT(nullptr, 0)};
 PyTypeObject ranker_type = {PyVarObject_HEAD_INIT(nullptr, 0)};
 
 void set_up_names() {
-    const Ref types(checked(PyImport_ImportModule("ludishtein_match._types")));
+    const Ref types(checked(PyImport_ImportModule("ludishtein._types")));
     const auto type = [&](const char* name) {
         return reinterpret_cast<PyTypeObject*>(checked(PyObject_GetAttrString(types.get(), name)));
     };
@@ -66,12 +66,11 @@ int fill_module(PyObject* module) {
                                        &edits_type<lm::EditBlock>};
         // A module that is taken out of sys.modules and imported again finds its types in use.
         if (!PyType_HasFeature(&values_type, Py_TPFLAGS_READY)) {
-            set_up_holder<MatcherState>(matcher_type, "ludishtein_match.Matcher", docs::matcher, matcher_new,
+            set_up_holder<MatcherState>(matcher_type, "ludishtein.Matcher", docs::matcher, matcher_new,
                                         matcher_methods);
-            set_up_holder<RankerState>(ranker_type, "ludishtein_match.Ranker", docs::ranker, ranker_new,
-                                       ranker_methods);
-            set_up_edits<lm::EditOperation>("ludishtein_match.EditOperations", docs::edits);
-            set_up_edits<lm::EditBlock>("ludishtein_match.EditBlocks", docs::edits);
+            set_up_holder<RankerState>(ranker_type, "ludishtein.Ranker", docs::ranker, ranker_new, ranker_methods);
+            set_up_edits<lm::EditOperation>("ludishtein.EditOperations", docs::edits);
+            set_up_edits<lm::EditBlock>("ludishtein.EditBlocks", docs::edits);
             set_up_values();
             for (PyTypeObject* const type : types) {
                 if (PyType_Ready(type) < 0) throw Raised{};
@@ -84,7 +83,7 @@ int fill_module(PyObject* module) {
         static std::vector<PyMethodDef> methods = module_methods(std::make_index_sequence<kinds>{});
         if (PyModule_AddFunctions(module, methods.data()) < 0) throw Raised{};
         // They are pickled by the name of their module, and this one is not on every computer.
-        const Ref package(checked(PyUnicode_FromString("ludishtein_match")));
+        const Ref package(checked(PyUnicode_FromString("ludishtein")));
         for (const PyMethodDef& one : methods) {
             if (one.ml_name == nullptr) break;
             const Ref function(checked(PyObject_GetAttrString(module, one.ml_name)));
@@ -105,8 +104,8 @@ PyModuleDef_Slot module_slots[] = {
     {0, nullptr},
 };
 PyModuleDef module_definition = {PyModuleDef_HEAD_INIT,
-                                 "ludishtein_match._native",
-                                 "The compiled part of ludishtein_match.",
+                                 "ludishtein._native",
+                                 "The compiled part of ludishtein.",
                                  0,
                                  nullptr,
                                  module_slots,

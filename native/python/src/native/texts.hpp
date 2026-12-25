@@ -4,16 +4,16 @@
 #include <algorithm>
 #include <vector>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
 #include "python.hpp"
 
 namespace {
 
-namespace lm = ludishtein_match;
-namespace ld = ludishtein_match::detail;
+namespace lm = ludishtein;
+namespace ld = ludishtein::detail;
 
-using ludishtein_match::detail::Letters;
+using ludishtein::detail::Letters;
 
 // Whether this is a str. Up to Python 3.11, one that an extension made in the old way has no characters until it is
 // asked for them.

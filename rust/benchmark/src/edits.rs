@@ -3,7 +3,7 @@
 use std::ops::Range;
 
 use levenshtein_diff::Edit as Diff;
-use ludishtein_match as lm;
+use ludishtein as lm;
 use seqalign::measures::{Levenshtein, LevenshteinOp};
 use seqalign::op::IndexedOperation;
 use seqalign::Align;
@@ -96,9 +96,9 @@ pub fn edits<'a>(form: &str, pairs: &'a [(String, String)], wanted: &dyn Fn(&str
     }
     let operations = form == "edit operations";
     if operations {
-        add!("ludishtein-match", |a, b| Edits::Operations(lm::edit_operations(a, b)));
+        add!("ludishtein", |a, b| Edits::Operations(lm::edit_operations(a, b)));
     } else {
-        add!("ludishtein-match", |a, b| Edits::Blocks(lm::edit_blocks(a, b)));
+        add!("ludishtein", |a, b| Edits::Blocks(lm::edit_blocks(a, b)));
     }
     add!("rust-edlib", |a, b| {
         let found = rust_edlib::align_runs(a.as_bytes(), b.as_bytes(), rust_edlib::AlignmentMode::Global, None, &[]);

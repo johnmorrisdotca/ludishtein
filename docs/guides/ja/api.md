@@ -5,7 +5,7 @@ order: 20
 description: "すべての関数、引数、初期値を 1 ページにまとめた表。"
 ---
 
-[リファレンス](https://johnmorrisdotca.github.io/ludishtein-match/docs/)には、関数ごとのページがあり、型と例を載せています。このページは、すべての関数の一覧です。
+[リファレンス](https://johnmorrisdotca.github.io/ludishtein/docs/)には、関数ごとのページがあり、型と例を載せています。このページは、すべての関数の一覧です。
 
 ## 一度だけ調べるか、何度も調べるか
 
@@ -49,7 +49,7 @@ description: "すべての関数、引数、初期値を 1 ページにまとめ
 
 ## /extra の関数
 
-`@johnmorrisdotca/ludishtein-match/extra` から import します。それぞれの例は、[追加の計算方法](extra-measures.md)にあります。
+`@johnmorrisdotca/ludishtein/extra` から import します。それぞれの例は、[追加の計算方法](extra-measures.md)にあります。
 
 | 呼び出し | 返すもの |
 |---|---|
@@ -99,7 +99,7 @@ description: "すべての関数、引数、初期値を 1 ページにまとめ
 `Match` には、`word`（単語）、`index`（リストの中の位置）、`distance`（距離）があります。`Pair` には、`first` と `second`（二つの項目の位置）、`distance` があります。
 
 ```ts
-import { type Match, type Matcher, type MatchOptions, closest, fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { type Match, type Matcher, type MatchOptions, closest, fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const options: MatchOptions = { swaps: true, normalize: fold };
 const lookup: Matcher = matcher(["Montréal", "Québec"], options);

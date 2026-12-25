@@ -8,7 +8,7 @@ description: "Find the entries of a list that are probably duplicates, group the
 `nearDuplicates` returns every pair of entries within a limit. Each pair has the index of both entries, and the distance between them. Two identical entries are a pair at distance 0.
 
 ```ts
-import { nearDuplicates } from "@johnmorrisdotca/ludishtein-match";
+import { nearDuplicates } from "@johnmorrisdotca/ludishtein";
 
 const names = ["Jon Smith", "Mary Jones", "John Smith", "Mary Jones"];
 
@@ -24,7 +24,7 @@ console.log(nearDuplicates(names, 1));
 Most duplicates differ in case, accents or an "Inc.", not in spelling. Remove those with [`normalize`](forgiving-matching.md#custom-normalization) and keep the limit low. This is a complete program:
 
 ```js
-import { fold, nearDuplicates } from "@johnmorrisdotca/ludishtein-match";
+import { fold, nearDuplicates } from "@johnmorrisdotca/ludishtein";
 
 const customers = ["Acme Tools Inc.", "Blue Door Café", "Maple Press", "ACME Tools", "Blue Door Cafe", "Maple Pres"];
 const tidy = (name) => fold(name).replace(/[.,]/g, "").replace(/ (inc|ltd|llc)$/, "");
@@ -50,7 +50,7 @@ A close pair is only a possible duplicate. Ann Lee and Anne Lee may be two peopl
 If A is close to B, and B to C, you may want all three together:
 
 ```ts
-import { nearDuplicates } from "@johnmorrisdotca/ludishtein-match";
+import { nearDuplicates } from "@johnmorrisdotca/ludishtein";
 
 const names = ["Jon Smith", "Mary Jones", "John Smith", "Johan Smith"];
 const leader = names.map((_, place) => place);
@@ -72,7 +72,7 @@ A and C can be further apart than your limit. With a high limit, a group can bec
 To find the entries of a new list that are already in an old one, create a matcher from the old list:
 
 ```ts
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const known = matcher(["Acme Tools", "Blue Door Café", "Maple Press"], { normalize: fold });
 

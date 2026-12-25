@@ -23,7 +23,7 @@ use lcs::common;
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{damerau_distance, distance, osa_distance};
+/// use ludishtein::{damerau_distance, distance, osa_distance};
 ///
 /// // Swap the two letters, then insert one between them.
 /// assert_eq!(damerau_distance("ca", "abc"), 2);
@@ -44,7 +44,7 @@ pub fn damerau_distance(first: &str, second: &str) -> usize {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{distance, indel_distance};
+/// use ludishtein::{distance, indel_distance};
 ///
 /// assert_eq!(indel_distance("colour", "color"), 1);
 /// assert_eq!(indel_distance("grey", "gray"), 2);
@@ -63,7 +63,7 @@ pub fn indel_distance(first: &str, second: &str) -> usize {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::lcs_length;
+/// use ludishtein::lcs_length;
 ///
 /// // S, a, s, k, a, t and n are in both, in this order.
 /// assert_eq!(lcs_length("Saskatoon", "Saskatchewan"), 7);
@@ -81,7 +81,7 @@ pub fn lcs_length(first: &str, second: &str) -> usize {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::hamming_distance;
+/// use ludishtein::hamming_distance;
 ///
 /// assert_eq!(hamming_distance("V8W 1P6", "V8V 1P6"), 1);
 /// assert_eq!(hamming_distance("10110", "1011"), 1);
@@ -100,7 +100,7 @@ pub fn hamming_distance(first: &str, second: &str) -> usize {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::similarity;
+/// use ludishtein::similarity;
 ///
 /// assert_eq!(similarity("Winnepeg", "Winnipeg"), 0.875);
 /// assert_eq!(similarity("same", "same"), 1.0);
@@ -130,7 +130,7 @@ fn units_in(text: &str) -> usize {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::jaro;
+/// use ludishtein::jaro;
 ///
 /// assert_eq!(format!("{:.3}", jaro("MARTHA", "MARHTA")), "0.944");
 /// assert_eq!(jaro("abc", "xyz"), 0.0);
@@ -150,7 +150,7 @@ pub fn jaro(first: &str, second: &str) -> f64 {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{jaro, jaro_winkler};
+/// use ludishtein::{jaro, jaro_winkler};
 ///
 /// assert_eq!(format!("{:.3}", jaro_winkler("Gordie Howe", "Gordy Howe")), "0.899");
 /// assert_eq!(format!("{:.3}", jaro("Gordie Howe", "Gordy Howe")), "0.832");
@@ -169,7 +169,7 @@ pub fn jaro_winkler(first: &str, second: &str) -> f64 {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{jaro, jaro_winkler_with};
+/// use ludishtein::{jaro, jaro_winkler_with};
 ///
 /// assert_eq!(jaro_winkler_with("Gordie Howe", "Gordy Howe", 0.0), jaro("Gordie Howe", "Gordy Howe"));
 /// assert_eq!(jaro_winkler_with("Gordie Howe", "Gordy Howe", 0.25), 1.0);

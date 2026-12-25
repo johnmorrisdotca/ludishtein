@@ -4,14 +4,14 @@
 #include <memory>
 #include <vector>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
 #include "words.hpp"
 
 namespace {
 
-namespace lm = ludishtein_match;
-namespace ld = ludishtein_match::detail;
+namespace lm = ludishtein;
+namespace ld = ludishtein::detail;
 
 struct MatcherState : Words {
     bool swaps = false;

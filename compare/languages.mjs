@@ -14,7 +14,7 @@ import { busy, machine } from "./bench.mjs";
 import { RAPID, RAPID_ALL } from "./figures.mjs";
 import { within } from "./labels.mjs";
 
-const OURS = "ludishtein-match";
+const OURS = "ludishtein";
 export const both = (make) => [make((en) => en), make((_en, ja) => ja)];
 export const LISTS = {
   "English words": "英単語",

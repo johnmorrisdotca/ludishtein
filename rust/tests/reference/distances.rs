@@ -1,6 +1,6 @@
 //! The distances that can have a limit.
 
-use ludishtein_match::*;
+use ludishtein::*;
 
 use crate::plain;
 use crate::random::{Random, ALPHABETS};

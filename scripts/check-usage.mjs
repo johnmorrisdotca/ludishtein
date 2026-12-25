@@ -10,7 +10,7 @@ import vue from "@vitejs/plugin-vue";
 import { build as bundle } from "esbuild";
 import { build as vite } from "vite";
 
-const name = "@johnmorrisdotca/ludishtein-match";
+const name = "@johnmorrisdotca/ludishtein";
 const usage = resolve(".usage");
 const home = join(usage, "node_modules", name);
 const at = (...parts) => join(usage, "examples", ...parts);

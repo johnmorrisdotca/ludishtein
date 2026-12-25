@@ -71,7 +71,7 @@ pairCharts.ratios = measureStrips("ratios", (t) => [
   t("The same scores as the ratios of RapidFuzz.", "RapidFuzz の ratio と同じスコア。"),
 ]);
 pairCharts.extra = measureStrips("extra", (t) => [
-  t("The measures of ludishtein-match/extra.", "もう一つのエントリーポイント /extra にある計算方法。"),
+  t("The measures of ludishtein/extra.", "もう一つのエントリーポイント /extra にある計算方法。"),
 ]);
 pairCharts.ranking = stripsOf("ranking", {
   group: (task, t) => capital(bestOf(task, t)),

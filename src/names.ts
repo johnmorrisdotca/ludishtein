@@ -5,7 +5,7 @@ import { fold } from "./text.js";
  *
  * @example
  * ```ts
- * import { matchRating, type MatchRating } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { matchRating, type MatchRating } from "@johnmorrisdotca/ludishtein/extra";
  *
  * const rating: MatchRating = matchRating("Catherine", "Kathryn");
  * console.log(rating);
@@ -110,7 +110,7 @@ const write = (code: Uint16Array, length: number): string => {
  *
  * @example
  * ```ts
- * import { matchRating } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { matchRating } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(matchRating("Smith", "Smyth"));
  * // { codes: [ 'SMTH', 'SMYTH' ], rating: 5, minimum: 3, match: true }

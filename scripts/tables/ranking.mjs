@@ -205,7 +205,7 @@ function pairsCaption({ pairs: { names, rows }, partial }, t) {
     .join(t(" ", ""));
 }
 
-/** What the table without ludishtein-match leaves out, and why. */
+/** What the table without ludishtein leaves out, and why. */
 function withoutUs({ packages, partial, others }, jobs, t) {
   const kindsOf = (rows) => new Set(rows.flatMap((one) => Object.keys(one.jobs)));
   const [had, has] = [kindsOf([...packages, ...partial]), kindsOf([...others.packages, ...others.partial])];

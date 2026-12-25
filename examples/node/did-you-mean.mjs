@@ -1,4 +1,4 @@
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["add", "commit", "comment", "push", "pull"]);
 

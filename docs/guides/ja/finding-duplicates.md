@@ -8,7 +8,7 @@ description: "リストから二重に登録されていそうな項目を見つ
 `nearDuplicates` は、近い項目の組をすべて返します。それぞれの組には、二つの項目の位置と編集距離が入っています。まったく同じ文字列が二つあれば、距離 0 の組になります。
 
 ```ts
-import { nearDuplicates } from "@johnmorrisdotca/ludishtein-match";
+import { nearDuplicates } from "@johnmorrisdotca/ludishtein";
 
 const names = ["Jon Smith", "Mary Jones", "John Smith", "Mary Jones"];
 
@@ -24,7 +24,7 @@ console.log(nearDuplicates(names, 1));
 重複の多くは、つづりではなく、大文字と小文字、アクセント、Inc. などの違いです。それらを [`normalize`](forgiving-matching.md#独自のルール) で取り除き、上限は低くしておきます。次は、そのまま動くプログラムです。
 
 ```js
-import { fold, nearDuplicates } from "@johnmorrisdotca/ludishtein-match";
+import { fold, nearDuplicates } from "@johnmorrisdotca/ludishtein";
 
 const customers = ["Acme Tools Inc.", "Blue Door Café", "Maple Press", "ACME Tools", "Blue Door Cafe", "Maple Pres"];
 const tidy = (name) => fold(name).replace(/[.,]/g, "").replace(/ (inc|ltd|llc)$/, "");
@@ -50,7 +50,7 @@ for (const { first, second, distance } of nearDuplicates(customers, 1, { normali
 A と B が近く、B と C も近いときは、三つをまとめて見たいことがあります。
 
 ```ts
-import { nearDuplicates } from "@johnmorrisdotca/ludishtein-match";
+import { nearDuplicates } from "@johnmorrisdotca/ludishtein";
 
 const names = ["Jon Smith", "Mary Jones", "John Smith", "Johan Smith"];
 const leader = names.map((_, place) => place);
@@ -72,7 +72,7 @@ A と C の距離が、上限より大きいこともあります。上限が高
 新しいリストの項目が、前からあるリストに入っているかを調べるには、前からあるリストで `matcher` を作ります。
 
 ```ts
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const known = matcher(["Acme Tools", "Blue Door Café", "Maple Press"], { normalize: fold });
 

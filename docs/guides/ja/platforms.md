@@ -33,15 +33,15 @@ JavaScript 版には依存パッケージがありません。Node だけの機�
 | React Native | JavaScript の標準機能しか使わない。 |
 | 古いブラウザー | コードは ES2022。必要なら、バンドラーで古い形式に変換する。 |
 
-動かなかったら、[Issues](https://github.com/johnmorrisdotca/ludishtein-match/issues) で知らせてください。
+動かなかったら、[Issues](https://github.com/johnmorrisdotca/ludishtein/issues) で知らせてください。
 
 ## 環境ごとの速さ
 
 <!-- bench:platforms -->
 
-10,000 語、2 文字違いまでの検索（µs）と、8 文字どうしの距離（ns）。ludishtein-match と fastest-levenshtein の比較です。
+10,000 語、2 文字違いまでの検索（µs）と、8 文字どうしの距離（ns）。ludishtein と fastest-levenshtein の比較です。
 
-| 環境 | エンジン | 検索 | fastest-levenshtein | ludishtein-match は | 二つの文字列 | fastest-levenshtein | ludishtein-match は |
+| 環境 | エンジン | 検索 | fastest-levenshtein | ludishtein は | 二つの文字列 | fastest-levenshtein | ludishtein は |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Node 22.22.0 | V8 12.4.254.21 | **0.476** | 186 | 392 倍速い | **13.6** | 38.9 | 2.8 倍速い |
 | Node 24.24.0 | V8 13.6.233.17 | **0.474** | 189 | 398 倍速い | **14.2** | 38.6 | 2.7 倍速い |
@@ -65,29 +65,29 @@ Apple M5 Max、2026 年 12 月 24 日。
 パッケージマネージャーごとのコマンドは、[インストール](installation.md)にあります。import の書き方は、どの環境でも同じです。
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("ndoe", ["bun", "deno", "node"], 1, { swaps: true })?.word);
 // node
 ```
 
-Deno では、`import` に直接 `npm:@johnmorrisdotca/ludishtein-match` と書くこともできます。その場合、先に追加しておく必要はありません。
+Deno では、`import` に直接 `npm:@johnmorrisdotca/ludishtein` と書くこともできます。その場合、先に追加しておく必要はありません。
 
 ## ES モジュールと CommonJS
 
 配布しているのは ES モジュールだけです。Node 22.12 以降なら、`require` でも読み込めます。
 
 ```js no-check
-const { closest } = require("@johnmorrisdotca/ludishtein-match");
+const { closest } = require("@johnmorrisdotca/ludishtein");
 ```
 
-それより古い Node 22 では、`async` 関数の中で `await import("@johnmorrisdotca/ludishtein-match")` を使ってください。
+それより古い Node 22 では、`async` 関数の中で `await import("@johnmorrisdotca/ludishtein")` を使ってください。
 
 ## CDN から読み込む
 
 ```html
 <script type="module">
-  import { closest } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein-match@1/+esm";
+  import { closest } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein@1/+esm";
 
   console.log(closest("Otawa", ["Halifax", "Ottawa", "Toronto"]).word);
 </script>
@@ -100,7 +100,7 @@ const { closest } = require("@johnmorrisdotca/ludishtein-match");
 とても長いリストの `matcher` は、ワーカーで作ってください。索引を作る間も、ページが固まりません。次は `worker.js` です。
 
 ```js no-check
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 let didYouMean;
 

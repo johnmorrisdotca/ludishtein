@@ -20,7 +20,7 @@ import {
  *
  * @example
  * ```ts
- * import { closest, type Match } from "@johnmorrisdotca/ludishtein-match";
+ * import { closest, type Match } from "@johnmorrisdotca/ludishtein";
  *
  * const found: Match | undefined = closest("comit", ["add", "commit", "push"]);
  * console.log(found);
@@ -40,7 +40,7 @@ export interface Match {
  *
  * @example
  * ```ts
- * import { closest, fold, type MatchOptions } from "@johnmorrisdotca/ludishtein-match";
+ * import { closest, fold, type MatchOptions } from "@johnmorrisdotca/ludishtein";
  *
  * const forgiving: MatchOptions = { swaps: true, normalize: fold };
  * console.log(closest("QUEBCE", ["Montréal", "Québec"], 1, forgiving));
@@ -67,7 +67,7 @@ export interface MatchOptions {
  *
  * @example
  * ```ts
- * import { matcher, type Matcher } from "@johnmorrisdotca/ludishtein-match";
+ * import { matcher, type Matcher } from "@johnmorrisdotca/ludishtein";
  *
  * const didYouMean: Matcher = matcher(["add", "commit", "comment", "push"]);
  * console.log(didYouMean("commt")?.word);
@@ -178,7 +178,7 @@ export function editsTo(word: string, limit: number): number {
  *
  * @example
  * ```ts
- * import { matcher } from "@johnmorrisdotca/ludishtein-match";
+ * import { matcher } from "@johnmorrisdotca/ludishtein";
  *
  * const didYouMean = matcher(["add", "commit", "push", "pull"]);
  * console.log(didYouMean("comit"));

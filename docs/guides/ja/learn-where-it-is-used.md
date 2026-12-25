@@ -81,7 +81,7 @@ description: "つづりの訂正、検索、コマンド、名簿、DNA、音声
 **絵文字。** 🍣 は 1 文字に見えます。JavaScript では、二つの単位（コード単位）で保存されています。三人家族の 👩‍👩‍👧 は、八つです。このライブラリは、JavaScript の `length` と同じように、この単位で数えます。ですから、絵文字を一つ別のものに変えると、距離が 1 になることも、それより大きくなることもあります。くわしくは、[注意点と制限](notes-and-limits.md#1-文字の数え方)をご覧ください。
 
 ```ts
-import { distance, fold, osaDistance } from "@johnmorrisdotca/ludishtein-match";
+import { distance, fold, osaDistance } from "@johnmorrisdotca/ludishtein";
 
 console.log(distance("résumé", "resume"), distance(fold("résumé"), fold("resume")));
 // 2 0

@@ -10,7 +10,7 @@ An edit distance suits single words. `maple syrup` is many edits from `Pure mapl
 ## Rank a list
 
 ```ts
-import { fold, ranker } from "@johnmorrisdotca/ludishtein-match";
+import { fold, ranker } from "@johnmorrisdotca/ludishtein";
 
 const products = ["Pure maple syrup, 500 ml", "Maple candy, 100 g", "Pancake mix, 1 kg"];
 const rank = ranker(products, { normalize: fold });
@@ -24,7 +24,7 @@ console.log(rank("garlic", 60));
 `ranker` reads the list once and returns a function, as `matcher` does. The second argument is the lowest score you accept. For several results, best first:
 
 ```ts
-import { fold, ranker } from "@johnmorrisdotca/ludishtein-match";
+import { fold, ranker } from "@johnmorrisdotca/ludishtein";
 
 const products = ["Pure maple syrup, 500 ml", "Maple candy, 100 g", "Pancake mix, 1 kg"];
 const rank = ranker(products, { normalize: fold });
@@ -37,7 +37,7 @@ for (const { word, score } of rank.search("syrup maple", 2, 60)) console.log(Mat
 You can change the list later. `add` takes an array of words and puts them at the end, `clear` removes all the words, and `size` is how many there are:
 
 ```ts
-import { ranker } from "@johnmorrisdotca/ludishtein-match";
+import { ranker } from "@johnmorrisdotca/ludishtein";
 
 const rank = ranker(["Maple candy, 100 g"]);
 rank.add(["Pancake mix, 1 kg", "Birch syrup, 250 ml"]);
@@ -66,7 +66,7 @@ All of them come from the Indel distance. `ratio` is 100 × (1 − Indel distanc
 `weightedRatio` depends on the lengths. If the longer string is less than 1.5 times as long as the shorter, it is the higher of `ratio` and 0.95 × `tokenRatio`. Otherwise it is the highest of `ratio`, 0.9 × `partialRatio` and 0.9 × 0.95 × `partialTokenRatio`. When one string is more than 8 times as long as the other, 0.6 takes the place of 0.9.
 
 ```ts
-import { partialRatio, ratio, tokenSetRatio, tokenSortRatio } from "@johnmorrisdotca/ludishtein-match";
+import { partialRatio, ratio, tokenSetRatio, tokenSortRatio } from "@johnmorrisdotca/ludishtein";
 
 const pairs = [["maple leafs", "leafs maple"], ["maple leafs", "toronto maple leafs"]];
 
@@ -88,7 +88,7 @@ Be careful with the partial and set ratios. One word in common can be enough for
 `partialMatch` returns the part of the longer string that matches best:
 
 ```ts
-import { partialMatch } from "@johnmorrisdotca/ludishtein-match";
+import { partialMatch } from "@johnmorrisdotca/ludishtein";
 
 const label = "Pure maple syrup, 500 ml";
 const { start, end } = partialMatch("maple sirup", label);
@@ -104,8 +104,8 @@ If you do not know which string is longer, check `within`. It is `"first"` or `"
 A customer has a name, a company and a city, and people type a bit of each. `recordRanker`, from the [`/extra` import](extra-measures.md), scores every field and returns the mean. `weight` is how much a field counts compared with the others.
 
 ```js
-import { fold } from "@johnmorrisdotca/ludishtein-match";
-import { recordRanker } from "@johnmorrisdotca/ludishtein-match/extra";
+import { fold } from "@johnmorrisdotca/ludishtein";
+import { recordRanker } from "@johnmorrisdotca/ludishtein/extra";
 
 const customers = [
   { name: "Ann Lee", company: "Maple Press", city: "Ottawa" },
@@ -143,7 +143,7 @@ A score is not a probability. 80 does not mean "80 percent sure".
 The ratios compare strings as they are, so `Maple` and `maple` differ. Pass `normalize: fold` to `ranker`. To drop punctuation as well:
 
 ```ts
-import { fold, ratio } from "@johnmorrisdotca/ludishtein-match";
+import { fold, ratio } from "@johnmorrisdotca/ludishtein";
 
 const words = (text: string) => fold(text).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
@@ -161,7 +161,7 @@ Japanese and Chinese have no spaces between words, so the token ratios see one l
 
 Microseconds for each name looked up. Lower is better.
 
-| Task | ludishtein-match | The others, and how ludishtein-match compares |
+| Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
 | The best of 1,000, Weighted ratio | **6.05** | RapidFuzz (all cores) 18.1 (2.9× faster), rapidfuzz-js 173 (28× faster), RapidFuzz (many at once) 251 (41× faster), RapidFuzz (one at a time) 257 (42× faster), rapid-fuzzy 675\* (111× faster) |
 | The 5 best of 1,000, Weighted ratio | **61.3** | RapidFuzz (all cores) 22.8 (2.7× slower), rapidfuzz-js 253 (4.1× faster), RapidFuzz (many at once) 306 (4.9× faster), RapidFuzz (one at a time) 312 (5.0× faster), rapid-fuzzy 680\* (11× faster) |
@@ -182,7 +182,7 @@ Microseconds for each name looked up. Lower is better.
 
 Microseconds for each name looked up. Lower is better.
 
-| Task | ludishtein-match | The others, and how ludishtein-match compares |
+| Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
 | The best of 1,000 names in two fields | **17.0** | RapidFuzz (all cores) 1.67 (11× slower), RapidFuzz (many at once) 6.20 (2.8× slower), RapidFuzz (one at a time) 45.7 (2.6× faster), distance-wasm 91.3 (5.3× faster), rapidfuzz-js 162 (9.5× faster), string-metrics-wasm 218 (12× faster), rapid-fuzzy 277 (16× faster) |
 | The best of 10,000 names in two fields | **185** | RapidFuzz (all cores) 16.4 (12× slower), RapidFuzz (many at once) 63.6 (3.0× slower), RapidFuzz (one at a time) 441 (2.3× faster), distance-wasm 924 (4.9× faster), rapidfuzz-js 1,614 (8.7× faster), string-metrics-wasm 2,315 (12× faster), rapid-fuzzy 2,894 (15× faster) |
@@ -193,9 +193,9 @@ Microseconds for each name looked up. Lower is better.
 
 <!-- bench:ratios -->
 
-Nanoseconds for each pair. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Nanoseconds for each pair. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
-| Task | ludishtein-match | Fastest of the others | RapidFuzz at its best | ludishtein-match is |
+| Task | ludishtein | Fastest of the others | RapidFuzz at its best | ludishtein is |
 | --- | ---: | ---: | ---: | ---: |
 | Ratio, names | **36.8** | RapidFuzz (many at once) 50.3 | RapidFuzz (many at once) 50.3 · 1.3× faster | **1.3× faster** |
 | Ratio, sentences | **224** | RapidFuzz (many at once) 125 | RapidFuzz (many at once) 125 · 1.8× slower | **1.8× slower** |
@@ -232,7 +232,7 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | Ratio | Partial ratio | Token sort ratio | Token set ratio | Token ratio |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **36.8** | **138** | **126** | **164** | **182** |
+| **ludishtein** | TypeScript, WebAssembly | **36.8** | **138** | **126** | **164** | **182** |
 | RapidFuzz (many at once) | C++, Python | 50.3 · 1.3× faster | 259 · 1.8× faster | 148 · 1.1× faster | 246 · 1.5× faster | 312 · 1.7× faster |
 | RapidFuzz (one at a time) | C++, Python | 155 · 4.2× faster | 365 · 2.6× faster | 250 · 1.9× faster | 345 · 2.1× faster | 420 · 2.3× faster |
 | rapid-fuzzy | Rust, native | 133 · 3.6× faster | 352\* · 2.5× faster | 235\* · 1.8× faster | 534\* · 3.2× faster | – |
@@ -241,7 +241,7 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | Partial token sort ratio | Partial token set ratio | Partial token ratio | Weighted ratio | Quick ratio |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **228** | **183** | **178** | **176** | **39.8** |
+| **ludishtein** | TypeScript, WebAssembly | **228** | **183** | **178** | **176** | **39.8** |
 | RapidFuzz (many at once) | C++, Python | 336 · 1.4× faster | 246 · 1.3× faster | 248 · 1.3× faster | 279 · 1.5× faster | 50.8 · 1.2× faster |
 | RapidFuzz (one at a time) | C++, Python | 446 · 1.9× faster | 348 · 1.9× faster | 359 · 2.0× faster | 387 · 2.1× faster | 154 · 3.8× faster |
 | rapidfuzz-js | TypeScript | 885 · 3.8× faster | 771 · 4.2× faster | 822 · 4.6× faster | 731 · 4.1× faster | – |

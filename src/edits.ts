@@ -5,7 +5,7 @@ import { editsBack } from "./path.js";
  *
  * @example
  * ```ts
- * import { editOperations, type EditOperation } from "@johnmorrisdotca/ludishtein-match";
+ * import { editOperations, type EditOperation } from "@johnmorrisdotca/ludishtein";
  *
  * const edits: readonly EditOperation[] = editOperations("commt", "commit");
  * console.log(edits);
@@ -24,7 +24,7 @@ export interface EditOperation {
  *
  * @example
  * ```ts
- * import { editBlocks, type EditBlock } from "@johnmorrisdotca/ludishtein-match";
+ * import { editBlocks, type EditBlock } from "@johnmorrisdotca/ludishtein";
  *
  * const blocks: readonly EditBlock[] = editBlocks("push", "pushed");
  * console.log(blocks.map(({ kind, toStart, toEnd }) => `${kind} ${toStart}-${toEnd}`));
@@ -51,7 +51,7 @@ export interface EditBlock {
  *
  * @example
  * ```ts
- * import { editOperations } from "@johnmorrisdotca/ludishtein-match";
+ * import { editOperations } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(editOperations("kitten", "sitting"));
  * // [
@@ -77,7 +77,7 @@ export function editOperations(from: string, to: string): readonly EditOperation
  *
  * @example
  * ```ts
- * import { editBlocks } from "@johnmorrisdotca/ludishtein-match";
+ * import { editBlocks } from "@johnmorrisdotca/ludishtein";
  *
  * const [from, to] = ["Winnepeg MB", "Winnipeg"];
  * for (const { kind, fromStart, fromEnd, toStart, toEnd } of editBlocks(from, to)) {
@@ -126,7 +126,7 @@ export function editBlocks(from: string, to: string): readonly EditBlock[] {
  *
  * @example
  * ```ts
- * import { applyEdits, editOperations } from "@johnmorrisdotca/ludishtein-match";
+ * import { applyEdits, editOperations } from "@johnmorrisdotca/ludishtein";
  *
  * const edits = editOperations("kitten", "sitting");
  * console.log(applyEdits(edits, "kitten", "sitting"), applyEdits(edits.slice(0, 1), "kitten", "sitting"));

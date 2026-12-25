@@ -78,7 +78,7 @@ describe.skipIf(!existsSync(FILE))("the figures of the live graphs", () => {
         for (const one of data.packages) add(one.name, [...one.values, ...(one.prepare ?? [])]);
       if (data.kind === "every")
         for (const { ours, others } of data.tests) {
-          add("ludishtein-match", [ours]);
+          add("ludishtein", [ours]);
           for (const [at, time] of others) add(data.packages[at].name, [time]);
         }
       if (data.kind === "cost")
@@ -101,7 +101,7 @@ describe.skipIf(!existsSync(FILE))("the figures of the live graphs", () => {
           if (prepare !== undefined && !has(prepare)) missing.push(`${name}, prepared: ${id}`);
         }
     for (const [id, { gzipped }] of Object.entries<{ gzipped?: number }>(results.facts.packages)) {
-      const name = { RapidFuzz: "RapidFuzz (many at once)", "ludishtein-match": "ludishtein-match, everything" }[id];
+      const name = { RapidFuzz: "RapidFuzz (many at once)", ludishtein: "ludishtein, everything" }[id];
       if (gzipped && !shown.get(name ?? nameOf(id, en))?.has(five(gzipped / 1000))) missing.push(`size: ${id}`);
     }
     assert.deepEqual(missing, []);
@@ -138,7 +138,7 @@ describe.skipIf(!existsSync(FILE))("the figures of the live graphs", () => {
       ).length;
       assert.match(finding, new RegExp(`, ${less} (is|are|needs?|takes?) (smaller|less)$`));
       assert.equal(
-        finding.startsWith("ludishtein-match has the fastest"),
+        finding.startsWith("ludishtein has the fastest"),
         Math.min(...times.map((one) => one ?? 1e9)) === times[0],
       );
     }
@@ -222,7 +222,7 @@ describe.skipIf(!existsSync(FILE))("the figures of the live graphs", () => {
     for (const [name, { en: data }] of each) {
       if (data.kind !== "tests" || data.amount) continue;
       for (const [at, { finding, label }] of data.tests.entries()) {
-        if (!finding.startsWith("ludishtein-match is fastest")) continue;
+        if (!finding.startsWith("ludishtein is fastest")) continue;
         assert.ok(first(data, at) === "ours", `${name}: ${label}`);
         checked++;
       }

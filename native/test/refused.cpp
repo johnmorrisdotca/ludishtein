@@ -4,9 +4,9 @@
 #include <string>
 #include <vector>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
-namespace lm = ludishtein_match;
+namespace lm = ludishtein;
 
 int main() {
     const std::vector<std::string> words = {"add", "commit"};

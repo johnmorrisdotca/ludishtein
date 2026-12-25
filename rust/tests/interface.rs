@@ -2,7 +2,7 @@
 
 use std::fmt::Debug;
 
-use ludishtein_match::*;
+use ludishtein::*;
 
 #[test]
 fn public_types_can_be_shared_and_shown() {

@@ -4,7 +4,7 @@
  *
  * @example
  * ```ts
- * import { hammingDistance, ranker, type Scorer } from "@johnmorrisdotca/ludishtein-match";
+ * import { hammingDistance, ranker, type Scorer } from "@johnmorrisdotca/ludishtein";
  *
  * const samePlaces: Scorer = (first, second) => -hammingDistance(first, second);
  * console.log(ranker(["V8W 1P6", "V5K 0A1"], { score: samePlaces })("V8V 1P6"));

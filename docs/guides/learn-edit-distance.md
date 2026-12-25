@@ -102,7 +102,7 @@ Sometimes two paths are equally short. From `kiten` to `kitten`, was the first `
 `distance` returns the number, and `editOperations` the path back through the table.
 
 ```ts
-import { distance, editOperations } from "@johnmorrisdotca/ludishtein-match";
+import { distance, editOperations } from "@johnmorrisdotca/ludishtein";
 
 console.log(distance("kitten", "sitting"));
 // 3

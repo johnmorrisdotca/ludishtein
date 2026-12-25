@@ -82,7 +82,7 @@ A から C へまっすぐ行くほうが、B に寄るより遠いというこ�
 このライブラリの検索は、一つ目の数え方を使います。三角不等式で単語を飛ばすことはないので、問題ありません。何を根拠に飛ばしているかは、[Learn 8](learn-why-no-word-is-missed.md) で説明します。
 
 ```ts
-import { damerauDistance, distance, osaDistance } from "@johnmorrisdotca/ludishtein-match";
+import { damerauDistance, distance, osaDistance } from "@johnmorrisdotca/ludishtein";
 
 for (const [first, second] of [["planet", "plaent"], ["ca", "abc"], ["on", "neo"]] as const) {
   console.log(first, second, distance(first, second), osaDistance(first, second), damerauDistance(first, second));

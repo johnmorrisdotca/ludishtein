@@ -116,7 +116,7 @@ description: "ハミング距離、最長共通部分列、Indel 距離、0 か�
 - 二つの文章の変わったところを知る：最長共通部分列
 
 ```ts
-import { hammingDistance, indelDistance, lcsLength, ratio, similarity, tokenSortRatio } from "@johnmorrisdotca/ludishtein-match";
+import { hammingDistance, indelDistance, lcsLength, ratio, similarity, tokenSortRatio } from "@johnmorrisdotca/ludishtein";
 
 console.log(hammingDistance("10110", "11100"), lcsLength("kitten", "sitting"), indelDistance("kitten", "sitting"));
 // 2 4 5

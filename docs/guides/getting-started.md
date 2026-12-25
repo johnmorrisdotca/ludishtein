@@ -10,7 +10,7 @@ This page builds a "Did you mean?" for a list of cities.
 ## Install
 
 ```sh
-npm install @johnmorrisdotca/ludishtein-match
+npm install @johnmorrisdotca/ludishtein
 ```
 
 It needs Node 22 or later, or a current browser. It is an ES module with TypeScript types and no dependencies. [Installation](installation.md) covers Yarn, Deno, a script tag and the other languages.
@@ -20,7 +20,7 @@ It needs Node 22 or later, or a current browser. It is an ES module with TypeScr
 Save this as `cities.mjs` and run `node cities.mjs`:
 
 ```js
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"]);
 
@@ -35,7 +35,7 @@ console.log(didYouMean("Tornto"));
 Without a limit there is always a result, even when no word is close. The second argument is the largest number of edits you allow:
 
 ```js
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"]);
 
@@ -50,7 +50,7 @@ console.log(didYouMean("pizza", 2));
 ## Ignore case, accents and swapped letters
 
 ```js
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
 
@@ -65,7 +65,7 @@ console.log(didYouMean("QUEBCE", 2));
 `search` takes the number of results you want, and then the limit. The closest come first.
 
 ```js
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["commit", "comment", "command", "push"]);
 
@@ -78,7 +78,7 @@ console.log(didYouMean.search("commt", 3, 2).map(({ word }) => word));
 `matcher` takes strings. If your list has objects, pass their names, and use `index` to get the object:
 
 ```js
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const cities = [
   { name: "Halifax", province: "Nova Scotia" },
@@ -96,7 +96,7 @@ if (found) console.log(cities[found.index].province);
 For a single lookup, `closest` returns the same result without building an index.
 
 ```js
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("Otawa", ["Halifax", "Ottawa", "Toronto"], 2)?.word);
 // Ottawa

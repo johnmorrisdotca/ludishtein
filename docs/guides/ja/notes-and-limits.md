@@ -12,7 +12,7 @@ description: "1 文字の数え方、空の文字列、重複した単語、同�
 **絵文字**は、二つ以上の単位でできています。
 
 ```ts
-import { distance } from "@johnmorrisdotca/ludishtein-match";
+import { distance } from "@johnmorrisdotca/ludishtein";
 
 console.log(distance("ok", "ok👍"), distance("👍", "👎"));
 // 2 1
@@ -21,7 +21,7 @@ console.log(distance("ok", "ok👍"), distance("👍", "👎"));
 **アクセントが別の文字になっていることがあります。** その場合、`é` は 2 文字になり、1 文字の `é` とは一致しません。
 
 ```ts
-import { distance } from "@johnmorrisdotca/ludishtein-match";
+import { distance } from "@johnmorrisdotca/ludishtein";
 
 const typed = "cafe\u0301";
 
@@ -42,7 +42,7 @@ console.log(distance("café", typed), distance("café", typed.normalize("NFC")))
 空の文字列から単語までの距離は、その単語の長さと同じです。上限がなければ、空の入力には、リストの中でいちばん短い単語が返ります。
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("", ["yes", "no"])?.word, closest("", ["yes", "no"], 0));
 // no undefined
@@ -63,7 +63,7 @@ console.log(closest("yes", []));
 `matcher` は、リストをコピーして使います。元の配列にあとから単語を加えても、検索には出てきません。新しい `matcher` を作ってください。
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const pets = ["cat"];
 const didYouMean = matcher(pets);

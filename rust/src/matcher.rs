@@ -29,7 +29,7 @@ use words::{deepest, Words};
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{closest, Match};
+/// use ludishtein::{closest, Match};
 ///
 /// let provinces = ["Ontario", "Quebec", "Manitoba"];
 /// let found = closest("Quebeck", &provinces, None).unwrap();
@@ -77,7 +77,7 @@ enum List {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::Matcher;
+/// use ludishtein::Matcher;
 ///
 /// let words = ["add", "commit", "comment", "push"];
 /// let matcher = Matcher::new(&words);
@@ -108,7 +108,7 @@ impl Matcher {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::Matcher;
+    /// use ludishtein::Matcher;
     ///
     /// let matcher = Matcher::new(&["add", "commit", "push"]);
     /// assert_eq!(matcher.closest("pish", 1).unwrap().index, 2);
@@ -127,7 +127,7 @@ impl Matcher {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::{Matcher, MatchOptions};
+    /// use ludishtein::{Matcher, MatchOptions};
     ///
     /// let options = MatchOptions::new().normalize(|text| text.to_lowercase());
     /// let cities = Matcher::with_options(&["Toronto", "Montréal"], options);
@@ -152,7 +152,7 @@ impl Matcher {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::Matcher;
+    /// use ludishtein::Matcher;
     ///
     /// assert_eq!(Matcher::new(&["add", "commit", "push"]).len(), 3);
     /// ```
@@ -169,7 +169,7 @@ impl Matcher {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::Matcher;
+    /// use ludishtein::Matcher;
     ///
     /// assert!(Matcher::new::<&str>(&[]).is_empty());
     /// ```
@@ -186,7 +186,7 @@ impl Matcher {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::Matcher;
+    /// use ludishtein::Matcher;
     ///
     /// let words = ["add", "commit", "push"];
     /// let matcher = Matcher::new(&words);
@@ -217,7 +217,7 @@ impl Matcher {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::Matcher;
+    /// use ludishtein::Matcher;
     ///
     /// let words = ["comment", "commit", "push"];
     /// let matcher = Matcher::new(&words);

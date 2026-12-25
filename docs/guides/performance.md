@@ -9,7 +9,7 @@ This page is about using the package well. [Benchmarks](comparison.md) compares 
 
 <!-- bench:machine -->
 
-Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 24 December 2026. ludishtein-match 1.0.0, RapidFuzz 4.0.1 on Python 3.15.3, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0, talisman 1.1.6, rapidfuzz-js 0.13.0, rapid-fuzzy 2.3.2, @3leaps/string-metrics-wasm 0.3.11, @nlptools/distance-wasm 0.0.8, didyoumean2 7.0.4, symspell-ts 0.0.2, node-symspell 0.1.0, mnemonist 0.40.8, spellchecker-wasm 0.4.0, liblevenshtein 2.0.4, fastest-damerau-levenshtein 2.0.3, damerau-levenshtein 1.0.8, fast-levenshtein 3.0.0, levenshtein-edit-distance 3.0.1.
+Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 24 December 2026. ludishtein 1.0.0, RapidFuzz 4.0.1 on Python 3.15.3, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0, talisman 1.1.6, rapidfuzz-js 0.13.0, rapid-fuzzy 2.3.2, @3leaps/string-metrics-wasm 0.3.11, @nlptools/distance-wasm 0.0.8, didyoumean2 7.0.4, symspell-ts 0.0.2, node-symspell 0.1.0, mnemonist 0.40.8, spellchecker-wasm 0.4.0, liblevenshtein 2.0.4, fastest-damerau-levenshtein 2.0.3, damerau-levenshtein 1.0.8, fast-levenshtein 3.0.0, levenshtein-edit-distance 3.0.1.
 
 <!-- /bench:machine -->
 
@@ -21,14 +21,14 @@ Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 24 December 2026. ludish
 
 A number of lookups in 10,000 made-up words, within 2 edits.
 
-Milliseconds for all the lookups, building the index included. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Milliseconds for all the lookups, building the index included. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
 | Package | Written in | 1 lookup | 3 lookups | 10 lookups | 100 lookups | 1,000 lookups | 10,000 lookups |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | RapidFuzz (all cores) | C++, Python | 0.108 · 2.7× faster | 0.127 · 1.1× faster | 0.176 · 3.8× slower | 0.373 · 2.1× slower | 1.87 · 1.7× faster | 16.1 · 2.8× faster |
-| **ludishtein-match matcher** | TypeScript, WebAssembly | **0.743** | **0.744** | **0.745** | **0.775** | **1.09** | **5.66** |
+| **ludishtein matcher** | TypeScript, WebAssembly | **0.743** | **0.744** | **0.745** | **0.775** | **1.09** | **5.66** |
 | RapidFuzz (many at once) | C++, Python | 0.137 · 3.5× faster | 0.259 · 2.2× faster | 0.512 · 1.3× slower | 2.86 · 3.6× faster | 23.9 · 21× faster | 229 · 40× faster |
-| **ludishtein-match closest** | TypeScript, WebAssembly | **0.039** | **0.113** | **0.661** | **8.33** | **83.3** | **824** |
+| **ludishtein closest** | TypeScript, WebAssembly | **0.039** | **0.113** | **0.661** | **8.33** | **83.3** | **824** |
 | mnemonist (Pass-Join) | JavaScript | 2.10 · 53× faster | 2.09 · 18× faster | 2.15 · 3.2× faster | 3.16 · 4.0× faster | 12.3 · 11× faster | 106 · 18× faster |
 | RapidFuzz (one at a time) | C++, Python | 0.136 · 3.5× faster | 0.309 · 2.7× faster | 1.19 · 1.7× faster | 12.8 · 16× faster | 127 · 116× faster | 1,267 · 223× faster |
 | rapidfuzz-js | TypeScript | 0.416 · 10× faster | 0.970 · 8.5× faster | 3.26 · 4.9× faster | 32.7 · 42× faster | 343 · 314× faster | 3,428 · 605× faster |
@@ -53,11 +53,11 @@ The index cuts every word into pieces. A lookup that finds a word within two edi
 
 <!-- bench:growth -->
 
-Within 2 edits. Microseconds for each lookup. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Within 2 edits. Microseconds for each lookup. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
 | Package | Written in | 100 words | 1,000 words | 10,000 words | 100,000 words |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.199** | **0.401** | **0.520** | **1.14** |
+| **ludishtein** | TypeScript, WebAssembly | **0.199** | **0.401** | **0.520** | **1.14** |
 | RapidFuzz (all cores) | C++, Python | 0.068 · 3.0× slower | 0.205 · 2.0× slower | 1.65 · 3.1× faster | 17.3 · 15× faster |
 | mnemonist (Pass-Join) | JavaScript | 1.49 · 7.5× faster | 2.57 · 6.4× faster | 10.3 · 19× faster | 67.6 · 59× faster |
 | symspell-ts | TypeScript | 3.28 · 16× faster | 4.38 · 10× faster | 8.00 · 15× faster | 26.5 · 23× faster |
@@ -90,11 +90,11 @@ Long words are cut into long pieces, and few other words share a long piece. So 
 
 <!-- bench:word-length -->
 
-Microseconds for each lookup. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Microseconds for each lookup. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
 | Package | Written in | 3 characters | 4 characters | 6 characters | 8 characters | 12 characters | 16 characters |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.220** | **0.315** | **0.365** | **0.358** | **0.342** | **0.362** |
+| **ludishtein** | TypeScript, WebAssembly | **0.220** | **0.315** | **0.365** | **0.358** | **0.342** | **0.362** |
 | RapidFuzz (all cores) | C++, Python | 1.01 · 4.5× faster | 0.934 · 2.9× faster | 0.955 · 2.6× faster | 0.973 · 2.7× faster | 1.12 · 3.2× faster | 1.22 · 3.3× faster |
 | mnemonist (Pass-Join) | JavaScript | 3.17 · 14× faster | 3.78 · 11× faster | 2.78 · 7.6× faster | 1.97 · 5.5× faster | 1.72 · 5.0× faster | 1.57 · 4.3× faster |
 | symspell-ts | TypeScript | 5.52 · 25× faster | 3.79 · 12× faster | 4.07 · 11× faster | 5.91 · 16× faster | 5.40 · 15× faster | 5.63 · 15× faster |
@@ -119,7 +119,7 @@ Microseconds for each lookup. Lower is better. After the dot: how much faster or
 
 | Package | Written in | 24 characters | 32 characters | 33 characters | 48 characters | 64 characters |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.425** | **0.451** | **0.458** | **0.489** | **0.437** |
+| **ludishtein** | TypeScript, WebAssembly | **0.425** | **0.451** | **0.458** | **0.489** | **0.437** |
 | mnemonist (Pass-Join) | JavaScript | 1.70 · 4.0× faster | 1.82 · 4.0× faster | 2.05 · 4.4× faster | 2.43 · 4.9× faster | 2.11 · 4.8× faster |
 | RapidFuzz (all cores) | C++, Python | 1.91 · 4.5× faster | 2.34 · 5.1× faster | 3.83 · 8.3× faster | 5.53 · 11× faster | 4.58 · 10× faster |
 | node-symspell | JavaScript | 5.29 · 12× faster | 5.07 · 11× faster | 5.35 · 11× faster | 5.55 · 11× faster | 5.28 · 12× faster |
@@ -154,11 +154,11 @@ Beyond five edits, the query is compared with every word whose length is close e
 
 <!-- bench:edits -->
 
-Microseconds for each lookup. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Microseconds for each lookup. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
 | Package | Written in | Within 0 edits | Within 1 edit | Within 2 edits | Within 3 edits | No limit |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.033** | **0.314** | **0.458** | **0.456** | **0.460** |
+| **ludishtein** | TypeScript, WebAssembly | **0.033** | **0.314** | **0.458** | **0.456** | **0.460** |
 | RapidFuzz (all cores) | C++, Python | 1.84 · 55× faster | 2.62 · 8.3× faster | 3.22 · 7.0× faster | 3.31 · 7.2× faster | 3.37 · 7.3× faster |
 | symspell-ts | TypeScript | 0.034 · about the same | 1.46 · 4.6× faster | 18.0 · 39× faster | 199 · 436× faster | – |
 | node-symspell | JavaScript | 0.035 · about the same | 1.47 · 4.6× faster | 19.8 · 43× faster | 228 · 500× faster | – |
@@ -201,13 +201,13 @@ The package also allocates some lookup tables when it is imported, once for the 
 
 <!-- bench:memory -->
 
-Megabytes that an index takes, for lookups within 2 edits, not counting the words themselves. Lower is better. "×" is compared with ludishtein-match.
+Megabytes that an index takes, for lookups within 2 edits, not counting the words themselves. Lower is better. "×" is compared with ludishtein.
 
 | Package | 1,000 words | 10,000 words | 100,000 words |
 | --- | ---: | ---: | ---: |
 | rapidfuzz-js | 0.019 · 0.23× | 0.161 · 0.21× | 1.61 · 0.21× |
 | RapidFuzz (many at once) | 0.058 · 0.73× | 0.574 · 0.74× | 5.60 · 0.72× |
-| **ludishtein-match** | **0.079** | **0.772** | **7.78** |
+| **ludishtein** | **0.079** | **0.772** | **7.78** |
 | mnemonist (Pass-Join) | 0.276 · 3.5× | 1.82 · 2.4× | 10.3 · 1.3× |
 | mnemonist (BK-tree) | 0.198 · 2.5× | 1.97 · 2.5× | 19.9 · 2.6× |
 | liblevenshtein | 0.395 · 5.0× | 2.49 · 3.2× | 12.5 · 1.6× |
@@ -229,7 +229,7 @@ At worst, the time of `distance` grows with the length of one string times the l
 If you only need to know whether two strings are close, pass a limit as the third argument. `distance` stops as soon as the limit is passed, and returns one more than the limit:
 
 ```ts
-import { distance } from "@johnmorrisdotca/ludishtein-match";
+import { distance } from "@johnmorrisdotca/ludishtein";
 
 console.log(distance("kitten", "sitting", 5), distance("kitten", "sitting", 1));
 // 3 2

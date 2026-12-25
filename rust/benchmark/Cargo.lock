@@ -305,11 +305,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
-name = "ludishtein-match"
-version = "1.0.0"
+name = "ludishtein"
+version = "1.0.1"
 
 [[package]]
-name = "ludishtein-match-benchmark"
+name = "ludishtein-benchmark"
 version = "0.0.0"
 dependencies = [
  "bk-tree",
@@ -329,7 +329,7 @@ dependencies = [
  "levenshtein-diff",
  "levenshtein_automata",
  "libc",
- "ludishtein-match",
+ "ludishtein",
  "natural",
  "nltk-metrics",
  "rapidfuzz",

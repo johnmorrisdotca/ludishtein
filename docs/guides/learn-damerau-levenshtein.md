@@ -82,7 +82,7 @@ Take a tree of words such as the one on [page 7](learn-searching-a-list.md#a-tre
 This library can use the first rule in its searches, because it never uses the triangle rule to skip a word. [Page 8](learn-why-no-word-is-missed.md) shows what it relies on instead.
 
 ```ts
-import { damerauDistance, distance, osaDistance } from "@johnmorrisdotca/ludishtein-match";
+import { damerauDistance, distance, osaDistance } from "@johnmorrisdotca/ludishtein";
 
 for (const [first, second] of [["planet", "plaent"], ["ca", "abc"], ["on", "neo"]] as const) {
   console.log(first, second, distance(first, second), osaDistance(first, second), damerauDistance(first, second));

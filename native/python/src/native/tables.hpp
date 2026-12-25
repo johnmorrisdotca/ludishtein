@@ -5,14 +5,14 @@
 #include <span>
 #include <vector>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
 #include "measures.hpp"
 
 namespace {
 
-namespace lm = ludishtein_match;
-namespace ld = ludishtein_match::detail;
+namespace lm = ludishtein;
+namespace ld = ludishtein::detail;
 
 // Calls `work` with a measure that is only known now as one that the compiler knows.
 template <class Work, std::size_t... I>
@@ -53,7 +53,7 @@ inline PyBufferProcs values_as_buffer = {values_buffer, nullptr};
 inline PyTypeObject values_type = {PyVarObject_HEAD_INIT(nullptr, 0)};
 
 inline void set_up_values() {
-    values_type.tp_name = "ludishtein_match._native.Values";
+    values_type.tp_name = "ludishtein._native.Values";
     values_type.tp_basicsize = sizeof(ValuesObject);
     values_type.tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_DISALLOW_INSTANTIATION;
     values_type.tp_dealloc = values_free;
@@ -200,8 +200,7 @@ PyObject* score_many(PyObject*, PyObject* const* args, Py_ssize_t count, PyObjec
             {"score", Whole ? "rows" : "first", Whole ? "columns" : "second", "threads"}, 3, 3, args, count, keywords);
         const int kind = kind_of(score);
         if (kind < 0)
-            raise(PyExc_TypeError,
-                  "score must be one of the measures of ludishtein_match, such as ludishtein_match.ratio");
+            raise(PyExc_TypeError, "score must be one of the measures of ludishtein, such as ludishtein.ratio");
         const unsigned cores = to_threads(threads);
         if (const Ref values = long_lists(Whole, kind, first, second, cores))
             return checked(PyMemoryView_FromObject(values.get()));

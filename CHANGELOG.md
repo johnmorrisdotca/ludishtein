@@ -2,10 +2,13 @@
 
 ## [Unreleased]
 
-## [1.0.1] - 2026-12-24
+## [1.0.1] - 2026-12-25
 
-Better documentation. The code is the same as in 1.0.0.
+The package has a new name, and better documentation. The code is the same as in 1.0.0.
 
+- The package is now `@johnmorrisdotca/ludishtein`. `@johnmorrisdotca/ludishtein-match` stays at 1.0.0 and points here.
+- To move, change the name in your imports: `@johnmorrisdotca/ludishtein-match` to `@johnmorrisdotca/ludishtein`, and `@johnmorrisdotca/ludishtein-match/extra` to `@johnmorrisdotca/ludishtein/extra`.
+- For C++: include `ludishtein.hpp`, use the namespace `ludishtein`, and in CMake `find_package(ludishtein)` and the target `ludishtein::ludishtein`. Macros that began `LUDISHTEIN_MATCH_` begin `LUDISHTEIN_`.
 - The site and the README list the other packages of the family.
 - The guide to the measures says how `jaro` rounds.
 - The README and the overview point to the other text processing packages.

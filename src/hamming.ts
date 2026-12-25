@@ -26,7 +26,7 @@ export function placesApart(first: string, second: string, n: number): number {
  *
  * @example
  * ```ts
- * import { hammingDistance } from "@johnmorrisdotca/ludishtein-match";
+ * import { hammingDistance } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(hammingDistance("V8W 1P6", "V8V 1P5"), hammingDistance("commit", "commits"));
  * // 2 1

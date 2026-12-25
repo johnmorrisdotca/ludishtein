@@ -85,7 +85,7 @@ export function besideText(data: Tests, one: Package, test: number) {
   const found = data.higher ? compare(theirs, ours) : compare(ours, theirs);
   return { words: spaced(factor(found, t)), slower: found.kind === "slower" };
 }
-/** "ludishtein-match is " before "35× faster". Japanese has a space there before a digit, and none before a word. */
+/** "ludishtein is " before "35× faster". Japanese has a space there before a digit, and none before a word. */
 export const isBefore = (words: string) => `${say("is")}${/^\d/.test(words) ? " " : t(" ", "")}`;
 /** That as an element. The head of its column says who is faster, and those who hear the page have it in every row. */
 export function besideOf(words = "", slower = false) {
@@ -123,7 +123,7 @@ export function legend(parts: { kind: Sign; words: string; hollow?: boolean }[])
 /** What the signs of these packages mean. */
 export function legendOf(packages: { name: string; sign: Sign }[], differ = false) {
   // Ours and the others can be several packages, and each sign of RapidFuzz is one.
-  const words: Partial<Record<Sign, string>> = { ours: "ludishtein-match", other: say("others") };
+  const words: Partial<Record<Sign, string>> = { ours: "ludishtein", other: say("others") };
   const signs = ORDER.toReversed().flatMap((kind) => {
     const one = packages.find(({ sign }) => sign === kind);
     return one ? [{ kind, words: words[kind] ?? one.name }] : [];

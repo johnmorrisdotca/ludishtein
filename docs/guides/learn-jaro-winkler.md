@@ -114,7 +114,7 @@ Even the papers differ. The table in Winkler's paper of 1990 gives `MARTHA` and 
 The best limit depends on your names. Take some pairs that you know to be the same, and some that you know to be different, and look for the score that separates them.
 
 ```ts
-import { jaro, jaroWinkler } from "@johnmorrisdotca/ludishtein-match";
+import { jaro, jaroWinkler } from "@johnmorrisdotca/ludishtein";
 
 console.log(jaro("MARTHA", "MARHTA").toFixed(3), jaroWinkler("MARTHA", "MARHTA").toFixed(3));
 // 0.944 0.961

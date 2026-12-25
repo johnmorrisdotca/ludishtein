@@ -33,7 +33,7 @@ use meet::from_both_ends;
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::distance;
+/// use ludishtein::distance;
 ///
 /// assert_eq!(distance("kitten", "sitting"), 3);
 /// assert_eq!(distance("same", "same"), 0);
@@ -55,7 +55,7 @@ pub fn distance(first: &str, second: &str) -> usize {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{distance, osa_distance};
+/// use ludishtein::{distance, osa_distance};
 ///
 /// assert_eq!(distance("psuh", "push"), 2);
 /// assert_eq!(osa_distance("psuh", "push"), 1);
@@ -73,7 +73,7 @@ pub fn osa_distance(first: &str, second: &str) -> usize {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::distance_within;
+/// use ludishtein::distance_within;
 ///
 /// assert_eq!(distance_within("kitten", "sitting", 3), Some(3));
 /// assert_eq!(distance_within("kitten", "sitting", 2), None);
@@ -90,7 +90,7 @@ pub fn distance_within(first: &str, second: &str, max: usize) -> Option<usize> {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::osa_distance_within;
+/// use ludishtein::osa_distance_within;
 ///
 /// assert_eq!(osa_distance_within("psuh", "push", 1), Some(1));
 /// assert_eq!(osa_distance_within("psuh", "pull", 1), None);

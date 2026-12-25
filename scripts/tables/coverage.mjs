@@ -22,7 +22,7 @@ export const factBlocks = {
   size(results, t) {
     const { packages, date } = results.facts ?? {};
     if (!packages) return NOT_YET(t);
-    const { parts, gzipped, ...own } = packages["ludishtein-match"];
+    const { parts, gzipped, ...own } = packages["ludishtein"];
     const kb = (bytes) => figure(bytes / 1000);
     const share = (bytes) => {
       const times = bytes / parts.matcher.gzipped;
@@ -35,7 +35,7 @@ export const factBlocks = {
           cells: [
             `**${OURS}**${t(`, \`${name}\` only`, `（\`${name}\` だけ）`)}`,
             own.version,
-            languageOf("ludishtein-match", results),
+            languageOf("ludishtein", results),
             kb(one.gzipped),
             share(one.gzipped),
             own.dependencies,
@@ -48,7 +48,7 @@ export const factBlocks = {
         cells: [
           `**${OURS}**${t(", everything", "（全部）")}`,
           own.version,
-          languageOf("ludishtein-match", results),
+          languageOf("ludishtein", results),
           kb(gzipped),
           share(gzipped),
           own.dependencies,
@@ -72,7 +72,7 @@ export const factBlocks = {
     ].sort((one, other) => one.bytes - other.bytes);
     return join2(
       t(
-        'Kilobytes, minified and gzipped, of what the benchmarks use of each package, with its WebAssembly or native code. "Compared with" is the size next to the `matcher` of ludishtein-match.',
+        'Kilobytes, minified and gzipped, of what the benchmarks use of each package, with its WebAssembly or native code. "Compared with" is the size next to the `matcher` of ludishtein.',
         "測定で使った部分を圧縮したときの大きさ（キロバイト）。WebAssembly やネイティブのコードも含みます。「比較」は、このライブラリの `matcher` との比較です。",
       ),
       table(
@@ -320,7 +320,7 @@ export const factBlocks = {
         2,
       ),
       wrong
-        ? t("Some results of ludishtein-match were different.", "このライブラリの答えに、違うものがありました。")
+        ? t("Some results of ludishtein were different.", "このライブラリの答えに、違うものがありました。")
         : t("Every checked result was correct on all of them.", "確かめた答えは、どの環境でもすべて正しいものでした。"),
       t(
         `${cpu}, ${dateIn(date, t)}.${missing.length ? ` Not measured, because it could not be started here: ${missing.join(", ")}.` : ""}`,

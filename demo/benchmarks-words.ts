@@ -60,7 +60,7 @@ export const BENCHMARK_WORDS = {
     groupFastest: "Fastest in {fastest} of {n}",
     runGroup: "Run these: {group}",
     legend:
-      "Green: ludishtein-match is fastest, and the number is how many times faster than the next package. Red: another package is faster. Select a test to see the speed of each package.",
+      "Green: ludishtein is fastest, and the number is how many times faster than the next package. Red: another package is faster. Select a test to see the speed of each package.",
     recorded: "Recorded on an {machine} with {browser}, {date}.",
     yours: "Run on your computer.",
     timesFaster: "{n}×",
@@ -140,7 +140,7 @@ export const BENCHMARK_WORDS = {
     groupFastest: "{n}件中{fastest}件で最速",
     runGroup: "この種類だけ測定：{group}",
     legend:
-      "緑は ludishtein-match が最速の測定です。数字は、次に速いライブラリの何倍の速さかを示します。赤は、ほかのライブラリのほうが速かった測定です。測定を選ぶと、すべてのライブラリの速さが見られます。",
+      "緑は ludishtein が最速の測定です。数字は、次に速いライブラリの何倍の速さかを示します。赤は、ほかのライブラリのほうが速かった測定です。測定を選ぶと、すべてのライブラリの速さが見られます。",
     recorded: "{date}に{machine}の{browser}で測定した結果です。",
     yours: "お使いの端末で測定した結果です。",
     timesFaster: "{n}倍",

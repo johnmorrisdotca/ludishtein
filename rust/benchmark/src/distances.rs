@@ -36,7 +36,7 @@ pub fn pairs<'a>(pairs: &'a Pairs, swaps: bool, wanted: &dyn Fn(&str) -> bool) -
     let hint = (pairs[0].0.len() / 8).max(2);
     let mut all = if swaps {
         vec![
-            over("ludishtein-match", pairs, ludishtein_match::osa_distance),
+            over("ludishtein", pairs, ludishtein::osa_distance),
             over("rapidfuzz", pairs, |a, b| rapid_osa::distance(a.bytes(), b.bytes())),
             over("strsim", pairs, strsim::osa_distance),
             over("triple_accel", pairs, |a, b| {
@@ -54,7 +54,7 @@ pub fn pairs<'a>(pairs: &'a Pairs, swaps: bool, wanted: &dyn Fn(&str) -> bool) -
         ]
     } else {
         vec![
-            over("ludishtein-match", pairs, ludishtein_match::distance),
+            over("ludishtein", pairs, ludishtein::distance),
             over("rapidfuzz", pairs, |a, b| rapid::distance(a.bytes(), b.bytes())),
             over("rapidfuzz, with a hint", pairs, move |a, b| {
                 rapid::distance_with_args(a.bytes(), b.bytes(), &rapid::Args::default().score_hint(hint))
@@ -99,7 +99,7 @@ pub fn limits<'a>(
     }
     let mut all: Vec<Package<'a, Option<usize>>> = if swaps {
         vec![
-            over!("ludishtein-match", |a, b| ludishtein_match::osa_distance_within(a, b, max)),
+            over!("ludishtein", |a, b| ludishtein::osa_distance_within(a, b, max)),
             over!("rapidfuzz", |a: &String, b: &String| {
                 rapid_osa::distance_with_args(a.bytes(), b.bytes(), &rapid_osa::Args::default().score_cutoff(max))
             }),
@@ -115,7 +115,7 @@ pub fn limits<'a>(
         ]
     } else {
         vec![
-            over!("ludishtein-match", |a, b| ludishtein_match::distance_within(a, b, max)),
+            over!("ludishtein", |a, b| ludishtein::distance_within(a, b, max)),
             over!("rapidfuzz", |a: &String, b: &String| {
                 rapid::distance_with_args(a.bytes(), b.bytes(), &rapid::Args::default().score_cutoff(max))
             }),

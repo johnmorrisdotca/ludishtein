@@ -12,7 +12,7 @@ description: "二つの文字列の間の編集を取り出し、変わった文
 `editBlocks` は、両方の文字列をいくつかの部分に分けます。それぞれに、`equal`（同じ）、`replace`（置き換え）、`insert`（追加）、`delete`（削除）のどれかが付きます。
 
 ```ts
-import { editBlocks } from "@johnmorrisdotca/ludishtein-match";
+import { editBlocks } from "@johnmorrisdotca/ludishtein";
 
 const from = "Winnepeg MB";
 const to = "Winnipeg";
@@ -35,7 +35,7 @@ for (const { kind, fromStart, fromEnd, toStart, toEnd } of editBlocks(from, to))
 HTML には、このための要素が二つあります。`<del>` は消えた部分、`<ins>` は加わった部分です。ブラウザーは、`<del>` に取り消し線、`<ins>` に下線を引くので、赤と緑を見分けられなくても読めます。
 
 ```ts
-import { editBlocks } from "@johnmorrisdotca/ludishtein-match";
+import { editBlocks } from "@johnmorrisdotca/ludishtein";
 
 const safe = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 
@@ -61,7 +61,7 @@ console.log(marked("Winnepeg MB", "Winnipeg"));
 `editOperations` は、編集を 1 文字ずつ返します。その数は `distance` と同じです。
 
 ```ts
-import { distance, editOperations } from "@johnmorrisdotca/ludishtein-match";
+import { distance, editOperations } from "@johnmorrisdotca/ludishtein";
 
 const edits = editOperations("kitten", "sitting");
 
@@ -84,7 +84,7 @@ console.log(edits.length === distance("kitten", "sitting"));
 `applyEdits` は、渡された編集を実際に行います。すべての編集を渡すと、2 番目の文字列になります。最初のいくつかだけを渡すと、途中の文字列になります。
 
 ```ts
-import { applyEdits, editOperations } from "@johnmorrisdotca/ludishtein-match";
+import { applyEdits, editOperations } from "@johnmorrisdotca/ludishtein";
 
 const edits = editOperations("kitten", "sitting");
 
@@ -111,7 +111,7 @@ for (let count = 0; count <= edits.length; count++) console.log(applyEdits(edits
 
 1 組にかかる時間（ナノ秒）。小さいほど速いです。
 
-| 内容 | ludishtein-match | ほかのライブラリ（かっこ内は ludishtein-match と比べた速さ） |
+| 内容 | ludishtein | ほかのライブラリ（かっこ内は ludishtein と比べた速さ） |
 | --- | ---: | --- |
 | 一つずつ、単語 | **69.2** | RapidFuzz（1 組ずつ）117 (1.6 倍速い)、rapidfuzz-js 159 (2.3 倍速い) |
 | 一つずつ、名前 | **134** | RapidFuzz（1 組ずつ）161 (1.2 倍速い)、rapidfuzz-js 267 (1.9 倍速い) |

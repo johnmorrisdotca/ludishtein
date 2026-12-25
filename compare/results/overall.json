@@ -91,7 +91,7 @@
    "packages": [
     {
      "rank": 1,
-     "name": "ludishtein-match",
+     "name": "ludishtein",
      "ours": true,
      "version": "1.0.0",
      "written": "TypeScript, WebAssembly",
@@ -729,7 +729,7 @@
    },
    "pairs": {
     "names": [
-     "ludishtein-match",
+     "ludishtein",
      "levenjs",
      "rapidfuzz-js",
      "fastest-levenshtein",
@@ -1241,7 +1241,7 @@
     "equal": {
      "same": false,
      "order": [
-      "ludishtein-match",
+      "ludishtein",
       "levenjs",
       "rapidfuzz-js",
       "fastest-levenshtein",
@@ -1257,7 +1257,7 @@
     "own": {
      "same": true,
      "order": [
-      "ludishtein-match",
+      "ludishtein",
       "rapidfuzz-js"
      ]
     },
@@ -1265,7 +1265,7 @@
      "sets": 10000,
      "places": [
       {
-       "name": "ludishtein-match",
+       "name": "ludishtein",
        "best": 1,
        "worst": 1
       },
@@ -1339,7 +1339,7 @@
    "packages": [
     {
      "rank": 1,
-     "name": "ludishtein-match",
+     "name": "ludishtein",
      "ours": true,
      "version": "1.0.0",
      "written": "C++",
@@ -1916,7 +1916,7 @@
    },
    "pairs": {
     "names": [
-     "ludishtein-match",
+     "ludishtein",
      "RapidFuzz",
      "Levenshtein",
      "polyleven",
@@ -2264,7 +2264,7 @@
     "equal": {
      "same": true,
      "order": [
-      "ludishtein-match",
+      "ludishtein",
       "RapidFuzz",
       "Levenshtein",
       "polyleven",
@@ -2281,7 +2281,7 @@
      "sets": 10000,
      "places": [
       {
-       "name": "ludishtein-match",
+       "name": "ludishtein",
        "best": 1,
        "worst": 1
       },
@@ -2355,7 +2355,7 @@
    "packages": [
     {
      "rank": 1,
-     "name": "ludishtein-match",
+     "name": "ludishtein",
      "ours": true,
      "version": "1.0.0",
      "written": "C++",
@@ -2700,7 +2700,7 @@
    },
    "pairs": {
     "names": [
-     "ludishtein-match",
+     "ludishtein",
      "rapidfuzz-cpp",
      "WFA2-lib",
      "seqan3",
@@ -2816,7 +2816,7 @@
     "equal": {
      "same": true,
      "order": [
-      "ludishtein-match",
+      "ludishtein",
       "rapidfuzz-cpp",
       "WFA2-lib",
       "seqan3",
@@ -2828,7 +2828,7 @@
      "sets": 10000,
      "places": [
       {
-       "name": "ludishtein-match",
+       "name": "ludishtein",
        "best": 1,
        "worst": 1
       },
@@ -2876,7 +2876,7 @@
    "packages": [
     {
      "rank": 1,
-     "name": "ludishtein-match",
+     "name": "ludishtein",
      "ours": true,
      "version": "1.0.0",
      "written": "Rust",
@@ -3548,7 +3548,7 @@
    },
    "pairs": {
     "names": [
-     "ludishtein-match",
+     "ludishtein",
      "symspell_rs",
      "rapidfuzz",
      "levenshtein",
@@ -4366,7 +4366,7 @@
     "equal": {
      "same": false,
      "order": [
-      "ludishtein-match",
+      "ludishtein",
       "symspell_rs",
       "rapidfuzz",
       "levenshtein",
@@ -4380,7 +4380,7 @@
      "sets": 10000,
      "places": [
       {
-       "name": "ludishtein-match",
+       "name": "ludishtein",
        "best": 1,
        "worst": 1
       },

@@ -162,7 +162,7 @@ export function strips(
       ...picked,
       `${t("Shown", "表示")}${t(": ", "：")}${unitOf(benchmark, t)}${t(".", "。")}${t(" ", "")}${LOWER(t)}${t(" ", "")}${TENFOLD(t)}`,
       t(
-        "On the right: ludishtein-match against the fastest of the others, which is named under each line.",
+        "On the right: ludishtein against the fastest of the others, which is named under each line.",
         "右の数字は、ほかで最も速いもの（各行の下に名前）との比較。",
       ),
     ],

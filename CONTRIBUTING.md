@@ -1,6 +1,6 @@
 # Contributing
 
-Bug reports and ideas go in the [issues](https://github.com/johnmorrisdotca/ludishtein-match/issues). If your package is in the benchmarks and there is a faster way to use it, please say so.
+Bug reports and ideas go in the [issues](https://github.com/johnmorrisdotca/ludishtein/issues). If your package is in the benchmarks and there is a faster way to use it, please say so.
 
 ## The rules
 

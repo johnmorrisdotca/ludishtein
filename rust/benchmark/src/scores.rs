@@ -2,7 +2,7 @@
 
 use std::ops::Range;
 
-use ludishtein_match as lm;
+use ludishtein as lm;
 use rapidfuzz::distance as rapid;
 use rapidfuzz::fuzz;
 
@@ -52,7 +52,7 @@ pub fn pairs<'a>(kind: &str, pairs: &'a Pairs, wanted: &dyn Fn(&str) -> bool) ->
     let plainly = fuzzy_score::fuzz::Options { full_process: false, force_ascii: false };
     match kind {
         "distance" => add! {
-            "ludishtein-match": |a, b| lm::distance(a, b);
+            "ludishtein": |a, b| lm::distance(a, b);
             "rapidfuzz": |a, b| rapid::levenshtein::distance(a.bytes(), b.bytes());
             "strsim": |a, b| strsim::levenshtein(a, b);
             "triple_accel": |a, b| triple_accel::levenshtein_exp(a.as_bytes(), b.as_bytes());
@@ -68,7 +68,7 @@ pub fn pairs<'a>(kind: &str, pairs: &'a Pairs, wanted: &dyn Fn(&str) -> bool) ->
             "fuzzy-score": |a, b| fuzzy_score::distance::levenshtein(a, b);
         },
         "osa" => add! {
-            "ludishtein-match": |a, b| lm::osa_distance(a, b);
+            "ludishtein": |a, b| lm::osa_distance(a, b);
             "rapidfuzz": |a, b| rapid::osa::distance(a.bytes(), b.bytes());
             "strsim": |a, b| strsim::osa_distance(a, b);
             "triple_accel": |a, b| triple_accel::levenshtein::rdamerau_exp(a.as_bytes(), b.as_bytes());
@@ -80,7 +80,7 @@ pub fn pairs<'a>(kind: &str, pairs: &'a Pairs, wanted: &dyn Fn(&str) -> bool) ->
             "fuzzy-score": |a, b| fuzzy_score::distance::osa(a, b);
         },
         "damerau_distance" => add! {
-            "ludishtein-match": |a, b| lm::damerau_distance(a, b);
+            "ludishtein": |a, b| lm::damerau_distance(a, b);
             "rapidfuzz": |a, b| rapid::damerau_levenshtein::distance(a.bytes(), b.bytes());
             "strsim": |a, b| strsim::generic_damerau_levenshtein(a.as_bytes(), b.as_bytes());
             "fuzzt": |a, b| fuzzt::algorithms::damerau_levenshtein(a, b);
@@ -91,16 +91,16 @@ pub fn pairs<'a>(kind: &str, pairs: &'a Pairs, wanted: &dyn Fn(&str) -> bool) ->
             "fuzzy-score": |a, b| fuzzy_score::distance::damerau_levenshtein(a, b);
         },
         "indel_distance" => add! {
-            "ludishtein-match": |a, b| lm::indel_distance(a, b);
+            "ludishtein": |a, b| lm::indel_distance(a, b);
             "rapidfuzz": |a, b| rapid::indel::distance(a.bytes(), b.bytes());
         },
         "lcs_length" => add! {
-            "ludishtein-match": |a, b| lm::lcs_length(a, b);
+            "ludishtein": |a, b| lm::lcs_length(a, b);
             "rapidfuzz": |a, b| rapid::lcs_seq::similarity(a.bytes(), b.bytes());
             "textdistance": |a, b| textdistance::str::lcsseq(a, b);
         },
         "hamming_distance" => add! {
-            "ludishtein-match": |a, b| lm::hamming_distance(a, b);
+            "ludishtein": |a, b| lm::hamming_distance(a, b);
             "rapidfuzz": |a, b| rapid::hamming::distance(a.bytes(), b.bytes()).unwrap();
             "strsim": |a, b| strsim::generic_hamming(a.as_bytes(), b.as_bytes()).unwrap();
             "triple_accel": |a, b| triple_accel::hamming(a.as_bytes(), b.as_bytes());
@@ -113,7 +113,7 @@ pub fn pairs<'a>(kind: &str, pairs: &'a Pairs, wanted: &dyn Fn(&str) -> bool) ->
             "fuzzy-score": |a, b| fuzzy_score::distance::hamming(a, b);
         },
         "jaro" => add! {
-            "ludishtein-match": |a, b| lm::jaro(a, b);
+            "ludishtein": |a, b| lm::jaro(a, b);
             "rapidfuzz": |a, b| rapid::jaro::similarity(a.bytes(), b.bytes());
             "strsim": |a, b| strsim::jaro(a, b);
             "fuzzt": |a, b| fuzzt::algorithms::jaro(a, b);
@@ -125,7 +125,7 @@ pub fn pairs<'a>(kind: &str, pairs: &'a Pairs, wanted: &dyn Fn(&str) -> bool) ->
             "fuzzy-score": |a, b| fuzzy_score::distance::jaro(a, b);
         },
         "jaro_winkler" => add! {
-            "ludishtein-match": |a, b| lm::jaro_winkler(a, b);
+            "ludishtein": |a, b| lm::jaro_winkler(a, b);
             "rapidfuzz": |a, b| rapid::jaro_winkler::similarity(a.bytes(), b.bytes());
             "strsim": |a, b| strsim::jaro_winkler(a, b);
             "fuzzt": |a, b| fuzzt::algorithms::jaro_winkler(a, b);
@@ -139,58 +139,58 @@ pub fn pairs<'a>(kind: &str, pairs: &'a Pairs, wanted: &dyn Fn(&str) -> bool) ->
             "fuzzy-score": |a, b| fuzzy_score::distance::jaro_winkler(a, b);
         },
         "ratio" => add! {
-            "ludishtein-match": |a, b| lm::ratio(a, b);
+            "ludishtein": |a, b| lm::ratio(a, b);
             "rapidfuzz": |a, b| fuzz::ratio(a.bytes(), b.bytes()) * 100.0;
             "goldenfuzz-core": |a, b| goldenfuzz_core::ratio(a, b);
             "fuzzywuzzy": |a, b| fuzzywuzzy::fuzz::ratio(a, b);
             "fuzzy-score": |a, b| fuzzy_score::fuzz::ratio(a, b);
         },
         "quick_ratio" => add! {
-            "ludishtein-match": |a, b| lm::quick_ratio(a, b);
+            "ludishtein": |a, b| lm::quick_ratio(a, b);
             "goldenfuzz-core": |a, b| goldenfuzz_core::q_ratio(a, b);
             "fuzzywuzzy": |a, b| fuzzywuzzy::fuzz::qratio(a, b, false);
             "fuzzy-score": |a, b| fuzzy_score::fuzz::q_ratio_with_options(a, b, plainly);
         },
         "partial_ratio" => add! {
-            "ludishtein-match": |a, b| lm::partial_ratio(a, b);
+            "ludishtein": |a, b| lm::partial_ratio(a, b);
             "goldenfuzz-core": |a, b| goldenfuzz_core::partial_ratio(a, b);
             "fuzzywuzzy": |a, b| fuzzywuzzy::fuzz::partial_ratio(a, b);
             "fuzzy-score": |a, b| fuzzy_score::fuzz::partial_ratio(a, b);
         },
         "token_sort_ratio" => add! {
-            "ludishtein-match": |a, b| lm::token_sort_ratio(a, b);
+            "ludishtein": |a, b| lm::token_sort_ratio(a, b);
             "goldenfuzz-core": |a, b| goldenfuzz_core::token_sort_ratio(a, b);
             "fuzzywuzzy": |a, b| fuzzywuzzy::fuzz::token_sort_ratio(a, b, false, false);
             "fuzzy-score": |a, b| fuzzy_score::fuzz::token_sort_ratio_with_options(a, b, plainly);
         },
         "token_set_ratio" => add! {
-            "ludishtein-match": |a, b| lm::token_set_ratio(a, b);
+            "ludishtein": |a, b| lm::token_set_ratio(a, b);
             "goldenfuzz-core": |a, b| goldenfuzz_core::token_set_ratio(a, b);
             "fuzzywuzzy": |a, b| fuzzywuzzy::fuzz::token_set_ratio(a, b, false, false);
             "fuzzy-score": |a, b| fuzzy_score::fuzz::token_set_ratio_with_options(a, b, plainly);
         },
         "token_ratio" => add! {
-            "ludishtein-match": |a, b| lm::token_ratio(a, b);
+            "ludishtein": |a, b| lm::token_ratio(a, b);
             "goldenfuzz-core": |a, b| goldenfuzz_core::token_ratio(a, b);
         },
         "partial_token_sort_ratio" => add! {
-            "ludishtein-match": |a, b| lm::partial_token_sort_ratio(a, b);
+            "ludishtein": |a, b| lm::partial_token_sort_ratio(a, b);
             "goldenfuzz-core": |a, b| goldenfuzz_core::partial_token_sort_ratio(a, b);
             "fuzzywuzzy": |a, b| fuzzywuzzy::fuzz::partial_token_sort_ratio(a, b, false, false);
             "fuzzy-score": |a, b| fuzzy_score::fuzz::partial_token_sort_ratio_with_options(a, b, plainly);
         },
         "partial_token_set_ratio" => add! {
-            "ludishtein-match": |a, b| lm::partial_token_set_ratio(a, b);
+            "ludishtein": |a, b| lm::partial_token_set_ratio(a, b);
             "goldenfuzz-core": |a, b| goldenfuzz_core::partial_token_set_ratio(a, b);
             "fuzzywuzzy": |a, b| fuzzywuzzy::fuzz::partial_token_set_ratio(a, b, false, false);
             "fuzzy-score": |a, b| fuzzy_score::fuzz::partial_token_set_ratio_with_options(a, b, plainly);
         },
         "partial_token_ratio" => add! {
-            "ludishtein-match": |a, b| lm::partial_token_ratio(a, b);
+            "ludishtein": |a, b| lm::partial_token_ratio(a, b);
             "goldenfuzz-core": |a, b| goldenfuzz_core::partial_token_ratio(a, b);
         },
         "weighted_ratio" => add! {
-            "ludishtein-match": |a, b| lm::weighted_ratio(a, b);
+            "ludishtein": |a, b| lm::weighted_ratio(a, b);
             "goldenfuzz-core": |a, b| goldenfuzz_core::w_ratio(a, b);
             "fuzzywuzzy": |a, b| fuzzywuzzy::fuzz::wratio(a, b, false, false);
             "fuzzy-score": |a, b| fuzzy_score::fuzz::w_ratio(a, b);

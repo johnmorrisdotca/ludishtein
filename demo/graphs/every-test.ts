@@ -74,7 +74,7 @@ function draw(all: Pair[], every: Pair[], width: number, tip: View["tip"]) {
     picture.append(svg("circle", { cx, cy, r, class: `lg-${one.kind}` }));
     const about = [
       `${one.title}${t(": ", "：")}${one.label}`,
-      ...["ludishtein-match", one.other].map((name, side) => `${name}${t(": ", "：")}${one.times[side].words}`),
+      ...["ludishtein", one.other].map((name, side) => `${name}${t(": ", "：")}${one.times[side].words}`),
       `${isBefore(one.words)}${one.words}`,
     ];
     return { x: cx, y: cy, about };
@@ -125,7 +125,7 @@ export function everyTest(data: Every, { state, tip, change }: View): Drawing {
       ...(missing ? [say("unanswered", { n: missing })] : []),
     ],
     table: () => ({
-      heads: [say("test"), say("is"), say("benchmark"), "ludishtein-match", say("other"), say("time")],
+      heads: [say("test"), say("is"), say("benchmark"), "ludishtein", say("other"), say("time")],
       rows: all.map(({ title, label, times: [ours, theirs], other, ratio, kind, words }) => ({
         cells: [
           { words: label, value: label },

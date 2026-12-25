@@ -1,6 +1,6 @@
 //! Checks that the crate returns the same results as the TypeScript version, which `vectors.mjs` wrote to a file.
 
-use ludishtein_match::*;
+use ludishtein::*;
 
 fn limit(field: &str) -> Option<usize> {
     (field != "any").then(|| field.parse().unwrap())

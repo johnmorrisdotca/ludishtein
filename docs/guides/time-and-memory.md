@@ -76,7 +76,7 @@ The two tables below were measured by calling each package as its documentation 
 
 | Twice as long | Unrelated, 8 to 32 characters | Unrelated, 2,048 to 16,384 | 8 characters changed, 2,048 to 16,384 | Unrelated, limit 3, 2,048 to 16,384 | Memory kept, kB | Garbage per call, bytes |
 |---|---|---|---|---|---|---|
-| ludishtein-match | ×1.9 | ×3.8 | ×1.2 | ×1.1 | 2,447 | 84 |
+| ludishtein | ×1.9 | ×3.8 | ×1.2 | ×1.1 | 2,447 | 84 |
 | fastest-levenshtein | ×1.8 | ×4.0 | ×4.0 | – | 262 | 1,092 |
 | js-levenshtein | ×3.3 | ×4.0 | ×2.3 | – | 0 | 69,922 |
 | leven | ×2.9 | ×4.0 | ×2.4 | ×2.0 | 0 | 4 |
@@ -96,11 +96,11 @@ The second is for finding a word with one typo in a list of 12,500 to 100,000 wo
 
 | Twice as many words | Building the index | One lookup | Bytes per word, 10,000 words | Bytes per word, 100,000 words |
 |---|---|---|---|---|
-| ludishtein-match, `matcher` | ×2.1 | ×1.1 | 83 | 79 |
+| ludishtein, `matcher` | ×2.1 | ×1.1 | 83 | 79 |
 | rapidfuzz-js, `createMatcher` | ×2.1 | ×2.3 | 17 | 16 |
 | mnemonist (SymSpell) | ×2.2 | ×1.2 | 4,226 | 3,987 |
 | mnemonist (Pass-Join) | ×2.0 | ×1.9 | 278 | 152 |
-| ludishtein-match, `closest` | – | ×2.1 | – | – |
+| ludishtein, `closest` | – | ×2.1 | – | – |
 | fastest-levenshtein, `closest` | – | ×2.0 | – | – |
 | leven, `closestMatch` | – | ×2.1 | – | – |
 
@@ -247,7 +247,7 @@ V8 is the engine in Node, Deno and Chrome. It runs new code slowly at first and 
 | A page that must use little memory | the tables take more memory than those of any package above | Import only what you use, and use a bundler. |
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const orders = ["INV-2026-00017", "INV-2026-00042", "INV-2026-00108"];
 const find = matcher(orders, { normalize: (order) => order.replace("INV-2026-", "") });

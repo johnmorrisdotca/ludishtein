@@ -109,7 +109,7 @@ function jaroOf(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { jaro } from "@johnmorrisdotca/ludishtein-match";
+ * import { jaro } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(jaro("Martha", "Marhta").toFixed(3), jaro("Dwayne", "Duane").toFixed(3));
  * // 0.944 0.822
@@ -133,7 +133,7 @@ export function jaro(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { jaro, jaroWinkler } from "@johnmorrisdotca/ludishtein-match";
+ * import { jaro, jaroWinkler } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(jaro("Tremblay", "Trembley").toFixed(3), jaroWinkler("Tremblay", "Trembley").toFixed(3));
  * // 0.917 0.950

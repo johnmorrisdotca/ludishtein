@@ -16,7 +16,7 @@ The limit is the largest number of edits allowed between the query and a suggest
 | 6 or more | 2 | With two typos, the word is still easy to recognize. |
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const limitFor = (typed: string) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
 const didYouMean = matcher(["cp", "ls", "mkdir", "touch"], { swaps: true });
@@ -77,7 +77,7 @@ The same table works, by the number of characters. Japanese words are shorter, s
 When two words are equally close, the first in the list is returned, so put the most common words first. To get every word that is as close as the closest one:
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["cat", "cot", "cut", "dog"]);
 const best = didYouMean("cit", 1);
@@ -91,7 +91,7 @@ if (best) console.log(didYouMean.search("cit", Number.POSITIVE_INFINITY, best.di
 `similarity` returns a score from 0 to 1 that takes the length into account. For phrases, or a short text inside a longer one, use a [ratio](scores-and-ranking.md) instead of a limit.
 
 ```ts
-import { similarity } from "@johnmorrisdotca/ludishtein-match";
+import { similarity } from "@johnmorrisdotca/ludishtein";
 
 console.log(similarity("commt", "commit").toFixed(2));
 // 0.83

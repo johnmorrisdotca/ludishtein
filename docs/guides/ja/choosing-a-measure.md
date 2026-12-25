@@ -33,7 +33,7 @@ description: "それぞれの距離とスコアが何を数えるか。例を一
 - `damerauDistance`（ダメラウ・レーベンシュタイン距離）：入れ替えた文字も、もう一度編集できます。
 
 ```ts
-import { damerauDistance, distance, osaDistance } from "@johnmorrisdotca/ludishtein-match";
+import { damerauDistance, distance, osaDistance } from "@johnmorrisdotca/ludishtein";
 
 console.log(distance("psuh", "push"), osaDistance("psuh", "push"), damerauDistance("psuh", "push"));
 // 2 1 1
@@ -47,7 +47,7 @@ console.log(distance("ca", "abc"), osaDistance("ca", "abc"), damerauDistance("ca
 - `hammingDistance`：置き換えだけを数えます。製造番号のような、同じ長さの文字列に使います。
 
 ```ts
-import { hammingDistance, indelDistance } from "@johnmorrisdotca/ludishtein-match";
+import { hammingDistance, indelDistance } from "@johnmorrisdotca/ludishtein";
 
 console.log(indelDistance("kitten", "sitting"), hammingDistance("AB-1024", "AB-1204"));
 // 5 2
@@ -60,7 +60,7 @@ console.log(indelDistance("kitten", "sitting"), hammingDistance("AB-1024", "AB-1
 `lcsLength` は、両方の文字列に同じ順で出てくる文字を、できるだけ多く取ったときの数です。間に別の文字があっても構いません。大きいほど近くなります。
 
 ```ts
-import { lcsLength } from "@johnmorrisdotca/ludishtein-match";
+import { lcsLength } from "@johnmorrisdotca/ludishtein";
 
 console.log(lcsLength("kitten", "sitting"));
 // 4
@@ -73,7 +73,7 @@ console.log(lcsLength("kitten", "sitting"));
 - `jaroWinkler`：`jaro` と同じですが、先頭が一致すると値が大きくなります。先頭の文字は、あまり間違えないからです。
 
 ```ts
-import { jaro, jaroWinkler, similarity } from "@johnmorrisdotca/ludishtein-match";
+import { jaro, jaroWinkler, similarity } from "@johnmorrisdotca/ludishtein";
 
 for (const measure of [similarity, jaro, jaroWinkler]) console.log(measure.name, measure("Martha", "Marhta").toFixed(2));
 // similarity 0.67
@@ -99,9 +99,9 @@ for (const measure of [similarity, jaro, jaroWinkler]) console.log(measure.name,
 
 <!-- bench:measures -->
 
-1 組にかかる時間（ナノ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein-match が何倍速いか、何倍遅いかです。
+1 組にかかる時間（ナノ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein が何倍速いか、何倍遅いかです。
 
-| 内容 | ludishtein-match | ほかで最速 | RapidFuzz（最速の呼び方） | ludishtein-match は |
+| 内容 | ludishtein | ほかで最速 | RapidFuzz（最速の呼び方） | ludishtein は |
 | --- | ---: | ---: | ---: | ---: |
 | レーベンシュタイン距離、単語 | **16.5** | levenjs 18.2 | RapidFuzz（まとめて計算）38.5 · 2.3 倍速い | **1.1 倍速い** |
 | レーベンシュタイン距離、名前 | **38.0** | levenjs 40.3 | RapidFuzz（まとめて計算）60.0 · 1.5 倍速い | **ほぼ同じ** |
@@ -140,7 +140,7 @@ for (const measure of [similarity, jaro, jaroWinkler]) console.log(measure.name,
 
 | ライブラリ | 言語 | レーベンシュタイン距離 | OSA（入れ替えは 1 文字違い） | ダメラウ・レーベンシュタイン距離 | Indel（追加と削除だけ） |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **38.0** | **43.5** | **68.1** | **36.7** |
+| **ludishtein** | TypeScript, WebAssembly | **38.0** | **43.5** | **68.1** | **36.7** |
 | levenjs | JavaScript | 40.3 · ほぼ同じ | – | – | – |
 | fastest-levenshtein | TypeScript | 58.3 · 1.5 倍速い | – | – | – |
 | RapidFuzz（まとめて計算） | C++, Python | 60.0 · 1.5 倍速い | 60.0 · 1.3 倍速い | 217 · 3.1 倍速い | 48.1 · 1.3 倍速い |
@@ -159,7 +159,7 @@ for (const measure of [similarity, jaro, jaroWinkler]) console.log(measure.name,
 | ライブラリ | 言語 | 最長共通部分列 | ハミング距離 | ジャロ | ジャロ・ウィンクラー |
 | --- | --- | ---: | ---: | ---: | ---: |
 | RapidFuzz（まとめて計算） | C++, Python | 48.8 · 1.3 倍速い | 13.0 · 2.1 倍遅い | 69.6 · 1.1 倍速い | 73.1 · 1.1 倍速い |
-| **ludishtein-match** | TypeScript, WebAssembly | **35.5** | **27.3** | **61.9** | **63.7** |
+| **ludishtein** | TypeScript, WebAssembly | **35.5** | **27.3** | **61.9** | **63.7** |
 | RapidFuzz（1 組ずつ） | C++, Python | 70.5 · 1.9 倍速い | 36.7 · 1.3 倍速い | 171 · 2.7 倍速い | 175 · 2.7 倍速い |
 | talisman | JavaScript | – | 25.1 · ほぼ同じ | 228 · 3.6 倍速い | 229 · 3.5 倍速い |
 | rapidfuzz-js | TypeScript | 73.3 · 2.0 倍速い | 38.2 · 1.3 倍速い | 241 · 3.8 倍速い | 245 · 3.8 倍速い |
