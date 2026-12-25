@@ -69,7 +69,7 @@ console.log(lcsLength("kitten", "sitting"));
 ## Similarity from 0 to 1
 
 - `similarity`: 1 minus the distance divided by the length of the longer string.
-- `jaro`: based on the characters that both strings have at about the same position. Designed for people's names.
+- `jaro`: based on the characters that both strings have at about the same position. Designed for people's names. Half the number of characters that are out of order counts against the score, rounded down as in Winkler's original program; packages that do not round give a slightly lower score for some pairs.
 - `jaroWinkler`: the same, with a higher score for a common prefix, because people seldom get the first letters wrong.
 
 ```ts

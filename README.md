@@ -182,6 +182,16 @@ For a single lookup, `closest(query, words, limit)` returns the same result with
 | Suggestions that weigh how common a word is, or words written without a space<br>単語の使用頻度を考えた候補、区切らずに続けて書いた単語の分割 | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
 | Search in documents<br>文書の検索 | [MiniSearch](https://github.com/lucaong/minisearch), [Fuse.js](https://github.com/krisk/Fuse) |
 
+## More text processing packages / テキスト処理のほかのライブラリ
+
+Each one does a different job.
+
+それぞれ役割が違います。
+
+| Package / ライブラリ | What it does / できること |
+|---|---|
+| [Kirimoji](https://github.com/johnmorrisdotca/kirimoji) | Splits Japanese text into words, with their readings, dictionary forms and furigana<br>日本語の文章を単語に分け、読みと辞書形を調べます。ふりがなも付けられます |
+
 ## Benchmarks / ベンチマーク
 
 JavaScript and TypeScript packages that can both search a list and compare two strings, ranked by speed in the kinds of task that all of them can do. 1.0 would be the fastest in every test, and 2.0 means twice as long on average. Packages that only search lists are not ranked here. The fastest of them, Pass-Join and SymSpell, are second only to ludishtein-match at that task among the JavaScript and TypeScript packages: see [all the tables](docs/guides/how-the-packages-compare.md).

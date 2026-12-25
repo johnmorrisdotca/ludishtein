@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 - The site and the README list the other packages of the family.
+- The guide to the measures says how `jaro` rounds.
+- The README and the overview point to the other text processing packages.
 
 ## [1.0.0] - 2026-12-24
 
