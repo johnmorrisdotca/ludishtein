@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-25
+
 Faster in places, with the same answers.
 
 - `matcher`: in a list whose words of one length all start alike, such as order numbers, that start is compared once for each query. Lookups in 10,000 order numbers take about two fifths less time, and a search with no limit that finds nothing close takes half the time.

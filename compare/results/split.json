@@ -6,7 +6,7 @@
  "node": "26.15.1",
  "busy": 0.08,
  "versions": {
-  "ludishtein": "1.1.0",
+  "ludishtein": "1.2.0",
   "symspell-ts": "0.0.2",
   "node-symspell": "0.1.0"
  },

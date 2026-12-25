@@ -32,7 +32,7 @@ description: "ほかのライブラリと比べた、すべてのベンチマー
 
 <!-- bench:machine -->
 
-Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 25 日。ludishtein 1.1.0、RapidFuzz 4.0.1（Python 3.15.3）、fastest-levenshtein 1.0.16、js-levenshtein 1.1.6、leven 4.1.0、levenjs 0.2.0、ukkonen 2.2.0、talisman 1.1.6、rapidfuzz-js 0.13.0、rapid-fuzzy 2.3.2、@3leaps/string-metrics-wasm 0.3.11、@nlptools/distance-wasm 0.0.8、didyoumean2 7.0.4、symspell-ts 0.0.2、node-symspell 0.1.0、mnemonist 0.40.8、spellchecker-wasm 0.4.0、liblevenshtein 2.0.4、fastest-damerau-levenshtein 2.0.3、damerau-levenshtein 1.0.8、fast-levenshtein 3.0.0、levenshtein-edit-distance 3.0.1。
+Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 25 日。ludishtein 1.2.0、RapidFuzz 4.0.1（Python 3.15.3）、fastest-levenshtein 1.0.16、js-levenshtein 1.1.6、leven 4.1.0、levenjs 0.2.0、ukkonen 2.2.0、talisman 1.1.6、rapidfuzz-js 0.13.0、rapid-fuzzy 2.3.2、@3leaps/string-metrics-wasm 0.3.11、@nlptools/distance-wasm 0.0.8、didyoumean2 7.0.4、symspell-ts 0.0.2、node-symspell 0.1.0、mnemonist 0.40.8、spellchecker-wasm 0.4.0、liblevenshtein 2.0.4、fastest-damerau-levenshtein 2.0.3、damerau-levenshtein 1.0.8、fast-levenshtein 3.0.0、levenshtein-edit-distance 3.0.1。
 
 <!-- /bench:machine -->
 
@@ -1311,22 +1311,22 @@ Apple M5 Max、2026 年 12 月 24 日。
 | ukkonen | 2.2.0 | JavaScript | 0.845 | 0.07× | 0 | MIT |
 | mnemonist (BK-tree) | 0.40.8 | JavaScript | 0.987 | 0.09× | 1 | MIT |
 | fastest-levenshtein | 1.0.16 | TypeScript | 1.00 | 0.09× | 0 | MIT |
-| **ludishtein**（`/small` の `distance` だけ） | 1.1.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
+| **ludishtein**（`/small` の `distance` だけ） | 1.2.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
 | talisman | 1.1.6 | JavaScript | 1.07 | 0.09× | 6 | MIT |
 | levenjs | 0.2.0 | JavaScript | 1.19 | 0.10× | 0 | MIT |
-| **ludishtein**（`/small`） | 1.1.0 | TypeScript | 1.75 | 0.15× | 0 | MIT |
+| **ludishtein**（`/small`） | 1.2.0 | TypeScript | 1.75 | 0.15× | 0 | MIT |
 | mnemonist (Pass-Join) | 0.40.8 | JavaScript | 1.98 | 0.17× | 1 | MIT |
 | mnemonist (SymSpell) | 0.40.8 | JavaScript | 2.11 | 0.19× | 1 | MIT |
 | didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.25× | 3 | MIT |
 | fastest-damerau-levenshtein | 2.0.3 | TypeScript | 2.96 | 0.26× | 0 | MIT |
 | symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.46× | 0 | MIT |
 | liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.48× | 0 | MIT |
-| **ludishtein**（`distance` だけ） | 1.1.0 | TypeScript, WebAssembly | 7.00 | 0.62× | 0 | MIT |
-| **ludishtein**（`closest` だけ） | 1.1.0 | TypeScript, WebAssembly | 8.26 | 0.73× | 0 | MIT |
-| **ludishtein**（`matcher` だけ） | 1.1.0 | TypeScript, WebAssembly | 11.3 | 1.0× | 0 | MIT |
-| **ludishtein**（`splitter` だけ） | 1.1.0 | TypeScript, WebAssembly | 12.0 | 1.1× | 0 | MIT |
+| **ludishtein**（`distance` だけ） | 1.2.0 | TypeScript, WebAssembly | 7.00 | 0.62× | 0 | MIT |
+| **ludishtein**（`closest` だけ） | 1.2.0 | TypeScript, WebAssembly | 8.26 | 0.73× | 0 | MIT |
+| **ludishtein**（`matcher` だけ） | 1.2.0 | TypeScript, WebAssembly | 11.3 | 1.0× | 0 | MIT |
+| **ludishtein**（`splitter` だけ） | 1.2.0 | TypeScript, WebAssembly | 12.0 | 1.1× | 0 | MIT |
 | rapidfuzz-js | 0.13.0 | TypeScript | 19.6 | 1.7× | 0 | MIT |
-| **ludishtein**（全部） | 1.1.0 | TypeScript, WebAssembly | 26.0 | 2.3× | 0 | MIT |
+| **ludishtein**（全部） | 1.2.0 | TypeScript, WebAssembly | 26.0 | 2.3× | 0 | MIT |
 | spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.6× | 0 | MIT |
 | distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.2× | 0 | MIT |
 | node-symspell | 0.1.0 | JavaScript | 55.3 | 4.9× | 13 | MIT |
@@ -1394,7 +1394,7 @@ RapidFuzz は一つの環境向けのパッケージ全体です。2026 年 12 �
 
 | ライブラリ | バージョン | 言語 | リストからいちばん近い単語 | リストの索引を作る | 近い順に何語でも | 入れ替えを 1 文字違いとして検索 | 大文字小文字とアクセント記号を区別しない | 二重に登録されていそうな項目を一度に全部 | スコアの高い順 | 項目が複数あるレコード | 編集の内容 | 上限を渡せる | 上限ちょうどと上限超えを区別できる | たくさんの距離を一度に | 全コアを使える | 計算方法を名前で選べる | 0〜1 の値でも返せる | TypeScript の型 | Web ページで動く |
 | --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **ludishtein** | 1.1.0 | TypeScript, WebAssembly | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |  |  | ● | ● | ● | ● |
+| **ludishtein** | 1.2.0 | TypeScript, WebAssembly | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |  |  | ● | ● | ● | ● |
 | fastest-levenshtein | 1.0.16 | TypeScript | ● |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ● | ● |
 | js-levenshtein | 1.1.6 | JavaScript |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ● |
 | leven | 4.1.0 | JavaScript | ● |  |  |  |  |  |  |  |  | ● |  |  |  |  |  | ● | ● |
@@ -1544,7 +1544,7 @@ pnpm bench
 
 仮の結果です。測定中、パソコンではほかの処理も動いていました。
 
-Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 25 日。ludishtein/small 1.1.0、ludishtein 1.1.0、fastest-levenshtein 1.0.16、js-levenshtein 1.1.6、leven 4.1.0、levenjs 0.2.0、ukkonen 2.2.0。どれも 1 コアで動きます。
+Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 25 日。ludishtein/small 1.2.0、ludishtein 1.2.0、fastest-levenshtein 1.0.16、js-levenshtein 1.1.6、leven 4.1.0、levenjs 0.2.0、ukkonen 2.2.0。どれも 1 コアで動きます。
 
 <!-- /bench:small -->
 
@@ -1571,7 +1571,7 @@ SymSpell にもこの二つの機能があるので、その JavaScript 版二�
 | node-symspell、1 文字違いまで、使用回数 × 300 | 76.4% | 33.4% | 7.5% | 93.5% | 80.9% | 63.0% | 0.460 | 0.485 | 315 |
 | node-symspell、2 文字違いまで、使用回数 × 300 | 76.3% | 33.1% | 10.4% | 93.5% | 80.9% | 65.0% | 2.42 | 2.39 | 757 |
 
-Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 25 日。ludishtein 1.1.0、symspell-ts 0.0.2、node-symspell 0.1.0。どれも 1 コアで動きます。
+Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 25 日。ludishtein 1.2.0、symspell-ts 0.0.2、node-symspell 0.1.0。どれも 1 コアで動きます。
 
 <!-- /bench:split -->
 
@@ -1596,7 +1596,7 @@ Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 25 �
 | symspell-ts | 84.8% | 64.1% | 4.19 | 10.3 | 842 |
 | node-symspell | 84.8% | 64.1% | 3.83 | 9.52 | 729 |
 
-Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 25 日。ludishtein 1.1.0、symspell-ts 0.0.2、node-symspell 0.1.0。どれも 1 コアで動きます。
+Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 25 日。ludishtein 1.2.0、symspell-ts 0.0.2、node-symspell 0.1.0。どれも 1 コアで動きます。
 
 <!-- /bench:common -->
 

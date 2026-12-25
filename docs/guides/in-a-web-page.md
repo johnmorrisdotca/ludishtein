@@ -232,22 +232,22 @@ Kilobytes, minified and gzipped, of what the benchmarks use of each package, wit
 | ukkonen | 2.2.0 | JavaScript | 0.845 | 0.07× | 0 | MIT |
 | mnemonist (BK-tree) | 0.40.8 | JavaScript | 0.987 | 0.09× | 1 | MIT |
 | fastest-levenshtein | 1.0.16 | TypeScript | 1.00 | 0.09× | 0 | MIT |
-| **ludishtein**, `/small`, `distance` only | 1.1.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
+| **ludishtein**, `/small`, `distance` only | 1.2.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
 | talisman | 1.1.6 | JavaScript | 1.07 | 0.09× | 6 | MIT |
 | levenjs | 0.2.0 | JavaScript | 1.19 | 0.10× | 0 | MIT |
-| **ludishtein**, `/small` | 1.1.0 | TypeScript | 1.75 | 0.15× | 0 | MIT |
+| **ludishtein**, `/small` | 1.2.0 | TypeScript | 1.75 | 0.15× | 0 | MIT |
 | mnemonist (Pass-Join) | 0.40.8 | JavaScript | 1.98 | 0.17× | 1 | MIT |
 | mnemonist (SymSpell) | 0.40.8 | JavaScript | 2.11 | 0.19× | 1 | MIT |
 | didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.25× | 3 | MIT |
 | fastest-damerau-levenshtein | 2.0.3 | TypeScript | 2.96 | 0.26× | 0 | MIT |
 | symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.46× | 0 | MIT |
 | liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.48× | 0 | MIT |
-| **ludishtein**, `distance` only | 1.1.0 | TypeScript, WebAssembly | 7.00 | 0.62× | 0 | MIT |
-| **ludishtein**, `closest` only | 1.1.0 | TypeScript, WebAssembly | 8.26 | 0.73× | 0 | MIT |
-| **ludishtein**, `matcher` only | 1.1.0 | TypeScript, WebAssembly | 11.3 | 1.0× | 0 | MIT |
-| **ludishtein**, `splitter` only | 1.1.0 | TypeScript, WebAssembly | 12.0 | 1.1× | 0 | MIT |
+| **ludishtein**, `distance` only | 1.2.0 | TypeScript, WebAssembly | 7.00 | 0.62× | 0 | MIT |
+| **ludishtein**, `closest` only | 1.2.0 | TypeScript, WebAssembly | 8.26 | 0.73× | 0 | MIT |
+| **ludishtein**, `matcher` only | 1.2.0 | TypeScript, WebAssembly | 11.3 | 1.0× | 0 | MIT |
+| **ludishtein**, `splitter` only | 1.2.0 | TypeScript, WebAssembly | 12.0 | 1.1× | 0 | MIT |
 | rapidfuzz-js | 0.13.0 | TypeScript | 19.6 | 1.7× | 0 | MIT |
-| **ludishtein**, everything | 1.1.0 | TypeScript, WebAssembly | 26.0 | 2.3× | 0 | MIT |
+| **ludishtein**, everything | 1.2.0 | TypeScript, WebAssembly | 26.0 | 2.3× | 0 | MIT |
 | spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.6× | 0 | MIT |
 | distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.2× | 0 | MIT |
 | node-symspell | 0.1.0 | JavaScript | 55.3 | 4.9× | 13 | MIT |
