@@ -38,7 +38,7 @@ You do not need a fast computer, several cores or a graphics card (GPU). These s
 | Find near-duplicates in 1,000 names | **0.659 ms** | 31.7 ms | 48× faster | No, both feel instant |
 | Find near-duplicates in 10,000 names | **10.9 ms** | 3.12 seconds | 286× faster | Yes |
 
-Measured on one core of an Apple M2, macOS 27.2, Node 26.13.0, 24 December 2026. A wait of less than a tenth of a second counts as instant. The English words are indexed once, in 1.83 ms. An index of 10,000 words takes 0.785 MB of memory, and the search adds 10.8 kB to a web page (gzipped).
+Measured on one core of an Apple M2, macOS 27.2, Node 26.13.0, 24 December 2026. A wait of less than a tenth of a second counts as instant. The English words are indexed once, in 1.83 ms. An index of 10,000 words takes 0.785 MB of memory, and the search adds 11.2 kB to a web page (gzipped).
 
 <!-- /bench:everyday -->
 

@@ -1245,7 +1245,7 @@ Kilobytes, minified and gzipped, of what the benchmarks use of each package, wit
 
 | Package | Version | Written in | kB | Compared with `matcher` | Dependencies | Licence |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| leven | 4.1.0 | JavaScript | 0.603 | 0.06× | 0 | MIT |
+| leven | 4.1.0 | JavaScript | 0.603 | 0.05× | 0 | MIT |
 | damerau-levenshtein | 1.0.8 | JavaScript | 0.689 | 0.06× | 0 | BSD-2-Clause |
 | js-levenshtein | 1.1.6 | JavaScript | 0.757 | 0.07× | 0 | MIT |
 | ukkonen | 2.2.0 | JavaScript | 0.845 | 0.08× | 0 | MIT |
@@ -1254,24 +1254,25 @@ Kilobytes, minified and gzipped, of what the benchmarks use of each package, wit
 | **ludishtein**, `/small`, `distance` only | 1.0.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
 | talisman | 1.1.6 | JavaScript | 1.07 | 0.10× | 6 | MIT |
 | levenjs | 0.2.0 | JavaScript | 1.19 | 0.11× | 0 | MIT |
-| **ludishtein**, `/small` | 1.0.0 | TypeScript | 1.64 | 0.15× | 0 | MIT |
+| **ludishtein**, `/small` | 1.0.0 | TypeScript | 1.76 | 0.16× | 0 | MIT |
 | mnemonist (Pass-Join) | 0.40.8 | JavaScript | 1.98 | 0.18× | 1 | MIT |
 | mnemonist (SymSpell) | 0.40.8 | JavaScript | 2.11 | 0.19× | 1 | MIT |
-| didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.27× | 3 | MIT |
+| didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.26× | 3 | MIT |
 | fastest-damerau-levenshtein | 2.0.3 | TypeScript | 2.96 | 0.27× | 0 | MIT |
-| symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.48× | 0 | MIT |
-| liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.50× | 0 | MIT |
-| **ludishtein**, `distance` only | 1.0.0 | TypeScript, WebAssembly | 6.95 | 0.64× | 0 | MIT |
-| **ludishtein**, `closest` only | 1.0.0 | TypeScript, WebAssembly | 8.08 | 0.75× | 0 | MIT |
-| **ludishtein**, `matcher` only | 1.0.0 | TypeScript, WebAssembly | 10.8 | 1.0× | 0 | MIT |
+| symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.47× | 0 | MIT |
+| liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.49× | 0 | MIT |
+| **ludishtein**, `distance` only | 1.0.0 | TypeScript, WebAssembly | 7.03 | 0.63× | 0 | MIT |
+| **ludishtein**, `closest` only | 1.0.0 | TypeScript, WebAssembly | 8.29 | 0.74× | 0 | MIT |
+| **ludishtein**, `matcher` only | 1.0.0 | TypeScript, WebAssembly | 11.2 | 1.0× | 0 | MIT |
+| **ludishtein**, `splitter` only | 1.0.0 | TypeScript, WebAssembly | 11.8 | 1.1× | 0 | MIT |
 | rapidfuzz-js | 0.13.0 | TypeScript | 19.6 | 1.8× | 0 | MIT |
-| **ludishtein**, everything | 1.0.0 | TypeScript, WebAssembly | 22.5 | 2.1× | 0 | MIT |
-| spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.8× | 0 | MIT |
-| distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.4× | 0 | MIT |
-| node-symspell | 0.1.0 | JavaScript | 55.3 | 5.1× | 13 | MIT |
+| **ludishtein**, everything | 1.0.0 | TypeScript, WebAssembly | 23.6 | 2.1× | 0 | MIT |
+| spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.7× | 0 | MIT |
+| distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.3× | 0 | MIT |
+| node-symspell | 0.1.0 | JavaScript | 55.3 | 5.0× | 13 | MIT |
 | string-metrics-wasm | 0.3.11 | Rust, WebAssembly | 135 | 12× | 0 | MIT |
-| rapid-fuzzy | 2.3.2 | Rust, native | 1,137 | 105× | 0 | MIT |
-| RapidFuzz | 4.0.1 | C++, Python | 1,291 | 119× | 0 | MIT |
+| rapid-fuzzy | 2.3.2 | Rust, native | 1,137 | 102× | 0 | MIT |
+| RapidFuzz | 4.0.1 | C++, Python | 1,291 | 116× | 0 | MIT |
 
 RapidFuzz is the whole package for one system. Counted on 24 December 2026.
 
@@ -1479,6 +1480,56 @@ Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludi
 
 <!-- /bench:small -->
 
+## Splitting words and common words
+
+`splitter` splits words written without spaces, with typing mistakes allowed, and the `counts` option chooses between words equally close by how common they are. SymSpell does both. Here are its two JavaScript ports beside this package, all with the same words and counts. SymSpell is shown with 0, 1 and 2 edits, because it splits best with a different number for typed text with and without mistakes.
+
+<!-- bench:split -->
+
+1,000 sentences from the documents of this repository, typed without spaces, with a dictionary of 82,834 words and their counts. "Edits" is the most in one word. Mistakes are one in that many letters.
+
+| Package and edits | Sentences right, mistakes none | Sentences right, mistakes 1 in 20 | Sentences right, mistakes 1 in 8 | Words right, mistakes none | Words right, mistakes 1 in 20 | Words right, mistakes 1 in 8 | ms a sentence, mistakes none | ms a sentence, mistakes 1 in 20 | ms to get ready |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **ludishtein**, 1 edit | 95.5% | 51.0% | 14.3% | 98.9% | 89.8% | 72.8% | 0.215 | 0.237 | 101 |
+| **ludishtein**, 2 edits | 95.5% | 53.0% | 20.5% | 98.9% | 90.4% | 76.4% | 0.584 | 0.747 | 190 |
+| symspell-ts, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 68.8% | 46.2% | 0.188 | 0.199 | 593 |
+| symspell-ts, 1 edit | 47.5% | 25.9% | 9.0% | 85.2% | 77.2% | 63.2% | 1.06 | 1.04 | 728 |
+| symspell-ts, 2 edits | 45.7% | 22.8% | 9.7% | 83.2% | 74.1% | 60.3% | 4.47 | 4.56 | 2,468 |
+| node-symspell, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 67.9% | 44.8% | 0.185 | 0.188 | 503 |
+| node-symspell, 1 edit | 47.5% | 25.9% | 9.0% | 85.2% | 77.2% | 63.2% | 0.982 | 0.998 | 640 |
+| node-symspell, 2 edits | 45.7% | 22.8% | 9.7% | 83.2% | 74.1% | 60.3% | 4.24 | 4.18 | 1,627 |
+
+Provisional: the computer was busy with other work.
+
+Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludishtein 1.0.1, symspell-ts 0.0.2, node-symspell 0.1.0. Each uses one core.
+
+<!-- /bench:split -->
+
+With no mistakes, every package at its best splits the same share of the sentences correctly. SymSpell with 0 edits takes about as long there and cannot correct a mistake. The sentences come from technical writing about this package, so other texts will give other figures. All the words in them are in the dictionary.
+
+The second table is for single words.
+
+<!-- bench:common -->
+
+5,000 words of four letters or more, each drawn as often as it is used and typed with one mistake, then 5,000 with two. Each is asked for the closest word of 82,834, within 2 edits, with a swap of two letters as one. A higher share and a lower time are better.
+
+| Package | Right, one mistake | Right, two | µs, one mistake | µs, two | ms to get ready |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **ludishtein**, without counts | 66.1% | 43.0% | 1.14 | 4.58 | 55.4 |
+| **ludishtein**, with counts | 84.8% | 64.1% | 0.848 | 3.63 | 76.0 |
+| symspell-ts | 84.8% | 64.1% | 10.1 | 22.9 | 1,721 |
+| node-symspell | 84.8% | 64.1% | 9.52 | 22.6 | 1,484 |
+
+Provisional: the computer was busy with other work.
+
+Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludishtein 1.0.1, symspell-ts 0.0.2, node-symspell 0.1.0. Each uses one core.
+
+<!-- /bench:common -->
+
+With the same list and counts, the three are right equally often, as they follow the same rule: the fewest edits, then the commonest word.
+
+Not covered: a space typed in the wrong place inside a word, capital letters and punctuation, and which words are likely to follow each other. SymSpell's `lookupCompound` handles wrong spaces and can use pairs of words; this package has nothing like it.
+
 ## When to use another package
 
 | Task | Package |
@@ -1488,7 +1539,8 @@ Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludi
 | Every score of a large table, on many cores, or arrays that are not text | RapidFuzz |
 | Many pairs of strings of about 64 characters | RapidFuzz: see [the benchmark](#two-long-strings) |
 | Edits with different weights, in JavaScript | [rapidfuzz-js](https://github.com/sarunast/rapidfuzz-js) |
-| Spelling suggestions that use word frequency, or words written without a space | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
+| Spelling suggestions that use word frequency, or words written without a space | This one: [splitting words and common words](#splitting-words-and-common-words) |
+| Correcting a whole line with spaces typed in the wrong places | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
 | Search in documents, a word at a time | [MiniSearch](https://github.com/lucaong/minisearch) |
 | Search as in `fzf`: a few letters of a name, in order | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) |
 | Search in the fields of objects | [Fuse.js](https://github.com/krisk/Fuse) |

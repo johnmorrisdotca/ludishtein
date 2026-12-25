@@ -58,7 +58,7 @@ No. It searches the list you give it.
 
 ## Is it a spelling checker?
 
-Not by itself. It finds the closest words, but it does not know which word fits the sentence, or how common a word is. [SymSpell](https://github.com/wolfgarbe/SymSpell) uses word frequency.
+Not by itself. It finds the closest words, and with the `counts` option it puts the commoner of equally close words first, but the counts must come from you, and it does not know which word fits the sentence.
 
 ## Can it search while somebody types?
 

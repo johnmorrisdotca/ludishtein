@@ -34,6 +34,11 @@ The [Learn pages](learn-edit-distance.md) explain what is in these papers, and e
 - Torbjørn Rognes, "Faster Smith-Waterman database searches with inter-sequence SIMD parallelisation", *BMC Bioinformatics* 12, 2011, article 221. [doi:10.1186/1471-2105-12-221](https://doi.org/10.1186/1471-2105-12-221) The C++ version compares many strings at once, each in a lane of its own. The idea was published in this paper and the one above it. We have not read either in full.
 - Gonzalo Navarro, "A guided tour to approximate string matching", *ACM Computing Surveys* 33(1), 2001, pages 31–88. [doi:10.1145/375360.375365](https://doi.org/10.1145/375360.375365) The best place to start reading.
 
+## Common words and splitting
+
+- Peter Norvig, "Natural Language Corpus Data", in *Beautiful Data*, edited by Toby Segaran and Jeff Hammerbacher, O'Reilly, 2009, chapter 14. [norvig.com](https://norvig.com/ngrams/) `splitter` prices a way of splitting a text by how common its words are, as this chapter does.
+- Mark D. Kernighan, Kenneth W. Church and William A. Gale, "A spelling correction program based on a noisy channel model", *Proceedings of COLING-90*, 1990, pages 205–210. [aclanthology.org](https://aclanthology.org/C90-2036/) The idea of weighing how common a word is against how likely its typing mistake is.
+
 ## Names and phrases
 
 - Matthew A. Jaro, "Advances in Record-Linkage Methodology as Applied to Matching the 1985 Census of Tampa, Florida", *Journal of the American Statistical Association* 84(406), 1989, pages 414–420. [doi:10.1080/01621459.1989.10478785](https://doi.org/10.1080/01621459.1989.10478785)

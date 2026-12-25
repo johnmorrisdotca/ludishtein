@@ -34,6 +34,11 @@ description: "もとになった論文と規格、速さを比べたライブラ
 - Torbjørn Rognes, "Faster Smith-Waterman database searches with inter-sequence SIMD parallelisation", *BMC Bioinformatics* 12, 2011, article 221. [doi:10.1186/1471-2105-12-221](https://doi.org/10.1186/1471-2105-12-221) C++ 版では、たくさんの文字列を一つずつ別のレーンに入れて、同時に比べます。この考え方は、この論文と一つ上の論文で発表されたものです。どちらも全文は読んでいません。
 - Gonzalo Navarro, "A guided tour to approximate string matching", *ACM Computing Surveys* 33(1), 2001, pages 31–88. [doi:10.1145/375360.375365](https://doi.org/10.1145/375360.375365) 最初に読むなら、この論文をおすすめします。
 
+## よく使う単語と単語の分割
+
+- Peter Norvig, "Natural Language Corpus Data", *Beautiful Data*（Toby Segaran、Jeff Hammerbacher 編）, O'Reilly, 2009, 第 14 章。[norvig.com](https://norvig.com/ngrams/) `splitter` は、この章と同じように、単語がどのくらいよく使われるかで、分け方を比べます。
+- Mark D. Kernighan, Kenneth W. Church, William A. Gale, "A spelling correction program based on a noisy channel model", *Proceedings of COLING-90*, 1990, 205–210 ページ。[aclanthology.org](https://aclanthology.org/C90-2036/) 単語の使われやすさと、打ち間違いの起こりやすさを合わせて考える方法です。
+
 ## 人名と文
 
 - Matthew A. Jaro, "Advances in Record-Linkage Methodology as Applied to Matching the 1985 Census of Tampa, Florida", *Journal of the American Statistical Association* 84(406), 1989, pages 414–420. [doi:10.1080/01621459.1989.10478785](https://doi.org/10.1080/01621459.1989.10478785)

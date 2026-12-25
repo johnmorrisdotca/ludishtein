@@ -104,7 +104,7 @@ You do not need a fast computer, several cores or a graphics card (GPU). These s
 | Find near-duplicates in 1,000 names | **0.659 ms** | 31.7 ms | 48× faster | No, both feel instant |
 | Find near-duplicates in 10,000 names | **10.9 ms** | 3.12 seconds | 286× faster | Yes |
 
-Measured on one core of an Apple M2, macOS 27.2, Node 26.13.0, 24 December 2026. A wait of less than a tenth of a second counts as instant. The English words are indexed once, in 1.83 ms. An index of 10,000 words takes 0.785 MB of memory, and the search adds 10.8 kB to a web page (gzipped).
+Measured on one core of an Apple M2, macOS 27.2, Node 26.13.0, 24 December 2026. A wait of less than a tenth of a second counts as instant. The English words are indexed once, in 1.83 ms. An index of 10,000 words takes 0.785 MB of memory, and the search adds 11.2 kB to a web page (gzipped).
 
 <!-- /bench:everyday -->
 
@@ -138,7 +138,7 @@ For a short list, any package is fast enough, so choose by [what it can do](docs
 | 1,000 件の名前から、よく似た組を探す | **0.659 ミリ秒** | 31.7 ミリ秒 | 48 倍速い | いいえ。どちらも一瞬です |
 | 10,000 件の名前から、よく似た組を探す | **10.9 ミリ秒** | 3.12 秒 | 286 倍速い | はい |
 
-測定環境：Apple M2、macOS 27.2、Node 26.13.0、2026 年 12 月 24 日。使ったのは CPU の 1 コアだけです。待ち時間が 0.1 秒未満なら「一瞬」としています。英単語の索引を作るのは最初の 1 回だけで、1.83 ミリ秒かかります。10,000 語の索引が使うメモリーは 0.785 MB です。検索機能を入れると、Web ページは圧縮後で 10.8 kB 大きくなります。
+測定環境：Apple M2、macOS 27.2、Node 26.13.0、2026 年 12 月 24 日。使ったのは CPU の 1 コアだけです。待ち時間が 0.1 秒未満なら「一瞬」としています。英単語の索引を作るのは最初の 1 回だけで、1.83 ミリ秒かかります。10,000 語の索引が使うメモリーは 0.785 MB です。検索機能を入れると、Web ページは圧縮後で 11.2 kB 大きくなります。
 
 <!-- /bench:everyday:ja -->
 
@@ -183,7 +183,7 @@ One edit adds, removes or replaces one character. The number of edits between tw
 1 文字の追加、削除、置き換えを、それぞれ 1 回の編集と数えます。一方の文字列をもう一方に変えるのに必要な編集の回数が、編集距離（レーベンシュタイン距離）です。
 
 ```ts
-import { distance, fold, matcher, nearDuplicates, ranker } from "@johnmorrisdotca/ludishtein";
+import { distance, fold, matcher, nearDuplicates, ranker, splitter } from "@johnmorrisdotca/ludishtein";
 
 // Index a list once, then look up as many words as you like
 const didYouMean = matcher(["add", "commit", "comment", "push", "pull"]);
@@ -221,6 +221,14 @@ console.log(nearDuplicates(["Jon Smith", "Mary Jones", "John Smith"], 1));
 // The edit distance between two strings
 console.log(distance("kitten", "sitting"));
 // 3
+
+// Of words equally close, the commonest: a count for each word
+console.log(matcher(["cart", "care"], { counts: [3, 90] })("car")?.word);
+// care
+
+// Words typed without spaces, with a mistake
+console.log(splitter(["the", "quick", "brown", "fox"])("thequikbrownfox").text);
+// the quick brown fox
 ```
 
 For a single lookup, `closest(query, words, limit)` returns the same result without building an index. The [API quick reference](docs/guides/api.md) lists every function, and [In a web page](docs/guides/in-a-web-page.md) has a complete text field with a suggestion for plain HTML, React, Vue, Svelte and Angular.
@@ -250,7 +258,7 @@ For a single lookup, `closest(query, words, limit)` returns the same result with
 |---|---|
 | Python or C++ with years of use behind it, arrays, or many cores for every score<br>長く使われてきた Python や C++ のライブラリ、配列の比較、全コアを使ったスコア計算 | [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) |
 | A download of the fewest possible bytes, where size matters more than speed. For a distance or a closest word in under 2 kB, this package has [`/small`](docs/guides/comparison.md#the-small-import)<br>速さよりも、1 バイトでも小さいことを優先する場合。2 kB 未満で距離やいちばん近い単語を求めるなら、このライブラリにも [`/small`](docs/guides/ja/comparison.md#小さいサイズの-import) があります | [leven](https://github.com/sindresorhus/leven), [js-levenshtein](https://github.com/gustf/js-levenshtein) |
-| Suggestions that weigh how common a word is, or words written without a space<br>単語の使用頻度を考えた候補、区切らずに続けて書いた単語の分割 | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
+| A whole line corrected, with spaces typed in the wrong places. For common words first and words written without spaces, this package has [`counts` and `splitter`](docs/guides/comparison.md#splitting-words-and-common-words)<br>空白の位置を間違えた文をまとめて直す場合。よく使う単語を先に出したり、続けて書いた単語を分けたりするなら、このライブラリの [`counts` と `splitter`](docs/guides/ja/comparison.md#単語の分割とよく使う単語) が使えます | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
 | Search in documents<br>文書の検索 | [MiniSearch](https://github.com/lucaong/minisearch), [Fuse.js](https://github.com/krisk/Fuse) |
 
 ## More text processing packages / そのほかのテキスト処理ライブラリ

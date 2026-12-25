@@ -19,7 +19,7 @@ description: "JavaScript/TypeScript、C++、Rust、Python のライブラリを�
 
 | 順位 | ライブラリ | バージョン | 言語 | スコア | 対応している処理 | 最速だったテスト数 | 索引（MB） | サイズ（kB） |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | **ludishtein** | 1.0.0 | TypeScript, WebAssembly | **1.02** | 100% | 203 件中 193 件 | 7.78 | 22.5 |
+| 1 | **ludishtein** | 1.0.0 | TypeScript, WebAssembly | **1.02** | 100% | 203 件中 193 件 | 7.78 | 23.6 |
 | 2 | levenjs | 0.2.0 | JavaScript | 26.8 | 70% | 118 件中 0 件 | – | 1.19 |
 | 3 | rapidfuzz-js | 0.13.0 | TypeScript | 26.8 | 100% | 202 件中 0 件 | 1.61 | 19.6 |
 | 4 | fastest-levenshtein | 1.0.16 | TypeScript | 49.2 | 70% | 124 件中 0 件 | – | 1 |

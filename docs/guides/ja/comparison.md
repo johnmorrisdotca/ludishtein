@@ -1245,7 +1245,7 @@ Apple M5 Max、2026 年 12 月 24 日。
 
 | ライブラリ | バージョン | 言語 | kB | 比較 | 依存パッケージ | ライセンス |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| leven | 4.1.0 | JavaScript | 0.603 | 0.06× | 0 | MIT |
+| leven | 4.1.0 | JavaScript | 0.603 | 0.05× | 0 | MIT |
 | damerau-levenshtein | 1.0.8 | JavaScript | 0.689 | 0.06× | 0 | BSD-2-Clause |
 | js-levenshtein | 1.1.6 | JavaScript | 0.757 | 0.07× | 0 | MIT |
 | ukkonen | 2.2.0 | JavaScript | 0.845 | 0.08× | 0 | MIT |
@@ -1254,24 +1254,25 @@ Apple M5 Max、2026 年 12 月 24 日。
 | **ludishtein**（`/small` の `distance` だけ） | 1.0.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
 | talisman | 1.1.6 | JavaScript | 1.07 | 0.10× | 6 | MIT |
 | levenjs | 0.2.0 | JavaScript | 1.19 | 0.11× | 0 | MIT |
-| **ludishtein**（`/small`） | 1.0.0 | TypeScript | 1.64 | 0.15× | 0 | MIT |
+| **ludishtein**（`/small`） | 1.0.0 | TypeScript | 1.76 | 0.16× | 0 | MIT |
 | mnemonist (Pass-Join) | 0.40.8 | JavaScript | 1.98 | 0.18× | 1 | MIT |
 | mnemonist (SymSpell) | 0.40.8 | JavaScript | 2.11 | 0.19× | 1 | MIT |
-| didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.27× | 3 | MIT |
+| didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.26× | 3 | MIT |
 | fastest-damerau-levenshtein | 2.0.3 | TypeScript | 2.96 | 0.27× | 0 | MIT |
-| symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.48× | 0 | MIT |
-| liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.50× | 0 | MIT |
-| **ludishtein**（`distance` だけ） | 1.0.0 | TypeScript, WebAssembly | 6.95 | 0.64× | 0 | MIT |
-| **ludishtein**（`closest` だけ） | 1.0.0 | TypeScript, WebAssembly | 8.08 | 0.75× | 0 | MIT |
-| **ludishtein**（`matcher` だけ） | 1.0.0 | TypeScript, WebAssembly | 10.8 | 1.0× | 0 | MIT |
+| symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.47× | 0 | MIT |
+| liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.49× | 0 | MIT |
+| **ludishtein**（`distance` だけ） | 1.0.0 | TypeScript, WebAssembly | 7.03 | 0.63× | 0 | MIT |
+| **ludishtein**（`closest` だけ） | 1.0.0 | TypeScript, WebAssembly | 8.29 | 0.74× | 0 | MIT |
+| **ludishtein**（`matcher` だけ） | 1.0.0 | TypeScript, WebAssembly | 11.2 | 1.0× | 0 | MIT |
+| **ludishtein**（`splitter` だけ） | 1.0.0 | TypeScript, WebAssembly | 11.8 | 1.1× | 0 | MIT |
 | rapidfuzz-js | 0.13.0 | TypeScript | 19.6 | 1.8× | 0 | MIT |
-| **ludishtein**（全部） | 1.0.0 | TypeScript, WebAssembly | 22.5 | 2.1× | 0 | MIT |
-| spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.8× | 0 | MIT |
-| distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.4× | 0 | MIT |
-| node-symspell | 0.1.0 | JavaScript | 55.3 | 5.1× | 13 | MIT |
+| **ludishtein**（全部） | 1.0.0 | TypeScript, WebAssembly | 23.6 | 2.1× | 0 | MIT |
+| spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.7× | 0 | MIT |
+| distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.3× | 0 | MIT |
+| node-symspell | 0.1.0 | JavaScript | 55.3 | 5.0× | 13 | MIT |
 | string-metrics-wasm | 0.3.11 | Rust, WebAssembly | 135 | 12× | 0 | MIT |
-| rapid-fuzzy | 2.3.2 | Rust, native | 1,137 | 105× | 0 | MIT |
-| RapidFuzz | 4.0.1 | C++, Python | 1,291 | 119× | 0 | MIT |
+| rapid-fuzzy | 2.3.2 | Rust, native | 1,137 | 102× | 0 | MIT |
+| RapidFuzz | 4.0.1 | C++, Python | 1,291 | 116× | 0 | MIT |
 
 RapidFuzz は一つの環境向けのパッケージ全体です。2026 年 12 月 24 日に調べました。
 
@@ -1479,6 +1480,56 @@ Apple M1 Ultra（20 コア）、macOS 27.2.1、Node 26.15.1、2026 年 12 月 25
 
 <!-- /bench:small -->
 
+## 単語の分割とよく使う単語
+
+`splitter` は、空白を入れずに書いた単語を分けます。打ち間違いがあってもかまいません。`counts` オプションを使うと、同じ近さの単語から、よく使うものを選びます。SymSpell にはこの二つの機能があるので、その JavaScript 版二つと並べて測りました。どれも同じ単語と使用回数を使っています。SymSpell は、打ち間違いがあるかどうかで、いちばんよい設定が変わります。そのため、違いの上限を 0、1、2 にした結果を載せています。
+
+<!-- bench:split -->
+
+このリポジトリの文書から取った 1,000 の英文を、空白なしで入力したものです。辞書は 82,834 語で、使用回数が付いています。打ち間違いは、何文字に 1 つ入れたかを示します。
+
+| ライブラリと違いの上限 | 文が正しい（間違い なし） | 文が正しい（間違い 20 文字に 1 つ） | 文が正しい（間違い 8 文字に 1 つ） | 単語が正しい（間違い なし） | 単語が正しい（間違い 20 文字に 1 つ） | 単語が正しい（間違い 8 文字に 1 つ） | 1 文の時間（ms、間違いなし） | 1 文の時間（ms、20 文字に 1 つ） | 準備の時間（ms） |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **ludishtein**, 1 文字違いまで | 95.5% | 51.0% | 14.3% | 98.9% | 89.8% | 72.8% | 0.215 | 0.237 | 101 |
+| **ludishtein**, 2 文字違いまで | 95.5% | 53.0% | 20.5% | 98.9% | 90.4% | 76.4% | 0.584 | 0.747 | 190 |
+| symspell-ts, 0 文字違いまで | 95.5% | 2.0% | 0.8% | 98.9% | 68.8% | 46.2% | 0.188 | 0.199 | 593 |
+| symspell-ts, 1 文字違いまで | 47.5% | 25.9% | 9.0% | 85.2% | 77.2% | 63.2% | 1.06 | 1.04 | 728 |
+| symspell-ts, 2 文字違いまで | 45.7% | 22.8% | 9.7% | 83.2% | 74.1% | 60.3% | 4.47 | 4.56 | 2,468 |
+| node-symspell, 0 文字違いまで | 95.5% | 2.0% | 0.8% | 98.9% | 67.9% | 44.8% | 0.185 | 0.188 | 503 |
+| node-symspell, 1 文字違いまで | 47.5% | 25.9% | 9.0% | 85.2% | 77.2% | 63.2% | 0.982 | 0.998 | 640 |
+| node-symspell, 2 文字違いまで | 45.7% | 22.8% | 9.7% | 83.2% | 74.1% | 60.3% | 4.24 | 4.18 | 1,627 |
+
+仮の結果です。測定中、パソコンではほかの処理も動いていました。
+
+Apple M1 Ultra（20 コア）、macOS 27.2.1、Node 26.15.1、2026 年 12 月 25 日。ludishtein 1.0.1、symspell-ts 0.0.2、node-symspell 0.1.0。どれも 1 コアで動きます。
+
+<!-- /bench:split -->
+
+打ち間違いがない場合は、どのライブラリも、いちばんよい設定では同じ割合の文を正しく分けます。違いの上限が 0 の SymSpell は、時間もほぼ同じですが、打ち間違いは直せません。文は、このライブラリについての技術的な文章から取ったものなので、ほかの文章では結果が変わります。文の中の単語は、すべて辞書にあります。
+
+次の表は、単語一つずつの結果です。
+
+<!-- bench:common -->
+
+4 文字以上の単語を、よく使われる順の割合で 5,000 語選び、打ち間違いを 1 つ入れました。2 つ入れた 5,000 語も用意しました。82,834 語の中から、2 文字違いまでで、いちばん近い単語を探します。文字の入れ替えは 1 文字違いと数えます。割合は高いほど、時間は短いほど良い結果です。
+
+| ライブラリ | 正解（間違い 1 つ） | 正解（間違い 2 つ） | 時間（µs、1 つ） | 時間（µs、2 つ） | 準備の時間（ms） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **ludishtein**（使用回数なし） | 66.1% | 43.0% | 1.14 | 4.58 | 55.4 |
+| **ludishtein**（使用回数あり） | 84.8% | 64.1% | 0.848 | 3.63 | 76.0 |
+| symspell-ts | 84.8% | 64.1% | 10.1 | 22.9 | 1,721 |
+| node-symspell | 84.8% | 64.1% | 9.52 | 22.6 | 1,484 |
+
+仮の結果です。測定中、パソコンではほかの処理も動いていました。
+
+Apple M1 Ultra（20 コア）、macOS 27.2.1、Node 26.15.1、2026 年 12 月 25 日。ludishtein 1.0.1、symspell-ts 0.0.2、node-symspell 0.1.0。どれも 1 コアで動きます。
+
+<!-- /bench:common -->
+
+同じリストと使用回数を使うと、三つのライブラリの正解の割合は同じくらいです。違いが少ないもの、次によく使うもの、という同じ順で選ぶためです。
+
+できないこともあります。単語の途中に入った余分な空白を直すこと、大文字や句読点の扱い、どの単語がどの単語の後に来やすいかを考えることです。SymSpell の `lookupCompound` は、空白の間違いを直せて、二つの単語の組み合わせも使えます。このライブラリには、同じような機能はありません。
+
 ## ほかのライブラリが向く場合
 
 | 用途 | ライブラリ |
@@ -1488,7 +1539,8 @@ Apple M1 Ultra（20 コア）、macOS 27.2.1、Node 26.15.1、2026 年 12 月 25
 | 大きな表のすべてのスコアを多くのコアで計算する。文字列以外の配列を比べる | RapidFuzz |
 | 64 文字くらいの文字列の組をたくさん比べる | RapidFuzz（[結果](#長い文字列どうし)を参照） |
 | JavaScript で、編集ごとに重みを変える | [rapidfuzz-js](https://github.com/sarunast/rapidfuzz-js) |
-| 単語の使用頻度を考えたつづりの候補。区切らずに続けて書いた単語の分割 | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
+| 単語の使用頻度を考えたつづりの候補。区切らずに続けて書いた単語の分割 | このライブラリ：[単語の分割とよく使う単語](#単語の分割とよく使う単語) |
+| 空白の位置を間違えた文を、まとめて直す | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
 | 文書を単語で検索する | [MiniSearch](https://github.com/lucaong/minisearch) |
 | `fzf` のように、名前の一部の文字を順に入力して検索する | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) |
 | オブジェクトの項目を検索する | [Fuse.js](https://github.com/krisk/Fuse) |

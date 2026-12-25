@@ -74,7 +74,7 @@ From `@johnmorrisdotca/ludishtein/small`: `distance` and `closest` in under 2 kB
 | Call | Returns |
 |---|---|
 | `distance(one, other, limit?)` | a number of edits; `limit + 1` when there are more than `limit` |
-| `closest(query, words, maxDistance?, options?)` | a `Match`, or `undefined`; the options are `swaps` and `normalize` |
+| `closest(query, words, maxDistance?, options?)` | a `Match`, or `undefined`; the options are `swaps`, `normalize` and `counts` |
 
 ```ts
 import { closest, distance } from "@johnmorrisdotca/ludishtein/small";
@@ -84,6 +84,27 @@ console.log(distance("kitten", "sitting"), closest("comit", ["add", "commit", "p
 ```
 
 It is plain JavaScript, without the WebAssembly and the shortcuts of the main import, so it is slower on many inputs, most of all on long strings: [the times](comparison.md#the-small-import). It has no `matcher`, no `fold` and no other measure. A `normalize` function of your own works, and so does `fold` from the main import, which then adds to the size.
+
+## Words written without spaces
+
+| Call | Returns |
+|---|---|
+| `splitter(words, options?)` | a function `split` |
+| `split(text)` | a `Split`: `{ text, distance, words }`, where each of `words` is `{ word, index, distance, start, end }` |
+
+```ts
+import { splitter } from "@johnmorrisdotca/ludishtein";
+
+const words = ["the", "quick", "brown", "fox"];
+const split = splitter(words, { counts: [500, 20, 10, 5], swaps: true });
+
+console.log(split("thequikcbrownfox").text);
+// the quick brown fox
+```
+
+It tries the ways of cutting the text into words and takes the likeliest one: the commoner the words, and the fewer the edits, the likelier. A part that no word explains is given as typed, with `index: -1`. Spaces already in the text are kept. `maxDistance` in the options is the most edits in one word, 1 when left out; parts of one letter get none, and parts of two or three at most one. A larger number finds more words typed with two mistakes, and takes longer: [how often it is right, and how long it takes](comparison.md#splitting-words-and-common-words).
+
+A part longer than the longest word by more than `maxDistance` is not tried. So where `normalize` makes a text shorter, do that to the text before it is split. `splitter` is in the TypeScript version, not in the Python, C++ or Rust ones.
 
 ## One string
 
@@ -107,8 +128,10 @@ It is plain JavaScript, without the WebAssembly and the shortcuts of the main im
 
 | Name | For | Default | What it does |
 |---|---|---|---|
-| `swaps` | `matcher`, `closest`, `nearDuplicates` | `false` | Counts a swap of two adjacent characters as one edit. |
+| `swaps` | `matcher`, `closest`, `nearDuplicates`, `splitter` | `false` | Counts a swap of two adjacent characters as one edit. |
 | `normalize` | the same, and `ranker` | none | Changes every string before it is compared. The result keeps the original word. |
+| `counts` | `matcher`, `closest`, `splitter` | none | How often each word is used: one number of 0 or more for each word. Of words equally close, the commonest comes first. |
+| `maxDistance` | `splitter` | 1 | The most edits in one word. |
 | `prepareFor` | `matcher` | 2 | Up to how many edits the index covers from the start, 5 at most. The answers are the same with any value. |
 | `score` | `ranker` | `weightedRatio` | The score to rank by. |
 
