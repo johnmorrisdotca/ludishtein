@@ -745,6 +745,61 @@ Nanoseconds for each distance. Lower is better. After the dot: how much faster o
 
 ![Graph: the time for each distance when many are computed in one call, one mark for each package.](../images/batches.svg)
 
+## Many at once, on every core
+
+A batch can be shared over cores: [`/parallel`](api.md#many-at-once-on-every-core) in TypeScript, `score_table` and `closest_many` in Python, C++ and [Rust](https://docs.rs/ludishtein/latest/ludishtein/). Here it is beside RapidFuzz's `cdist`, `cpdist` and `Matcher.topk` in Python and its crate in Rust, all on the same number of threads.
+
+<!-- bench:many -->
+
+Time for the whole batch, in ms. Lower is better. The columns are the most threads that may be used: in TypeScript, workers. Compare within one language. Closest words are within 2 edits.
+
+| Language | Batch | Package | 1 thread | 4 threads | 20 threads |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TypeScript | 1 × 20,377 | **ludishtein** | 0.672 | 0.678 | 1.01 |
+| TypeScript | 100 × 20,377 | **ludishtein** | 50.3 | 19.7 | 14.0 |
+| TypeScript | 1,000 × 20,377 | **ludishtein** | 530 | 149 | 85.1 |
+| TypeScript | 200,000 pairs | **ludishtein** | 15.2 | 14.7 | 14.6 |
+| TypeScript | closest of 20,377 for each of 1,000 | **ludishtein** | 3.20 | 3.00 | 3.20 |
+| TypeScript | closest of 20,377 for each of 100,000 | **ludishtein** | 51.3 | 52.8 | 53.5 |
+| Python | 1 × 20,377 | **ludishtein** | 0.294 | 0.087 | 0.126 |
+| Python | 1 × 20,377 | RapidFuzz | 0.525 | 0.245 | 0.337 |
+| Python | 100 × 20,377 | **ludishtein** | 2.94 | 0.876 | 0.529 |
+| Python | 100 × 20,377 | RapidFuzz | 6.02 | 1.66 | 0.757 |
+| Python | 1,000 × 20,377 | **ludishtein** | 24.7 | 6.71 | 1.99 |
+| Python | 1,000 × 20,377 | RapidFuzz | 54.4 | 14.1 | 3.79 |
+| Python | 200,000 pairs | **ludishtein** | 8.20 | 2.88 | 2.24 |
+| Python | 200,000 pairs | RapidFuzz | 24.5 | 7.97 | 4.48 |
+| Python | closest of 20,377 for each of 1,000 | **ludishtein** | 0.291 | 0.173 | 0.177 |
+| Python | closest of 20,377 for each of 1,000 | RapidFuzz | 83.5 | 21.5 | 5.51 |
+| Python | closest of 20,377 for each of 100,000 | **ludishtein** | 30.6 | 12.8 | 8.63 |
+| Python | closest of 20,377 for each of 100,000 | RapidFuzz | 8,034 | 2,077 | 501 |
+| Rust | 1 × 20,377 | **ludishtein** | 0.381 | 0.368 | 0.365 |
+| Rust | 1 × 20,377 | rapidfuzz | 0.400 | 0.178 | 0.320 |
+| Rust | 100 × 20,377 | **ludishtein** | 35.0 | 9.64 | 3.11 |
+| Rust | 100 × 20,377 | rapidfuzz | 37.9 | 10.5 | 3.86 |
+| Rust | 1,000 × 20,377 | **ludishtein** | 364 | 99.1 | 29.4 |
+| Rust | 1,000 × 20,377 | rapidfuzz | 381 | 103 | 30.6 |
+| Rust | closest of 20,377 for each of 1,000 | **ludishtein** | 0.152 | 0.154 | 0.154 |
+| Rust | closest of 20,377 for each of 100,000 | **ludishtein** | 18.0 | 4.93 | 1.87 |
+
+The first call in TypeScript, which has its workers to start:
+
+| Batch | 1 thread | First call, workers as needed |
+| --- | ---: | ---: |
+| 1 × 20,377 | 0.672 | 1.08 |
+| 100 × 20,377 | 50.3 | 68.0 |
+| 1,000 × 20,377 | 530 | 160 |
+
+Provisional: the computer was busy with other work.
+
+Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. rapidfuzz 4.0.1, rapidfuzz (Rust) 0.5.0, kotoba 1.15.1. rapidfuzz's Rust crate has no threads of its own, so its rows are shared over the same number of threads by the benchmark.
+
+<!-- /bench:many -->
+
+In this run the answers of every row were the same. In Python this package took less time than RapidFuzz in every row. In Rust it took less on large tables, and RapidFuzz's crate took less for one word against the whole list on 4 and on all cores. TypeScript is far behind RapidFuzz's `cdist` for a large table: its workers compute one distance at a time, without the many-at-once instructions that the C++ and Python versions use, and each has to be sent its strings. For that job on many cores, use RapidFuzz.
+
+In TypeScript, more cores pay only for large batches. The calling thread does the first part and times it, and shares out the rest only when the time saved is likely to be more than twice what sharing costs. On this computer, with workers already running, that began at about 2 to 4 ms of one-thread work for a table, around 100,000 comparisons. When the workers have to be started first, it began at about 50 ms. One word against a list is never shared, and closest words are shared only when there is much more work, such as 400,000 queries against 20,000 words, because each worker has to make its own index. The estimate can be wrong on a computer that is busy with other work, where sharing may take longer than one thread.
+
 ## C++, Python and Rust versions
 
 Each [version](languages.md) compared with packages in its own language:

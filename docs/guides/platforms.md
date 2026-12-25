@@ -123,6 +123,8 @@ worker.postMessage({ typed: "comit" });
 
 Send the words, not the matcher. A matcher is a function, and functions cannot be sent between threads.
 
+To use several workers for a large batch, [`/parallel`](api.md#many-at-once-on-every-core) starts and ends them for you.
+
 ## TypeScript
 
 The types come with the package. They are checked with TypeScript 5.9, with `"moduleResolution"` set to `"nodenext"` and to `"bundler"`. Older versions should work from 4.7.

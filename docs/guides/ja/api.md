@@ -106,6 +106,31 @@ console.log(split("thequikcbrownfox").text);
 
 いちばん長い単語の文字数に `maxDistance` を足した長さより長い部分は、調べません。そのため、`normalize` で文字列が短くなる場合は、分ける前の文字列に同じ処理をしておいてください。`splitter` は TypeScript 版だけの機能です。Python、C++、Rust 版にはありません。
 
+## たくさんの計算を全コアで行う
+
+`@johnmorrisdotca/ludishtein/parallel` から import します。ほかの import のサイズには含まれません。
+
+| 呼び出し | 返る Promise の中身 |
+|---|---|
+| `distanceTable(queries, choices, options?)` | `{ rows, columns, distances }`。すべての検索語とすべての候補の距離を、行ごとに並べた `Int32Array` |
+| `distancePairs(first, second, options?)` | `first[i]` と `second[i]` の距離を並べた `Int32Array` |
+| `closestMany(queries, words, options?)` | 検索語ごとの、`matcher(words, options)(query, maxDistance)` の結果 |
+| `stopWorkers()` | 何も返しません。ワーカーをすぐに終了します |
+
+```ts
+import { distanceTable } from "@johnmorrisdotca/ludishtein/parallel";
+
+const { distances } = await distanceTable(["comit", "psh"], ["commit", "push"]);
+console.log(distances);
+// Int32Array(4) [ 1, 5, 6, 1 ]
+```
+
+オプションは、`limit`（`closestMany` では `maxDistance`）、`swaps`、`normalize`、`counts`（`closestMany`）、`threads`、`share`、`worker` です。`threads` はワーカーの最大数で、コア数を超えることはありません。1 にすると、すべて呼び出し元のスレッドで計算します。ワーカーを増やすのは時間を節約できそうなときだけなので、小さい処理は遅くなりません（[コアを増やすと速くなる場合](comparison.md#たくさんの計算を全コアで行う)）。`share: "always"` は、測定のために、いつでも分けます。答えと順番は、1 スレッドのときと同じです。`normalize` は呼び出し元のスレッドで実行します。
+
+Node、Bun、Deno ではそれぞれのワーカースレッドを、ブラウザーでは Web Worker を使います。ワーカーを起動できない環境では、呼び出し元のスレッドで計算します。バンドルツールには、ワーカーを作るコードが見える必要があります。Vite は自動で見つけます。ほかのツールでは、`worker: () => new Worker(new URL("@johnmorrisdotca/ludishtein/parallel-worker", import.meta.url), { type: "module" })` を渡せます。待機中のワーカーがあっても、プログラムは終了できます。ワーカーは 10 秒後に終了します。
+
+呼び出し元のスレッドも自分の分を計算するので、ページで大きな処理を行うときは、ワーカーの中から呼び出してください。
+
 ## 文字列を整える
 
 | 呼び出し | 返すもの |

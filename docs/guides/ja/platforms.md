@@ -123,6 +123,8 @@ worker.postMessage({ typed: "comit" });
 
 渡すのは単語のリストです。`matcher` が返すのは関数で、関数はスレッドの間で渡せません。
 
+大きな処理を複数のワーカーで行うには、[`/parallel`](api.md#たくさんの計算を全コアで行う) を使うと、ワーカーの起動と終了を任せられます。
+
 ## TypeScript
 
 型はパッケージに入っています。TypeScript 5.9 で、`"moduleResolution"` が `"nodenext"` の場合と `"bundler"` の場合を確かめています。4.7 以降なら動くはずです。

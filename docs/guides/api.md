@@ -106,6 +106,31 @@ It tries the ways of cutting the text into words and takes the likeliest one: th
 
 A part longer than the longest word by more than `maxDistance` is not tried. So where `normalize` makes a text shorter, do that to the text before it is split. `splitter` is in the TypeScript version, not in the Python, C++ or Rust ones.
 
+## Many at once, on every core
+
+From `@johnmorrisdotca/ludishtein/parallel`. None of it is in the size of the other imports.
+
+| Call | Resolves to |
+|---|---|
+| `distanceTable(queries, choices, options?)` | `{ rows, columns, distances }`: every query with every choice, row by row, in an `Int32Array` |
+| `distancePairs(first, second, options?)` | an `Int32Array` of `first[i]` with `second[i]` |
+| `closestMany(queries, words, options?)` | for each query, what `matcher(words, options)(query, maxDistance)` gives |
+| `stopWorkers()` | nothing: it ends the workers now |
+
+```ts
+import { distanceTable } from "@johnmorrisdotca/ludishtein/parallel";
+
+const { distances } = await distanceTable(["comit", "psh"], ["commit", "push"]);
+console.log(distances);
+// Int32Array(4) [ 1, 5, 6, 1 ]
+```
+
+The options are `limit` (or `maxDistance` for `closestMany`), `swaps`, `normalize`, `counts` (`closestMany`), `threads`, `share` and `worker`. `threads` is the most workers, never more than the cores; with 1, all is done on the calling thread. More workers are used only when that is likely to save time, so a small batch costs what it did: [when more cores pay](comparison.md#many-at-once-on-every-core). `share: "always"` shares even then, for measuring. The answers and their order are those of one thread. `normalize` runs on the calling thread.
+
+Node, Bun and Deno use their worker threads; browsers use Web Workers. Where workers cannot be started, the calling thread does the work. A bundler has to see the worker being made: Vite finds it by itself, and with another bundler you can pass `worker: () => new Worker(new URL("@johnmorrisdotca/ludishtein/parallel-worker", import.meta.url), { type: "module" })`. An idle worker does not keep a program running, and ends after ten seconds.
+
+The calling thread is busy while it does its own part, so in a page call these from a worker if the batch is large.
+
 ## One string
 
 | Call | Returns |
