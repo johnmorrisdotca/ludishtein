@@ -113,9 +113,9 @@ In most lists, the index saves more time than extra cores do.
 
 たいていのリストでは、コアを増やすより、索引を使うほうが時間を節約できます。
 
-![Graph: the time for one word in seven lists, for the Python versions of ludishtein-match and RapidFuzz, each on one core and on all cores.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/cores.svg)
+[![Graph: the time for one word in seven lists, for the Python versions of ludishtein-match and RapidFuzz, each on one core and on all cores.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/cores.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/languages.html#one-core-or-all-of-them)
 
-![グラフ：七つのリストで、1 語を調べる時間を、Python 版の ludishtein-match と RapidFuzz について、1 コアと全コアで比べたもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/cores.ja.svg)
+[![グラフ：七つのリストで、1 語を調べる時間を、Python 版の ludishtein-match と RapidFuzz について、1 コアと全コアで比べたもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/cores.ja.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/languages.html#1-コアと全コア)
 
 ### When the index is built / 索引を作るとき
 
