@@ -55,7 +55,9 @@
   "author": "John Morris",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/parallel-worker.js"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -71,6 +73,14 @@
     "./small": {
       "types": "./dist/small.d.ts",
       "default": "./dist/small.js"
+    },
+    "./parallel": {
+      "types": "./dist/parallel.d.ts",
+      "default": "./dist/parallel.js"
+    },
+    "./parallel-worker": {
+      "types": "./dist/parallel-worker.d.ts",
+      "default": "./dist/parallel-worker.js"
     },
     "./package.json": "./package.json"
   },

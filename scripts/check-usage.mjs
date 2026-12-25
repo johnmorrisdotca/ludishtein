@@ -86,6 +86,16 @@ console.log(distance("kitten", "sitting"), closest("comit", ["add", "commit", "p
   execFileSync(resolve("node_modules/.bin/tsc"), [...options, "small.ts"], { cwd: usage, encoding: "utf8" });
 });
 
+// Work shared over every core, by a program and by a page that a bundler made, where the worker is a file of its own.
+const shared = `import { distanceTable } from "${name}/parallel";
+const words = Array.from({ length: 3000 }, (_, at) => "word" + at);
+const { distances } = await distanceTable(words.slice(0, 20), words, { share: "always" });
+`;
+await step("work shared over cores", () => {
+  writeFileSync(join(usage, "parallel.mjs"), `${shared}console.log(distances[1], distances.at(-1));\n`);
+  assert.equal(node(join(usage, "parallel.mjs")).stdout, "1 3\n");
+});
+
 const browser = await chromium.launch();
 
 /** Serves a folder at app.test, and a bundle of the package where the page asks jsDelivr for one. */
@@ -155,6 +165,24 @@ for (const [folder, plugins] of [
     await open(join(usage, "out", folder), city);
   });
 }
+await step("work shared over cores, in a bundled page", async () => {
+  const root = join(usage, "parallel");
+  mkdirSync(root);
+  writeFileSync(
+    join(root, "index.html"),
+    '<!doctype html><output></output><script type="module" src="./main.js"></script>',
+  );
+  writeFileSync(join(root, "main.js"), `${shared}document.querySelector("output").value = [...distances].length;\n`);
+  const outDir = join(usage, "out", "parallel");
+  await vite({ root, configFile: false, logLevel: "warn", build: { outDir, emptyOutDir: true, target: "es2022" } });
+  let workers = 0;
+  await open(outDir, async (tab) => {
+    tab.on("worker", () => workers++);
+    await tab.reload();
+    await expect(tab.locator("output")).toHaveText("60000");
+    assert.ok(workers > 0, "no worker was started");
+  });
+});
 await step("angular", async () => {
   const outdir = join(usage, "out", "angular");
   await bundle({
