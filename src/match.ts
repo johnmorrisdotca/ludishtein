@@ -236,6 +236,7 @@ export function matcher(
   const list = prepare(keys, indexes, true);
 
   // Whether the words of some length all start alike for long enough, as order numbers do.
+  // A length with one word does too, so most lists with long words come this way: measured, it costs them nothing.
   const starts = list.shared.some((shared) => shared >= LONG_START);
 
   // How many lookups have needed the next index.

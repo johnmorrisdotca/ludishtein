@@ -113,7 +113,10 @@ export function rankLanes(words: readonly string[]): Together | null {
   const on = machine();
   if (on === null) return null;
   const { wasm } = on;
-  const tables = new Uint8Array(size);
+  // A list with an instance of its own drops its copy of the tables once they are in that instance's memory.
+  const own = on !== shared;
+  const filled = new Uint8Array(size);
+  let tables: Uint8Array | null = filled;
   // Groups of one width lie one after another, and are run through together.
   const runs: { bits: number; table: number; first: number; groups: number }[] = [];
   for (let at = 0; at < groups.length; at++) {
@@ -124,8 +127,8 @@ export function rankLanes(words: readonly string[]): Together | null {
       for (let i = 0; i < word.length; i++) {
         // The lanes are little-endian, so bit `i` of a lane is bit `i & 7` of its byte `i >> 3`.
         const byte = (lane * bits) / 8 + (i >> 3);
-        tables[table + numbers[word.charCodeAt(i)] * BYTES + byte] |= 1 << (i & 7);
-        tables[table + (kinds + 1) * BYTES + byte] |= 1 << (i & 7);
+        filled[table + numbers[word.charCodeAt(i)] * BYTES + byte] |= 1 << (i & 7);
+        filled[table + (kinds + 1) * BYTES + byte] |= 1 << (i & 7);
       }
     }
     const last = runs[runs.length - 1];
@@ -143,8 +146,9 @@ export function rankLanes(words: readonly string[]): Together | null {
     if (short > 0) memory.grow(Math.ceil(short / PAGE));
     const { buffer } = memory;
     if (on.loaded !== mine) {
-      new Uint8Array(buffer).set(tables);
+      new Uint8Array(buffer).set(tables as Uint8Array);
       on.loaded = mine;
+      if (own) tables = null;
     }
     const rows = new Int32Array(buffer, size, m);
     for (let j = 0; j < m; j++) rows[j] = rowOf[text.charCodeAt(j)] * BYTES;
