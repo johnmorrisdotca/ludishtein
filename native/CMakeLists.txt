@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(ludishtein VERSION 1.0.1 LANGUAGES CXX
+project(ludishtein VERSION 1.1.0 LANGUAGES CXX
     DESCRIPTION "Fuzzy string matching: the closest word in a list, near-duplicates, and the similarity of two strings")
 
 include(CMakePackageConfigHelpers)

@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/ludishtein",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Ludishtein ルーディシュタイン — did you mean? Finds the closest word in a list, near-duplicates and the similarity of two strings: Levenshtein, Jaro-Winkler, fuzzy ratios and more. Fast, zero dependencies. Also for Python, C++ and Rust.",
   "keywords": [
     "did-you-mean",

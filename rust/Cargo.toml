@@ -1,6 +1,6 @@
 [package]
 name = "ludishtein"
-version = "1.0.1"
+version = "1.1.0"
 edition = "2021"
 rust-version = "1.77"
 description = "Did you mean? Finds the closest word in a list, near-duplicates and the similarity of two strings: Levenshtein, Jaro-Winkler, fuzzy ratios and more. Fast, no dependencies, no unsafe code."
