@@ -718,7 +718,7 @@ Nanoseconds for each pair. Lower is better.
 
 ## Batch distances
 
-RapidFuzz and rapid-fuzzy can compare a whole list in one call. The JavaScript version of this package has no such function, so it is called in a loop. The [C++ and Python versions](languages.md) have one, `score_table`.
+RapidFuzz and rapid-fuzzy can compare a whole list in one call. This benchmark calls this package's `distance` in a loop. A table can also be computed in one call, with [`/parallel`](#many-at-once-on-every-core). The [C++ and Python versions](languages.md) have one, `score_table`.
 
 <!-- bench:batches -->
 
@@ -755,40 +755,40 @@ Time for the whole batch, in ms. Lower is better. The columns are the most threa
 
 | Language | Batch | Package | 1 thread | 4 threads | 20 threads |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| TypeScript | 1 × 20,377 | **ludishtein** | 0.672 | 0.678 | 1.01 |
-| TypeScript | 100 × 20,377 | **ludishtein** | 50.3 | 19.7 | 14.0 |
-| TypeScript | 1,000 × 20,377 | **ludishtein** | 530 | 149 | 85.1 |
-| TypeScript | 200,000 pairs | **ludishtein** | 15.2 | 14.7 | 14.6 |
-| TypeScript | closest of 20,377 for each of 1,000 | **ludishtein** | 3.20 | 3.00 | 3.20 |
-| TypeScript | closest of 20,377 for each of 100,000 | **ludishtein** | 51.3 | 52.8 | 53.5 |
-| Python | 1 × 20,377 | **ludishtein** | 0.294 | 0.087 | 0.126 |
-| Python | 1 × 20,377 | RapidFuzz | 0.525 | 0.245 | 0.337 |
-| Python | 100 × 20,377 | **ludishtein** | 2.94 | 0.876 | 0.529 |
-| Python | 100 × 20,377 | RapidFuzz | 6.02 | 1.66 | 0.757 |
-| Python | 1,000 × 20,377 | **ludishtein** | 24.7 | 6.71 | 1.99 |
-| Python | 1,000 × 20,377 | RapidFuzz | 54.4 | 14.1 | 3.79 |
-| Python | 200,000 pairs | **ludishtein** | 8.20 | 2.88 | 2.24 |
-| Python | 200,000 pairs | RapidFuzz | 24.5 | 7.97 | 4.48 |
-| Python | closest of 20,377 for each of 1,000 | **ludishtein** | 0.291 | 0.173 | 0.177 |
-| Python | closest of 20,377 for each of 1,000 | RapidFuzz | 83.5 | 21.5 | 5.51 |
-| Python | closest of 20,377 for each of 100,000 | **ludishtein** | 30.6 | 12.8 | 8.63 |
-| Python | closest of 20,377 for each of 100,000 | RapidFuzz | 8,034 | 2,077 | 501 |
-| Rust | 1 × 20,377 | **ludishtein** | 0.381 | 0.368 | 0.365 |
-| Rust | 1 × 20,377 | rapidfuzz | 0.400 | 0.178 | 0.320 |
-| Rust | 100 × 20,377 | **ludishtein** | 35.0 | 9.64 | 3.11 |
-| Rust | 100 × 20,377 | rapidfuzz | 37.9 | 10.5 | 3.86 |
-| Rust | 1,000 × 20,377 | **ludishtein** | 364 | 99.1 | 29.4 |
-| Rust | 1,000 × 20,377 | rapidfuzz | 381 | 103 | 30.6 |
-| Rust | closest of 20,377 for each of 1,000 | **ludishtein** | 0.152 | 0.154 | 0.154 |
-| Rust | closest of 20,377 for each of 100,000 | **ludishtein** | 18.0 | 4.93 | 1.87 |
+| TypeScript | 1 × 20,377 | **ludishtein** | 0.641 | 0.992 | 0.976 |
+| TypeScript | 100 × 20,377 | **ludishtein** | 8.50 | 7.51 | 7.03 |
+| TypeScript | 1,000 × 20,377 | **ludishtein** | 62.9 | 29.3 | 42.7 |
+| TypeScript | 200,000 pairs | **ludishtein** | 14.7 | 13.8 | 13.3 |
+| TypeScript | closest of 20,377 for each of 1,000 | **ludishtein** | 3.53 | 3.40 | 3.14 |
+| TypeScript | closest of 20,377 for each of 100,000 | **ludishtein** | 54.1 | 53.5 | 48.2 |
+| Python | 1 × 20,377 | **ludishtein** | 0.308 | 0.117 | 0.129 |
+| Python | 1 × 20,377 | RapidFuzz | 0.509 | 0.248 | 0.389 |
+| Python | 100 × 20,377 | **ludishtein** | 2.91 | 0.934 | 0.647 |
+| Python | 100 × 20,377 | RapidFuzz | 5.93 | 1.70 | 0.823 |
+| Python | 1,000 × 20,377 | **ludishtein** | 24.7 | 6.94 | 2.29 |
+| Python | 1,000 × 20,377 | RapidFuzz | 54.9 | 14.3 | 4.05 |
+| Python | 200,000 pairs | **ludishtein** | 8.25 | 3.23 | 2.15 |
+| Python | 200,000 pairs | RapidFuzz | 21.6 | 8.14 | 4.61 |
+| Python | closest of 20,377 for each of 1,000 | **ludishtein** | 0.241 | 0.180 | 0.204 |
+| Python | closest of 20,377 for each of 1,000 | RapidFuzz | 83.1 | 21.2 | 5.85 |
+| Python | closest of 20,377 for each of 100,000 | **ludishtein** | 30.8 | 13.8 | 10.5 |
+| Python | closest of 20,377 for each of 100,000 | RapidFuzz | 8,239 | 2,104 | 655 |
+| Rust | 1 × 20,377 | **ludishtein** | 0.375 | 0.371 | 0.370 |
+| Rust | 1 × 20,377 | rapidfuzz | 0.407 | 0.281 | 0.622 |
+| Rust | 100 × 20,377 | **ludishtein** | 4.09 | 3.09 | 4.09 |
+| Rust | 100 × 20,377 | rapidfuzz | 40.2 | 11.8 | 6.09 |
+| Rust | 1,000 × 20,377 | **ludishtein** | 31.3 | 14.4 | 11.8 |
+| Rust | 1,000 × 20,377 | rapidfuzz | 458 | 124 | 47.2 |
+| Rust | closest of 20,377 for each of 1,000 | **ludishtein** | 0.181 | 0.178 | 0.166 |
+| Rust | closest of 20,377 for each of 100,000 | **ludishtein** | 21.7 | 7.31 | 4.02 |
 
 The first call in TypeScript, which has its workers to start:
 
 | Batch | 1 thread | First call, workers as needed |
 | --- | ---: | ---: |
-| 1 × 20,377 | 0.672 | 1.08 |
-| 100 × 20,377 | 50.3 | 68.0 |
-| 1,000 × 20,377 | 530 | 160 |
+| 1 × 20,377 | 0.641 | 2.42 |
+| 100 × 20,377 | 8.50 | 30.1 |
+| 1,000 × 20,377 | 62.9 | 55.2 |
 
 Provisional: the computer was busy with other work.
 
@@ -796,9 +796,15 @@ Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. rapi
 
 <!-- /bench:many -->
 
-In this run the answers of every row were the same. In Python this package took less time than RapidFuzz in every row. In Rust it took less on large tables, and RapidFuzz's crate took less for one word against the whole list on 4 and on all cores. TypeScript is far behind RapidFuzz's `cdist` for a large table: its workers compute one distance at a time, without the many-at-once instructions that the C++ and Python versions use, and each has to be sent its strings. For that job on many cores, use RapidFuzz.
+In this run the answers of every row were the same. In Python this package took less time than RapidFuzz in every row.
 
-In TypeScript, more cores pay only for large batches. The calling thread does the first part and times it, and shares out the rest only when the time saved is likely to be more than twice what sharing costs. On this computer, with workers already running, that began at about 2 to 4 ms of one-thread work for a table, around 100,000 comparisons. When the workers have to be started first, it began at about 100 ms. One word against a list is never shared, and closest words are shared only when there is much more work, such as 400,000 queries against 20,000 words, because each worker has to make its own index. On a quiet computer this decides well. On one that is busy with other work it can misjudge, and sharing may then take longer than one thread; `threads: 1` rules that out.
+In a large table, TypeScript and Rust now compare many words in each step, as the C++ and Python versions do: in TypeScript with the 128-bit vectors of WebAssembly, for words of up to 64 characters. On one core that is several times faster than one word at a time. In Rust it is also well ahead of RapidFuzz's crate on large tables; for one word against the whole list, which of the two is faster depends on the number of threads.
+
+TypeScript on one core takes about as long as RapidFuzz's `cdist` does from Python. On all cores `cdist` is many times faster for a large table, because each worker has to be sent its strings and make them ready for itself. For that job on many cores, use RapidFuzz.
+
+In TypeScript, more cores pay only for large batches. The calling thread does the first part and times it, and shares out the rest only when the time saved is likely to be more than twice what sharing costs. On this computer, a table was shared from about 10 ms of one-thread work with workers already running, which is a few million comparisons, and gained clearly only from several tens of ms. When the workers have to be started first, it began at about 100 ms. One word against a list is never shared, and closest words are shared only when there is much more work, such as 400,000 queries against 20,000 words, because each worker has to make its own index.
+
+On a quiet computer this decides well. On one that is busy with other work it can misjudge, and sharing may then take longer than one thread; `threads: 1` rules that out.
 
 ## C++, Python and Rust versions
 

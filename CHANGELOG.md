@@ -3,7 +3,8 @@
 ## [Unreleased]
 
 - `@johnmorrisdotca/ludishtein/parallel`: `distanceTable`, `distancePairs` and `closestMany`, shared over every core with worker threads or Web Workers when that pays.
-- Rust: `score_table` and `Matcher::closest_many`, with the `threads` feature.
+- A large `distanceTable` compares many words at once, in the 128-bit vectors of WebAssembly: several times faster on one core, with the same answers. Without them it works one at a time.
+- Rust: `distance_table`, `osa_distance_table`, `score_table` and `Matcher::closest_many`, with the `threads` feature. The first two compare many words at once.
 - `@johnmorrisdotca/ludishtein/small`: `distance` and `closest` in under 2 kB, minified and gzipped, with the same answers and errors as the main import.
 - `splitter`: splits words written without spaces, such as `thequickbrownfox`, with typing mistakes allowed.
 - The `counts` option of `matcher` and `closest`: of words equally close, the commonest comes first. Without it the answers are the same as before.

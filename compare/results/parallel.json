@@ -4,7 +4,7 @@
  "cores": 20,
  "system": "macOS 27.2.1",
  "node": "26.15.1",
- "busy": 0.26,
+ "busy": 1,
  "versions": {
   "rapidfuzz": "4.0.1",
   "rapidfuzz (Rust)": "0.5.0",
@@ -18,563 +18,563 @@
    "task": "table 1",
    "name": "ludishtein",
    "threads": 1,
-   "time": 0.6716
+   "time": 0.6408
   },
   {
    "language": "TypeScript",
    "task": "table 100",
    "name": "ludishtein",
    "threads": 1,
-   "time": 50.32
+   "time": 8.503
   },
   {
    "language": "TypeScript",
    "task": "table 1000",
    "name": "ludishtein",
    "threads": 1,
-   "time": 529.9
+   "time": 62.86
   },
   {
    "language": "TypeScript",
    "task": "pairs",
    "name": "ludishtein",
    "threads": 1,
-   "time": 15.18
+   "time": 14.72
   },
   {
    "language": "TypeScript",
    "task": "closest 1000",
    "name": "ludishtein",
    "threads": 1,
-   "time": 3.204
+   "time": 3.53
   },
   {
    "language": "TypeScript",
    "task": "closest 100000",
    "name": "ludishtein",
    "threads": 1,
-   "time": 51.25
+   "time": 54.11
   },
   {
    "language": "TypeScript",
    "task": "table 1",
    "name": "ludishtein",
    "threads": 4,
-   "time": 0.6779
+   "time": 0.9919
   },
   {
    "language": "TypeScript",
    "task": "table 100",
    "name": "ludishtein",
    "threads": 4,
-   "time": 19.73
+   "time": 7.514
   },
   {
    "language": "TypeScript",
    "task": "table 1000",
    "name": "ludishtein",
    "threads": 4,
-   "time": 148.7
+   "time": 29.3
   },
   {
    "language": "TypeScript",
    "task": "pairs",
    "name": "ludishtein",
    "threads": 4,
-   "time": 14.7
+   "time": 13.76
   },
   {
    "language": "TypeScript",
    "task": "closest 1000",
    "name": "ludishtein",
    "threads": 4,
-   "time": 3.005
+   "time": 3.395
   },
   {
    "language": "TypeScript",
    "task": "closest 100000",
    "name": "ludishtein",
    "threads": 4,
-   "time": 52.76
+   "time": 53.55
   },
   {
    "language": "TypeScript",
    "task": "table 1",
    "name": "ludishtein",
    "threads": 20,
-   "time": 1.012
+   "time": 0.9763
   },
   {
    "language": "TypeScript",
    "task": "table 100",
    "name": "ludishtein",
    "threads": 20,
-   "time": 14.02
+   "time": 7.033
   },
   {
    "language": "TypeScript",
    "task": "table 1000",
    "name": "ludishtein",
    "threads": 20,
-   "time": 85.11
+   "time": 42.71
   },
   {
    "language": "TypeScript",
    "task": "pairs",
    "name": "ludishtein",
    "threads": 20,
-   "time": 14.6
+   "time": 13.25
   },
   {
    "language": "TypeScript",
    "task": "closest 1000",
    "name": "ludishtein",
    "threads": 20,
-   "time": 3.196
+   "time": 3.138
   },
   {
    "language": "TypeScript",
    "task": "closest 100000",
    "name": "ludishtein",
    "threads": 20,
-   "time": 53.49
+   "time": 48.21
   },
   {
    "language": "Python",
    "task": "table 1",
    "name": "ludishtein",
    "threads": 1,
-   "time": 0.2941
+   "time": 0.3078
   },
   {
    "language": "Python",
    "task": "table 1",
    "name": "rapidfuzz",
    "threads": 1,
-   "time": 0.525
+   "time": 0.5086
   },
   {
    "language": "Python",
    "task": "table 100",
    "name": "ludishtein",
    "threads": 1,
-   "time": 2.943
+   "time": 2.911
   },
   {
    "language": "Python",
    "task": "table 100",
    "name": "rapidfuzz",
    "threads": 1,
-   "time": 6.023
+   "time": 5.934
   },
   {
    "language": "Python",
    "task": "table 1000",
    "name": "ludishtein",
    "threads": 1,
-   "time": 24.7
+   "time": 24.72
   },
   {
    "language": "Python",
    "task": "table 1000",
    "name": "rapidfuzz",
    "threads": 1,
-   "time": 54.37
+   "time": 54.85
   },
   {
    "language": "Python",
    "task": "pairs",
    "name": "ludishtein",
    "threads": 1,
-   "time": 8.2
+   "time": 8.252
   },
   {
    "language": "Python",
    "task": "pairs",
    "name": "rapidfuzz",
    "threads": 1,
-   "time": 24.48
+   "time": 21.55
   },
   {
    "language": "Python",
    "task": "closest 1000",
    "name": "ludishtein",
    "threads": 1,
-   "time": 0.2907
+   "time": 0.241
   },
   {
    "language": "Python",
    "task": "closest 1000",
    "name": "rapidfuzz",
    "threads": 1,
-   "time": 83.5
+   "time": 83.12
   },
   {
    "language": "Python",
    "task": "closest 100000",
    "name": "ludishtein",
    "threads": 1,
-   "time": 30.63
+   "time": 30.84
   },
   {
    "language": "Python",
    "task": "closest 100000",
    "name": "rapidfuzz",
    "threads": 1,
-   "time": 8034
+   "time": 8239
   },
   {
    "language": "Python",
    "task": "table 1",
    "name": "ludishtein",
    "threads": 4,
-   "time": 0.08713
+   "time": 0.1173
   },
   {
    "language": "Python",
    "task": "table 1",
    "name": "rapidfuzz",
    "threads": 4,
-   "time": 0.2451
+   "time": 0.2477
   },
   {
    "language": "Python",
    "task": "table 100",
    "name": "ludishtein",
    "threads": 4,
-   "time": 0.8762
+   "time": 0.9343
   },
   {
    "language": "Python",
    "task": "table 100",
    "name": "rapidfuzz",
    "threads": 4,
-   "time": 1.657
+   "time": 1.701
   },
   {
    "language": "Python",
    "task": "table 1000",
    "name": "ludishtein",
    "threads": 4,
-   "time": 6.714
+   "time": 6.941
   },
   {
    "language": "Python",
    "task": "table 1000",
    "name": "rapidfuzz",
    "threads": 4,
-   "time": 14.1
+   "time": 14.35
   },
   {
    "language": "Python",
    "task": "pairs",
    "name": "ludishtein",
    "threads": 4,
-   "time": 2.876
+   "time": 3.234
   },
   {
    "language": "Python",
    "task": "pairs",
    "name": "rapidfuzz",
    "threads": 4,
-   "time": 7.969
+   "time": 8.136
   },
   {
    "language": "Python",
    "task": "closest 1000",
    "name": "ludishtein",
    "threads": 4,
-   "time": 0.1728
+   "time": 0.1803
   },
   {
    "language": "Python",
    "task": "closest 1000",
    "name": "rapidfuzz",
    "threads": 4,
-   "time": 21.54
+   "time": 21.2
   },
   {
    "language": "Python",
    "task": "closest 100000",
    "name": "ludishtein",
    "threads": 4,
-   "time": 12.76
+   "time": 13.77
   },
   {
    "language": "Python",
    "task": "closest 100000",
    "name": "rapidfuzz",
    "threads": 4,
-   "time": 2077
+   "time": 2104
   },
   {
    "language": "Python",
    "task": "table 1",
    "name": "ludishtein",
    "threads": 20,
-   "time": 0.1258
+   "time": 0.1287
   },
   {
    "language": "Python",
    "task": "table 1",
    "name": "rapidfuzz",
    "threads": 20,
-   "time": 0.3373
+   "time": 0.3886
   },
   {
    "language": "Python",
    "task": "table 100",
    "name": "ludishtein",
    "threads": 20,
-   "time": 0.5295
+   "time": 0.6467
   },
   {
    "language": "Python",
    "task": "table 100",
    "name": "rapidfuzz",
    "threads": 20,
-   "time": 0.7566
+   "time": 0.8228
   },
   {
    "language": "Python",
    "task": "table 1000",
    "name": "ludishtein",
    "threads": 20,
-   "time": 1.991
+   "time": 2.286
   },
   {
    "language": "Python",
    "task": "table 1000",
    "name": "rapidfuzz",
    "threads": 20,
-   "time": 3.792
+   "time": 4.048
   },
   {
    "language": "Python",
    "task": "pairs",
    "name": "ludishtein",
    "threads": 20,
-   "time": 2.237
+   "time": 2.147
   },
   {
    "language": "Python",
    "task": "pairs",
    "name": "rapidfuzz",
    "threads": 20,
-   "time": 4.481
+   "time": 4.607
   },
   {
    "language": "Python",
    "task": "closest 1000",
    "name": "ludishtein",
    "threads": 20,
-   "time": 0.1773
+   "time": 0.204
   },
   {
    "language": "Python",
    "task": "closest 1000",
    "name": "rapidfuzz",
    "threads": 20,
-   "time": 5.508
+   "time": 5.854
   },
   {
    "language": "Python",
    "task": "closest 100000",
    "name": "ludishtein",
    "threads": 20,
-   "time": 8.626
+   "time": 10.47
   },
   {
    "language": "Python",
    "task": "closest 100000",
    "name": "rapidfuzz",
    "threads": 20,
-   "time": 500.8
+   "time": 655.1
   },
   {
    "language": "Rust",
    "task": "table 1",
    "name": "ludishtein",
    "threads": 1,
-   "time": 0.381
+   "time": 0.3748
   },
   {
    "language": "Rust",
    "task": "table 1",
    "name": "rapidfuzz",
    "threads": 1,
-   "time": 0.4003
+   "time": 0.4075
   },
   {
    "language": "Rust",
    "task": "table 100",
    "name": "ludishtein",
    "threads": 1,
-   "time": 35.04
+   "time": 4.094
   },
   {
    "language": "Rust",
    "task": "table 100",
    "name": "rapidfuzz",
    "threads": 1,
-   "time": 37.92
+   "time": 40.17
   },
   {
    "language": "Rust",
    "task": "table 1000",
    "name": "ludishtein",
    "threads": 1,
-   "time": 364
+   "time": 31.33
   },
   {
    "language": "Rust",
    "task": "table 1000",
    "name": "rapidfuzz",
    "threads": 1,
-   "time": 380.9
+   "time": 458.4
   },
   {
    "language": "Rust",
    "task": "closest 1000",
    "name": "ludishtein",
    "threads": 1,
-   "time": 0.1521
+   "time": 0.1807
   },
   {
    "language": "Rust",
    "task": "closest 100000",
    "name": "ludishtein",
    "threads": 1,
-   "time": 18.03
+   "time": 21.7
   },
   {
    "language": "Rust",
    "task": "table 1",
    "name": "ludishtein",
    "threads": 4,
-   "time": 0.3678
+   "time": 0.3708
   },
   {
    "language": "Rust",
    "task": "table 1",
    "name": "rapidfuzz",
    "threads": 4,
-   "time": 0.178
+   "time": 0.2811
   },
   {
    "language": "Rust",
    "task": "table 100",
    "name": "ludishtein",
    "threads": 4,
-   "time": 9.641
+   "time": 3.086
   },
   {
    "language": "Rust",
    "task": "table 100",
    "name": "rapidfuzz",
    "threads": 4,
-   "time": 10.54
+   "time": 11.77
   },
   {
    "language": "Rust",
    "task": "table 1000",
    "name": "ludishtein",
    "threads": 4,
-   "time": 99.13
+   "time": 14.43
   },
   {
    "language": "Rust",
    "task": "table 1000",
    "name": "rapidfuzz",
    "threads": 4,
-   "time": 103.1
+   "time": 124.4
   },
   {
    "language": "Rust",
    "task": "closest 1000",
    "name": "ludishtein",
    "threads": 4,
-   "time": 0.1542
+   "time": 0.1776
   },
   {
    "language": "Rust",
    "task": "closest 100000",
    "name": "ludishtein",
    "threads": 4,
-   "time": 4.93
+   "time": 7.309
   },
   {
    "language": "Rust",
    "task": "table 1",
    "name": "ludishtein",
    "threads": 20,
-   "time": 0.3652
+   "time": 0.3703
   },
   {
    "language": "Rust",
    "task": "table 1",
    "name": "rapidfuzz",
    "threads": 20,
-   "time": 0.3199
+   "time": 0.6223
   },
   {
    "language": "Rust",
    "task": "table 100",
    "name": "ludishtein",
    "threads": 20,
-   "time": 3.114
+   "time": 4.095
   },
   {
    "language": "Rust",
    "task": "table 100",
    "name": "rapidfuzz",
    "threads": 20,
-   "time": 3.86
+   "time": 6.093
   },
   {
    "language": "Rust",
    "task": "table 1000",
    "name": "ludishtein",
    "threads": 20,
-   "time": 29.36
+   "time": 11.82
   },
   {
    "language": "Rust",
    "task": "table 1000",
    "name": "rapidfuzz",
    "threads": 20,
-   "time": 30.63
+   "time": 47.24
   },
   {
    "language": "Rust",
    "task": "closest 1000",
    "name": "ludishtein",
    "threads": 20,
-   "time": 0.1545
+   "time": 0.1659
   },
   {
    "language": "Rust",
    "task": "closest 100000",
    "name": "ludishtein",
    "threads": 20,
-   "time": 1.869
+   "time": 4.016
   }
  ],
  "cold": [
   {
    "task": "table 1",
-   "time": 1.078,
-   "alone": 0.6716
+   "time": 2.422,
+   "alone": 0.6408
   },
   {
    "task": "table 100",
-   "time": 67.96,
-   "alone": 50.32
+   "time": 30.06,
+   "alone": 8.503
   },
   {
    "task": "table 1000",
-   "time": 160.2,
-   "alone": 529.9
+   "time": 55.2,
+   "alone": 62.86
   }
  ]
 }

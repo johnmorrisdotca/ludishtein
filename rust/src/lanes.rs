@@ -290,7 +290,7 @@ where
 /// ```
 /// use ludishtein::osa_distance_table;
 ///
-/// assert_eq!(osa_distance_table(&["psuh"], &["push", "pull"], 0), [1, 2]);
+/// assert_eq!(osa_distance_table(&["psuh"], &["push", "pull"], 0), [1, 3]);
 /// ```
 ///
 /// # Panics
