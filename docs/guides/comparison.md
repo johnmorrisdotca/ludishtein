@@ -1462,21 +1462,21 @@ Time for one call. Lower is better.
 
 | Test | ludishtein/small | ludishtein | fastest-levenshtein | js-levenshtein | leven | levenjs | ukkonen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Unrelated, 4 letters (ns) | **36.8** | 28.9 | 31.6 | 50.9 | 112 | 40.7 | 183 |
-| Unrelated, 8 letters (ns) | **55.6** | 50.4 | 67.1 | 109 | 216 | 78.7 | 452 |
-| Unrelated, 16 letters (ns) | **102** | 86.9 | 136 | 410 | 843 | 148 | 1,297 |
-| Unrelated, 32 letters (ns) | **195** | 170 | 293 | 1,493 | 3,226 | 305 | 4,190 |
-| Unrelated, 64 letters (ns) | **729** | 465 | 1,253 | 5,552 | 11,750 | 1,341 | 14,300 |
-| Unrelated, 256 letters (ns) | **8,312** | 3,655 | 17,190 | 84,120 | 181,700 | 18,010 | 201,100 |
-| Unrelated, 1024 letters (ns) | **119,600** | 32,160 | 255,800 | 1,324,000 | 2,826,000 | 269,300 | 3,147,000 |
-| Typing mistakes, 16 letters (ns) | **63.2** | 75.7 | 112 | 62.4 | 86.8 | 69.3 | 127 |
-| Typing mistakes, 64 letters (ns) | **506** | 378 | 891 | 2,195 | 3,800 | 617 | 658 |
-| Typing mistakes, 1024 letters (ns) | **83,620** | 17,020 | 147,200 | 876,700 | 1,659,000 | 146,800 | 44,630 |
-| Closest of 10,000 words, within 2 (µs) | **133** | 124 | 258 | 497 | 429 | 267 | 423 |
+| Unrelated, 4 letters (ns) | **36.2** | 28.6 | 31.4 | 53.3 | 109 | 41.6 | 187 |
+| Unrelated, 8 letters (ns) | **55.1** | 49.6 | 68.6 | 117 | 207 | 75.1 | 434 |
+| Unrelated, 16 letters (ns) | **99.0** | 86.6 | 133 | 398 | 832 | 146 | 1,281 |
+| Unrelated, 32 letters (ns) | **191** | 164 | 282 | 1,500 | 3,187 | 305 | 4,081 |
+| Unrelated, 64 letters (ns) | **725** | 456 | 1,191 | 5,620 | 11,650 | 1,330 | 14,180 |
+| Unrelated, 256 letters (ns) | **8,372** | 3,750 | 16,450 | 84,690 | 180,700 | 17,740 | 205,600 |
+| Unrelated, 1024 letters (ns) | **117,900** | 32,870 | 250,500 | 1,331,000 | 2,814,000 | 264,300 | 3,207,000 |
+| Typing mistakes, 16 letters (ns) | **62.3** | 77.5 | 110 | 62.3 | 87.5 | 67.2 | 122 |
+| Typing mistakes, 64 letters (ns) | **504** | 387 | 883 | 2,197 | 3,909 | 595 | 650 |
+| Typing mistakes, 1024 letters (ns) | **82,030** | 17,180 | 145,000 | 886,700 | 1,637,000 | 144,400 | 42,330 |
+| Closest of 10,000 words, within 2 (µs) | **130** | 124 | 276 | 522 | 478 | 260 | 443 |
 
 Provisional: the computer was busy with other work.
 
-Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludishtein/small 1.0.0, ludishtein 1.0.0, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0. Each uses one core.
+Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludishtein/small 1.0.1, ludishtein 1.0.1, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0. Each uses one core.
 
 <!-- /bench:small -->
 
@@ -1490,14 +1490,14 @@ Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludi
 
 | Package and edits | Sentences right, mistakes none | Sentences right, mistakes 1 in 20 | Sentences right, mistakes 1 in 8 | Words right, mistakes none | Words right, mistakes 1 in 20 | Words right, mistakes 1 in 8 | ms a sentence, mistakes none | ms a sentence, mistakes 1 in 20 | ms to get ready |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein**, 1 edit | 95.5% | 51.0% | 14.3% | 98.9% | 89.8% | 72.8% | 0.215 | 0.237 | 101 |
-| **ludishtein**, 2 edits | 95.5% | 53.0% | 20.5% | 98.9% | 90.4% | 76.4% | 0.584 | 0.747 | 190 |
-| symspell-ts, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 68.8% | 46.2% | 0.188 | 0.199 | 593 |
-| symspell-ts, 1 edit | 47.5% | 25.9% | 9.0% | 85.2% | 77.2% | 63.2% | 1.06 | 1.04 | 728 |
-| symspell-ts, 2 edits | 45.7% | 22.8% | 9.7% | 83.2% | 74.1% | 60.3% | 4.47 | 4.56 | 2,468 |
-| node-symspell, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 67.9% | 44.8% | 0.185 | 0.188 | 503 |
-| node-symspell, 1 edit | 47.5% | 25.9% | 9.0% | 85.2% | 77.2% | 63.2% | 0.982 | 0.998 | 640 |
-| node-symspell, 2 edits | 45.7% | 22.8% | 9.7% | 83.2% | 74.1% | 60.3% | 4.24 | 4.18 | 1,627 |
+| **ludishtein**, 1 edit | 95.5% | 51.0% | 14.3% | 98.9% | 89.8% | 72.8% | 0.186 | 0.182 | 149 |
+| **ludishtein**, 2 edits | 95.5% | 53.0% | 20.5% | 98.9% | 90.4% | 76.4% | 0.455 | 0.588 | 217 |
+| symspell-ts, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 68.8% | 46.2% | 0.158 | 0.165 | 600 |
+| symspell-ts, 1 edit | 47.5% | 25.9% | 9.0% | 85.2% | 77.2% | 63.2% | 0.984 | 1.00 | 699 |
+| symspell-ts, 2 edits | 45.7% | 22.8% | 9.7% | 83.2% | 74.1% | 60.3% | 4.27 | 4.43 | 2,188 |
+| node-symspell, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 67.9% | 44.8% | 0.195 | 0.176 | 549 |
+| node-symspell, 1 edit | 47.5% | 25.9% | 9.0% | 85.2% | 77.2% | 63.2% | 0.913 | 0.944 | 687 |
+| node-symspell, 2 edits | 45.7% | 22.8% | 9.7% | 83.2% | 74.1% | 60.3% | 4.19 | 4.33 | 1,617 |
 
 Provisional: the computer was busy with other work.
 
@@ -1505,7 +1505,7 @@ Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludi
 
 <!-- /bench:split -->
 
-With no mistakes, every package at its best splits the same share of the sentences correctly. SymSpell with 0 edits takes about as long there and cannot correct a mistake. The sentences come from technical writing about this package, so other texts will give other figures. All the words in them are in the dictionary.
+With no mistakes, every package at its best splits the same share of the sentences correctly. There symspell-ts with 0 edits takes a little less time than this package, and it also does with mistakes, but it cannot correct one. The sentences come from technical writing about this package, so other texts will give other figures. All the words in them are in the dictionary.
 
 The second table is for single words.
 
@@ -1515,10 +1515,10 @@ The second table is for single words.
 
 | Package | Right, one mistake | Right, two | µs, one mistake | µs, two | ms to get ready |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein**, without counts | 66.1% | 43.0% | 1.14 | 4.58 | 55.4 |
-| **ludishtein**, with counts | 84.8% | 64.1% | 0.848 | 3.63 | 76.0 |
-| symspell-ts | 84.8% | 64.1% | 10.1 | 22.9 | 1,721 |
-| node-symspell | 84.8% | 64.1% | 9.52 | 22.6 | 1,484 |
+| **ludishtein**, without counts | 66.1% | 43.0% | 0.895 | 4.28 | 71.8 |
+| **ludishtein**, with counts | 84.8% | 64.1% | 0.948 | 2.56 | 81.8 |
+| symspell-ts | 84.8% | 64.1% | 10.0 | 22.8 | 1,651 |
+| node-symspell | 84.8% | 64.1% | 9.41 | 21.1 | 1,371 |
 
 Provisional: the computer was busy with other work.
 

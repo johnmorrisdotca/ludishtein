@@ -4,10 +4,10 @@
  "cores": 20,
  "system": "macOS 27.2.1",
  "node": "26.15.1",
- "busy": 0.26,
+ "busy": 0.18,
  "versions": {
-  "ludishtein/small": "1.0.0",
-  "ludishtein": "1.0.0",
+  "ludishtein/small": "1.0.1",
+  "ludishtein": "1.0.1",
   "fastest-levenshtein": "1.0.16",
   "js-levenshtein": "1.1.6",
   "leven": "4.1.0",
@@ -62,322 +62,322 @@
  "packages": {
   "ludishtein/small": [
    {
-    "time": 36.79,
-    "low": 36.03,
-    "high": 37.27,
+    "time": 36.18,
+    "low": 35.54,
+    "high": 37.8,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 55.56,
-    "low": 54.84,
-    "high": 58.24,
+    "time": 55.11,
+    "low": 54.94,
+    "high": 55.63,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 101.7,
-    "low": 99.85,
-    "high": 116.4,
+    "time": 98.99,
+    "low": 98.07,
+    "high": 102.1,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 194.7,
-    "low": 193.8,
-    "high": 199,
+    "time": 190.6,
+    "low": 190.3,
+    "high": 191.5,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 729.3,
-    "low": 723.4,
-    "high": 737,
+    "time": 724.8,
+    "low": 722.1,
+    "high": 748.1,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 8312,
-    "low": 8213,
-    "high": 8400,
+    "time": 8372,
+    "low": 8267,
+    "high": 8453,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 119600,
-    "low": 119100,
-    "high": 121600,
+    "time": 117900,
+    "low": 117700,
+    "high": 119500,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 63.2,
-    "low": 62.6,
-    "high": 63.79,
+    "time": 62.34,
+    "low": 62.06,
+    "high": 62.61,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 505.6,
-    "low": 504.8,
-    "high": 515.9,
+    "time": 503.5,
+    "low": 497.5,
+    "high": 510.5,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 83620,
-    "low": 82420,
-    "high": 84530,
+    "time": 82030,
+    "low": 80230,
+    "high": 82370,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 133.2,
-    "low": 130.2,
-    "high": 136.7,
+    "time": 129.5,
+    "low": 128.5,
+    "high": 130.3,
     "rounds": 5,
-    "typed": 1480,
+    "typed": 1590,
     "wrong": 0,
     "way": "own function"
    }
   ],
   "ludishtein": [
    {
-    "time": 28.86,
-    "low": 28.43,
-    "high": 29.13,
+    "time": 28.55,
+    "low": 28.42,
+    "high": 29.37,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 50.36,
-    "low": 50.13,
-    "high": 51.75,
+    "time": 49.63,
+    "low": 49.1,
+    "high": 50.54,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 86.93,
-    "low": 85.82,
-    "high": 88.7,
+    "time": 86.61,
+    "low": 85.18,
+    "high": 87.97,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 169.9,
-    "low": 166.2,
-    "high": 177.2,
+    "time": 164.4,
+    "low": 162.4,
+    "high": 172,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 465.3,
-    "low": 454.7,
-    "high": 475.4,
+    "time": 456.2,
+    "low": 451.9,
+    "high": 464.6,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 3655,
-    "low": 3616,
-    "high": 3755,
+    "time": 3750,
+    "low": 3683,
+    "high": 3858,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 32160,
-    "low": 31840,
-    "high": 32910,
+    "time": 32870,
+    "low": 32660,
+    "high": 35230,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 75.67,
-    "low": 75.51,
-    "high": 75.87,
+    "time": 77.5,
+    "low": 76.91,
+    "high": 78.51,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 377.5,
-    "low": 374.1,
-    "high": 379.6,
+    "time": 386.9,
+    "low": 382.5,
+    "high": 393.1,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 17020,
-    "low": 16830,
-    "high": 17660,
+    "time": 17180,
+    "low": 16790,
+    "high": 17590,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 124.4,
-    "low": 115.4,
-    "high": 125.5,
+    "time": 123.7,
+    "low": 115.8,
+    "high": 129.5,
     "rounds": 5,
-    "typed": 1705,
+    "typed": 1690,
     "wrong": 0,
     "way": "loop"
    }
   ],
   "fastest-levenshtein": [
    {
-    "time": 31.55,
-    "low": 31.28,
-    "high": 31.91,
+    "time": 31.36,
+    "low": 31.29,
+    "high": 31.8,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 67.07,
-    "low": 66.65,
-    "high": 67.44,
+    "time": 68.64,
+    "low": 65.63,
+    "high": 70.01,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 136.3,
-    "low": 135.5,
-    "high": 143.2,
+    "time": 132.7,
+    "low": 132,
+    "high": 133.7,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 293.4,
-    "low": 287.9,
-    "high": 298.1,
+    "time": 282,
+    "low": 278.5,
+    "high": 302.9,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 1253,
-    "low": 1220,
-    "high": 1273,
+    "time": 1191,
+    "low": 1188,
+    "high": 1211,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 17190,
-    "low": 17080,
-    "high": 17570,
+    "time": 16450,
+    "low": 16400,
+    "high": 16670,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 255800,
-    "low": 252700,
-    "high": 257700,
+    "time": 250500,
+    "low": 248400,
+    "high": 251900,
     "rounds": 3,
     "wrong": 0
    },
    {
-    "time": 111.7,
-    "low": 106.4,
-    "high": 114.2,
+    "time": 109.7,
+    "low": 105.2,
+    "high": 110.1,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 891.4,
-    "low": 886.1,
-    "high": 961.4,
+    "time": 882.5,
+    "low": 875.8,
+    "high": 891.4,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 147200,
-    "low": 145200,
-    "high": 149300,
+    "time": 145000,
+    "low": 144400,
+    "high": 146200,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 257.5,
-    "low": 249.8,
-    "high": 264.7,
+    "time": 275.5,
+    "low": 261.5,
+    "high": 282.3,
     "rounds": 5,
-    "typed": 745,
+    "typed": 680,
     "wrong": 0,
     "way": "loop"
    }
   ],
   "js-levenshtein": [
    {
-    "time": 50.86,
-    "low": 49.92,
-    "high": 51.49,
+    "time": 53.25,
+    "low": 50.58,
+    "high": 54.84,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 109.4,
-    "low": 109.3,
-    "high": 111.3,
+    "time": 116.8,
+    "low": 113.9,
+    "high": 120.6,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 409.7,
-    "low": 407.1,
-    "high": 419.5,
+    "time": 397.6,
+    "low": 393.4,
+    "high": 405,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 1493,
-    "low": 1470,
-    "high": 1513,
+    "time": 1500,
+    "low": 1477,
+    "high": 1506,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 5552,
-    "low": 5535,
-    "high": 5575,
+    "time": 5620,
+    "low": 5565,
+    "high": 5664,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 84120,
-    "low": 83120,
-    "high": 84770,
+    "time": 84690,
+    "low": 83250,
+    "high": 86200,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 1324000,
-    "low": 1324000,
-    "high": 1324000,
+    "time": 1331000,
+    "low": 1331000,
+    "high": 1331000,
     "rounds": 1,
     "wrong": 0
    },
    {
-    "time": 62.4,
-    "low": 62.31,
-    "high": 64.78,
+    "time": 62.33,
+    "low": 62.29,
+    "high": 63.44,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 2195,
-    "low": 2156,
-    "high": 2244,
+    "time": 2197,
+    "low": 2179,
+    "high": 2217,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 876700,
-    "low": 863600,
-    "high": 877800,
+    "time": 886700,
+    "low": 865900,
+    "high": 887000,
     "rounds": 3,
     "wrong": 0
    },
    {
-    "time": 496.6,
-    "low": 473.5,
-    "high": 535.5,
+    "time": 522,
+    "low": 496.3,
+    "high": 541.1,
     "rounds": 5,
     "typed": 345,
     "wrong": 0,
@@ -386,243 +386,243 @@
   ],
   "leven": [
    {
-    "time": 112.4,
-    "low": 110,
-    "high": 116.9,
+    "time": 109,
+    "low": 108.3,
+    "high": 112.8,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 216.2,
-    "low": 208.3,
-    "high": 217.2,
+    "time": 206.7,
+    "low": 206.5,
+    "high": 211.5,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 843.4,
-    "low": 838.9,
-    "high": 855.3,
+    "time": 831.8,
+    "low": 809.9,
+    "high": 848,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 3226,
-    "low": 3196,
-    "high": 3260,
+    "time": 3187,
+    "low": 3174,
+    "high": 3230,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 11750,
-    "low": 11710,
-    "high": 11850,
+    "time": 11650,
+    "low": 11620,
+    "high": 11730,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 181700,
-    "low": 179800,
-    "high": 183300,
+    "time": 180700,
+    "low": 180100,
+    "high": 181900,
     "rounds": 3,
     "wrong": 0
    },
    {
-    "time": 2826000,
-    "low": 2826000,
-    "high": 2826000,
+    "time": 2814000,
+    "low": 2814000,
+    "high": 2814000,
     "rounds": 1,
     "wrong": 0
    },
    {
-    "time": 86.85,
-    "low": 86.63,
-    "high": 87.18,
+    "time": 87.51,
+    "low": 87.1,
+    "high": 88.09,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 3800,
-    "low": 3781,
-    "high": 3977,
+    "time": 3909,
+    "low": 3854,
+    "high": 4034,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 1659000,
-    "low": 1659000,
-    "high": 1659000,
+    "time": 1637000,
+    "low": 1637000,
+    "high": 1637000,
     "rounds": 1,
     "wrong": 0
    },
    {
-    "time": 429.2,
-    "low": 417,
-    "high": 440.2,
+    "time": 478.1,
+    "low": 400,
+    "high": 481.1,
     "rounds": 5,
-    "typed": 400,
+    "typed": 415,
     "wrong": 0,
     "way": "loop"
    }
   ],
   "levenjs": [
    {
-    "time": 40.72,
-    "low": 40.57,
-    "high": 41.57,
+    "time": 41.56,
+    "low": 41.23,
+    "high": 42.11,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 78.67,
-    "low": 74.36,
-    "high": 79.75,
+    "time": 75.13,
+    "low": 74.88,
+    "high": 76.1,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 148.2,
-    "low": 145.9,
-    "high": 155.6,
+    "time": 146.4,
+    "low": 145.7,
+    "high": 148.2,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 305.3,
-    "low": 301.3,
-    "high": 309.5,
+    "time": 304.7,
+    "low": 300.5,
+    "high": 305.3,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 1341,
-    "low": 1321,
-    "high": 1362,
+    "time": 1330,
+    "low": 1328,
+    "high": 1341,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 18010,
-    "low": 17960,
-    "high": 18090,
+    "time": 17740,
+    "low": 17700,
+    "high": 18300,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 269300,
-    "low": 268000,
-    "high": 271300,
+    "time": 264300,
+    "low": 263600,
+    "high": 265900,
     "rounds": 3,
     "wrong": 0
    },
    {
-    "time": 69.35,
-    "low": 68.51,
-    "high": 70.63,
+    "time": 67.24,
+    "low": 66.91,
+    "high": 70.65,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 617.1,
-    "low": 611.6,
-    "high": 644.1,
+    "time": 594.9,
+    "low": 593.7,
+    "high": 603.5,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 146800,
-    "low": 144700,
-    "high": 147800,
+    "time": 144400,
+    "low": 142100,
+    "high": 148700,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 266.9,
-    "low": 263.9,
-    "high": 268.1,
+    "time": 260.1,
+    "low": 247.9,
+    "high": 263.2,
     "rounds": 5,
-    "typed": 735,
+    "typed": 785,
     "wrong": 0,
     "way": "loop"
    }
   ],
   "ukkonen": [
    {
-    "time": 182.9,
-    "low": 179.4,
-    "high": 184.9,
+    "time": 187.4,
+    "low": 184.3,
+    "high": 191.3,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 452.3,
-    "low": 433.2,
-    "high": 479,
+    "time": 433.5,
+    "low": 426.7,
+    "high": 441.2,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 1297,
-    "low": 1291,
-    "high": 1298,
+    "time": 1281,
+    "low": 1270,
+    "high": 1320,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 4190,
-    "low": 4071,
-    "high": 4417,
+    "time": 4081,
+    "low": 4073,
+    "high": 4137,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 14300,
-    "low": 14110,
-    "high": 14480,
+    "time": 14180,
+    "low": 14120,
+    "high": 14210,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 201100,
-    "low": 199300,
-    "high": 204300,
+    "time": 205600,
+    "low": 204800,
+    "high": 206500,
     "rounds": 3,
     "wrong": 0
    },
    {
-    "time": 3147000,
-    "low": 3147000,
-    "high": 3147000,
+    "time": 3207000,
+    "low": 3207000,
+    "high": 3207000,
     "rounds": 1,
     "wrong": 0
    },
    {
-    "time": 127.3,
-    "low": 122.2,
-    "high": 128.8,
+    "time": 121.8,
+    "low": 121.7,
+    "high": 125.3,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 658,
-    "low": 629.2,
-    "high": 672.6,
+    "time": 650.4,
+    "low": 644,
+    "high": 655.9,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 44630,
-    "low": 43340,
-    "high": 46490,
+    "time": 42330,
+    "low": 41820,
+    "high": 42800,
     "rounds": 5,
     "wrong": 0
    },
    {
-    "time": 423.3,
-    "low": 402.1,
-    "high": 474.2,
+    "time": 442.9,
+    "low": 387.4,
+    "high": 459.2,
     "rounds": 5,
-    "typed": 400,
+    "typed": 425,
     "wrong": 0,
     "way": "loop"
    }
