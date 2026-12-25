@@ -71,8 +71,8 @@ export interface Part {
   /** How often the lanes were wanted for it. */
   asked: number;
   /** Its words ready for the lanes, or null where they cannot be, and what the lanes gave for each. */
-  together?: Together | null;
-  found?: Int32Array;
+  together: Together | null | undefined;
+  found: Int32Array | undefined;
 }
 
 export function partOf(texts: readonly string[], from: number, known?: Known): Part {
@@ -83,6 +83,9 @@ export function partOf(texts: readonly string[], from: number, known?: Known): P
     common: new Int32Array(total),
     shared: new Int32Array(known?.sharing ? total : 0),
     asked: 0,
+    // Set here too, so that every part has one shape, whether its lanes were ever made or not.
+    together: undefined,
+    found: undefined,
   };
 }
 

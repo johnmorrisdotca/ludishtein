@@ -1,6 +1,7 @@
 // The words of a ranker side by side in the 128-bit registers of WebAssembly, to be compared all at once with one text.
 // The tables are those of lanes.ts, which /parallel uses. This has less: no swaps, no limit, and one set of tables,
 // made once. It is apart so that neither import carries what only the other needs.
+//
 import { RANK_WASM } from "./rank-wasm.js";
 
 type Run = (table: number, all: number, stride: number, groups: number, text: number, end: number, out: number) => void;
@@ -28,14 +29,33 @@ const MOST = 1 << 24;
  */
 export type Together = (text: string, kernel: "edits" | "lcs", out: Int32Array) => void;
 
-let module: object | null | undefined;
+// The first lists made ready have an instance each, so that lists used in turns keep their tables in place. All later
+// ones share one, and copy their tables into it when another list's were there last: each instance reserves gigabytes of
+// addresses, so that Node has room for some 16,000, and Bun takes a good part of a millisecond to make one.
+const OWN = 64;
 
-function instance(): Exports | null {
+interface Machine {
+  wasm: Exports;
+  // Which list's tables are in its memory.
+  loaded: number;
+}
+
+// null once it is known that there can be none.
+let module: object | null | undefined;
+let shared: Machine | undefined;
+let lists = 0;
+
+function machine(): Machine | null {
+  if (module === null) return null;
+  if (shared !== undefined) return shared;
   try {
     module ??= new WebAssembly.Module(Uint8Array.from(atob(RANK_WASM), (letter) => letter.charCodeAt(0)));
-    return new WebAssembly.Instance(module as object).exports as Exports;
+    const one = { wasm: new WebAssembly.Instance(module as object).exports as Exports, loaded: 0 };
+    if (lists >= OWN) shared = one;
+    return one;
   } catch {
-    module = null;
+    // Not for want of memory for one instance: only where the module itself is refused.
+    module ??= null;
     return null;
   }
 }
@@ -45,8 +65,7 @@ function instance(): Exports | null {
  * come from the shortest to the longest.
  */
 export function rankLanes(words: readonly string[]): Together | null {
-  const made = module === null ? null : instance();
-  if (made === null) return null;
+  if (module === null) return null;
   // The number of each character, from 1, and 0 for every other one.
   const numbers = new Uint16Array(0x10000);
   let kinds = 0;
@@ -91,15 +110,10 @@ export function rankLanes(words: readonly string[]): Together | null {
   const stride = (kinds + 2) * BYTES;
   const size = stride * groups.length;
   if (size > MOST) return null;
-  // The tables, and after them room for the rows of a text and for what comes out.
-  let memory = new Uint8Array(made.memory.buffer);
-  const reach = (bytes: number) => {
-    if (bytes > memory.length) {
-      made.memory.grow(Math.ceil((bytes - memory.length) / PAGE));
-      memory = new Uint8Array(made.memory.buffer);
-    }
-  };
-  reach(size);
+  const on = machine();
+  if (on === null) return null;
+  const { wasm } = on;
+  const tables = new Uint8Array(size);
   // Groups of one width lie one after another, and are run through together.
   const runs: { bits: number; table: number; first: number; groups: number }[] = [];
   for (let at = 0; at < groups.length; at++) {
@@ -110,8 +124,8 @@ export function rankLanes(words: readonly string[]): Together | null {
       for (let i = 0; i < word.length; i++) {
         // The lanes are little-endian, so bit `i` of a lane is bit `i & 7` of its byte `i >> 3`.
         const byte = (lane * bits) / 8 + (i >> 3);
-        memory[table + numbers[word.charCodeAt(i)] * BYTES + byte] |= 1 << (i & 7);
-        memory[table + (kinds + 1) * BYTES + byte] |= 1 << (i & 7);
+        tables[table + numbers[word.charCodeAt(i)] * BYTES + byte] |= 1 << (i & 7);
+        tables[table + (kinds + 1) * BYTES + byte] |= 1 << (i & 7);
       }
     }
     const last = runs[runs.length - 1];
@@ -119,16 +133,24 @@ export function rankLanes(words: readonly string[]): Together | null {
     else runs.push({ bits, table, first, groups: 1 });
   }
 
+  const mine = ++lists;
+  // In the memory: the tables, after them the rows of the text, and then what comes out.
   return (text, kernel, out) => {
     const m = text.length;
     const results = size + m * 4;
-    reach(results + groups.length * BYTES);
-    const { buffer } = made.memory;
+    const { memory } = wasm;
+    const short = results + groups.length * BYTES - memory.buffer.byteLength;
+    if (short > 0) memory.grow(Math.ceil(short / PAGE));
+    const { buffer } = memory;
+    if (on.loaded !== mine) {
+      new Uint8Array(buffer).set(tables);
+      on.loaded = mine;
+    }
     const rows = new Int32Array(buffer, size, m);
     for (let j = 0; j < m; j++) rows[j] = rowOf[text.charCodeAt(j)] * BYTES;
     for (const run of runs) {
       const { bits, table, first } = run;
-      (made[`${kernel}${bits}`] as Run)(table, stride - BYTES, stride, run.groups, size, results, results);
+      (wasm[`${kernel}${bits}`] as Run)(table, stride - BYTES, stride, run.groups, size, results, results);
       const found =
         bits === 8
           ? new Int8Array(buffer, results)
