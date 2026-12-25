@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <math.h>  // Before Perl on Windows, whose isnan is a macro that this header could not live with.
 #include <memory>
 #include <string>
 #include <variant>
@@ -16,6 +17,8 @@
 #include "ludishtein.hpp"
 
 #define PERL_NO_GET_CONTEXT
+// Perl on Windows would otherwise rename read, free and other names that C++ code uses.
+#define NO_XSLOCKS
 #include "EXTERN.h"
 #include "perl.h"
 #include "XSUB.h"
