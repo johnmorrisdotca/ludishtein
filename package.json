@@ -130,7 +130,7 @@
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
     "@johnmorrisdotca/jisho": "2.13.0",
-    "@johnmorrisdotca/kazoku-ui": "^1.19.0",
+    "@johnmorrisdotca/kazoku-ui": "^1.20.0",
     "@johnmorrisdotca/kotoba": "1.15.1",
     "@playwright/test": "1.64.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",

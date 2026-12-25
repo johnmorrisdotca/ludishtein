@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-## [1.0.1] - 2026-12-24
+## [1.0.1] - 2026-12-25
 
 The package has a new name, and better documentation. The code is the same as in 1.0.0.
 

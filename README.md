@@ -660,10 +660,10 @@ The algorithms are by Gene Myers, Heikki Hyyrö, and Guoliang Li and his co-auth
 ## The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
-Ludishtein is one of fifty packages, all made for the same site. Each is at
+Ludishtein is one of fifty-one packages, all made for the same site. Each is at
 [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). Each is MIT unless it says otherwise.
 
-Ludishtein は、同じサイトのために作られた 50 個のパッケージの一つです。どのパッケージも上の2つのアカウントのどちらかにあります。特に書かれていなければ、ライセンスは MIT です。
+Ludishtein は、同じサイトのために作られた 51 個のパッケージの一つです。どのパッケージも上の2つのアカウントのどちらかにあります。特に書かれていなければ、ライセンスは MIT です。
 
 **Games — board / ボードゲーム**
 
@@ -727,6 +727,8 @@ Ludishtein は、同じサイトのために作られた 50 個のパッケー�
   日本語の文章に使える小さなツール。
 - [Jisho](https://github.com/johnmorrisdotca/jisho) (辞書), [demo](https://johnmorrisdotca.github.io/jisho/): Japanese words and kanji.
   日本語の単語と漢字。
+- [Kirimoji](https://github.com/johnmorrisdotca/kirimoji) (切り文字), [demo](https://johnmorrisdotca.github.io/kirimoji/): a Japanese word splitter, with readings.
+  日本語の文章の分かち書きと読み。
 - [Kotoba](https://github.com/johnmorrisdotca/kotoba) (言葉), [demo](https://johnmorrisdotca.github.io/kotoba/): word lists and word-game rules.
   単語リストとことば遊びのルール。
 - [Ludishtein](https://github.com/johnmorrisdotca/ludishtein) (ルーディシュタイン), [demo](https://johnmorrisdotca.github.io/ludishtein/): the closest word in a list.
@@ -799,9 +801,9 @@ Ludishtein は、同じサイトのために作られた 50 個のパッケー�
   チケットとテレメトリーのクライアント。
 
 
-**This package is Ludishtein.** All fifty demos share one header and footer and link to each other.
+**This package is Ludishtein.** All fifty-one demos share one header and footer and link to each other.
 
-**このパッケージは Ludishtein です。** 50 個のデモはすべて同じヘッダーとフッターを使い、どのデモからもほかのデモに移れます。
+**このパッケージは Ludishtein です。** 51 個のデモはすべて同じヘッダーとフッターを使い、どのデモからもほかのデモに移れます。
 <!-- family:end -->
 
 ## Licence / ライセンス
