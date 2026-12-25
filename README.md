@@ -32,13 +32,13 @@ Ludishtein Match（LDM）は、入力にいちばん近い単語をリストの�
 
 ## How the packages compare / ライブラリの比較
 
-Every test, against the fastest of all the other packages, RapidFuzz in C++ included. The open rings on the left are the tests in which another package is faster. [How the packages compare](docs/guides/how-the-packages-compare.md) has every package against every other, the overall ranking, and the tables for C++, Rust and Python.
+Every test, against the fastest of all the other packages, RapidFuzz in C++ included. The open rings on the left are the tests in which another package is faster. [How the packages compare](docs/guides/how-the-packages-compare.md) has every package against every other, the overall ranking, and the tables for C++, Rust and Python. Select any graph on this page to open its live version, with every figure.
 
-すべてのテストで、ほかのライブラリのうち最も速いものと比べました。C++ で書かれた RapidFuzz も入れています。左の白抜きの丸は、ほかのライブラリのほうが速いテストです。すべてのライブラリを一対一で比べた表と総合順位、C++、Rust、Python の表は、[ライブラリの比較](docs/guides/ja/how-the-packages-compare.md)にあります。
+すべてのテストで、ほかのライブラリのうち最も速いものと比べました。C++ で書かれた RapidFuzz も入れています。左の白抜きの丸は、ほかのライブラリのほうが速いテストです。すべてのライブラリを一対一で比べた表と総合順位、C++、Rust、Python の表は、[ライブラリの比較](docs/guides/ja/how-the-packages-compare.md)にあります。このページのグラフを選ぶと、すべての数値を見られる、操作できるグラフが開きます。
 
-![Graph: every test as a dot, by how many times faster or slower ludishtein-match was than the fastest of the other packages.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/every-test.svg)
+[![Graph: every test as a dot, by how many times faster or slower ludishtein-match was than the fastest of the other packages.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/every-test.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/how-the-packages-compare.html#every-test)
 
-![グラフ：全テストを点で示したもの。ほかのライブラリのうち最も速いものと比べて、ludishtein-match が何倍速いか、何倍遅いかを表す。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/every-test.ja.svg)
+[![グラフ：全テストを点で示したもの。ほかのライブラリのうち最も速いものと比べて、ludishtein-match が何倍速いか、何倍遅いかを表す。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/every-test.ja.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/how-the-packages-compare.html#全テストの結果)
 
 ## On an ordinary laptop / ふつうのノートパソコンでは
 
@@ -58,11 +58,11 @@ Measured on one core of an Apple M2, macOS 27.2, Node 26.13.0, 24 December 2026.
 
 <!-- /bench:everyday -->
 
-![Graph: how long whole jobs take on a Mac mini with an Apple M2, with a dot for each package and a line at 0.1 seconds.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/wait.svg)
+[![Graph: how long whole jobs take on a Mac mini with an Apple M2, with a dot for each package and a line at 0.1 seconds.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/wait.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/overview.html#on-an-ordinary-laptop)
 
 In most lists, an index saves more time than extra cores do. In this graph, many words are looked up in one call with the Python version, on one core and on all of them:
 
-![Graph: the time for one word in seven lists, for the Python versions of ludishtein-match and RapidFuzz, each on one core and on all cores.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/cores.svg)
+[![Graph: the time for one word in seven lists, for the Python versions of ludishtein-match and RapidFuzz, each on one core and on all cores.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/cores.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/languages.html#one-core-or-all-of-them)
 
 For a short list, any package is fast enough, so choose by [what it can do](docs/guides/comparison.md#features). Speed matters with long lists, many words at once, or a search for near-duplicates.
 
@@ -82,11 +82,11 @@ For a short list, any package is fast enough, so choose by [what it can do](docs
 
 <!-- /bench:everyday:ja -->
 
-![グラフ：Apple M2 の Mac mini で、いろいろな処理の全体にかかる時間を、ライブラリごとの点と 0.1 秒の線で示したもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/wait.ja.svg)
+[![グラフ：Apple M2 の Mac mini で、いろいろな処理の全体にかかる時間を、ライブラリごとの点と 0.1 秒の線で示したもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/wait.ja.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/overview.html#ふつうのノートパソコンでは)
 
 たいていのリストでは、コアを増やすより、索引を使うほうが時間を節約できます。次のグラフは、Python 版でたくさんの単語をまとめて調べた時間を、1 コアと全コアで比べたものです。
 
-![グラフ：七つのリストで、1 語を調べる時間を、Python 版の ludishtein-match と RapidFuzz について、1 コアと全コアで比べたもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/cores.ja.svg)
+[![グラフ：七つのリストで、1 語を調べる時間を、Python 版の ludishtein-match と RapidFuzz について、1 コアと全コアで比べたもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/cores.ja.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/languages.html#1-コアと全コア)
 
 短いリストなら、どのライブラリでも十分に速いので、[できること](docs/guides/ja/comparison.md#機能の比較)で選んでください。速さが大切になるのは、リストが長いとき、たくさんの単語をまとめて調べるとき、よく似た組を探すときです。
 
@@ -368,21 +368,21 @@ Apple M5 Max（macOS 27.0）で測った 429 件のテストのうち、ludishte
 
 [ほかのライブラリのほうが速いテスト](docs/guides/ja/comparison.md#ほかのライブラリのほうが速いテスト)には、そのようなテストを含むベンチマークを 1 行ずつ載せています。該当するテストをすべて並べた一覧へのリンクもあります。
 
-![Graph: the time to find the closest word, for lists from short to very long, one line for each package.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/growth.svg)
+[![Graph: the time to find the closest word, for lists from short to very long, one line for each package.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/growth.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/comparison.html#by-the-size-of-the-list)
 
-![グラフ：いちばん近い単語を探す時間を、短いリストから非常に長いリストまで、ライブラリごとの線で示したもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/growth.ja.svg)
+[![グラフ：いちばん近い単語を探す時間を、短いリストから非常に長いリストまで、ライブラリごとの線で示したもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/growth.ja.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/comparison.html#リストの長さごと)
 
-![Graph: the time to find every near-duplicate in lists of names, one row for each list and one mark for each package.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/duplicates.svg)
+[![Graph: the time to find every near-duplicate in lists of names, one row for each list and one mark for each package.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/duplicates.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/comparison.html#near-duplicates)
 
-![グラフ：名前のリストから二重に登録されていそうな項目をすべて探す時間を、リストの長さごと、ライブラリごとに示したもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/duplicates.ja.svg)
+[![グラフ：名前のリストから二重に登録されていそうな項目をすべて探す時間を、リストの長さごと、ライブラリごとに示したもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/duplicates.ja.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/comparison.html#二重に登録されていそうな項目)
 
-![Graph: the time for the edit distance between two short strings, by length, one line for each package.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/short.svg)
+[![Graph: the time for the edit distance between two short strings, by length, one line for each package.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/short.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/comparison.html#two-short-strings)
 
-![グラフ：短い文字列二つの編集距離を求める時間を、長さごとに、ライブラリごとの線で示したもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/short.ja.svg)
+[![グラフ：短い文字列二つの編集距離を求める時間を、長さごとに、ライブラリごとの線で示したもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/short.ja.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/comparison.html#短い文字列どうし)
 
-![Graph: the time for the edit distance between two long strings, by length, one line for each package.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/long.svg)
+[![Graph: the time for the edit distance between two long strings, by length, one line for each package.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/long.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/comparison.html#two-long-strings)
 
-![グラフ：長い文字列二つの編集距離を求める時間を、長さごとに、ライブラリごとの線で示したもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/long.ja.svg)
+[![グラフ：長い文字列二つの編集距離を求める時間を、長さごとに、ライブラリごとの線で示したもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/long.ja.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/comparison.html#長い文字列どうし)
 
 <!-- bench:machine -->
 
@@ -438,7 +438,7 @@ fast-levenshtein 3 calls fastest-levenshtein inside.
 
 <!-- /bench:their-benchmark -->
 
-![Graph: the speed over 500 pairs of random strings, by the length of the strings, one line for each package.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/their-benchmark.svg)
+[![Graph: the speed over 500 pairs of random strings, by the length of the strings, one line for each package.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/their-benchmark.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/their-benchmarks.html#fastest-levenshtein)
 
 <!-- bench:their-benchmark:ja -->
 
@@ -472,7 +472,7 @@ fast-levenshtein 3 は、中で fastest-levenshtein を呼んでいます。
 
 <!-- /bench:their-benchmark:ja -->
 
-![グラフ：ランダムな文字列 500 組を処理する速さを、文字列の長さごとに、ライブラリごとの線で示したもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/their-benchmark.ja.svg)
+[![グラフ：ランダムな文字列 500 組を処理する速さを、文字列の長さごとに、ライブラリごとの線で示したもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/their-benchmark.ja.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/their-benchmarks.html#fastest-levenshtein)
 
 [More benchmarks from other packages](docs/guides/their-benchmarks.md) / [ほかのライブラリのベンチマーク](docs/guides/ja/their-benchmarks.md)
 
@@ -484,7 +484,14 @@ fast-levenshtein 3 は、中で fastest-levenshtein を呼んでいます。
 4. It stops as soon as a word is certain to be outside the limit.
 5. If the index finds no match and the limit goes further than the index does, every word of a possible length is compared. The result is always exact.
 
-![Figure: commit cut into com and mit. Four typos are shown under it, and each leaves at least one of the two pieces whole.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/learn/learn-pieces.svg)
+One mistake can break only one of the two halves of `commit`:
+
+| Typed | `com` | `mit` |
+| --- | :---: | :---: |
+| `commt` | **whole** | broken |
+| `commix` | **whole** | broken |
+| `xommit` | broken | **whole** |
+| `comit` | **whole** | **whole** |
 
 <!-- -->
 
@@ -494,7 +501,14 @@ fast-levenshtein 3 は、中で fastest-levenshtein を呼んでいます。
 4. 上限を超えるとわかった単語は、途中で計算をやめます。
 5. 索引で見つからず、索引が対応する範囲より上限が大きいときは、長さの合う単語をすべて比べます。結果はいつも正確です。
 
-![図：commit を com と mit に分けたもの。下に四つの打ち間違いがあり、どれにも二つの断片のうち少なくとも一つがそのまま残っている。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/learn/learn-pieces.ja.svg)
+`commit` を半分に分けると、1 文字まちがえても、少なくとも片方はそのまま残ります。
+
+| 入力 | `com` | `mit` |
+| --- | :---: | :---: |
+| `commt` | **残る** | 残らない |
+| `commix` | **残る** | 残らない |
+| `xommit` | 残らない | **残る** |
+| `comit` | **残る** | **残る** |
 
 [How it works](docs/guides/how-it-works.md) has the details and the papers. A matcher keeps a copy of your list and its index in memory: see [Performance](docs/guides/performance.md#memory) for how much. The package contains no dictionary and sends nothing over the network.
 
