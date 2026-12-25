@@ -245,46 +245,46 @@ Nanoseconds for each pair. Lower is better.
 
 | Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
-| Longest common substring, names | **70.3** | distance-wasm 243 (3.4× faster), talisman 4,169 (59× faster) |
-| Longest common substring, sentences | **331** | distance-wasm 4,901 (14× faster), talisman 19,574 (59× faster) |
-| Ratcliff-Obershelp, names | **85.7** | distance-wasm 303 (3.5× faster), talisman 6,596\* (76× faster) |
-| Ratcliff-Obershelp, sentences | **1,007** | distance-wasm 8,680 (8.6× faster), talisman 46,703\* (46× faster) |
-| Smith-Waterman, names | **67.2** | RapidFuzz (many at once) 194 (2.8× faster), RapidFuzz (one at a time) 317 (4.7× faster), distance-wasm 353 (5.2× faster), talisman 1,322 (19× faster) |
-| Smith-Waterman, sentences | **794** | RapidFuzz (many at once) 4,836 (6.0× faster), RapidFuzz (one at a time) 4,945 (6.2× faster), distance-wasm 9,228 (11× faster), talisman 28,840 (36× faster) |
-| Needleman-Wunsch, names | **48.4** | distance-wasm 304 (6.2× faster) |
-| Needleman-Wunsch, sentences | **668** | distance-wasm 7,496 (11× faster) |
-| Gotoh, names | **193** | distance-wasm 720 (3.7× faster) |
-| Gotoh, sentences | **4,193** | distance-wasm 19,477 (4.6× faster) |
-| Dice, single characters, names | **51.2** | distance-wasm 97.3 (1.9× faster), rapidfuzz-js 864 (16× faster) |
-| Dice, single characters, sentences | **134** | distance-wasm 234 (1.7× faster), rapidfuzz-js 3,857 (28× faster) |
-| Dice, pairs of characters, names | **68.5** | rapid-fuzzy 323\* (4.7× faster), rapidfuzz-js 697 (10× faster) |
-| Dice, pairs of characters, sentences | **223** | rapid-fuzzy 1,014\* (4.5× faster), rapidfuzz-js 3,702 (16× faster) |
-| Jaccard, single characters, names | **48.8** | distance-wasm 130 (2.6× faster) |
-| Jaccard, single characters, sentences | **133** | distance-wasm 265 (1.9× faster) |
-| Jaccard, pairs of characters, names | **67.9** | distance-wasm 918 (13× faster) |
-| Jaccard, pairs of characters, sentences | **223** | distance-wasm 4,512 (20× faster) |
-| Cosine, single characters, names | **67.3** | distance-wasm 139\* (2.0× faster), rapidfuzz-js 810 (12× faster) |
-| Cosine, single characters, sentences | **175** | distance-wasm 266\* (1.5× faster), rapidfuzz-js 3,757 (21× faster) |
-| Cosine, pairs of characters, names | **74.7** | rapidfuzz-js 706 (9.4× faster), distance-wasm 915\* (12× faster) |
-| Cosine, pairs of characters, sentences | **308** | rapidfuzz-js 3,728 (12× faster), distance-wasm 4,500\* (14× faster) |
-| Overlap, names | **50.7** | distance-wasm 137 (2.7× faster) |
-| Overlap, sentences | **135** | distance-wasm 279 (2.0× faster) |
-| Tversky, names | **52.6** | distance-wasm 139 (2.6× faster), rapidfuzz-js 826 (15× faster) |
-| Tversky, sentences | **139** | distance-wasm 266 (1.9× faster), rapidfuzz-js 3,950 (28× faster) |
-| Bag distance, names | **47.8** | distance-wasm 94.8 (1.9× faster), talisman 1,313 (27× faster) |
-| Bag distance, sentences | **134** | distance-wasm 224 (1.6× faster), talisman 3,555 (26× faster) |
-| Monge-Elkan, names | **134** | distance-wasm 198 (1.4× faster) |
-| Monge-Elkan, sentences | **2,038** | distance-wasm 2,815 (1.3× faster) |
-| Match Rating Approach, names | **96.6** | distance-wasm 166\* (1.7× faster), talisman 702\* (7.2× faster) |
-| Match Rating Approach, sentences | **397** | distance-wasm 637\* (1.6× faster), talisman 2,294 (5.7× faster) |
-| Common prefix, names | **8.25** | RapidFuzz (many at once) 9.83 (1.1× faster), talisman 10.1 (1.2× faster), rapidfuzz-js 20.2 (2.4× faster), RapidFuzz (one at a time) 30.9 (3.7× faster), distance-wasm 52.6 (6.3× faster) |
-| Common prefix, sentences | **11.5** | RapidFuzz (many at once) 11.1 (about the same), talisman 15.6 (1.3× faster), rapidfuzz-js 23.4 (2.0× faster), RapidFuzz (one at a time) 30.3 (2.6× faster), distance-wasm 147 (12× faster) |
-| Common suffix, names | **7.94** | talisman 9.96 (1.2× faster), RapidFuzz (many at once) 10.1 (1.2× faster), rapidfuzz-js 20.3 (2.5× faster), RapidFuzz (one at a time) 31.2 (3.9× faster), distance-wasm 52.9 (6.6× faster) |
-| Common suffix, sentences | **11.9** | RapidFuzz (many at once) 11.3 (about the same), talisman 15.6 (1.3× faster), rapidfuzz-js 24.8 (2.0× faster), RapidFuzz (one at a time) 30.2 (2.5× faster), distance-wasm 152 (12× faster) |
-| Length, names | **4.57** | talisman 4.75 (about the same), distance-wasm 50.1 (10× faster) |
-| Length, sentences | **9.06** | talisman 6.39 (1.5× slower), distance-wasm 151 (16× faster) |
-| Sift4, names | **38.1** | distance-wasm 64.9 (1.7× faster), talisman 103 (2.7× faster) |
-| Sift4, sentences | **157** | distance-wasm 217 (1.3× faster), talisman 564 (3.5× faster) |
+| Longest common substring, names | **67.3** | distance-wasm 258 (3.8× faster), talisman 4,275 (63× faster) |
+| Longest common substring, sentences | **382** | distance-wasm 5,133 (13× faster), talisman 20,544 (53× faster) |
+| Ratcliff-Obershelp, names | **105** | distance-wasm 322 (3.0× faster), talisman 6,668\* (63× faster) |
+| Ratcliff-Obershelp, sentences | **1,037** | distance-wasm 9,073 (8.7× faster), talisman 49,477\* (47× faster) |
+| Smith-Waterman, names | **74.9** | RapidFuzz (many at once) 206 (2.7× faster), RapidFuzz (one at a time) 329 (4.3× faster), distance-wasm 393 (5.2× faster), talisman 1,302 (17× faster) |
+| Smith-Waterman, sentences | **843** | RapidFuzz (many at once) 5,282 (6.2× faster), RapidFuzz (one at a time) 5,303 (6.2× faster), distance-wasm 9,853 (11× faster), talisman 29,517 (35× faster) |
+| Needleman-Wunsch, names | **50.8** | distance-wasm 315 (6.2× faster) |
+| Needleman-Wunsch, sentences | **715** | distance-wasm 7,988 (11× faster) |
+| Gotoh, names | **212** | distance-wasm 735 (3.4× faster) |
+| Gotoh, sentences | **4,454** | distance-wasm 20,851 (4.6× faster) |
+| Dice, single characters, names | **52.3** | distance-wasm 98.7 (1.8× faster), rapidfuzz-js 843 (16× faster) |
+| Dice, single characters, sentences | **139** | distance-wasm 233 (1.6× faster), rapidfuzz-js 4,000 (28× faster) |
+| Dice, pairs of characters, names | **69.2** | rapid-fuzzy 338\* (4.8× faster), rapidfuzz-js 722 (10× faster) |
+| Dice, pairs of characters, sentences | **233** | rapid-fuzzy 1,125\* (4.8× faster), rapidfuzz-js 3,953 (16× faster) |
+| Jaccard, single characters, names | **56.9** | distance-wasm 135 (2.3× faster) |
+| Jaccard, single characters, sentences | **141** | distance-wasm 273 (1.9× faster) |
+| Jaccard, pairs of characters, names | **75.7** | distance-wasm 937 (12× faster) |
+| Jaccard, pairs of characters, sentences | **231** | distance-wasm 4,638 (20× faster) |
+| Cosine, single characters, names | **70.6** | distance-wasm 143\* (2.0× faster), rapidfuzz-js 847 (12× faster) |
+| Cosine, single characters, sentences | **182** | distance-wasm 282\* (1.5× faster), rapidfuzz-js 4,000 (22× faster) |
+| Cosine, pairs of characters, names | **78.4** | rapidfuzz-js 733 (9.3× faster), distance-wasm 938\* (11× faster) |
+| Cosine, pairs of characters, sentences | **318** | rapidfuzz-js 3,966 (12× faster), distance-wasm 4,626\* (14× faster) |
+| Overlap, names | **51.3** | distance-wasm 141 (2.7× faster) |
+| Overlap, sentences | **137** | distance-wasm 289 (2.1× faster) |
+| Tversky, names | **59.9** | distance-wasm 143 (2.3× faster), rapidfuzz-js 863 (14× faster) |
+| Tversky, sentences | **144** | distance-wasm 292 (2.0× faster), rapidfuzz-js 4,046 (28× faster) |
+| Bag distance, names | **50.8** | distance-wasm 104 (2.0× faster), talisman 1,375 (27× faster) |
+| Bag distance, sentences | **136** | distance-wasm 248 (1.8× faster), talisman 3,519 (25× faster) |
+| Monge-Elkan, names | **140** | distance-wasm 208 (1.4× faster) |
+| Monge-Elkan, sentences | **2,173** | distance-wasm 2,882 (1.3× faster) |
+| Match Rating Approach, names | **105** | distance-wasm 173\* (1.6× faster), talisman 737\* (7.0× faster) |
+| Match Rating Approach, sentences | **397** | distance-wasm 684\* (1.7× faster), talisman 2,457 (6.1× faster) |
+| Common prefix, names | **8.06** | talisman 10.1 (1.2× faster), RapidFuzz (many at once) 10.3 (1.2× faster), rapidfuzz-js 21.0 (2.6× faster), RapidFuzz (one at a time) 31.9 (3.9× faster), distance-wasm 57.2 (7.0× faster) |
+| Common prefix, sentences | **11.8** | RapidFuzz (many at once) 11.5 (about the same), talisman 16.9 (1.4× faster), rapidfuzz-js 24.1 (2.0× faster), RapidFuzz (one at a time) 31.1 (2.6× faster), distance-wasm 147 (12× faster) |
+| Common suffix, names | **7.34** | talisman 10.0 (1.3× faster), RapidFuzz (many at once) 10.3 (1.4× faster), rapidfuzz-js 20.3 (2.7× faster), RapidFuzz (one at a time) 31.9 (4.3× faster), distance-wasm 56.3 (7.6× faster) |
+| Common suffix, sentences | **11.8** | RapidFuzz (many at once) 11.7 (about the same), talisman 15.8 (1.3× faster), rapidfuzz-js 25.4 (2.1× faster), RapidFuzz (one at a time) 31.0 (2.6× faster), distance-wasm 144 (12× faster) |
+| Length, names | **4.87** | talisman 4.85 (about the same), distance-wasm 48.3 (9.9× faster) |
+| Length, sentences | **5.67** | talisman 6.41 (1.1× faster), distance-wasm 144 (25× faster) |
+| Sift4, names | **39.4** | distance-wasm 66.7 (1.6× faster), talisman 103 (2.6× faster) |
+| Sift4, sentences | **163** | distance-wasm 225 (1.3× faster), talisman 587 (3.6× faster) |
 
 \* Some results were different, so it is not counted as the fastest: talisman in 3 of 40, rapid-fuzzy in 2 of 40, distance-wasm in 6 of 40.
 

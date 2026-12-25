@@ -1,6 +1,7 @@
 // The same questions on every platform. Prints or returns one line of answers, so that two platforms can be compared.
 export async function probe(address) {
-  const { closest, distance, fold, matcher, nearDuplicates, sortWords, osaDistance } = await import(address);
+  const { closest, distance, fold, matcher, nearDuplicates, sortWords, osaDistance, ranker, ratio, similarity } =
+    await import(address);
   const small = await import(address.replace(/index\.js$/, "small.js"));
   let seed = 20261223;
   const next = (n) => {
@@ -46,6 +47,9 @@ export async function probe(address) {
       small.closest(one, words.slice(0, 40), undefined, { swaps: true }),
     ]);
   }
+  // Often enough that `ranker` compares all words at once.
+  const ranked = [similarity, ratio].map((score) => ranker(words.slice(0, 500), { score }));
+  for (let i = 0; i < 100; i++) for (const rank of ranked) add(rank.search(word(12), 3));
   add(nearDuplicates(words, 1));
   add(nearDuplicates(words.slice(0, 500), 2, { swaps: true }));
   return `${distance("kitten", "sitting")} ${matcher(["commit"])("comit", 2)?.word} ${sum}`;

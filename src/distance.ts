@@ -193,6 +193,14 @@ function middle(
   return edits === -1 ? whole(longer, shorter, start, n, m, swaps) : edits;
 }
 
+// With one edit to spare, what follows the first difference is the same or it is more than one edit: in long strings
+// one comparison of the two tails is quicker than looking for where they end alike.
+function oneAfter(longer: string, shorter: string, start: number): number {
+  if (start === longer.length) return 0;
+  const step = longer.length === shorter.length ? 1 : 0;
+  return longer.slice(start + 1) === shorter.slice(start + step) ? 1 : 2;
+}
+
 /** The distance when it is at most `limit`, a whole number or Infinity, and otherwise `limit + 1`. */
 export function atMost(first: string, second: string, limit: number, swaps: boolean): number {
   let longer = first;
@@ -216,6 +224,7 @@ export function atMost(first: string, second: string, limit: number, swaps: bool
     held = quick && pack(longer, shorter);
     start += held ? samePacked(start, m - start) : alike(longer, start, shorter, start, m - start);
   }
+  if (start >= close && limit === 1 && !swaps && m >= 256) return oneAfter(longer, shorter, start);
   const most = m - start;
   const soon = held ? 0 : Math.min(close, most);
   let end = 0;

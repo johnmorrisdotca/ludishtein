@@ -14,7 +14,7 @@ The name is a joke: Levenshtein distance in [ludicrous mode](questions.md#why-th
 - **Search and compare.** Finds the closest words, the best matches by score and near-duplicates in a list, and compares two strings by [Levenshtein, Jaro-Winkler, the RapidFuzz ratios and other measures](choosing-a-measure.md).
 - **Fast on long lists.** An index lets a search skip most of the list. See the [benchmarks](comparison.md), which include the tests where other packages are faster.
 - **No index for a small list.** `closest` compares the words directly. `matcher` is for a longer list, or one that is searched often.
-- **No dependencies.** It runs in Node 22 or later, Bun, Deno and current browsers, and sends no data anywhere. TypeScript types are included. WebAssembly only speeds up long strings: where a page does not allow it, JavaScript gives the same results.
+- **No dependencies.** It runs in Node 22 or later, Bun, Deno and current browsers, and sends no data anywhere. TypeScript types are included. WebAssembly only speeds up long strings, large tables and `ranker`: where a page does not allow it, JavaScript gives the same results.
 - **The same results in every language.** The C++, Python and Rust versions are tested against the results of the TypeScript version. Only [emoji and rare characters](languages.md#what-counts-as-a-character) can be counted differently.
 - **Unicode.** Works with text in any script, counted in [UTF-16 units](notes-and-limits.md#what-counts-as-a-character), and [Japanese](japanese-words.md) has its own guide.
 
@@ -38,7 +38,7 @@ You do not need a fast computer, several cores or a graphics card (GPU). These s
 | Find near-duplicates in 1,000 names | **0.659 ms** | 31.7 ms | 48× faster | No, both feel instant |
 | Find near-duplicates in 10,000 names | **10.9 ms** | 3.12 seconds | 286× faster | Yes |
 
-Measured on one core of an Apple M2, macOS 27.2, Node 26.13.0, 24 December 2026. A wait of less than a tenth of a second counts as instant. The English words are indexed once, in 1.83 ms. An index of 10,000 words takes 0.785 MB of memory, and the search adds 11.2 kB to a web page (gzipped).
+Measured on one core of an Apple M2, macOS 27.2, Node 26.13.0, 24 December 2026. A wait of less than a tenth of a second counts as instant. The English words are indexed once, in 1.83 ms. An index of 10,000 words takes 0.785 MB of memory, and the search adds 11.3 kB to a web page (gzipped).
 
 <!-- /bench:everyday -->
 
@@ -81,30 +81,30 @@ The closest of 20,377 English words to a misspelled one, within 2 edits. The tim
 
 | Package | Written in | Time | ludishtein is |
 | --- | --- | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | 0.514 µs |  |
-| RapidFuzz (all cores) | C++, Python | 3.24 µs | **6.3× faster** |
-| symspell-ts | TypeScript | 20.0 µs | **39× faster** |
-| node-symspell | JavaScript | 22.6 µs | **43× faster** |
-| RapidFuzz (many at once) | C++, Python | 42.7 µs | **83× faster** |
-| mnemonist (Pass-Join) | JavaScript | 48.5 µs | **94× faster** |
-| mnemonist (SymSpell) | JavaScript | 68.5 µs | **133× faster** |
-| spellchecker-wasm | Rust, WebAssembly | 108 µs | **210× faster** |
-| RapidFuzz (one at a time) | C++, Python | 178 µs | **347× faster** |
-| fastest-levenshtein | TypeScript | 310 µs | **603× faster** |
-| levenjs | JavaScript | 357 µs | **695× faster** |
-| liblevenshtein | CoffeeScript | 380 µs | **739× faster** |
-| mnemonist (BK-tree) | JavaScript | 459 µs | **893× faster** |
-| rapidfuzz-js | TypeScript | 473 µs | **920× faster** |
-| distance-wasm | Rust, WebAssembly | 533 µs | **1,038× faster** |
-| js-levenshtein | JavaScript | 564 µs | **1,097× faster** |
-| leven | JavaScript | 567 µs | **1,104× faster** |
-| didyoumean2 | TypeScript | 632 µs | **1,231× faster** |
-| ukkonen | JavaScript | 683 µs | **1,328× faster** |
-| talisman | JavaScript | 765 µs | **1,488× faster** |
-| string-metrics-wasm | Rust, WebAssembly | 1,139 µs | **2,217× faster** |
-| rapid-fuzzy | Rust, native | 1,359 µs | **2,644× faster** |
+| **ludishtein** | TypeScript, WebAssembly | 0.523 µs |  |
+| RapidFuzz (all cores) | C++, Python | 3.40 µs | **6.5× faster** |
+| symspell-ts | TypeScript | 20.1 µs | **38× faster** |
+| node-symspell | JavaScript | 23.1 µs | **44× faster** |
+| RapidFuzz (many at once) | C++, Python | 46.5 µs | **88× faster** |
+| mnemonist (Pass-Join) | JavaScript | 48.9 µs | **93× faster** |
+| mnemonist (SymSpell) | JavaScript | 65.9 µs | **125× faster** |
+| spellchecker-wasm | Rust, WebAssembly | 110 µs | **209× faster** |
+| RapidFuzz (one at a time) | C++, Python | 186 µs | **355× faster** |
+| fastest-levenshtein | TypeScript | 358 µs | **683× faster** |
+| levenjs | JavaScript | 363 µs | **694× faster** |
+| liblevenshtein | CoffeeScript | 395 µs | **755× faster** |
+| rapidfuzz-js | TypeScript | 470 µs | **899× faster** |
+| mnemonist (BK-tree) | JavaScript | 487 µs | **932× faster** |
+| distance-wasm | Rust, WebAssembly | 520 µs | **995× faster** |
+| js-levenshtein | JavaScript | 587 µs | **1,123× faster** |
+| leven | JavaScript | 605 µs | **1,156× faster** |
+| didyoumean2 | TypeScript | 678 µs | **1,296× faster** |
+| ukkonen | JavaScript | 709 µs | **1,356× faster** |
+| talisman | JavaScript | 790 µs | **1,510× faster** |
+| string-metrics-wasm | Rust, WebAssembly | 1,105 µs | **2,114× faster** |
+| rapid-fuzzy | Rust, native | 1,395 µs | **2,668× faster** |
 
-On 23,101 Japanese words in kana, ludishtein is again the fastest, 4.8× faster than RapidFuzz (all cores).
+On 23,101 Japanese words in kana, ludishtein is again the fastest, 5.0× faster than RapidFuzz (all cores).
 
 Words: English words: SCOWL (its own licence), from `@johnmorrisdotca/kotoba` 1.15.1; Japanese words in kana: JMdict (CC BY-SA 4.0), from `@johnmorrisdotca/jisho` 2.13.0.
 

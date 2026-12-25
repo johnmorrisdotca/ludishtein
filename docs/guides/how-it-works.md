@@ -27,6 +27,8 @@ Before any of that, the common prefix and suffix are skipped, because they do no
 
 A word of up to 32 characters fits in one 32-bit number, and a longer string takes several. For long strings there is a small WebAssembly module, because WebAssembly has 64-bit numbers.
 
+`ranker` with `similarity`, `ratio` or `quickRatio` can also compare many words with the typed one at once, each word in its own part of a 128-bit WebAssembly register. It does so where that saves time: for short words in a list of up to about 1,000, and where several words are wanted with no minimum score. A list is made ready for this the 32nd time it would help. The answers are the same as one word at a time, which is what happens where WebAssembly or its 128-bit vectors are not there.
+
 ## The search
 
 `matcher` builds an index once, so that each lookup does less work.
@@ -51,42 +53,42 @@ The average for one query: how many words of the list have their characters chec
 
 | Queries | Limit | Words in the list | Characters checked | Compared in full | Share compared |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Made-up words | 1 | 1,000 | 6.8 | 0.84 | 0.084% |
-| Made-up words | 2 | 1,000 | 14 | 1.6 | 0.16% |
-| Made-up words | 3 | 1,000 | 14 | 1.6 | 0.16% |
-| Made-up words | none | 1,000 | 14 | 1.6 | 0.16% |
-| Made-up words | 1 | 10,000 | 10 | 1 | 0.01% |
-| Made-up words | 2 | 10,000 | 44 | 3.5 | 0.035% |
-| Made-up words | 3 | 10,000 | 44 | 3.5 | 0.035% |
-| Made-up words | none | 10,000 | 44 | 3.5 | 0.035% |
+| Made-up words | 1 | 1,000 | 6.9 | 0.85 | 0.085% |
+| Made-up words | 2 | 1,000 | 15 | 1.6 | 0.16% |
+| Made-up words | 3 | 1,000 | 15 | 1.6 | 0.16% |
+| Made-up words | none | 1,000 | 15 | 1.6 | 0.16% |
+| Made-up words | 1 | 10,000 | 10 | 1.1 | 0.011% |
+| Made-up words | 2 | 10,000 | 43 | 3.4 | 0.034% |
+| Made-up words | 3 | 10,000 | 43 | 3.4 | 0.034% |
+| Made-up words | none | 10,000 | 43 | 3.4 | 0.034% |
 | Made-up words | 1 | 100,000 | 36 | 1.9 | 0.0019% |
-| Made-up words | 2 | 100,000 | 195 | 9 | 0.009% |
-| Made-up words | 3 | 100,000 | 195 | 9 | 0.009% |
-| Made-up words | none | 100,000 | 195 | 9 | 0.009% |
-| English words | 1 | 20,377 | 28 | 1.9 | 0.0092% |
-| English words | 2 | 20,377 | 100 | 4 | 0.02% |
-| English words | 3 | 20,377 | 100 | 4 | 0.02% |
-| English words | none | 20,377 | 100 | 4 | 0.02% |
+| Made-up words | 2 | 100,000 | 196 | 9 | 0.009% |
+| Made-up words | 3 | 100,000 | 196 | 9 | 0.009% |
+| Made-up words | none | 100,000 | 196 | 9 | 0.009% |
+| English words | 1 | 20,377 | 29 | 1.9 | 0.0092% |
+| English words | 2 | 20,377 | 101 | 4 | 0.02% |
+| English words | 3 | 20,377 | 101 | 4 | 0.02% |
+| English words | none | 20,377 | 101 | 4 | 0.02% |
 | Japanese words in kana | 1 | 23,101 | 31 | 2.1 | 0.0092% |
-| Japanese words in kana | 2 | 23,101 | 114 | 8.9 | 0.039% |
-| Japanese words in kana | 3 | 23,101 | 114 | 8.9 | 0.039% |
-| Japanese words in kana | none | 23,101 | 114 | 8.9 | 0.039% |
+| Japanese words in kana | 2 | 23,101 | 112 | 8.9 | 0.039% |
+| Japanese words in kana | 3 | 23,101 | 112 | 8.9 | 0.039% |
+| Japanese words in kana | none | 23,101 | 112 | 8.9 | 0.039% |
 | English words, a query of 3 characters | 2 | 20,377 | 12 | 1.8 | 0.0089% |
-| English words, a query of 4 characters | 2 | 20,377 | 14 | 3.3 | 0.016% |
+| English words, a query of 4 characters | 2 | 20,377 | 15 | 3.3 | 0.016% |
 | English words, a query of 5 characters | 2 | 20,377 | 55 | 4.1 | 0.02% |
-| English words, a query of 6 characters | 2 | 20,377 | 157 | 5.8 | 0.028% |
-| English words, a query of 7 characters | 2 | 20,377 | 130 | 4.5 | 0.022% |
-| English words, a query of 8 characters | 2 | 20,377 | 134 | 3.3 | 0.016% |
-| English words, with a close match | 2 | 10,000 | 63 | 2.9 | 0.029% |
-| English words, with a close match | none | 10,000 | 63 | 2.9 | 0.029% |
-| English words, no close match | 2 | 10,000 | 113 | 0.65 | 0.0065% |
-| English words, no close match | none | 10,000 | 3,300 | 765 | 7.6% |
+| English words, a query of 6 characters | 2 | 20,377 | 157 | 5.7 | 0.028% |
+| English words, a query of 7 characters | 2 | 20,377 | 129 | 4.5 | 0.022% |
+| English words, a query of 8 characters | 2 | 20,377 | 135 | 3.3 | 0.016% |
+| English words, with a close match | 2 | 10,000 | 62 | 2.9 | 0.029% |
+| English words, with a close match | none | 10,000 | 62 | 2.9 | 0.029% |
+| English words, no close match | 2 | 10,000 | 120 | 0.65 | 0.0065% |
+| English words, no close match | none | 10,000 | 3,268 | 764 | 7.6% |
 | Order numbers, with a close match | 2 | 10,000 | 311 | 102 | 1% |
 | Order numbers, with a close match | none | 10,000 | 311 | 102 | 1% |
 | Order numbers, no close match | 2 | 10,000 | 0 | 0 | 0% |
 | Order numbers, no close match | none | 10,000 | 10,500 | 10,000 | 100% |
 
-Counted in the running code on 24 December 2026, so it is the same on every computer.
+Counted in the running code on 25 December 2026, so it is the same on every computer.
 
 <!-- /bench:skipped -->
 

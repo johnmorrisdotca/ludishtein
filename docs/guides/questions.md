@@ -24,7 +24,7 @@ No. The names are similar, but these are four projects by different people.
 | [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) | The best-known one, for Python, with C++ inside. It has many measures, and scores for phrases. |
 | [rapidfuzz-js](https://github.com/sarunast/rapidfuzz-js) | The same measures and scores in JavaScript, by another author. |
 | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) | A search like the one in `fzf`, for JavaScript: it finds entries that contain the typed letters in order, and can also allow typos. It is written in Rust, and has several of the measures. |
-| ludishtein | An index that finds the closest word by edit distance, and the same measures and scores. Nothing is compiled when you install it. For long strings it uses a small WebAssembly module that is part of the package, and it also works where WebAssembly is not allowed. |
+| ludishtein | An index that finds the closest word by edit distance, and the same measures and scores. Nothing is compiled when you install it. For long strings, large tables and `ranker` it uses small WebAssembly modules that are part of the package, and it also works where WebAssembly is not allowed. |
 
 If `mon` should find `Montréal`, or `gco` should find `git checkout`, use rapid-fuzzy. If `Montrael` should find `Montréal`, use this package.
 
@@ -84,7 +84,7 @@ No. No version uses a graphics card, and each uses one processor core unless you
 
 <!-- bench:score -->
 
-On an Apple M5 Max (macOS 27.0), ludishtein was fastest in 417 of 429 timed tests against the other npm packages, and in 299 of 429 when RapidFuzz's C++ on all 18 cores is included.
+On an Apple M5 Max (macOS 27.0), ludishtein was fastest in 418 of 429 timed tests against the other npm packages, and in 302 of 429 when RapidFuzz's C++ on all 18 cores is included.
 
 <!-- /bench:score -->
 

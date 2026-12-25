@@ -491,3 +491,23 @@ describe("within, alike and alikeEnd", () => {
     }
   });
 });
+
+// Long strings and one edit to spare: the tails after the first difference are compared whole.
+describe("within one edit, strings of hundreds of letters", () => {
+  test.each([256, 700, 3000])("%i letters", (length) => {
+    const text = "abcd".repeat(length / 4);
+    const at = length >> 1;
+    for (const [other, edits] of [
+      [text, 0],
+      [`${text.slice(0, at)}z${text.slice(at + 1)}`, 1],
+      [`${text.slice(0, at)}${text.slice(at + 1)}`, 1],
+      [`${text}z`, 1],
+      [text.slice(0, -1), 1],
+      [`${text.slice(0, at)}zz${text.slice(at + 2)}`, 2],
+      [`${text.slice(0, at)}z${text.slice(at + 1, -1)}z`, 2],
+    ] as const) {
+      assert.equal(distance(text, other, 1), edits, other.slice(at - 4, at + 4));
+      assert.equal(distance(other, text, 1), edits, other.slice(at - 4, at + 4));
+    }
+  });
+});

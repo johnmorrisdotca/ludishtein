@@ -46,6 +46,11 @@ export interface Known {
   quick?: (plain: number, words: number) => number;
   /** Whether `quick` holds for texts of these lengths. Always, when left out. */
   quickFor?: (n: number, m: number) => boolean;
+  /**
+   * What the lanes of WebAssembly work out for it, where many words are scored at once: the distance for `similarity`,
+   * and the longest common subsequence for `ratio`.
+   */
+  lanes?: "edits" | "lcs";
 }
 
 // Whether `weightedRatio` compares two texts as a whole, and not a part of the longer one.
@@ -54,8 +59,8 @@ const alike = (n: number, m: number): boolean => Math.max(n, m) < Math.min(n, m)
 const inWords = { byWords: true, quick: (_: number, words: number) => words };
 
 export const KNOWN = new Map<unknown, Known>([
-  [ratio, { bound: ratioBound, byTexts: true, onlyItself: true, quick: (plain) => plain }],
-  [quickRatio, { bound: ratioBound, byTexts: true, onlyItself: true, quick: (plain) => plain }],
+  [ratio, { bound: ratioBound, byTexts: true, onlyItself: true, quick: (plain) => plain, lanes: "lcs" }],
+  [quickRatio, { bound: ratioBound, byTexts: true, onlyItself: true, quick: (plain) => plain, lanes: "lcs" }],
   [tokenSortRatio, { bound: wordsBound, ...inWords }],
   [tokenSetRatio, { bound: wordsBound, sharing: (set) => set, ...inWords }],
   [tokenRatio, { bound: wordsBound, sharing: (set, bound) => Math.max(set, bound), ...inWords }],
@@ -79,7 +84,7 @@ export const KNOWN = new Map<unknown, Known>([
         ),
     },
   ],
-  [similarity, { bound: similarityBound, byTexts: true }],
+  [similarity, { bound: similarityBound, byTexts: true, lanes: "edits" }],
   [jaro, { bound: jaroBound }],
   [jaroWinkler, { bound: winklerBound }],
 ]);

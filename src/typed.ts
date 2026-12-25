@@ -134,6 +134,57 @@ export function within(word: string, n: number, limit: number): number {
   return score;
 }
 
+// The column of the table after the first units of a word, which every word with the same start comes to.
+let startRises = -1;
+let startFalls = 0;
+let startScore = 0;
+let startLength = 0;
+
+/** Compares the held word (`n` units) with the first `length` units of `word`, for `withinAfter` to go on from. */
+export function passStart(word: string, n: number, length: number): void {
+  const top = n - 1;
+  let rises = -1;
+  let falls = 0;
+  let score = n;
+  for (let j = 0; j < length; j++) {
+    const same = positions[word.charCodeAt(j)];
+    const across = same | falls;
+    const sum = (same & rises) + rises;
+    const plus = falls | ~(sum | (rises | same));
+    const minus = rises & (same | ~sum);
+    score += ((plus >>> top) & 1) - ((minus >>> top) & 1);
+    const right = (plus << 1) | 1;
+    rises = (minus << 1) | ~(across | right);
+    falls = right & across;
+  }
+  startRises = rises;
+  startFalls = falls;
+  startScore = score;
+  startLength = length;
+}
+
+/** As `within`, for a word that begins with the units `passStart` was given. */
+export function withinAfter(word: string, n: number, limit: number): number {
+  const m = word.length;
+  const top = n - 1;
+  let rises = startRises;
+  let falls = startFalls;
+  let score = startScore;
+  for (let j = startLength; j < m; j++) {
+    const same = positions[word.charCodeAt(j)];
+    const across = same | falls;
+    const sum = (same & rises) + rises;
+    const plus = falls | ~(sum | (rises | same));
+    const minus = rises & (same | ~sum);
+    score += ((plus >>> top) & 1) - ((minus >>> top) & 1);
+    if (score - (m - j - 1) > limit) return limit + 1;
+    const right = (plus << 1) | 1;
+    rises = (minus << 1) | ~(across | right);
+    falls = right & across;
+  }
+  return score > limit ? limit + 1 : score;
+}
+
 /** As `within`, with a swap of neighbours as one edit. */
 export function withinSwaps(word: string, n: number, limit: number): number {
   const m = word.length;

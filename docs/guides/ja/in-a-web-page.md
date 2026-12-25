@@ -229,33 +229,33 @@ export class CityFieldComponent {
 | leven | 4.1.0 | JavaScript | 0.603 | 0.05× | 0 | MIT |
 | damerau-levenshtein | 1.0.8 | JavaScript | 0.689 | 0.06× | 0 | BSD-2-Clause |
 | js-levenshtein | 1.1.6 | JavaScript | 0.757 | 0.07× | 0 | MIT |
-| ukkonen | 2.2.0 | JavaScript | 0.845 | 0.08× | 0 | MIT |
+| ukkonen | 2.2.0 | JavaScript | 0.845 | 0.07× | 0 | MIT |
 | mnemonist (BK-tree) | 0.40.8 | JavaScript | 0.987 | 0.09× | 1 | MIT |
 | fastest-levenshtein | 1.0.16 | TypeScript | 1.00 | 0.09× | 0 | MIT |
-| **ludishtein**（`/small` の `distance` だけ） | 1.1.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
-| talisman | 1.1.6 | JavaScript | 1.07 | 0.10× | 6 | MIT |
-| levenjs | 0.2.0 | JavaScript | 1.19 | 0.11× | 0 | MIT |
-| **ludishtein**（`/small`） | 1.1.0 | TypeScript | 1.76 | 0.16× | 0 | MIT |
-| mnemonist (Pass-Join) | 0.40.8 | JavaScript | 1.98 | 0.18× | 1 | MIT |
+| **ludishtein**（`/small` の `distance` だけ） | 1.2.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
+| talisman | 1.1.6 | JavaScript | 1.07 | 0.09× | 6 | MIT |
+| levenjs | 0.2.0 | JavaScript | 1.19 | 0.10× | 0 | MIT |
+| **ludishtein**（`/small`） | 1.2.0 | TypeScript | 1.75 | 0.15× | 0 | MIT |
+| mnemonist (Pass-Join) | 0.40.8 | JavaScript | 1.98 | 0.17× | 1 | MIT |
 | mnemonist (SymSpell) | 0.40.8 | JavaScript | 2.11 | 0.19× | 1 | MIT |
-| didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.26× | 3 | MIT |
-| fastest-damerau-levenshtein | 2.0.3 | TypeScript | 2.96 | 0.27× | 0 | MIT |
-| symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.47× | 0 | MIT |
-| liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.49× | 0 | MIT |
-| **ludishtein**（`distance` だけ） | 1.0.0 | TypeScript, WebAssembly | 7.03 | 0.63× | 0 | MIT |
-| **ludishtein**（`closest` だけ） | 1.0.0 | TypeScript, WebAssembly | 8.29 | 0.74× | 0 | MIT |
-| **ludishtein**（`matcher` だけ） | 1.0.0 | TypeScript, WebAssembly | 11.2 | 1.0× | 0 | MIT |
-| **ludishtein**（`splitter` だけ） | 1.1.0 | TypeScript, WebAssembly | 11.8 | 1.1× | 0 | MIT |
-| rapidfuzz-js | 0.13.0 | TypeScript | 19.6 | 1.8× | 0 | MIT |
-| **ludishtein**（全部） | 1.0.0 | TypeScript, WebAssembly | 23.6 | 2.1× | 0 | MIT |
-| spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.7× | 0 | MIT |
-| distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.3× | 0 | MIT |
-| node-symspell | 0.1.0 | JavaScript | 55.3 | 5.0× | 13 | MIT |
+| didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.25× | 3 | MIT |
+| fastest-damerau-levenshtein | 2.0.3 | TypeScript | 2.96 | 0.26× | 0 | MIT |
+| symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.46× | 0 | MIT |
+| liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.48× | 0 | MIT |
+| **ludishtein**（`distance` だけ） | 1.2.0 | TypeScript, WebAssembly | 7.00 | 0.62× | 0 | MIT |
+| **ludishtein**（`closest` だけ） | 1.2.0 | TypeScript, WebAssembly | 8.26 | 0.73× | 0 | MIT |
+| **ludishtein**（`matcher` だけ） | 1.2.0 | TypeScript, WebAssembly | 11.3 | 1.0× | 0 | MIT |
+| **ludishtein**（`splitter` だけ） | 1.2.0 | TypeScript, WebAssembly | 12.0 | 1.1× | 0 | MIT |
+| rapidfuzz-js | 0.13.0 | TypeScript | 19.6 | 1.7× | 0 | MIT |
+| **ludishtein**（全部） | 1.2.0 | TypeScript, WebAssembly | 26.0 | 2.3× | 0 | MIT |
+| spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.6× | 0 | MIT |
+| distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.2× | 0 | MIT |
+| node-symspell | 0.1.0 | JavaScript | 55.3 | 4.9× | 13 | MIT |
 | string-metrics-wasm | 0.3.11 | Rust, WebAssembly | 135 | 12× | 0 | MIT |
-| rapid-fuzzy | 2.3.2 | Rust, native | 1,137 | 102× | 0 | MIT |
-| RapidFuzz | 4.0.1 | C++, Python | 1,291 | 116× | 0 | MIT |
+| rapid-fuzzy | 2.3.2 | Rust, native | 1,137 | 100× | 0 | MIT |
+| RapidFuzz | 4.0.1 | C++, Python | 1,291 | 114× | 0 | MIT |
 
-RapidFuzz は一つの環境向けのパッケージ全体です。2026 年 12 月 24 日に調べました。
+RapidFuzz は一つの環境向けのパッケージ全体です。2026 年 12 月 25 日に調べました。
 
 <!-- /bench:size -->
 

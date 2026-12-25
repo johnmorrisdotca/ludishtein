@@ -113,12 +113,12 @@ Nanoseconds for each pair. Lower is better.
 
 | Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
-| One by one, words | **69.2** | RapidFuzz (one at a time) 117 (1.6× faster), rapidfuzz-js 159 (2.3× faster) |
-| One by one, names | **134** | RapidFuzz (one at a time) 161 (1.2× faster), rapidfuzz-js 267 (1.9× faster) |
-| One by one, sentences | **780** | RapidFuzz (one at a time) 573 (1.4× slower), rapidfuzz-js 2,352 (3.0× faster) |
-| Joined into blocks, words | **90.5** | RapidFuzz (one at a time) 170 (1.8× faster), rapidfuzz-js 224 (2.4× faster) |
-| Joined into blocks, names | **162** | RapidFuzz (one at a time) 238 (1.4× faster), rapidfuzz-js 386 (2.3× faster) |
-| Joined into blocks, sentences | **905** | RapidFuzz (one at a time) 734 (1.3× slower), rapidfuzz-js 2,729 (3.0× faster) |
+| One by one, words | **73.8** | RapidFuzz (one at a time) 126 (1.7× faster), rapidfuzz-js 165 (2.2× faster) |
+| One by one, names | **146** | RapidFuzz (one at a time) 178 (1.2× faster), rapidfuzz-js 287 (1.9× faster) |
+| One by one, sentences | **818** | RapidFuzz (one at a time) 616 (1.4× slower), rapidfuzz-js 2,484 (3.0× faster) |
+| Joined into blocks, words | **96.5** | RapidFuzz (one at a time) 183 (1.8× faster), rapidfuzz-js 236 (2.4× faster) |
+| Joined into blocks, names | **171** | RapidFuzz (one at a time) 245 (1.4× faster), rapidfuzz-js 397 (2.3× faster) |
+| Joined into blocks, sentences | **955** | RapidFuzz (one at a time) 787 (1.3× slower), rapidfuzz-js 2,833 (2.9× faster) |
 
 <!-- /bench:edit-operations -->
 

@@ -96,30 +96,30 @@ Microseconds for each lookup or pair. Lower is better. After the dot: how much f
 
 | Package | Written in | The 5 closest words, within 2 edits | The 5 closest words, no limit | 20,377 words, within 2 edits, a swap as one edit | Two strings, a swap as one edit | Case and accents ignored, within 2 edits |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **6.71** | **17.5** | **0.611** | **0.037** | **0.627** |
-| RapidFuzz (all cores) | C++, Python | 3.24 · 2.1× slower | 3.67 · 4.8× slower | 3.38 · 5.5× faster | 0.015 · 2.5× slower | 3.56 · 5.6× faster |
-| symspell-ts | TypeScript | 19.1 · 2.8× faster | – | 4.29 · 7.0× faster | – | – |
-| node-symspell | JavaScript | 22.0 · 3.2× faster | – | 4.60 · 7.5× faster | – | – |
-| mnemonist (Pass-Join) | JavaScript | 44.3 · 6.6× faster | – | – | – | – |
-| RapidFuzz (many at once) | C++, Python | 43.6 · 6.5× faster | 50.6 · 2.8× faster | 43.6 · 71× faster | 0.058 · 1.5× faster | 43.0 · 68× faster |
-| mnemonist (SymSpell) | JavaScript | 66.1 · 9.8× faster | – | 8.66\* · 14× faster | – | – |
-| spellchecker-wasm | Rust, WebAssembly | 111 · 16× faster | – | 14.7 · 24× faster | – | – |
-| RapidFuzz (one at a time) | C++, Python | 210 · 31× faster | 278 · 15× faster | 241 · 394× faster | 0.080 · 2.1× faster | 179 · 285× faster |
-| fastest-levenshtein | TypeScript | 476 · 70× faster | 564 · 32× faster | – | – | – |
-| levenjs | JavaScript | 535 · 79× faster | 649 · 37× faster | – | – | – |
-| mnemonist (BK-tree) | JavaScript | 415 · 61× faster | – | – | – | – |
-| js-levenshtein | JavaScript | 867 · 129× faster | 932 · 53× faster | – | – | – |
-| talisman | JavaScript | 1,135 · 169× faster | 1,230 · 70× faster | 1,209 · 1,980× faster | 0.124 · 3.3× faster | – |
-| string-metrics-wasm | Rust, WebAssembly | 1,820 · 271× faster | 1,715 · 98× faster | 836 · 1,369× faster | 0.108 · 2.9× faster | – |
-| distance-wasm | Rust, WebAssembly | 740 · 110× faster | 851 · 48× faster | 1,180 · 1,931× faster | 0.503 · 13× faster | – |
-| rapidfuzz-js | TypeScript | 841 · 125× faster | 1,205 · 69× faster | 728 · 1,192× faster | 0.062 · 1.6× faster | 672 · 1,070× faster |
-| leven | JavaScript | 1,089 · 162× faster | 1,392 · 79× faster | – | – | – |
-| ukkonen | JavaScript | 1,234 · 183× faster | 1,699 · 97× faster | – | – | – |
-| rapid-fuzzy | Rust, native | 1,945 · 289× faster | 2,172 · 124× faster | 1,891 · 3,096× faster | 0.199 · 5.4× faster | – |
-| fastest-damerau-levenshtein | TypeScript | – | – | 2,374 · 3,886× faster | 0.304 · 8.3× faster | – |
-| liblevenshtein | CoffeeScript | 377 · 56× faster | – | 382 · 625× faster | – | – |
-| didyoumean2 | TypeScript | 561 · 83× faster | 1,722 · 98× faster | – | – | 1,966 · 3,134× faster |
-| damerau-levenshtein | JavaScript | – | – | 4,366 · 7,149× faster | 1.84 · 50× faster | – |
+| **ludishtein** | TypeScript, WebAssembly | **6.89** | **18.0** | **0.733** | **0.037** | **0.628** |
+| RapidFuzz (all cores) | C++, Python | 3.49 · 2.0× slower | 3.95 · 4.6× slower | 3.59 · 4.9× faster | 0.016 · 2.3× slower | 3.83 · 6.0× faster |
+| symspell-ts | TypeScript | 21.2 · 3.0× faster | – | 4.68 · 6.3× faster | – | – |
+| node-symspell | JavaScript | 22.8 · 3.3× faster | – | 4.86 · 6.6× faster | – | – |
+| mnemonist (Pass-Join) | JavaScript | 45.9 · 6.6× faster | – | – | – | – |
+| mnemonist (SymSpell) | JavaScript | 63.7 · 9.2× faster | – | 8.82\* · 12× faster | – | – |
+| RapidFuzz (many at once) | C++, Python | 47.1 · 6.8× faster | 56.6 · 3.1× faster | 46.6 · 63× faster | 0.061 · 1.6× faster | 46.8 · 74× faster |
+| spellchecker-wasm | Rust, WebAssembly | 110 · 15× faster | – | 15.5 · 21× faster | – | – |
+| RapidFuzz (one at a time) | C++, Python | 222 · 32× faster | 290 · 16× faster | 251 · 342× faster | 0.083 · 2.2× faster | 179 · 284× faster |
+| fastest-levenshtein | TypeScript | 479 · 69× faster | 576 · 32× faster | – | – | – |
+| levenjs | JavaScript | 594 · 86× faster | 699 · 38× faster | – | – | – |
+| mnemonist (BK-tree) | JavaScript | 431 · 62× faster | – | – | – | – |
+| js-levenshtein | JavaScript | 874 · 126× faster | 968 · 53× faster | – | – | – |
+| talisman | JavaScript | 1,139 · 165× faster | 1,267 · 70× faster | 1,164 · 1,588× faster | 0.134 · 3.6× faster | – |
+| string-metrics-wasm | Rust, WebAssembly | 1,926 · 279× faster | 1,793 · 99× faster | 932 · 1,272× faster | 0.116 · 3.1× faster | – |
+| distance-wasm | Rust, WebAssembly | 746 · 108× faster | 883 · 49× faster | 1,201 · 1,638× faster | 0.519 · 14× faster | – |
+| rapidfuzz-js | TypeScript | 862 · 125× faster | 1,189 · 66× faster | 699 · 953× faster | 0.065 · 1.7× faster | 697 · 1,109× faster |
+| leven | JavaScript | 1,107 · 160× faster | 1,430 · 79× faster | – | – | – |
+| ukkonen | JavaScript | 1,278 · 185× faster | 1,799 · 100× faster | – | – | – |
+| rapid-fuzzy | Rust, native | 2,084 · 302× faster | 2,220 · 123× faster | 1,847 · 2,520× faster | 0.214 · 5.8× faster | – |
+| fastest-damerau-levenshtein | TypeScript | – | – | 2,417 · 3,297× faster | 0.313 · 8.5× faster | – |
+| liblevenshtein | CoffeeScript | 386 · 56× faster | – | 427 · 582× faster | – | – |
+| didyoumean2 | TypeScript | 562 · 81× faster | 1,805 · 100× faster | – | – | 2,037 · 3,243× faster |
+| damerau-levenshtein | JavaScript | – | – | 4,349 · 5,935× faster | 1.90 · 51× faster | – |
 
 \* Some results were different, so it is not counted as the fastest: mnemonist (SymSpell) in 1 of 5.
 

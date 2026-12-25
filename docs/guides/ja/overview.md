@@ -14,7 +14,7 @@ Ludishtein は、入力にいちばん近い単語をリストの中から探す
 - **検索と比較。** リストの中から、いちばん近い単語、スコアがいちばん高いもの、二重に登録されていそうな項目を見つけます。二つの文字列を、[レーベンシュタイン距離、ジャロ・ウィンクラー、RapidFuzz と同じスコアなど](choosing-a-measure.md)で比べることもできます。
 - **長いリストでも速い。** 索引を使って、リストの大部分を省きます。[ベンチマーク](comparison.md)には、ほかのライブラリのほうが速いテストも載せています。
 - **短いリストなら索引は不要。** `closest` は、索引を作らずに単語を直接比べます。長いリストや、何度も検索するリストには `matcher` を使います。
-- **依存パッケージなし。** Node 22 以降、Bun、Deno、最新のブラウザーで動きます。データをどこかに送ることはありません。TypeScript の型も付いています。WebAssembly は、長い文字列を速く比べるためだけに使います。WebAssembly を許可していないページでは、代わりに JavaScript が同じ結果を出します。
+- **依存パッケージなし。** Node 22 以降、Bun、Deno、最新のブラウザーで動きます。データをどこかに送ることはありません。TypeScript の型も付いています。WebAssembly は、長い文字列の比較、大きな表の計算、`ranker` を速くするためだけに使います。WebAssembly を許可していないページでは、代わりに JavaScript が同じ結果を出します。
 - **どの版でも同じ結果。** C++、Python、Rust 版は、TypeScript 版の結果と一致するかをテストしています。版によって数え方が違うことがあるのは、[絵文字とまれな文字](languages.md#1-文字の数え方)だけです。
 - **Unicode に対応。** どの言語の文字でも使えます。文字は [UTF-16 のコード単位](notes-and-limits.md#1-文字の数え方)で数えます。[日本語](japanese-words.md)については、専用のページがあります。
 
@@ -38,7 +38,7 @@ Ludishtein は、入力にいちばん近い単語をリストの中から探す
 | 1,000 件の名前から、よく似た組を探す | **0.659 ミリ秒** | 31.7 ミリ秒 | 48 倍速い | いいえ。どちらも一瞬です |
 | 10,000 件の名前から、よく似た組を探す | **10.9 ミリ秒** | 3.12 秒 | 286 倍速い | はい |
 
-測定環境：Apple M2、macOS 27.2、Node 26.13.0、2026 年 12 月 24 日。使ったのは CPU の 1 コアだけです。待ち時間が 0.1 秒未満なら「一瞬」としています。英単語の索引を作るのは最初の 1 回だけで、1.83 ミリ秒かかります。10,000 語の索引が使うメモリーは 0.785 MB です。検索機能を入れると、Web ページは圧縮後で 11.2 kB 大きくなります。
+測定環境：Apple M2、macOS 27.2、Node 26.13.0、2026 年 12 月 24 日。使ったのは CPU の 1 コアだけです。待ち時間が 0.1 秒未満なら「一瞬」としています。英単語の索引を作るのは最初の 1 回だけで、1.83 ミリ秒かかります。10,000 語の索引が使うメモリーは 0.785 MB です。検索機能を入れると、Web ページは圧縮後で 11.3 kB 大きくなります。
 
 <!-- /bench:everyday -->
 
@@ -81,30 +81,30 @@ console.log(didYouMean("xyzzy", 2));
 
 | ライブラリ | 言語 | 時間 | ludishtein は |
 | --- | --- | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | 0.514 µs |  |
-| RapidFuzz（全コア） | C++, Python | 3.24 µs | **6.3 倍速い** |
-| symspell-ts | TypeScript | 20.0 µs | **39 倍速い** |
-| node-symspell | JavaScript | 22.6 µs | **43 倍速い** |
-| RapidFuzz（まとめて計算） | C++, Python | 42.7 µs | **83 倍速い** |
-| mnemonist (Pass-Join) | JavaScript | 48.5 µs | **94 倍速い** |
-| mnemonist (SymSpell) | JavaScript | 68.5 µs | **133 倍速い** |
-| spellchecker-wasm | Rust, WebAssembly | 108 µs | **210 倍速い** |
-| RapidFuzz（1 組ずつ） | C++, Python | 178 µs | **347 倍速い** |
-| fastest-levenshtein | TypeScript | 310 µs | **603 倍速い** |
-| levenjs | JavaScript | 357 µs | **695 倍速い** |
-| liblevenshtein | CoffeeScript | 380 µs | **739 倍速い** |
-| mnemonist (BK-tree) | JavaScript | 459 µs | **893 倍速い** |
-| rapidfuzz-js | TypeScript | 473 µs | **920 倍速い** |
-| distance-wasm | Rust, WebAssembly | 533 µs | **1,038 倍速い** |
-| js-levenshtein | JavaScript | 564 µs | **1,097 倍速い** |
-| leven | JavaScript | 567 µs | **1,104 倍速い** |
-| didyoumean2 | TypeScript | 632 µs | **1,231 倍速い** |
-| ukkonen | JavaScript | 683 µs | **1,328 倍速い** |
-| talisman | JavaScript | 765 µs | **1,488 倍速い** |
-| string-metrics-wasm | Rust, WebAssembly | 1,139 µs | **2,217 倍速い** |
-| rapid-fuzzy | Rust, native | 1,359 µs | **2,644 倍速い** |
+| **ludishtein** | TypeScript, WebAssembly | 0.523 µs |  |
+| RapidFuzz（全コア） | C++, Python | 3.40 µs | **6.5 倍速い** |
+| symspell-ts | TypeScript | 20.1 µs | **38 倍速い** |
+| node-symspell | JavaScript | 23.1 µs | **44 倍速い** |
+| RapidFuzz（まとめて計算） | C++, Python | 46.5 µs | **88 倍速い** |
+| mnemonist (Pass-Join) | JavaScript | 48.9 µs | **93 倍速い** |
+| mnemonist (SymSpell) | JavaScript | 65.9 µs | **125 倍速い** |
+| spellchecker-wasm | Rust, WebAssembly | 110 µs | **209 倍速い** |
+| RapidFuzz（1 組ずつ） | C++, Python | 186 µs | **355 倍速い** |
+| fastest-levenshtein | TypeScript | 358 µs | **683 倍速い** |
+| levenjs | JavaScript | 363 µs | **694 倍速い** |
+| liblevenshtein | CoffeeScript | 395 µs | **755 倍速い** |
+| rapidfuzz-js | TypeScript | 470 µs | **899 倍速い** |
+| mnemonist (BK-tree) | JavaScript | 487 µs | **932 倍速い** |
+| distance-wasm | Rust, WebAssembly | 520 µs | **995 倍速い** |
+| js-levenshtein | JavaScript | 587 µs | **1,123 倍速い** |
+| leven | JavaScript | 605 µs | **1,156 倍速い** |
+| didyoumean2 | TypeScript | 678 µs | **1,296 倍速い** |
+| ukkonen | JavaScript | 709 µs | **1,356 倍速い** |
+| talisman | JavaScript | 790 µs | **1,510 倍速い** |
+| string-metrics-wasm | Rust, WebAssembly | 1,105 µs | **2,114 倍速い** |
+| rapid-fuzzy | Rust, native | 1,395 µs | **2,668 倍速い** |
 
-かなで書いた日本語 23,101 語では、ここでも ludishtein が最速で、次の RapidFuzz（全コア）の 4.8 倍の速さです。
+かなで書いた日本語 23,101 語では、ここでも ludishtein が最速で、次の RapidFuzz（全コア）の 5.0 倍の速さです。
 
 単語の出典：英単語：SCOWL（独自のライセンス）、`@johnmorrisdotca/kotoba` 1.15.1。日本語の単語（かな）：JMdict（CC BY-SA 4.0）、`@johnmorrisdotca/jisho` 2.13.0。
 
