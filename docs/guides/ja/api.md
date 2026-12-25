@@ -69,7 +69,7 @@ description: "すべての関数、引数、初期値を 1 ページにまとめ
 
 ## 小さいサイズの import
 
-`@johnmorrisdotca/ludishtein/small` から import します。`distance` と `closest` が使えて、サイズはミニファイして gzip で圧縮して 2 kB 未満です。引数も、答えも、エラーも、ふつうの import の同名の関数と変わりません。
+`@johnmorrisdotca/ludishtein/small` から import します。`distance` と `closest` が使えて、サイズはミニファイして gzip で圧縮した状態で 2 kB 未満です。引数も、答えも、エラーも、ふつうの import の同名の関数と変わりません。
 
 | 呼び出し | 返すもの |
 |---|---|
@@ -87,7 +87,7 @@ console.log(distance("kitten", "sitting"), closest("comit", ["add", "commit", "p
 
 ## 空白を入れずに書いた単語
 
-| 呼び出し | 返り値 |
+| 呼び出し | 返すもの |
 |---|---|
 | `splitter(words, options?)` | 関数 `split` |
 | `split(text)` | `Split`：`{ text, distance, words }`。`words` の各要素は `{ word, index, distance, start, end }` |
@@ -125,7 +125,7 @@ console.log(distances);
 // Int32Array(4) [ 1, 5, 6, 1 ]
 ```
 
-オプションは、`limit`（`closestMany` では `maxDistance`）、`swaps`、`normalize`、`counts`（`closestMany` のみ）、`threads`、`share`、`worker` です。`threads` はワーカーの最大数で、コア数を超えることはありません。1 にすると、すべて呼び出し元のスレッドで計算します。ワーカーを使うのは、時間を節約できそうなときだけです（[コアを増やすと速くなる場合](comparison.md#たくさんの計算を全コアで行う)）。ほかの処理がないパソコンでは、分けると速くなる境目から離れた大きさの処理について、この判断はうまくいきます。境目の近くや、忙しいパソコンでは、判断が外れて、1 スレッドより時間がかかることがあります。`threads: 1` を指定すれば、そうなりません。`share: "always"` を指定すると、時間の節約にならない場合でもワーカーに分けます（測定用）。答えと順番は、1 スレッドのときと同じです。`normalize` は呼び出し元のスレッドで実行します。
+オプションは、`limit`（`closestMany` では `maxDistance`）、`swaps`、`normalize`、`counts`（`closestMany` のみ）、`threads`、`share`、`worker` です。`threads` はワーカーの最大数で、コア数を超えることはありません。1 にすると、すべて呼び出し元のスレッドで計算します。ワーカーを使うのは、時間を節約できそうなときだけです（[コアを増やすと速くなる場合](comparison.md#たくさんの計算を全コアで行う)）。ほかの処理をしていないパソコンでは、分けると速くなる境目から離れた大きさの処理について、この判断はうまくいきます。境目の近くや、忙しいパソコンでは、判断が外れて、1 スレッドより時間がかかることがあります。`threads: 1` を指定すれば、そうなりません。`share: "always"` を指定すると、時間の節約にならない場合でもワーカーに分けます（測定用）。答えと順番は、1 スレッドのときと同じです。`normalize` は呼び出し元のスレッドで実行します。
 
 Node、Bun、Deno ではそれぞれのワーカースレッドを、ブラウザーでは Web Worker を使います。ワーカーを起動できない環境では、呼び出し元のスレッドで計算します。バンドルツールを使う場合は、ワーカーを作るコードをツールが認識できる必要があります。Vite は自動で見つけます。ほかのツールでは、`worker: () => new Worker(new URL("@johnmorrisdotca/ludishtein/parallel-worker", import.meta.url), { type: "module" })` を渡せます。待機中のワーカーはプログラムの終了を妨げず、10 秒たつと終了します。
 

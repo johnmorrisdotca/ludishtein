@@ -16,7 +16,7 @@ npx -p @johnmorrisdotca/ludishtein -p fastest-levenshtein@1.0.16 -p leven@4.1.0 
 
 With Bun or Deno, which have no command like this for several packages, install them into a folder and run `node_modules/@johnmorrisdotca/ludishtein/compare/quick.mjs` there.
 
-Bun と Deno には、このように複数のパッケージをまとめて指定できるコマンドがありません。パッケージをあるフォルダーにインストールして、そのフォルダーで `node_modules/@johnmorrisdotca/ludishtein/compare/quick.mjs` を実行してください。
+Bun と Deno には、このように複数のパッケージをまとめて指定できるコマンドがありません。パッケージをどこかのフォルダーにインストールして、そのフォルダーで `node_modules/@johnmorrisdotca/ludishtein/compare/quick.mjs` を実行してください。
 
 The full benchmarks:
 

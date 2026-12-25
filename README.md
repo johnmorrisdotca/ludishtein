@@ -277,7 +277,7 @@ Each one does a different job.
 
 To see it on your own computer, this command measures this package beside five others. It takes well under a minute and prints one table, with the rows where another package is ahead:
 
-お使いのパソコンで速さを確かめるには、次のコマンドを使います。このライブラリと、ほかの五つのライブラリを測って比べます。1 分もかからず、表を一つ表示します。ほかのライブラリのほうが速い行も、そのまま表示します。
+お使いのパソコンで速さを確かめるには、次のコマンドを使います。このライブラリと、ほかの五つのライブラリの速さを測って比べます。1 分もかからず、表を一つ表示します。ほかのライブラリのほうが速い行も、そのまま表示します。
 
 ```sh
 npx -p @johnmorrisdotca/ludishtein -p fastest-levenshtein@1.0.16 -p leven@4.1.0 -p js-levenshtein@1.1.6 -p rapidfuzz-js@0.13.0 -p symspell-ts@0.0.2 ludishtein-bench
