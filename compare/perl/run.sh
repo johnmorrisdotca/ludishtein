@@ -9,7 +9,7 @@ root=$(cd "$here/../.." && pwd)
 local_lib=${PERL_LOCAL:-$here/.local}
 mkdir -p "$local_lib"
 sh "$root/perl/tools/dist.sh" >/dev/null
-docker run --rm --cpus 4 -v "$root:/repo" -v "$local_lib:/local" -e PERL5LIB=/local/lib/perl5 perl:5.42 sh -c '
+docker run --rm --name lud-perl-bench --cpus 4 -v "$root:/repo" -v "$local_lib:/local" -e PERL5LIB=/local/lib/perl5 perl:5.42 sh -c '
     set -e
     cpanm -q --notest -L /local Text::Levenshtein::XS Text::LevenshteinXS Text::Levenshtein::Flexible \
         Text::Levenshtein::BV Text::Fuzzy Text::Levenshtein::Damerau::XS String::Approx Text::JaroWinkler >/dev/null

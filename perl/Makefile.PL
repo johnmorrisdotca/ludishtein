@@ -110,9 +110,9 @@ CPP
         my @command = split ' ', $candidate;
         my @run = (@command, '-std=c++20', ($^O eq 'MSWin32' ? () : '-pthread'), "-I$include", '-o', $program, $source);
         return $candidate if system(@run) == 0;
-        print "Text::Ludishtein: $candidate cannot build C++20 code.\n";
+        print STDERR "Text::Ludishtein: $candidate cannot build C++20 code.\n";
     }
-    print <<"MESSAGE";
+    print STDERR <<"MESSAGE";
 
 Text::Ludishtein needs a C++20 compiler: GCC 11 or later, or Clang 14 or later (Apple's: Xcode 14 or later).
 None was found (tried: @candidates). Install one, or name it in the CXX environment variable, for example

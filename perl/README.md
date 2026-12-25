@@ -98,11 +98,40 @@ Every function and option is in the module's documentation: `perldoc Text::Ludis
 
 すべての関数とオプションの説明は、モジュールのドキュメント（`perldoc Text::Ludishtein`、英語）にあります。
 
+## Comparison with other CPAN modules / ほかの CPAN モジュールとの比較
+
+The time for one pair of strings, or for one query. Lower is better, and the fastest in a column is bold.
+
+文字列の組一つ、または検索一回にかかる時間です。短いほど速く、各列で最も速いものを太字にしています。
+
+| Module / モジュール | English words / 英単語 | Japanese words / 日本語の単語 | 200 characters / 200 文字 | Closest of 20,000 words, within 2 edits / 2 万語から検索（編集 2 回以内） |
+|---|---:|---:|---:|---:|
+| Text::Ludishtein | **170 ns** | 251 ns | **640 ns** | **1.36 µs** (Matcher), 375 µs (`closest`) |
+| Text::Levenshtein::Flexible 0.10 | 179 ns | **178 ns** | 38.1 µs | 638 µs |
+| Text::LevenshteinXS 0.03 | 330 ns | wrong answers / 誤答 | 110 µs | — |
+| Text::Fuzzy 0.29 | 646 ns | 728 ns | 104 µs | 438 µs |
+| Text::Levenshtein::XS 0.503 | 1.16 µs | 710 ns | 169 µs | — |
+| Text::Levenshtein::BV 0.08 | 4.18 µs | 2.79 µs | 312 µs | — |
+
+- **Where another module is faster:** `Text::Levenshtein::Flexible` compares two short strings of Japanese or emoji faster, in about 70% to 80% of the time, with or without a limit. On short English words the two are about the same.
+- A Matcher builds an index first, which takes about 3 ms for these 20,000 words. For a handful of lookups, `closest` is enough.
+- The times are provisional: the computer was not quiet. Perl 5.42 on arm64 Linux, in Docker.
+
+<!-- -->
+
+- **ほかのモジュールのほうが速い場合：** 短い日本語や絵文字の文字列二つを比べるときは、`Text::Levenshtein::Flexible` のほうが速く、上限の有無にかかわらず、かかる時間は 7〜8 割ほどです。短い英単語では、ほぼ同じです。
+- Matcher は最初に索引を作ります。この 2 万語では約 3 ミリ秒かかります。数回だけ調べるなら、`closest` で十分です。
+- 時間は暫定の値です。ほかの処理が動いているコンピューターで測りました。環境は、Docker の Perl 5.42（arm64 の Linux）です。
+
+Every table, with the versions and how it was measured: [compare/perl/results.md](https://github.com/johnmorrisdotca/ludishtein/blob/main/compare/perl/results.md).
+
+すべての表と、バージョンや測り方は、[compare/perl/results.md](https://github.com/johnmorrisdotca/ludishtein/blob/main/compare/perl/results.md)（英語）にあります。
+
 ## What counts as a character / 1 文字の数え方
 
-A code point, as `length` counts, as in the Python and Rust versions. Decode text that you read as bytes first. A combining accent counts as a character of its own.
+A code point, as `length` counts, as in the Python version. Decode text that you read as bytes first. A combining accent counts as a character of its own.
 
-Python 版や Rust 版と同じく、コードポイント一つを 1 文字と数えます。`length` と同じ数え方です。バイト列として読み込んだテキストは、先にデコードしてください。アクセント記号が別の文字になっているときは、その分も 1 文字と数えます。
+Python 版と同じく、コードポイント一つを 1 文字と数えます。`length` と同じ数え方です。バイト列として読み込んだテキストは、先にデコードしてください。アクセント記号が別の文字になっているときは、その分も 1 文字と数えます。
 
 ## Not in this version / この版にないもの
 

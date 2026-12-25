@@ -1,23 +1,19 @@
 # Checks every answer against a textbook implementation, then times. Writes a Markdown report to standard output.
+# Each cell is measured in a process of its own that loads one module: a module can then neither disturb another
+# (Text::Fuzzy and Text::LevenshteinXS do when both are loaded) nor end the whole report when it crashes.
 # Run it with compare/perl/run.sh.
 use 5.016;
 use strict;
 use warnings;
 use utf8;
 use Config;
+use File::Temp ();
+use JSON::PP ();
 use Time::HiRes qw(time);
-use Text::Ludishtein ();
-use Text::Levenshtein::XS ();
-use Text::LevenshteinXS ();
-use Text::Levenshtein::Flexible ();
-use Text::Levenshtein::BV;
-use Text::Fuzzy ();
-use Text::Levenshtein::Damerau::XS ();
-use String::Approx ();
-use Text::JaroWinkler ();
 
 binmode STDOUT, ':encoding(UTF-8)';
-srand 20261225;
+
+my @sets = ('English words', 'Japanese, 2 to 8 characters', 'Emoji and rare kanji', 'Long strings, 200 characters');
 
 # ---- The textbook ways ----
 
@@ -71,7 +67,189 @@ sub slow_damerau {
     return $d[ @a + 1 ][ @b + 1 ];
 }
 
-# ---- What is compared ----
+# ---- What is compared: each module called as its documentation says ----
+
+# A row: the module, and code that makes the function to time once the module is loaded. The function of a pair
+# returns a distance; that of a query returns the index of a word.
+my %pair_rows = (
+    distance => [
+        [ 'Text::Ludishtein', 'Text::Ludishtein', sub { \&Text::Ludishtein::distance } ],
+        [ 'Text::Levenshtein::XS', 'Text::Levenshtein::XS', sub { \&Text::Levenshtein::XS::distance } ],
+        [ 'Text::LevenshteinXS', 'Text::LevenshteinXS', sub { \&Text::LevenshteinXS::distance } ],
+        [ 'Text::Levenshtein::Flexible', 'Text::Levenshtein::Flexible',
+            sub { \&Text::Levenshtein::Flexible::levenshtein } ],
+        [ 'Text::Levenshtein::BV (takes array references: the split is timed)', 'Text::Levenshtein::BV',
+            sub {
+                my $bv = Text::Levenshtein::BV->new;
+                sub { $bv->distance([ split //, $_[0] ], [ split //, $_[1] ]) }
+            } ],
+        [ 'Text::Fuzzy', 'Text::Fuzzy', sub { sub { Text::Fuzzy->new($_[0])->distance($_[1]) } } ],
+    ],
+    limit => [
+        [ 'Text::Ludishtein', 'Text::Ludishtein',
+            sub { sub { Text::Ludishtein::distance($_[0], $_[1], 2) } } ],
+        [ 'Text::Levenshtein::XS', 'Text::Levenshtein::XS',
+            sub { sub { Text::Levenshtein::XS::distance($_[0], $_[1], 2) // 3 } } ],
+        [ 'Text::Levenshtein::Flexible', 'Text::Levenshtein::Flexible',
+            sub { sub { Text::Levenshtein::Flexible::levenshtein_l($_[0], $_[1], 2) // 3 } } ],
+        [ 'Text::Fuzzy', 'Text::Fuzzy',
+            sub { sub { my $d = Text::Fuzzy->new($_[0], max => 2)->distance($_[1]); $d > 2 ? 3 : $d } } ],
+    ],
+    osa => [
+        [ 'Text::Ludishtein osa_distance', 'Text::Ludishtein', sub { \&Text::Ludishtein::osa_distance } ],
+    ],
+    damerau => [
+        [ 'Text::Ludishtein damerau_distance', 'Text::Ludishtein', sub { \&Text::Ludishtein::damerau_distance } ],
+        [ 'Text::Levenshtein::Damerau::XS', 'Text::Levenshtein::Damerau::XS',
+            sub { \&Text::Levenshtein::Damerau::XS::xs_edistance } ],
+    ],
+);
+
+my @matcher = (
+    'Text::Ludishtein Matcher (index)', 'Text::Ludishtein',
+    sub {
+        my ($words, $limit) = @_;
+        my $matcher = Text::Ludishtein::Matcher->new($words);
+        sub { my $found = $matcher->closest($_[0], $limit); $found && $found->{index} }
+    }
+);
+my @scan = (
+    'Text::Ludishtein closest (no index)', 'Text::Ludishtein',
+    sub {
+        my ($words, $limit) = @_;
+        sub { my $found = Text::Ludishtein::closest($_[0], $words, max_distance => $limit); $found && $found->{index} }
+    }
+);
+my @fuzzy = (
+    'Text::Fuzzy nearest', 'Text::Fuzzy',
+    sub {
+        my ($words, $limit) = @_;
+        sub { scalar Text::Fuzzy->new($_[0], defined $limit ? (max => $limit) : ())->nearest($words) }
+    }
+);
+my @flexible = (
+    'Text::Levenshtein::Flexible levenshtein_l_all', 'Text::Levenshtein::Flexible',
+    sub {
+        my ($words, $limit) = @_;
+        my %first = map { $words->[$_] => $_ } reverse 0 .. $#{$words};
+        sub {
+            my ($best) = sort { $a->[1] <=> $b->[1] }
+              Text::Levenshtein::Flexible::levenshtein_l_all($limit, $_[0], @{$words});
+            return $best && $first{ $best->[0] };
+        }
+    }
+);
+my %query_rows = (limited => [ \@matcher, \@scan, \@fuzzy, \@flexible ], unlimited => [ \@matcher, \@scan, \@fuzzy ]);
+
+# ---- Timing ----
+
+# The best of three runs of at least a fifth of a second each, per unit of work.
+sub timed {
+    my ($work, $units) = @_;
+    my $best;
+    for (1 .. 3) {
+        my ($rounds, $start, $spent) = (0, time);
+        do { $work->(); $rounds++; $spent = time - $start } while $spent < 0.2;
+        my $each = $spent / $rounds / $units;
+        $best = $each if !defined $best || $each < $best;
+    }
+    return $best;
+}
+
+sub shown {
+    my ($seconds) = @_;
+    return sprintf '%.3g ns', $seconds * 1e9 if $seconds < 1e-6;
+    return sprintf '%.3g µs', $seconds * 1e6 if $seconds < 1e-3;
+    return sprintf '%.3g ms', $seconds * 1e3;
+}
+
+# ---- One cell, in its own process ----
+
+sub load {
+    my ($module) = @_;
+    (my $file = "$module.pm") =~ s{::}{/}g;
+    require $file;
+    return;
+}
+
+# The words `wrong` and `died`, with how often, or a time.
+sub checked {
+    my ($code, $inputs, $right) = @_;
+    my ($wrong, $died) = (0, 0);
+    local $SIG{__WARN__} = sub { };
+    for my $i (0 .. $#{$inputs}) {
+        my $got;
+        if    (!eval { $got = $code->(@{ $inputs->[$i] }); 1 }) { $died++ }
+        elsif (!$right->($i, $got))                              { $wrong++ }
+    }
+    return { wrong => $wrong, died => $died, of => scalar @{$inputs} } if $wrong || $died;
+    return { time => timed(sub { $code->(@{$_}) for @{$inputs} }, scalar @{$inputs}) };
+}
+
+sub cell {
+    my ($data, $kind, $row, $column) = @_;
+    if ($kind eq 'version') { load($row); return { version => $row->VERSION } }
+    if ($kind eq 'build') {
+        load('Text::Ludishtein');
+        my $start = time;
+        Text::Ludishtein::Matcher->new($data->{words})->closest($data->{queries}[0]) for 1 .. 20;
+        return { time => (time - $start) / 20 };
+    }
+    if ($kind eq 'jaro') {
+        my $pairs = $data->{pairs}{'English words'};
+        load($row);
+        my $code = $row eq 'Text::JaroWinkler'
+          ? sub {
+            Text::JaroWinkler::strcmp95($_[0], $_[1], length($_[0]) > length($_[1]) ? length $_[0] : length $_[1]);
+          }
+          : \&Text::Ludishtein::jaro_winkler;
+        return { time => timed(sub { $code->(@{$_}) for @{$pairs} }, scalar @{$pairs}), scores => [ map { $code->(@{$_}) } @{$pairs} ] };
+    }
+    if ($kind eq 'approx') {
+        load('String::Approx');
+        my $pairs = $data->{pairs}{'English words'};
+        return { right => scalar grep {
+                String::Approx::adist(@{ $pairs->[$_] }) == $data->{want}{distance}{'English words'}[$_]
+            } 0 .. $#{$pairs} };
+    }
+    if (my $rows = $query_rows{$kind}) {
+        my (undef, $module, $make) = @{ $rows->[$row] };
+        load($module);
+        my $code = $make->($data->{words}, $kind eq 'limited' ? 2 : undef);
+        my $later = 0;
+        my $result = checked(
+            $code,
+            [ map { [$_] } @{ $data->{queries} } ],
+            sub {
+                my ($i, $at) = @_;
+                return 0 if !defined $at;
+                my ($distance, $first) = @{ $data->{closest}[$i] };
+                return 0 if slow_distance($data->{queries}[$i], $data->{words}[$at]) != $distance;
+                $later++ if $at != $first;
+                return 1;
+            }
+        );
+        $result->{later} = $later;
+        return $result;
+    }
+    my (undef, $module, $make) = @{ $pair_rows{$kind}[$row] };
+    load($module);
+    my $want = $data->{want}{$kind}{$column};
+    return checked($make->(), $data->{pairs}{$column}, sub { defined $_[1] && $_[1] == $want->[ $_[0] ] });
+}
+
+my $json = JSON::PP->new->utf8->canonical;
+
+if (@ARGV) {
+    my ($file, @which) = @ARGV;
+    utf8::decode($_) for @which;
+    open my $in, '<:raw', $file or die "cannot read $file: $!";
+    my $data = $json->decode(do { local $/; <$in> });
+    print $json->encode(cell($data, @which)), "\n";
+    exit 0;
+}
+
+# ---- The data and the right answers, made once ----
 
 open my $in, '-|', 'gzip', '-dc', '/repo/compare/scowl/words.txt.gz' or die "no word list: $!";
 chomp(my @scowl = <$in>);
@@ -110,80 +288,87 @@ my %pairs = (
     'Long strings, 200 characters' =>
       [ map { my $w = made($latin, 200); [ $w, typo($w, $latin, 1 + int rand 20) ] } 1 .. 100 ],
 );
-my @sets = ('English words', 'Japanese, 2 to 8 characters', 'Emoji and rare kanji', 'Long strings, 200 characters');
 
-# ---- Timing ----
-
-# The best of three runs of at least a fifth of a second each, per unit of work.
-sub timed {
-    my ($work, $units) = @_;
-    my $best;
-    for (1 .. 3) {
-        my ($rounds, $start, $spent) = (0, time);
-        do { $work->(); $rounds++; $spent = time - $start } while $spent < 0.2;
-        my $each = $spent / $rounds / $units;
-        $best = $each if !defined $best || $each < $best;
+my @queries = map { typo($english[ rand @english ], $latin, 1 + int rand 2) } 1 .. 100;
+my @closest;
+for my $query (@queries) {
+    my ($best, $at) = (1e9);
+    for my $i (0 .. $#english) {
+        next if abs(length($english[$i]) - length $query) >= $best;
+        my $d = slow_distance($query, $english[$i]);
+        ($best, $at) = ($d, $i) if $d < $best;
     }
-    return $best;
+    push @closest, [ $best, $at ];
 }
 
-sub shown {
-    my ($seconds) = @_;
-    return sprintf '%.3g ns', $seconds * 1e9 if $seconds < 1e-6;
-    return sprintf '%.3g µs', $seconds * 1e6 if $seconds < 1e-3;
-    return sprintf '%.3g ms', $seconds * 1e3;
+my %want = (
+    distance => { map { $_ => [ map { slow_distance(@{$_}) } @{ $pairs{$_} } ] } @sets },
+    osa      => { map { $_ => [ map { slow_distance(@{$_}, 1) } @{ $pairs{$_} } ] } @sets },
+    damerau  => { map { $_ => [ map { slow_damerau(@{$_}) } @{ $pairs{$_} } ] } @sets },
+);
+# With a limit, a distance above it may be answered in each module's own way; all are turned into the limit plus 1.
+$want{limit} = { map { $_ => [ map { $_ > 2 ? 3 : $_ } @{ $want{distance}{$_} } ] } @sets };
+
+my $file = File::Temp->new(SUFFIX => '.json');
+binmode $file;
+print {$file} $json->encode({ pairs => \%pairs, want => \%want, words => \@english, queries => \@queries,
+        closest => \@closest });
+close $file or die "cannot write: $!";
+
+sub measured {
+    my @which = @_;
+    my @command = ($^X, (map {"-I$_"} @INC), $0, "$file", @which);
+    utf8::encode($_) for @command;
+    open my $out, '-|', @command or die "cannot run: $!";
+    my $line = <$out>;
+    return $json->decode($line) if close $out && defined $line;
+    return { crashed => $? & 127 ? 'signal ' . ($? & 127) : 'exit ' . ($? >> 8) };
 }
 
-# One table: the modules down, the sets across. A cell is a time, or how many answers were wrong.
-sub table {
-    my ($title, $columns, $rows) = @_;
-    print "\n## $title\n\n| Module | ", join(' | ', @{$columns}), " |\n|---", '|---:' x @{$columns}, "|\n";
-    my @best;
-    for my $column (0 .. $#{$columns}) {
-        for my $row (@{$rows}) {
-            my $cell = $row->[ $column + 1 ];
-            next if ref $cell ne 'SCALAR';
-            $best[$column] = ${$cell} if !defined $best[$column] || ${$cell} < $best[$column];
-        }
+# What a cell says: the time, the fastest in bold, or what went wrong.
+sub said {
+    my ($result, $best) = @_;
+    if (defined $result->{time}) {
+        return $result->{time} == $best ? '**' . shown($result->{time}) . '**' : shown($result->{time});
     }
-    for my $row (@{$rows}) {
-        my ($name, @cells) = @{$row};
-        my @text = map {
-            my $cell = $cells[$_];
-            ref $cell eq 'SCALAR'
-              ? (${$cell} == $best[$_] ? '**' . shown(${$cell}) . '**' : shown(${$cell}))
-              : $cell
-        } 0 .. $#cells;
-        print "| $name | ", join(' | ', @text), " |\n";
+    return "crashed ($result->{crashed})" if $result->{crashed};
+    return join ', ', map {"$_: $result->{$_} of $result->{of}"} grep { $result->{$_} } qw(wrong died);
+}
+
+sub fastest {
+    my (@times) = sort { $a <=> $b } grep {defined} map { $_->{time} } @_;
+    return $times[0] // -1;
+}
+
+sub pair_table {
+    my ($title, $kind) = @_;
+    print "\n## $title\n\n| Module | ", join(' | ', @sets), " |\n|---", '|---:' x @sets, "|\n";
+    my @rows = @{ $pair_rows{$kind} };
+    my @results = map {
+        my $row = $_;
+        [ map { measured($kind, $row, $_) } @sets ]
+    } 0 .. $#rows;
+    my @best = map {
+        my $column = $_;
+        fastest(map { $_->[$column] } @results)
+    } 0 .. $#sets;
+    for my $row (0 .. $#rows) {
+        print "| $rows[$row][0] | ", join(' | ', map { said($results[$row][$_], $best[$_]) } 0 .. $#sets), " |\n";
     }
     return;
 }
 
-# Runs `code` on every pair of a set: a time if every answer is right, otherwise the number of wrong ones.
-sub measure {
-    my ($code, $pairs, $want) = @_;
-    my @warned;
-    local $SIG{__WARN__} = sub { push @warned, @_ };
-    my $wrong = 0;
-    for my $i (0 .. $#{$pairs}) {
-        my $got = eval { $code->(@{ $pairs->[$i] }) };
-        $wrong++ if !defined $got || $got != $want->[$i];
+sub query_table {
+    my ($title, $kind) = @_;
+    print "\n## $title\n\n| Module | Time for one query | Gave a later word of equal distance |\n|---|---:|---:|\n";
+    my @rows = @{ $query_rows{$kind} };
+    my @results = map { measured($kind, $_) } 0 .. $#rows;
+    my $best = fastest(@results);
+    for my $row (0 .. $#rows) {
+        print "| $rows[$row][0] | ", said($results[$row], $best), ' | ', $results[$row]{later} // '', " |\n";
     }
-    return "wrong: $wrong of " . @{$pairs} if $wrong;
-    my $time = timed(sub { $code->(@{$_}) for @{$pairs} }, scalar @{$pairs});
-    return \$time;
+    return;
 }
-
-my $bv = Text::Levenshtein::BV->new;
-
-my @levenshtein = (
-    [ 'Text::Ludishtein'            => sub { Text::Ludishtein::distance($_[0], $_[1]) } ],
-    [ 'Text::Levenshtein::XS'       => sub { Text::Levenshtein::XS::distance($_[0], $_[1]) } ],
-    [ 'Text::LevenshteinXS'         => sub { Text::LevenshteinXS::distance($_[0], $_[1]) } ],
-    [ 'Text::Levenshtein::Flexible' => sub { Text::Levenshtein::Flexible::levenshtein($_[0], $_[1]) } ],
-    [ 'Text::Levenshtein::BV'       => sub { $bv->distance($_[0], $_[1]) } ],
-    [ 'Text::Fuzzy'                 => sub { Text::Fuzzy->new($_[0])->distance($_[1]) } ],
-);
 
 my $perl = sprintf '%vd', $^V;
 print <<"HEAD";
@@ -192,160 +377,42 @@ print <<"HEAD";
 Written by `sh compare/perl/run.sh`. **The times are provisional:** they were not measured on a quiet computer.
 
 Perl $perl, $Config{archname}, in Docker. Every answer of a module is first checked against a textbook
-implementation: a cell with a wrong answer has no time. A time is for one pair (or one query), the best of three
-runs. The fastest right answer in a column is bold. Lower is better.
+implementation. A cell with a time had every answer right; otherwise it says how many answers were wrong, or how
+often the module died, and has no time. Each cell is measured in a process of its own. A time is for one pair (or one
+query), the best of three runs.
+Of words equally close, `Text::Fuzzy` gives the last one, as its documentation says. The fastest right answer in a column is bold. Lower is better.
 HEAD
 for my $module (
     qw(Text::Ludishtein Text::Levenshtein::XS Text::LevenshteinXS Text::Levenshtein::Flexible Text::Levenshtein::BV
     Text::Fuzzy Text::Levenshtein::Damerau::XS String::Approx Text::JaroWinkler)
   )
 {
-    print "\n- $module ", $module->VERSION;
+    print "\n- $module ", measured('version', $module)->{version};
 }
 print "\n";
 
-my %want = map {
-    $_ => [ map { slow_distance(@{$_}) } @{ $pairs{$_} } ]
-} @sets;
-table(
-    'Levenshtein distance of two strings',
-    \@sets,
-    [ map { my ($name, $code) = @{$_}; [ $name, map { measure($code, $pairs{$_}, $want{$_}) } @sets ] } @levenshtein ]
-);
-
-# With a limit, a distance above it may be answered in each module's own way; all are turned into the limit plus 1.
-my %limited = map {
-    $_ => [ map { $_ > 2 ? 3 : $_ } @{ $want{$_} } ]
-} @sets;
-my @with_limit = (
-    [ 'Text::Ludishtein' => sub { Text::Ludishtein::distance($_[0], $_[1], 2) } ],
-    [
-        'Text::Levenshtein::Flexible' =>
-          sub { my $d = Text::Levenshtein::Flexible::levenshtein_l($_[0], $_[1], 2); defined $d ? $d : 3 }
-    ],
-    [
-        'Text::Fuzzy' =>
-          sub { my $d = Text::Fuzzy->new($_[0], max => 2)->distance($_[1]); $d > 2 ? 3 : $d }
-    ],
-);
-table(
-    'Distance with a limit of 2',
-    \@sets,
-    [ map { my ($name, $code) = @{$_}; [ $name, map { measure($code, $pairs{$_}, $limited{$_}) } @sets ] } @with_limit ]
-);
-
-my %osa = map {
-    $_ => [ map { slow_distance(@{$_}, 1) } @{ $pairs{$_} } ]
-} @sets;
-my %damerau = map {
-    $_ => [ map { slow_damerau(@{$_}) } @{ $pairs{$_} } ]
-} @sets;
-table(
-    'With swaps: optimal string alignment',
-    \@sets,
-    [ [ 'Text::Ludishtein osa_distance',
-            map { measure(sub { Text::Ludishtein::osa_distance($_[0], $_[1]) }, $pairs{$_}, $osa{$_}) } @sets ] ]
-);
-table(
-    'With swaps: full Damerau-Levenshtein distance',
-    \@sets,
-    [
-        [ 'Text::Ludishtein damerau_distance',
-            map { measure(sub { Text::Ludishtein::damerau_distance($_[0], $_[1]) }, $pairs{$_}, $damerau{$_}) } @sets ],
-        [ 'Text::Levenshtein::Damerau::XS',
-            map {
-                measure(sub { Text::Levenshtein::Damerau::XS::xs_edistance($_[0], $_[1]) }, $pairs{$_}, $damerau{$_})
-            } @sets ],
-    ]
-);
-
-# ---- The closest word in a list ----
-
-my @queries = map { typo($english[ rand @english ], $latin, 1 + int rand 2) } 1 .. 100;
-my @closest;
-for my $query (@queries) {
-    my ($best, $at) = (1e9);
-    for my $i (0 .. $#english) {
-        next if abs(length($english[$i]) - length $query) >= $best;
-        my $d = Text::Levenshtein::XS::distance($query, $english[$i]);
-        ($best, $at) = ($d, $i) if $d < $best;
-    }
-    push @closest, [ $best, $at ];
-}
-
-# Every module must find a word as close as the closest; which of equally close words it gives is counted apart.
-my $matcher = Text::Ludishtein::Matcher->new(\@english);
-my @lists = (
-    [ 'Text::Ludishtein Matcher (index)' => sub { my $f = $matcher->closest($_[0]); $f && $f->{index} } ],
-    [ 'Text::Ludishtein closest (no index)' => sub { Text::Ludishtein::closest($_[0], \@english)->{index} } ],
-    [ 'Text::Fuzzy nearest'                 => sub { scalar Text::Fuzzy->new($_[0])->nearest(\@english) } ],
-    [
-        'Text::Levenshtein::Flexible levenshtein_l_all' => sub {
-            my ($query) = @_;
-            my @found;
-            for my $limit (1, 2, 4, 8, 16, 32, 64) {
-                @found = Text::Levenshtein::Flexible::levenshtein_l_all($limit, $query, @english);
-                last if @found;
-            }
-            my ($best) = sort { $a->[1] <=> $b->[1] } @found;
-            state %first;
-            %first = map { $english[$_] => $_ } reverse 0 .. $#english unless %first;
-            return $first{ $best->[0] };
-        }
-    ],
-);
-my @rows;
-for (@lists) {
-    my ($name, $code) = @{$_};
-    my ($wrong, $other) = (0, 0);
-    for my $i (0 .. $#queries) {
-        my $at = $code->($queries[$i]);
-        if (!defined $at || slow_distance($queries[$i], $english[$at]) != $closest[$i][0]) { $wrong++ }
-        elsif ($at != $closest[$i][1]) { $other++ }
-    }
-    my $cell;
-    if ($wrong) { $cell = "wrong: $wrong of " . @queries }
-    else {
-        my $time = timed(sub { $code->($_) for @queries }, scalar @queries);
-        $cell = \$time;
-    }
-    push @rows, [ $name, $cell, $other ];
-}
-table('The closest of 20,000 English words, per query', [ 'time', 'gave a later word of equal distance' ], \@rows);
-
-my $start = time;
-Text::Ludishtein::Matcher->new(\@english)->closest($queries[0]) for 1 .. 20;
-printf "\nMaking a Matcher for these words and one lookup takes %s; `Text::Fuzzy` and `closest` build nothing.\n",
-  shown((time - $start) / 20);
+pair_table('Levenshtein distance of two strings', 'distance');
+pair_table('Distance with a limit of 2', 'limit');
+pair_table('With swaps: optimal string alignment', 'osa');
+pair_table('With swaps: full Damerau-Levenshtein distance', 'damerau');
+query_table('The closest of 20,000 English words, within 2 edits', 'limited');
+query_table('The closest of 20,000 English words, with no limit given', 'unlimited');
+printf "\nMaking a Matcher for these words and one lookup takes %s. The other rows build no index beforehand.\n",
+  shown(measured('build')->{time});
 
 # ---- Different questions ----
 
-my $jaro_differs = grep {
-    my ($x, $y) = @{$_};
-    my $length = length($x) > length($y) ? length $x : length $y;
-    abs(Text::JaroWinkler::strcmp95($x, $y, $length) - Text::Ludishtein::jaro_winkler($x, $y)) > 1e-6
-} @{ $pairs{'English words'} };
-my @jaro = map {
-    my $code = $_->[1];
-    my @p    = @{ $pairs{'English words'} };
-    my $time = timed(sub { $code->(@{$_}) for @p }, scalar @p);
-    [ $_->[0], \$time ]
-} (
-    [ 'Text::Ludishtein jaro_winkler' => sub { Text::Ludishtein::jaro_winkler($_[0], $_[1]) } ],
-    [
-        'Text::JaroWinkler strcmp95' => sub {
-            Text::JaroWinkler::strcmp95($_[0], $_[1], length($_[0]) > length($_[1]) ? length $_[0] : length $_[1]);
-        }
-    ],
-);
-table('Jaro-Winkler, English words', ['time'], \@jaro);
+my @jaro = map { measured('jaro', $_) } qw(Text::Ludishtein Text::JaroWinkler);
+my $differ = grep { abs($jaro[0]{scores}[$_] - $jaro[1]{scores}[$_]) > 1e-6 } 0 .. $#{ $jaro[0]{scores} };
+my $best = fastest(@jaro);
+print "\n## Jaro-Winkler, English words\n\n| Module | Time for one pair |\n|---|---:|\n",
+  '| Text::Ludishtein jaro_winkler | ', said($jaro[0], $best), " |\n",
+  '| Text::JaroWinkler strcmp95 | ', said($jaro[1], $best), " |\n";
 print <<"END";
 
-These two are not the same measure: the scores differed on $jaro_differs of 1,000 pairs. `strcmp95` is Winkler's
-later program, which also counts similar-looking characters; `jaro_winkler` is the plain Jaro-Winkler score.
+These two are not the same measure: the scores differed on $differ of 1,000 pairs. `strcmp95` is Winkler's later
+program, which also counts similar-looking characters; `jaro_winkler` is the plain Jaro-Winkler score.
 
 `String::Approx` answers another question (whether a pattern is found approximately **inside** a text), so it is in no
-table: its `adist` gave the Levenshtein distance on only @{[
-    scalar grep { String::Approx::adist($_->[0], $_->[1]) == slow_distance(@{$_}) } @{ $pairs{'English words'} }
-]} of the 1,000 English pairs.
+table: its `adist` gave the Levenshtein distance on only @{[ measured('approx')->{right} ]} of the 1,000 English pairs.
 END
