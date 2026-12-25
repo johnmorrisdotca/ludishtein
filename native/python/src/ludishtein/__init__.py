@@ -48,7 +48,7 @@ from ._native import (
 from ._text import apply_edits, fold, sort_words
 from ._types import EditBlock, EditOperation, Match, Pair, PartialMatch, Ranked
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 _Sequence.register(EditOperations)
 _Sequence.register(EditBlocks)
