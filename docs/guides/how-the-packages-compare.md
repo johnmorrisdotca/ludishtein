@@ -19,7 +19,7 @@ Every timed test, against the fastest of all the other packages, whatever they a
 
 | Rank | Package | Version | Written in | Score | Tasks covered | Fastest in | Index, MB | Size, kB |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | **ludishtein** | 1.0.0 | TypeScript, WebAssembly | **1.02** | 100% | 193 of 203 | 7.78 | 22.5 |
+| 1 | **ludishtein** | 1.0.0 | TypeScript, WebAssembly | **1.02** | 100% | 193 of 203 | 7.78 | 23.6 |
 | 2 | levenjs | 0.2.0 | JavaScript | 26.8 | 70% | 0 of 118 | – | 1.19 |
 | 3 | rapidfuzz-js | 0.13.0 | TypeScript | 26.8 | 100% | 0 of 202 | 1.61 | 19.6 |
 | 4 | fastest-levenshtein | 1.0.16 | TypeScript | 49.2 | 70% | 0 of 124 | – | 1 |

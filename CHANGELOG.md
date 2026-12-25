@@ -4,11 +4,23 @@
 
 - A Perl version, `Text::Ludishtein`, in `perl/`, with the same results. It is not on CPAN yet.
 
+## [1.1.0] - 2026-12-25
+
+New: a small import, splitting of words written without spaces, common words first, and many distances at once on every core. The answers of what was there before are the same.
+
+- `ludishtein-bench`: a benchmark of under a minute beside five other packages, run with `npx`. It uses no network, starts no program and writes no file, and the package still has no dependencies.
+- `@johnmorrisdotca/ludishtein/parallel`: `distanceTable`, `distancePairs` and `closestMany`, shared over every core with worker threads or Web Workers when that pays.
+- A large `distanceTable` compares many words at once, in the 128-bit vectors of WebAssembly: several times faster on one core where the words have no more than 256 different characters, with the same answers. Without them it works one at a time.
+- Rust: `distance_table`, `osa_distance_table`, `score_table` and `Matcher::closest_many`, with the `threads` feature. The first two compare many words at once.
+- `@johnmorrisdotca/ludishtein/small`: `distance` and `closest` in under 2 kB, minified and gzipped, with the same answers and errors as the main import.
+- `splitter`: splits words written without spaces, such as `thequickbrownfox`, with typing mistakes allowed.
+- The `counts` option of `matcher` and `closest`: of words equally close, the commonest comes first. Without it the answers are the same as before.
+
 ## [1.0.1] - 2026-12-25
 
 The package has a new name, and better documentation. The code is the same as in 1.0.0.
 
-- The package is now `@johnmorrisdotca/ludishtein`. `@johnmorrisdotca/ludishtein-match` stays at 1.0.0 and points here.
+- The package is now `@johnmorrisdotca/ludishtein`. The old name, `@johnmorrisdotca/ludishtein-match`, is no longer on npm.
 - To move, change the name in your imports: `@johnmorrisdotca/ludishtein-match` to `@johnmorrisdotca/ludishtein`, and `@johnmorrisdotca/ludishtein-match/extra` to `@johnmorrisdotca/ludishtein/extra`.
 - For C++: include `ludishtein.hpp`, use the namespace `ludishtein`, and in CMake `find_package(ludishtein)` and the target `ludishtein::ludishtein`. Macros that began `LUDISHTEIN_MATCH_` begin `LUDISHTEIN_`.
 - The site and the README list the other packages of the family.

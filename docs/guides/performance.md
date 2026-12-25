@@ -247,3 +247,4 @@ A `ranker` also skips entries. From the length and the characters of an entry it
 - **Remove repeated words from the list** with `[...new Set(words)]`, unless you need their indexes.
 - **Split the list if you can.** If you know the country, search only its cities.
 - **Use a [worker](platforms.md#in-a-worker)** for a very long list in a page.
+- **Give a very large batch to every core** with [`/parallel`](api.md#many-at-once-on-every-core).

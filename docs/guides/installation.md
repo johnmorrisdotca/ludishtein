@@ -38,6 +38,19 @@ If it prints that line, the package works. [Getting started](getting-started.md)
 
 pnpm, Yarn and Bun use the npm registry, so there is nothing else to set up. The `import` line in your code is the same for all of them.
 
+## The small import
+
+For `distance` and `closest` alone, in under 2 kB, import from `/small`. It is part of the same package, so there is nothing else to install.
+
+```ts
+import { closest } from "@johnmorrisdotca/ludishtein/small";
+
+console.log(closest("comit", ["add", "commit", "push"])?.word);
+// commit
+```
+
+[The API page](api.md#the-small-import) says what it has and what it leaves out.
+
 ## From a script tag
 
 ```html
@@ -50,7 +63,7 @@ pnpm, Yarn and Bun use the npm registry, so there is nothing else to set up. The
 
 unpkg works too: `https://unpkg.com/@johnmorrisdotca/ludishtein@1/dist/index.js`.
 
-**Pin the version.** `@1` means the newest version 1. If you do not plan to maintain the page, write `@1.0.0`, and the file never changes.
+**Pin the version.** `@1` means the newest version 1. If you do not plan to maintain the page, write `@1.1.0`, and the file never changes.
 
 **Host it yourself.** Then your page needs no other server:
 
@@ -77,7 +90,7 @@ python -c 'from ludishtein import Matcher; print(Matcher(["add", "commit"]).clos
 
 The second line prints `Match(word='commit', index=1, distance=1)`.
 
-It needs Python 3.10 or later. There are prebuilt wheels for Linux and macOS on x86-64 and arm64, and for Windows on x86-64. On any other system, pip builds the package from source, which needs a C++20 compiler. The [Python README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/python/README.md) has the rest.
+It needs Python 3.10 or later. There are prebuilt wheels for Linux and macOS on x86-64 and arm64, and for Windows on x86-64. On any other system, pip builds the package from source, which needs a C++20 compiler (with GCC, version 11 or later). The [Python README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/python/README.md) has the rest.
 
 ## Rust
 
@@ -89,7 +102,7 @@ It needs Rust 1.77 or later and has no dependencies. The [Rust README](https://g
 
 ## C++
 
-It is header files only, with nothing to build. The [C++ README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/README.md#installation--インストール) has the lines for CMake. Without CMake, download the repository and add the folder of the header files to the include path:
+It is header files only, with nothing to build. GCC needs to be version 11 or later. The [C++ README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/README.md#installation--インストール) has the lines for CMake. Without CMake, download the repository and add the folder of the header files to the include path:
 
 ```sh
 clang++ -std=c++20 -O3 -I ludishtein/native/include my-program.cpp
@@ -138,7 +151,7 @@ The first prints nothing, because there are no dependencies and no install scrip
 
 ## From source
 
-All five versions are in one repository:
+All the versions are in one repository:
 
 ```sh
 git clone https://github.com/johnmorrisdotca/ludishtein
@@ -160,7 +173,7 @@ To use the Rust version from source in your own project, run `cargo add --path .
 ```sh
 npm outdated @johnmorrisdotca/ludishtein
 npm install @johnmorrisdotca/ludishtein@latest
-npm install --save-exact @johnmorrisdotca/ludishtein@1.0.0
+npm install --save-exact @johnmorrisdotca/ludishtein@1.1.0
 npm uninstall @johnmorrisdotca/ludishtein
 ```
 
@@ -200,7 +213,7 @@ const { closest } = await import("@johnmorrisdotca/ludishtein");
 
 ```text
 npm warn EBADENGINE Unsupported engine {
-npm warn EBADENGINE   package: '@johnmorrisdotca/ludishtein@1.0.0',
+npm warn EBADENGINE   package: '@johnmorrisdotca/ludishtein@1.1.0',
 npm warn EBADENGINE   required: { node: '>=22' },
 ```
 

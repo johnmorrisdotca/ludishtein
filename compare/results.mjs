@@ -19,7 +19,7 @@ export function read(file = FILE) {
       `There are no results in ${file}. Make them with node compare/all.mjs, or take ours from https://github.com/johnmorrisdotca/ludishtein/tree/main/compare/results`,
     );
   // The rest is beside it, or in this folder when it is not.
-  const rest = ["facts", "found", "platforms", "languages", "by-cores"].map((name) => [
+  const rest = ["facts", "found", "platforms", "languages", "by-cores", "small", "split", "parallel"].map((name) => [
     name,
     json(join(dirname(file), `${name}.json`)) ?? json(`${FOLDER}${name}.json`),
   ]);

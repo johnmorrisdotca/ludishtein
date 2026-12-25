@@ -52,7 +52,7 @@ console.log(closest("yes", []));
 
 ## Two words equally close
 
-The first in the list is always returned, so put the most common words first. `search` returns the closest first, and words that are equally close in the order of the list.
+The first in the list is always returned, so put the most common words first, or give each word a number with the `counts` option. `search` returns the closest first, and words that are equally close in the order of the list.
 
 ## Repeated words
 
@@ -107,7 +107,7 @@ This list is about the JavaScript package. [Languages](languages.md) says what t
 - **Weighted edits**, such as a lower cost for neighbouring keys.
 - **Arrays of numbers or tokens.** It compares strings only.
 - **Sound.** `night` and `knight` are close because of their letters, not their sound.
-- **Word frequency.** It uses only the order of your list. Of two words that are equally close it returns the first, so put common words first.
-- **Multithreading.**
+- **Word frequency.** It comes with no counts of its own. Of two words that are equally close it returns the first, unless you give the `counts` option, and then the commoner one. A commoner word never beats a closer one.
+- **More than one core in an ordinary call.** Only the many-at-once calls of [`/parallel`](api.md#many-at-once-on-every-core) share their work over cores.
 
 [When to use another package](comparison.md#when-to-use-another-package) names packages that do these.

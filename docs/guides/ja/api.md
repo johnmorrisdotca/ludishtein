@@ -67,6 +67,72 @@ description: "すべての関数、引数、初期値を 1 ページにまとめ
 | `compare(one, other, name, options?)` | 0〜1。すべての計算方法に使える |
 | `recordRanker(records, keys, options?)` | `RecordRanker`。複数の項目を比べて、データに順位を付ける関数 |
 
+## 小さいサイズの import
+
+`@johnmorrisdotca/ludishtein/small` から import します。`distance` と `closest` が使えて、サイズはミニファイして gzip で圧縮した状態で 2 kB 未満です。引数も、答えも、エラーも、ふつうの import の同名の関数と変わりません。
+
+| 呼び出し | 返すもの |
+|---|---|
+| `distance(one, other, limit?)` | 編集の回数。`limit` を超えると `limit + 1` |
+| `closest(query, words, maxDistance?, options?)` | `Match`。なければ `undefined`。オプションは `swaps`、`normalize`、`counts` |
+
+```ts
+import { closest, distance } from "@johnmorrisdotca/ludishtein/small";
+
+console.log(distance("kitten", "sitting"), closest("comit", ["add", "commit", "push"])?.word);
+// 3 commit
+```
+
+`/small` は JavaScript だけで書かれていて、ふつうの import にある WebAssembly や近道は入っていません。そのため、多くの場合はふつうの import より遅く、特に長い文字列で差が出ます（[時間の比較](comparison.md#小さいサイズの-import)）。`matcher`、`fold`、ほかの計算方法はありません。自分で作った `normalize` 関数は使えます。ふつうの import の `fold` も使えますが、そのぶんサイズが増えます。
+
+## 空白を入れずに書いた単語
+
+| 呼び出し | 返すもの |
+|---|---|
+| `splitter(words, options?)` | 関数 `split` |
+| `split(text)` | `Split`：`{ text, distance, words }`。`words` の各要素は `{ word, index, distance, start, end }` |
+
+```ts
+import { splitter } from "@johnmorrisdotca/ludishtein";
+
+const words = ["the", "quick", "brown", "fox"];
+const split = splitter(words, { counts: [500, 20, 10, 5], swaps: true });
+
+console.log(split("thequikcbrownfox").text);
+// the quick brown fox
+```
+
+文字列を単語に区切る方法をいろいろ試して、いちばんそれらしいものを選びます。区切った単語がよく使われるものであるほど、また違いが少ないほど、それらしいと判断します。どの単語にも当てはまらない部分は、入力のまま返し、`index` は -1 です。入力にもともとある空白は残します。オプションの `maxDistance` は、1 語あたりの違いの上限で、指定しなければ 1 です。1 文字の部分は違いを認めず、2 文字か 3 文字の部分は 1 文字違いまでです。`maxDistance` を大きくすると、2 か所打ち間違えた単語も見つけやすくなりますが、時間は長くなります。[どのくらい正しく分けられるかと、かかる時間](comparison.md#単語の分割とよく使う単語)も測っています。
+
+いちばん長い単語の文字数に `maxDistance` を足した長さより長い部分は、調べません。そのため、`normalize` で文字列が短くなる場合は、分ける前の文字列に同じ処理をしておいてください。`splitter` は TypeScript 版だけの機能です。Python、C++、Rust 版にはありません。
+
+## たくさんの計算を全コアで行う
+
+`@johnmorrisdotca/ludishtein/parallel` から import します。ほかの import のサイズには含まれません。
+
+| 呼び出し | 返る Promise の中身 |
+|---|---|
+| `distanceTable(queries, choices, options?)` | `{ rows, columns, distances }`。検索語と候補のすべての組み合わせの距離を、行ごとに並べた `Int32Array` |
+| `distancePairs(first, second, options?)` | `first[i]` と `second[i]` の距離を並べた `Int32Array` |
+| `closestMany(queries, words, options?)` | 検索語ごとの、`matcher(words, options)(query, maxDistance)` の結果 |
+| `stopWorkers()` | 何も返しません。ワーカーをすぐに終了します |
+
+```ts
+import { distanceTable } from "@johnmorrisdotca/ludishtein/parallel";
+
+const { distances } = await distanceTable(["comit", "psh"], ["commit", "push"]);
+console.log(distances);
+// Int32Array(4) [ 1, 5, 6, 1 ]
+```
+
+オプションは、`limit`（`closestMany` では `maxDistance`）、`swaps`、`normalize`、`counts`（`closestMany` のみ）、`threads`、`share`、`worker` です。`threads` はワーカーの最大数で、コア数を超えることはありません。1 にすると、すべて呼び出し元のスレッドで計算します。ワーカーを使うのは、時間を節約できそうなときだけです（[コアを増やすと速くなる場合](comparison.md#たくさんの計算を全コアで行う)）。ほかの処理をしていないパソコンでは、分けると速くなる境目から離れた大きさの処理について、この判断はうまくいきます。境目の近くや、忙しいパソコンでは、判断が外れて、1 スレッドより時間がかかることがあります。`threads: 1` を指定すれば、そうなりません。`share: "always"` を指定すると、時間の節約にならない場合でもワーカーに分けます（測定用）。答えと順番は、1 スレッドのときと同じです。`normalize` は呼び出し元のスレッドで実行します。
+
+Node、Bun、Deno ではそれぞれのワーカースレッドを、ブラウザーでは Web Worker を使います。ワーカーを起動できない環境では、呼び出し元のスレッドで計算します。バンドルツールを使う場合は、ワーカーを作るコードをツールが認識できる必要があります。Vite は自動で見つけます。ほかのツールでは、`worker: () => new Worker(new URL("@johnmorrisdotca/ludishtein/parallel-worker", import.meta.url), { type: "module" })` を渡せます。待機中のワーカーはプログラムの終了を妨げず、10 秒たつと終了します。
+
+大きな表では、64 文字までの単語を、WebAssembly の 128 ビットのベクトル命令で、一度に何語もまとめて比べます。ただし、長いほうのリストに含まれる文字が 256 種類以下の場合に限ります。WebAssembly やそのベクトル命令が使えない環境では、1 語ずつ比べます。答えは同じです。
+
+呼び出し元のスレッドは、自分の分を計算している間、ほかのことができません。そのため、ページで大きな処理を行うときは、ワーカーの中から呼び出してください。
+
 ## 文字列を整える
 
 | 呼び出し | 返すもの |
@@ -89,8 +155,10 @@ description: "すべての関数、引数、初期値を 1 ページにまとめ
 
 | 名前 | 使える関数 | 初期値 | 働き |
 |---|---|---|---|
-| `swaps` | `matcher`、`closest`、`nearDuplicates` | `false` | 隣り合う文字の入れ替えを 1 回の編集と数える |
-| `normalize` | 上の三つと `ranker` | なし | 比べる前に、すべての文字列に使う関数。答えは元の単語のまま |
+| `swaps` | `matcher`、`closest`、`nearDuplicates`、`splitter` | `false` | 隣り合う文字の入れ替えを 1 回の編集と数える |
+| `normalize` | 上の四つと `ranker` | なし | 比べる前に、すべての文字列に使う関数。答えは元の単語のまま |
+| `counts` | `matcher`、`closest`、`splitter` | なし | 単語ごとの使用回数。1 語につき 0 以上の数を一つ指定する。同じ近さの単語では、よく使うものを先にする |
+| `maxDistance` | `splitter` | 1 | 1 語あたりの違いの上限 |
 | `prepareFor` | `matcher` | 2 | 索引を最初から何文字違いまで作っておくか。最大 5。どの値でも、答えは同じ |
 | `score` | `ranker` | `weightedRatio` | 順位を決めるスコアの関数 |
 

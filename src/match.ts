@@ -1,5 +1,6 @@
 import { ones } from "./bits.js";
 import { checkWords, countFrom, keyFrom, wholeFrom } from "./checks.js";
+import { checkCounts } from "./counts.js";
 import { atMost } from "./distance.js";
 import { needed, placeOf, prepare, search, searchAcrossCuts } from "./pieces.js";
 import {
@@ -61,6 +62,12 @@ export interface MatchOptions {
    * `swaps` the most is 2, or 3 for 4,000 words or more. `closest` and `nearDuplicates` have no use for it.
    */
   prepareFor?: number;
+  /**
+   * How often each word is used: one number of 0 or more for each word of the list, larger for a commoner one. Of words
+   * equally close, the commonest comes first, then the first in the list. The distance still decides first.
+   * `nearDuplicates` has no use for it.
+   */
+  counts?: readonly number[];
 }
 
 /** What `matcher` returns. Call it to get the word closest to the query, or `undefined` when none is close enough.
@@ -169,12 +176,13 @@ export function editsTo(word: string, limit: number): number {
  * that for 4,000 words or more. `prepareFor` has all of it done at once.
  *
  * @param words The words to choose from. The list is copied, so later changes to it are not seen.
- * @param options Whether a swap of two letters is one edit, how to change the words before they are compared, and how
- * many edits to prepare for.
- * @returns The lookup. Of two words equally close, it gives the first in the list.
- * @throws {TypeError} When `words` is not an array of strings, the query is not a string, or `maxDistance`, `count` or
- * `prepareFor` is not a number.
- * @throws {RangeError} When `maxDistance` or `prepareFor` is below zero or `NaN`, or `count` is below 1.
+ * @param options Whether a swap of two letters is one edit, how to change the words before they are compared, how
+ * many edits to prepare for, and how common each word is.
+ * @returns The lookup. Of two words equally close, it gives the commoner one where `counts` is given, and otherwise the
+ * first in the list.
+ * @throws {TypeError} When `words` is not an array of strings, the query is not a string, or `maxDistance`, `count`,
+ * `prepareFor` or `counts` is of the wrong type.
+ * @throws {RangeError} When `maxDistance`, `prepareFor` or one of `counts` is below zero or `NaN`, or `count` is below 1.
  *
  * @example
  * ```ts
@@ -189,9 +197,10 @@ export function editsTo(word: string, limit: number): number {
  */
 export function matcher(
   words: readonly string[],
-  { swaps = false, normalize, prepareFor = 2 }: MatchOptions = {},
+  { swaps = false, normalize, prepareFor = 2, counts }: MatchOptions = {},
 ): Matcher {
   checkWords(words, "matcher");
+  if (counts !== undefined) return byCounts(words, counts, { swaps, normalize, prepareFor });
   const originals = words.slice();
   const keys = normalize === undefined ? originals : originals.map((word) => keyFrom(word, "a word", normalize));
   const total = keys.length;
@@ -352,4 +361,32 @@ export function matcher(
   }
 
   return Object.assign(lookup, { search: closestFew });
+}
+
+// The same lookup over the list put in order of count, where the first of equally close words is the commonest. The
+// places are turned back in what is returned.
+function byCounts(words: readonly string[], counts: readonly number[], options: MatchOptions): Matcher {
+  checkCounts(counts, words);
+  // Not by subtraction: Infinity less Infinity is not a number. The sort keeps the order of equal counts.
+  const places = Array.from(words.keys()).sort((one, other) =>
+    counts[one] === counts[other] ? 0 : counts[one] < counts[other] ? 1 : -1,
+  );
+  const lookup = matcher(
+    places.map((place) => words[place]),
+    options,
+  );
+  const back = (match: Match): Match => {
+    match.index = places[match.index];
+    return match;
+  };
+  return Object.assign(
+    (query: string, maxDistance?: number) => {
+      const match = lookup(query, maxDistance);
+      return match && back(match);
+    },
+    {
+      search: (query: string, count: number, maxDistance?: number) =>
+        lookup.search(query, count, maxDistance).map(back),
+    },
+  );
 }

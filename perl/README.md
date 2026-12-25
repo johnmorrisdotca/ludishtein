@@ -51,7 +51,7 @@ Perl 5.16 以降と、GCC 11 か Clang 14（Apple 版は Xcode 14）以降のコ
 
 Index a list once, then look up as many words as you like.
 
-リストの索引を一度作れば、何語でも調べられます。
+リストの索引を一度作れば、単語をいくつでも調べられます。
 
 ```perl
 use Text::Ludishtein;
@@ -96,7 +96,7 @@ Toronto
 
 Every function and option is in the module's documentation: `perldoc Text::Ludishtein`.
 
-すべての関数とオプションは、モジュールのドキュメント（`perldoc Text::Ludishtein`、英語）にあります。
+すべての関数とオプションの説明は、モジュールのドキュメント（`perldoc Text::Ludishtein`、英語）にあります。
 
 ## What counts as a character / 1 文字の数え方
 
@@ -106,9 +106,9 @@ Python 版や Rust 版と同じく、コードポイント一つを 1 文字と�
 
 ## Not in this version / この版にないもの
 
-Ranking by score (`Ranker`), scoring many pairs or a table in one call, looking up many queries on several cores, and edit blocks are in the other versions and not yet in this one.
+Ranking by score (`Ranker`), scoring many pairs or a table in one call, looking up many queries on several cores, and edit blocks are in some other versions and not yet in this one.
 
-スコアによる順位づけ（`Ranker`）、たくさんの組や表を一度に計算する関数、複数のコアを使ったまとめての検索、編集ブロックは、ほかの版にはありますが、この版にはまだありません。
+スコアによる順位づけ（`Ranker`）、たくさんの組のスコアや、スコアの表を一度に計算する関数、複数のコアを使ったまとめての検索、編集ブロックは、ほかの一部の版にはありますが、この版にはまだありません。
 
 ## Threads / スレッド
 

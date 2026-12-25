@@ -5,7 +5,7 @@ order: 15
 description: "JavaScript、C++、Python、Rust の各版のインストール方法、同じプログラムの例、使える機能の一覧、1 文字の数え方。"
 ---
 
-五つの言語の版があり、同じ文字列には同じ結果を返します。違うのは [1 文字の数え方](#1-文字の数え方)だけで、影響があるのは、絵文字、まれな文字、C++ で UTF-8 を使う場合です。基準は JavaScript 版です。C++ と Rust のコードは、JavaScript 版の結果と一致するかをテストしています。Python 版と Perl 版は、C++ のコードをもとに作られています。
+四つの言語の版があり、同じ文字列には同じ結果を返します。違うのは [1 文字の数え方](#1-文字の数え方)だけで、影響があるのは、絵文字、まれな文字、C++ で UTF-8 を使う場合です。基準は JavaScript 版です。C++ と Rust のコードは、JavaScript 版の結果と一致するかをテストしています。Python 版は、C++ のコードをもとに作られています。
 
 | 言語 | 公開先 | インストール |
 |---|---|---|
@@ -15,7 +15,7 @@ description: "JavaScript、C++、Python、Rust の各版のインストール方
 | C++20 | [GitHub](https://github.com/johnmorrisdotca/ludishtein/tree/main/native) | ヘッダーファイルのみ。[CMake で追加する](installation.md#c) |
 | Perl 5.16 以降 | [GitHub](https://github.com/johnmorrisdotca/ludishtein/tree/main/perl)（CPAN では未公開） | [リポジトリのコピーから](installation.md#perl) |
 
-## 同じプログラムを五つの言語で
+## 同じプログラムを四つの言語で
 
 三つのコマンドが入ったリストから、打ち間違えた名前に近いものを探します。上限は 2 です。
 
@@ -82,6 +82,8 @@ print "$found->{word} $found->{distance}\n";
 # commit 1
 ```
 
+Perl 版は、まだ CPAN では公開していません。[リポジトリのコピーからインストール](installation.md#perl)してください。
+
 ## 使える機能
 
 | | JavaScript | C++ | Python | Rust |
@@ -115,7 +117,7 @@ C++、Python、Rust の版には、`add` と `clear` がありません。リス
 
 関数の名前は同じで、書き方だけがその言語の習慣に合わせてあります。`tokenSetRatio` は、C++、Python、Rust では `token_set_ratio` です。JavaScript の `matcher` と `ranker` は関数を返すので、その関数に入力を渡します。ほかの言語では、`Matcher` の `closest` か、`Ranker` の `best` を呼び出します。
 
-Perl 版で使えるのは、この表の一部です。`Matcher`（`closest`、`search`）、`closest`、`near_duplicates`、各種の距離、`similarity`、ジャロ・ウィンクラー、ratio 系の関数、`sort_words`、`edit_operations` と、`swaps`、`normalize`、`prepare_for` です。`Ranker`、スコアの表、`edit_blocks`、まとめての検索、複数のコアの利用、`fold` はありません。
+Perl 版で使えるのは、この表の一部です。`Matcher`（`closest`、`search`）、`closest`、`near_duplicates`、各種の距離、`similarity`、ジャロ・ウィンクラー、ratio 系の関数、`sort_words`、`edit_operations` が使え、`swaps`、`normalize`、`prepare_for` も指定できます。`Ranker`、スコアの表、`edit_blocks`、まとめての検索、複数のコアの利用、`fold` はありません。
 
 ## 1 文字の数え方
 

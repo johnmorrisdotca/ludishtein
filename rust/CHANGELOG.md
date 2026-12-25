@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+## 1.1.0
+
+Many distances at once, on every core. The answers of what was there before are the same.
+
+- `distance_table` and `osa_distance_table`, which compare many words at once where the words have no more than 256 different characters, behind the new `threads` feature.
+- `score_table` and `Matcher::closest_many`, which share a batch over threads, behind the new `threads` feature. The answers and their order are those of one thread.
+
 ## 1.0.1
 
 The crate has a new name, `ludishtein`. The code is the same as in 1.0.0.

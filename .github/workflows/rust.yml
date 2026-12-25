@@ -32,6 +32,7 @@ jobs:
       - run: cargo fmt --check --manifest-path benchmark/Cargo.toml
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo clippy --all-targets --no-default-features -- -D warnings
+      - run: cargo clippy --all-targets --features threads -- -D warnings
       - run: cargo clippy --manifest-path benchmark/Cargo.toml -- -D warnings
       - run: cargo doc --no-deps
         env:
@@ -55,6 +56,7 @@ jobs:
       - run: cargo test
       - run: cargo test --release
       - run: cargo test --release --no-default-features
+      - run: cargo test --release --features threads
   # This processor has no operating system, so the build fails if the crate needs the standard library. It is 32-bit too.
   no-std:
     if: ${{ !github.event.repository.private && !inputs.benchmark }}

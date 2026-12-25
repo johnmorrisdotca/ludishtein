@@ -74,7 +74,7 @@ The same table works, by the number of characters. Japanese words are shorter, s
 - Make the suggestion a button or a link. Do not act on it automatically, above all when the action deletes or pays for something.
 - Offer three at most.
 
-When two words are equally close, the first in the list is returned, so put the most common words first. To get every word that is as close as the closest one:
+When two words are equally close, the first in the list is returned, so put the most common words first, or give a count for each word with the `counts` option. To get every word that is as close as the closest one:
 
 ```ts
 import { matcher } from "@johnmorrisdotca/ludishtein";

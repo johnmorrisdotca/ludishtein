@@ -5,7 +5,7 @@ order: 15
 description: "The JavaScript, C++, Python and Rust versions: how to install each, the same program in each, what each one has, and what it counts as a character."
 ---
 
-There are five versions, and they return the same results for the same characters. Only [what counts as a character](#what-counts-as-a-character) differs, for emoji, rare characters and UTF-8 in C++. The JavaScript version is the reference: the C++ and Rust code is tested against its results, and the Python and Perl versions are built on the C++ code.
+There are four versions, and they return the same results for the same characters. Only [what counts as a character](#what-counts-as-a-character) differs, for emoji, rare characters and UTF-8 in C++. The JavaScript version is the reference: the C++ and Rust code is tested against its results, and the Python version is built on the C++ code.
 
 | Language | Published on | Install |
 |---|---|---|
@@ -81,6 +81,8 @@ my $found = $did_you_mean->closest('comit', 2);
 print "$found->{word} $found->{distance}\n";
 # commit 1
 ```
+
+The Perl version is not on CPAN yet: [install it from a copy of the repository](installation.md#perl).
 
 ## What each version has
 

@@ -23,4 +23,5 @@ export {
   weightedRatio,
 } from "./ratios.js";
 export type { Scorer } from "./score.js";
+export { type Split, type SplitOptions, type SplitWord, splitter } from "./split.js";
 export { fold, sortWords } from "./text.js";
