@@ -1,0 +1,7 @@
+Revision history for Text-Ludishtein
+
+1.000  2026-12-25
+    - The first Perl version, over the C++ headers, with the same results as Ludishtein 1.2.0.
+    - distance, osa_distance, damerau_distance and the other distances, with a limit for the first two.
+    - similarity, jaro, jaro_winkler and the ratios, partial_match and sort_words.
+    - closest, near_duplicates, edit_operations and Text::Ludishtein::Matcher.

@@ -5,7 +5,7 @@ order: 14
 description: "Where the JavaScript version runs: Node, Bun, Deno, browsers, workers and servers, and how to load it in each."
 ---
 
-The JavaScript package has no dependencies. It uses no API of Node or of a browser, so it runs almost anywhere. [Languages](languages.md) covers the C++, Python and Rust versions.
+The JavaScript package has no dependencies. It uses no API of Node or of a browser, so it runs almost anywhere. [Languages](languages.md) covers the C++, Python, Rust and Perl versions.
 
 ## Tested
 

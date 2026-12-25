@@ -34,6 +34,7 @@ If it prints that line, the package works. [Getting started](getting-started.md)
 | Python | `pip install ludishtein`: see [Python](#python) |
 | Rust | `cargo add ludishtein`: see [Rust](#rust) |
 | C++ | header files from GitHub: see [C++](#c) |
+| Perl | from a copy of the repository: see [Perl](#perl) |
 
 pnpm, Yarn and Bun use the npm registry, so there is nothing else to set up. The `import` line in your code is the same for all of them.
 
@@ -89,7 +90,7 @@ python -c 'from ludishtein import Matcher; print(Matcher(["add", "commit"]).clos
 
 The second line prints `Match(word='commit', index=1, distance=1)`.
 
-It needs Python 3.10 or later. There are prebuilt wheels for Linux and macOS on x86-64 and arm64, and for Windows on x86-64. On any other system, pip builds the package from source, which needs a C++20 compiler. The [Python README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/python/README.md) has the rest.
+It needs Python 3.10 or later. There are prebuilt wheels for Linux and macOS on x86-64 and arm64, and for Windows on x86-64. On any other system, pip builds the package from source, which needs a C++20 compiler (with GCC, version 11 or later). The [Python README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/python/README.md) has the rest.
 
 ## Rust
 
@@ -101,11 +102,25 @@ It needs Rust 1.77 or later and has no dependencies. The [Rust README](https://g
 
 ## C++
 
-It is header files only, with nothing to build. The [C++ README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/README.md#installation--インストール) has the lines for CMake. Without CMake, download the repository and add the folder of the header files to the include path:
+It is header files only, with nothing to build. GCC needs to be version 11 or later. The [C++ README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/README.md#installation--インストール) has the lines for CMake. Without CMake, download the repository and add the folder of the header files to the include path:
 
 ```sh
 clang++ -std=c++20 -O3 -I ludishtein/native/include my-program.cpp
 ```
+
+## Perl
+
+It is not on CPAN yet. From a copy of the repository:
+
+```sh
+cd perl
+perl Makefile.PL && make && make test && make install
+perl -MText::Ludishtein=closest -e 'print closest("comit", ["add", "commit"])->{word}, "\n"'
+```
+
+The last line prints `commit`.
+
+It needs Perl 5.16 or later and a C++20 compiler: GCC 11 or Clang 14 or later. On Windows, use Strawberry Perl 5.38 or later. It needs no modules outside the Perl core. The [Perl README](https://github.com/johnmorrisdotca/ludishtein/blob/main/perl/README.md) has the rest.
 
 ## Requirements
 
@@ -136,7 +151,7 @@ The first prints nothing, because there are no dependencies and no install scrip
 
 ## From source
 
-All four versions are in one repository:
+All the versions are in one repository:
 
 ```sh
 git clone https://github.com/johnmorrisdotca/ludishtein
@@ -149,6 +164,7 @@ cd ludishtein
 | Python | `pip install ./native/python`, in a virtual environment |
 | Rust | `cargo test --manifest-path rust/Cargo.toml` runs the tests |
 | C++ | `sh native/test/run.sh` runs the tests |
+| Perl | in `perl/`: `perl Makefile.PL`, then `make test` |
 
 To use the Rust version from source in your own project, run `cargo add --path ../ludishtein/rust` there.
 

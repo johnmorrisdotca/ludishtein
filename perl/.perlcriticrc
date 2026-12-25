@@ -1,0 +1,16 @@
+# perlcritic --profile .perlcriticrc lib Makefile.PL t
+severity = 3
+
+# The argument count is checked before @_ is unpacked, and one-line accessors read it directly.
+[-Subroutines::RequireArgUnpacking]
+# Text::Ludishtein::Matcher is in the same file and shares its private functions.
+[-Subroutines::ProtectPrivateSubs]
+[-RegularExpressions::RequireExtendedFormatting]
+# Scripts and tests are not modules.
+[-Modules::RequireEndWithOne]
+[-Modules::RequireExplicitPackage]
+# The check program is printed into its file in one piece.
+[-InputOutput::RequireBriefOpen]
+# Small classes for overloading and tying are inside a test.
+[-Modules::RequireFilenameMatchesPackage]
+[-Modules::ProhibitMultiplePackages]

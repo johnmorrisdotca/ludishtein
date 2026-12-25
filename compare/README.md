@@ -81,6 +81,12 @@ All of these except the first line also work in the folder of the npm package. O
 - 候補の良さ。どれも「編集がいちばん少ない単語」を探しています。それが入力したかった単語だった割合は、`found.mjs` で数えています。
 - それぞれのライブラリの全機能。ここで比べていない機能もたくさんあります。
 
+## Perl / Perl 版
+
+`sh compare/perl/run.sh` compares `Text::Ludishtein` with the CPAN modules that do the same work, in Docker. Every answer is checked against a textbook implementation, each module runs in a process of its own, and wrong answers and crashes are reported apart from times. The results are in [`perl/results.md`](perl/results.md). `Text::Levenshtein::Flexible` is faster on pairs of short strings of Japanese or emoji. The times there are provisional.
+
+`sh compare/perl/run.sh` は、`Text::Ludishtein` と、同じことができる CPAN のモジュールを Docker で比べます。すべての答えを単純な参照実装で確かめ、モジュールごとに別のプロセスで測り、誤答や異常終了は時間とは分けて記録します。結果は [`perl/results.md`](perl/results.md)（英語）にあります。短い日本語や絵文字の文字列の組では、`Text::Levenshtein::Flexible` のほうが速いです。時間は暫定の値です。
+
 ## The words / 単語
 
 | List / リスト | From / 出典 | Licence / ライセンス |

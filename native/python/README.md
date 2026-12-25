@@ -26,9 +26,9 @@ Ludishtein は、入力にいちばん近い単語をリストの中から探す
 pip install ludishtein
 ```
 
-It needs Python 3.10 or later. There are prebuilt wheels for Linux and macOS on x86-64 and arm64, and for Windows on x86-64. On any other system, pip builds the package from source, which needs a C++20 compiler, and on Linux the Python headers as well (`python3-dev` on Debian and Ubuntu). On 32-bit x86, set `CFLAGS="-msse2 -mfpmath=sse"`, or the last digits of the scores can differ from the other versions.
+It needs Python 3.10 or later. There are prebuilt wheels for Linux and macOS on x86-64 and arm64, and for Windows on x86-64. On any other system, pip builds the package from source, which needs a C++20 compiler (with GCC, version 11 or later), and on Linux the Python headers as well (`python3-dev` on Debian and Ubuntu). On 32-bit x86, set `CFLAGS="-msse2 -mfpmath=sse"`, or the last digits of the scores can differ from the other versions.
 
-Python 3.10 以降が必要です。ビルド済みのパッケージ（wheel）は、Linux と macOS の x86-64 と arm64、Windows の x86-64 に用意しています。そのほかの環境では pip がソースからビルドするので、C++20 のコンパイラーが必要です。Linux では、Python のヘッダーファイルも必要です（Debian と Ubuntu では `python3-dev`）。32 ビットの x86 では、`CFLAGS="-msse2 -mfpmath=sse"` を指定してください。指定しないと、スコアの最後の桁がほかの版と違うことがあります。
+Python 3.10 以降が必要です。ビルド済みのパッケージ（wheel）は、Linux と macOS の x86-64 と arm64、Windows の x86-64 に用意しています。そのほかの環境では pip がソースからビルドするので、C++20 のコンパイラー（GCC の場合は 11 以降）が必要です。Linux では、Python のヘッダーファイルも必要です（Debian と Ubuntu では `python3-dev`）。32 ビットの x86 では、`CFLAGS="-msse2 -mfpmath=sse"` を指定してください。指定しないと、スコアの最後の桁がほかの版と違うことがあります。
 
 ## Other languages / ほかの言語
 

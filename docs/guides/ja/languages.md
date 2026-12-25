@@ -1,11 +1,11 @@
 ---
-title: "対応言語：JavaScript、C++、Python、Rust"
+title: "対応言語：JavaScript、C++、Python、Rust、Perl"
 section: how-to
 order: 15
-description: "JavaScript、C++、Python、Rust の各版のインストール方法、同じプログラムの例、使える機能の一覧、1 文字の数え方。"
+description: "JavaScript、C++、Python、Rust、Perl の各版のインストール方法、同じプログラムの例、使える機能の一覧、1 文字の数え方。"
 ---
 
-四つの言語の版があり、同じ文字列には同じ結果を返します。違うのは [1 文字の数え方](#1-文字の数え方)だけで、影響があるのは、絵文字、まれな文字、C++ で UTF-8 を使う場合です。基準は JavaScript 版です。C++ と Rust のコードは、JavaScript 版の結果と一致するかをテストしています。Python 版は、C++ のコードをもとに作られています。
+五つの言語の版があり、同じ文字列には同じ結果を返します。違うのは [1 文字の数え方](#1-文字の数え方)だけで、影響があるのは、絵文字、まれな文字、C++ で UTF-8 を使う場合です。基準は JavaScript 版です。C++ と Rust のコードは、JavaScript 版の結果と一致するかをテストしています。Python 版と Perl 版は、C++ のコードをもとに作られています。
 
 | 言語 | 公開先 | インストール |
 |---|---|---|
@@ -13,8 +13,9 @@ description: "JavaScript、C++、Python、Rust の各版のインストール方
 | Python 3.10 以降 | [PyPI](https://pypi.org/project/ludishtein/) | `pip install ludishtein` |
 | Rust 1.77 以降 | [crates.io](https://crates.io/crates/ludishtein) | `cargo add ludishtein` |
 | C++20 | [GitHub](https://github.com/johnmorrisdotca/ludishtein/tree/main/native) | ヘッダーファイルのみ。[CMake で追加する](installation.md#c) |
+| Perl 5.16 以降 | [GitHub](https://github.com/johnmorrisdotca/ludishtein/tree/main/perl)（CPAN では未公開） | [リポジトリのコピーから](installation.md#perl) |
 
-## 同じプログラムを四つの言語で
+## 同じプログラムを五つの言語で
 
 三つのコマンドが入ったリストから、打ち間違えた名前に近いものを探します。上限は 2 です。
 
@@ -70,6 +71,19 @@ fn main() {
 }
 ```
 
+### Perl
+
+```text
+use Text::Ludishtein;
+
+my $did_you_mean = Text::Ludishtein::Matcher->new([qw(add commit push)]);
+my $found = $did_you_mean->closest('comit', 2);
+print "$found->{word} $found->{distance}\n";
+# commit 1
+```
+
+Perl 版は、まだ CPAN では公開していません。[リポジトリのコピーからインストール](installation.md#perl)してください。
+
 ## 使える機能
 
 | | JavaScript | C++ | Python | Rust |
@@ -103,21 +117,24 @@ C++、Python、Rust の版には、`add` と `clear` がありません。リス
 
 関数の名前は同じで、書き方だけがその言語の習慣に合わせてあります。`tokenSetRatio` は、C++、Python、Rust では `token_set_ratio` です。JavaScript の `matcher` と `ranker` は関数を返すので、その関数に入力を渡します。ほかの言語では、`Matcher` の `closest` か、`Ranker` の `best` を呼び出します。
 
+Perl 版で使えるのは、この表の一部です。`Matcher`（`closest`、`search`）、`closest`、`near_duplicates`、各種の距離、`similarity`、ジャロ・ウィンクラー、ratio 系の関数、`sort_words`、`edit_operations` が使え、`swaps`、`normalize`、`prepare_for` も指定できます。`Ranker`、スコアの表、`edit_blocks`、まとめての検索、複数のコアの利用、`fold` はありません。
+
 ## 1 文字の数え方
 
 | 版 | 1 文字と数えるもの |
 |---|---|
 | JavaScript、Rust | UTF-16 のコード単位 1 つ。絵文字は 2 文字以上になる |
-| Python | 1 コードポイント（`len` と同じ）。絵文字の多くは 1 文字になる |
+| Python、Perl | 1 コードポイント（`len`、`length` と同じ）。絵文字の多くは 1 文字になる |
 | C++ | 文字列の要素一つ。`std::string` では 1 バイト、`std::u16string` では UTF-16 のコード単位 1 つ、`std::u32string` では 1 コードポイント |
 
-絵文字とごくまれな文字を除けば、JavaScript、Python、Rust の答えは同じです。C++ で日本語やアクセント付きの文字を扱うときは、`std::u16string` か `std::u32string` を使ってください。UTF-8 の `std::string` では、`é` は 2 文字、かなや漢字は 3 文字と数えます。
+絵文字とごくまれな文字を除けば、JavaScript、Python、Perl、Rust の答えは同じです。C++ で日本語やアクセント付きの文字を扱うときは、`std::u16string` か `std::u32string` を使ってください。UTF-8 の `std::string` では、`é` は 2 文字、かなや漢字は 3 文字と数えます。
 
 ## どれを使うか
 
 - **ウェブページ、Node、Bun、Deno：** JavaScript 版を使います。インストールのときにコンパイルするものはありません。
 - **Python：** 長いリストからいちばん近い単語を探す処理に時間がかかっているなら、このライブラリが向いています。`Matcher` が、リストの大部分を省くからです。[RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) は長く使われてきたライブラリで、同じスコアを返し、リストや配列も比べられます。自分のリストで、両方の時間を測ってみてください。
 - **C++：** ヘッダーファイルを使います。どの種類の文字列でも使えます。
+- **Perl：** `Text::Ludishtein` を使います。インストールには C++20 のコンパイラーが必要です。バイト列として読み込んだテキストは、先にデコードしてください。
 - **Rust：** クレートを使います。unsafe なコードは含みません。既定の機能 `std` を外せば、標準ライブラリがなくても `alloc` だけで動きます。その場合、編集 3〜5 回の索引は、`prepare_for` を使ったときだけ作ります。
 
 ## ベンチマーク
