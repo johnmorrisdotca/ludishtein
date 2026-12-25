@@ -12,9 +12,10 @@ const BYTES: usize = 16;
 const LONGEST: usize = 64;
 // How many columns are made ready together, which keeps the tables and each lot of work small.
 const BLOCK: usize = 1024;
-// Making words ready costs more than it saves in a table with fewer cells than this, or with fewer columns.
+// Making words ready costs more than it saves in a table with fewer cells than this, or with fewer columns or rows.
 const SMALL: usize = 4000;
 const FEW: usize = 8;
+const FEW_TEXTS: usize = 3;
 
 trait Lane: Copy + Default + Send + Sync {
     const ALL: Self;
@@ -208,7 +209,7 @@ where
     let columns = choices.len();
     let cells = queries.len().checked_mul(columns).expect("the table is too large");
     let measure = if SWAPS { osa_distance } else { distance };
-    if columns < FEW || cells < SMALL {
+    if columns < FEW || queries.len() < FEW_TEXTS || cells < SMALL {
         return crate::score_table(measure, queries, choices, threads);
     }
     let mut out = alloc::vec![0; cells];
