@@ -58,6 +58,9 @@
   "sideEffects": [
     "./dist/parallel-worker.js"
   ],
+  "bin": {
+    "ludishtein-bench": "compare/quick.mjs"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
