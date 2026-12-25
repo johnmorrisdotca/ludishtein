@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 - `@johnmorrisdotca/ludishtein/small`: `distance` and `closest` in under 2 kB, minified and gzipped, with the same answers and errors as the main import.
+- `splitter`: splits words written without spaces, such as `thequickbrownfox`, with typing mistakes allowed.
+- The `counts` option of `matcher` and `closest`: of words equally close, the commonest comes first. Without it the answers are the same as before.
 
 ## [1.0.1] - 2026-12-25
 

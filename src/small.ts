@@ -2,6 +2,7 @@
 // they are given. The answers and errors are those of the package's main import, which has a quicker way for each kind
 // of string. The method is Myers' bit-vector algorithm (1999), with Hyyrö's (2003) step for swaps.
 import { checkWords, keyFrom, wholeFrom } from "./checks.js";
+import { checkCounts } from "./counts.js";
 import type { Match, MatchOptions } from "./match.js";
 
 export type { Match, MatchOptions };
@@ -266,12 +267,13 @@ export function distance(first: string, second: string, limit?: number): number 
  * @param query The word to look for.
  * @param words The words to choose from.
  * @param maxDistance The most edits allowed. Any number when left out.
- * @param options Whether a swap of two letters is one edit, and how to change the words before they are compared.
- * @returns The closest word, or `undefined` when none is close enough. Of two words equally close, the first in the
- * list.
- * @throws {TypeError} When `query` is not a string, `words` is not an array of strings, or `maxDistance` is not a
- * number.
- * @throws {RangeError} When `maxDistance` is below zero or `NaN`.
+ * @param options Whether a swap of two letters is one edit, how to change the words before they are compared, and how
+ * common each word is.
+ * @returns The closest word, or `undefined` when none is close enough. Of two words equally close, the commoner one where
+ * `counts` is given, and otherwise the first in the list.
+ * @throws {TypeError} When `query` is not a string, `words` is not an array of strings, or `maxDistance` or `counts` is of
+ * the wrong type.
+ * @throws {RangeError} When `maxDistance` or one of `counts` is below zero or `NaN`.
  *
  * @example
  * ```ts
@@ -285,10 +287,11 @@ export function closest(
   query: string,
   words: readonly string[],
   maxDistance: number = Infinity,
-  { swaps = false, normalize }: MatchOptions = {},
+  { swaps = false, normalize, counts }: MatchOptions = {},
 ): Match | undefined {
   const key = keyFrom(query, "the query", normalize);
   checkWords(words, "closest");
+  if (counts !== undefined) checkCounts(counts, words);
   const keys = normalize === undefined ? words : words.map((word) => keyFrom(word, "a word", normalize));
   let limit = wholeFrom(maxDistance, "maxDistance");
   const n = key.length;
@@ -298,18 +301,21 @@ export function closest(
   const one = swaps ? scanSwaps : scan;
   const many = swaps ? blocksSwaps : blocksPlain;
   let best = -1;
+  let found = Infinity;
   // In list order, so after the first find only a closer word replaces it.
   for (let index = 0; index < keys.length; index++) {
     const word = keys[index];
     const m = word.length;
     if (m - n > limit || n - m > limit) continue;
     const edits = word === key ? 0 : short ? one(word, 0, n, m, limit) : atMost(key, word, limit, one, many);
-    if (edits <= limit) {
+    // Without counts the limit is below the best distance, so nothing equal gets this far.
+    if (edits <= limit && (counts === undefined || edits < found || counts[index] > counts[best])) {
       best = index;
-      limit = edits - 1;
-      if (edits === 0) break;
+      found = edits;
+      limit = counts === undefined ? edits - 1 : edits;
+      if (edits === 0 && counts === undefined) break;
     }
   }
   if (short) letGo(key, 0, n);
-  return best === -1 ? undefined : { word: words[best], index: best, distance: limit + 1 };
+  return best === -1 ? undefined : { word: words[best], index: best, distance: found };
 }
