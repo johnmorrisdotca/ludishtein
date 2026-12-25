@@ -70,7 +70,8 @@ export function commonSuffixLength(first: string, second: string): number {
  * ```
  */
 export function lengthSimilarity(first: string, second: string): number {
-  checkTexts(first, second, "lengthSimilarity");
+  // Asked first: called for every pair, the check is not always inlined, and costs as much as all the rest.
+  if (typeof first !== "string" || typeof second !== "string") checkTexts(first, second, "lengthSimilarity");
   const n = first.length;
   const m = second.length;
   if (n === m) return 1;
