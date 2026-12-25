@@ -73,6 +73,25 @@ describe("many at once", () => {
     assert.ok(cells > 1000);
   });
 
+  test("shares a table whose words are made ready, cut along either list", async () => {
+    const word = () => text(Math.floor(next() * 40), "abcd");
+    const long = Array.from({ length: 1500 }, word);
+    // Few of the others, so that the table is cut along the words that are made ready, and enough to be cut along them.
+    for (const count of [4, 40]) {
+      const short = Array.from({ length: count }, word);
+      for (const [rows, columns] of [
+        [short, long],
+        [long, short],
+      ]) {
+        const { distances } = await distanceTable(rows, columns, here);
+        assert.deepEqual(
+          Array.from(distances),
+          rows.flatMap((one) => columns.map((other) => distance(one, other))),
+        );
+      }
+    }
+  });
+
   test("pairs are what distance gives for each, in order", async () => {
     let pairs = 0;
     for (let round = 0; round < 200; round++) {

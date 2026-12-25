@@ -1,7 +1,7 @@
-// Turns src/long.wat into src/long-wasm.ts, which holds its bytes as text.
+// Turns src/long.wat and src/lanes.wat into src/long-wasm.ts and src/lanes-wasm.ts, which hold their bytes as text.
 //
-//   node scripts/wasm.mjs            write the file
-//   node scripts/wasm.mjs --check    exit with 1 when the file is not what long.wat gives
+//   node scripts/wasm.mjs            write the files
+//   node scripts/wasm.mjs --check    exit with 1 when a file is not what its source gives
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
@@ -10,23 +10,25 @@ import wabt from "wabt";
 
 const file = (path) => fileURLToPath(new URL(`../src/${path}`, import.meta.url));
 
-export async function bytesOf(source) {
-  const parsed = (await wabt()).parseWat("long.wat", source);
+export async function bytesOf(source, name = "long") {
+  const parsed = (await wabt()).parseWat(`${name}.wat`, source);
   parsed.validate();
   return Buffer.from(parsed.toBinary({}).buffer);
 }
 
-export async function codeFrom(source) {
+export async function codeFrom(source, name = "long") {
   const mark = createHash("sha256").update(source).digest("hex");
-  return `// Made from long.wat by \`node scripts/wasm.mjs\`. Change that file, not this one.\n// long.wat, sha256: ${mark}\nexport const LONG_WASM =\n  "${(await bytesOf(source)).toString("base64")}";\n`;
+  return `// Made from ${name}.wat by \`node scripts/wasm.mjs\`. Change that file, not this one.\n// ${name}.wat, sha256: ${mark}\nexport const ${name.toUpperCase()}_WASM =\n  "${(await bytesOf(source, name)).toString("base64")}";\n`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const code = await codeFrom(readFileSync(file("long.wat"), "utf8"));
-  if (process.argv.includes("--check")) {
-    if (readFileSync(file("long-wasm.ts"), "utf8") !== code) {
-      console.error("src/long-wasm.ts is not what src/long.wat gives: run node scripts/wasm.mjs");
-      process.exit(1);
-    }
-  } else writeFileSync(file("long-wasm.ts"), code);
+  for (const name of ["long", "lanes"]) {
+    const code = await codeFrom(readFileSync(file(`${name}.wat`), "utf8"), name);
+    if (process.argv.includes("--check")) {
+      if (readFileSync(file(`${name}-wasm.ts`), "utf8") !== code) {
+        console.error(`src/${name}-wasm.ts is not what src/${name}.wat gives: run node scripts/wasm.mjs`);
+        process.exit(1);
+      }
+    } else writeFileSync(file(`${name}-wasm.ts`), code);
+  }
 }

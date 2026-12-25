@@ -3,7 +3,7 @@
 import { checkWords, keyFrom, wholeFrom } from "./checks.js";
 import { checkCounts } from "./counts.js";
 import type { Match, MatchOptions } from "./match.js";
-import { cutLists, type Done, type Job, type Order, worker as partsOf, sizeOf, uncut } from "./parallel-work.js";
+import { cutLists, type Done, FEW, type Job, type Order, worker as partsOf, sizeOf, uncut } from "./parallel-work.js";
 
 export type { Match };
 
@@ -229,6 +229,9 @@ const BUILT = 4;
 const PROBE = 4;
 const PARTS = 4;
 
+// Making words ready costs more than it saves in a table with fewer cells than this.
+const SMALL = 4000;
+
 // The parts of a job from `from` on, on `count` workers. `place` puts what comes back where it belongs.
 function share(job: Job, from: number, count: number, make: ShareOptions["worker"], place: Place): Promise<void> {
   host.clearTimeout(timer);
@@ -303,15 +306,18 @@ async function run(job: Job, options: ShareOptions, place: Place): Promise<void>
   // Milliseconds for each string in the last step, which ran the warmest code.
   let rate = 0;
   if (when === "auto") {
-    // The first search of a list makes its index, which is timed by itself: each worker has to make it too.
+    // The first search of a list makes its index, and the first row of a table makes its words ready. That is timed by
+    // itself: each worker has to do it too.
     let building = 0;
-    if (job.kind === "closest") {
+    if (job.kind === "closest" || (job.kind === "table" && job.beside === (job.across ? "rows" : "columns"))) {
       const before = host.performance.now();
       place(0, 1, part(0, 1));
       building = host.performance.now() - before;
       from = 1;
     }
-    for (let step = 1; from < size && spent < PROBE; step *= 2) {
+    // A table cut along the words that are made ready goes a good many at a time.
+    const cutBeside = job.kind === "table" && job.beside === (job.across ? "columns" : "rows");
+    for (let step = cutBeside ? 1024 : 1; from < size && spent < PROBE; step *= 2) {
       const to = Math.min(size, from + step);
       const started = host.performance.now();
       place(from, to, part(from, to));
@@ -389,8 +395,19 @@ export async function distanceTable(
   const columns = keysOf(choices, "distanceTable", normalize);
   const most = limit === undefined ? Number.POSITIVE_INFINITY : wholeFrom(limit, "limit");
   const distances = new Int32Array(rows.length * columns.length);
-  const across = columns.length > rows.length;
-  await run({ kind: "table", rows, columns, across, limit: most, swaps }, options, (from, to, out) => {
+  // The words of the longer list are compared many at once, against those of the shorter one, when the table is large
+  // enough. The table is cut along the shorter list if that has enough to go round, so that a worker makes the longer one
+  // ready once.
+  const shorter = Math.min(rows.length, columns.length);
+  const longer = Math.max(rows.length, columns.length);
+  const beside =
+    longer >= FEW && shorter >= 3 && longer * shorter >= SMALL
+      ? columns.length >= rows.length
+        ? "columns"
+        : "rows"
+      : undefined;
+  const across = shorter >= 16 ? columns.length < rows.length : columns.length > rows.length;
+  await run({ kind: "table", rows, columns, across, beside, limit: most, swaps }, options, (from, to, out) => {
     if (!across) distances.set(out, from * columns.length);
     else
       for (let row = 0; row < rows.length; row++)

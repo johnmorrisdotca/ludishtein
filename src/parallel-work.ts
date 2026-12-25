@@ -1,12 +1,27 @@
 // What a worker does with a part of a batch, and what the calling thread does with the parts it keeps. Every string is
 // already as it is to be compared: `normalize` has been applied.
+import { type Lanes, lanes } from "./lanes.js";
 import { begin, editsTo, end, type Matcher, matcher } from "./match.js";
 
-/** A batch of work. `across` says that a table is cut between its columns, not between its rows. */
+/**
+ * A batch of work. `across` says that a table is cut between its columns, not between its rows. `beside` names the list
+ * of a table whose words are compared many at once, where that pays.
+ */
 export type Job =
-  | { kind: "table"; rows: string[]; columns: string[]; across: boolean; limit: number; swaps: boolean }
+  | {
+      kind: "table";
+      rows: string[];
+      columns: string[];
+      across: boolean;
+      beside?: "rows" | "columns";
+      limit: number;
+      swaps: boolean;
+    }
   | { kind: "pairs"; first: string[]; second: string[]; limit: number; swaps: boolean }
   | { kind: "closest"; queries: string[]; words: string[]; limit: number; swaps: boolean; counts?: number[] };
+
+/** The fewest words that are compared many at once. */
+export const FEW = 8;
 
 /** What a job is cut into: the rows or columns of a table, the pairs, or the queries. */
 export const sizeOf = (job: Job): number =>
@@ -44,12 +59,40 @@ export function worker(job: Job): (from: number, to: number) => Int32Array {
   };
 
   if (job.kind === "table") {
-    const { rows, columns, across } = job;
+    const { rows, columns, across, beside } = job;
+    // The words made ready, and which they were: the whole list, unless the table is cut along it.
+    let ready: Lanes | null = null;
+    let made = "";
     // Between columns the result is still row by row, of the columns from `from` to `to`.
     return (from, to) => {
       const [top, bottom] = across ? [0, rows.length] : [from, to];
       const [left, right] = across ? [from, to] : [0, columns.length];
-      const out = new Int32Array((bottom - top) * (right - left));
+      const width = right - left;
+      const out = new Int32Array((bottom - top) * width);
+      if (beside !== undefined) {
+        const down = beside === "rows";
+        const [first, last] = down ? [top, bottom] : [left, right];
+        // Fewer words than this are not worth making ready.
+        if (last - first >= FEW) {
+          const words = (down ? rows : columns).slice(first, last);
+          if (made !== `${first} ${last}`) ready = lanes(words);
+          made = `${first} ${last}`;
+          if (ready !== null) {
+            const texts = down ? columns : rows;
+            const [begins, ends, step] = down ? [left, right, width] : [top, bottom, 1];
+            for (let i = begins; i < ends; i++) {
+              const at = down ? i - left : (i - top) * width;
+              ready.against(texts[i], swaps, limit + 1, out, at, step);
+              if (ready.rest.length > 0) {
+                begin(texts[i], swaps);
+                for (const place of ready.rest) out[at + place * step] = far(texts[i], words[place]);
+                end();
+              }
+            }
+            return out;
+          }
+        }
+      }
       let at = 0;
       for (let row = top; row < bottom; row++) {
         begin(rows[row], swaps);
