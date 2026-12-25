@@ -114,7 +114,7 @@ M A R H T A
 スコアがいくつ以上なら同じとみなすかは、名前の種類によって違います。同じ人だとわかっている組と、違う人だとわかっている組をいくつか用意して、どこで分かれるかを見てください。
 
 ```ts
-import { jaro, jaroWinkler } from "@johnmorrisdotca/ludishtein-match";
+import { jaro, jaroWinkler } from "@johnmorrisdotca/ludishtein";
 
 console.log(jaro("MARTHA", "MARHTA").toFixed(3), jaroWinkler("MARTHA", "MARHTA").toFixed(3));
 // 0.944 0.961

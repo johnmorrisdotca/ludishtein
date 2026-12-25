@@ -44,14 +44,14 @@ Template: kazoku-ui templates/AGENTS.md. When adopting it, copy it to the repo r
 
 | | |
 |---|---|
-| Package | `@johnmorrisdotca/ludishtein-match` |
-| Repo | `johnmorrisdotca/ludishtein-match` |
+| Package | `@johnmorrisdotca/ludishtein` |
+| Repo | `johnmorrisdotca/ludishtein` |
 | Board | `modules` |
-| Title prefix and `--area` | `ludishtein-match` |
+| Title prefix and `--area` | `ludishtein` |
 | Ports | 9125 to 9149: 9125 the demo, 9126 the tests, 9127 and up for worktrees |
 | Checks before a push | `pnpm check`, `pnpm docs:check`, `pnpm test:usage`, `pnpm test:demo` |
 | Release | `release.yml` → `reusable-release.yml`; trusted publisher entry: `release.yml` |
-| Hand-off project | `ludishtein-match` |
+| Hand-off project | `ludishtein` |
 
 ## This repo
 

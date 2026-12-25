@@ -47,7 +47,7 @@ PyModuleDef_Slot slots[] = {
     {0, nullptr},
 };
 PyModuleDef definition = {PyModuleDef_HEAD_INIT,
-                          "ludishtein_match._cpu",
+                          "ludishtein._cpu",
                           "What this processor can do.",
                           0,
                           methods,

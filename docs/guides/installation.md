@@ -6,13 +6,13 @@ description: "The command for npm, pnpm, Yarn, Bun, Deno, a plain web page, Pyth
 ---
 
 ```sh
-npm install @johnmorrisdotca/ludishtein-match
+npm install @johnmorrisdotca/ludishtein
 ```
 
 Then save this as `hello.mjs` and run `node hello.mjs`:
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("comit", ["add", "commit", "push"]));
 // { word: 'commit', index: 1, distance: 1 }
@@ -24,15 +24,15 @@ If it prints that line, the package works. [Getting started](getting-started.md)
 
 | Tool | Command |
 |---|---|
-| npm | `npm install @johnmorrisdotca/ludishtein-match` |
-| pnpm | `pnpm add @johnmorrisdotca/ludishtein-match` |
-| Yarn | `yarn add @johnmorrisdotca/ludishtein-match` |
-| Bun | `bun add @johnmorrisdotca/ludishtein-match` |
-| Deno | `deno add npm:@johnmorrisdotca/ludishtein-match` |
-| Deno, without installing | `import { closest } from "npm:@johnmorrisdotca/ludishtein-match";` |
+| npm | `npm install @johnmorrisdotca/ludishtein` |
+| pnpm | `pnpm add @johnmorrisdotca/ludishtein` |
+| Yarn | `yarn add @johnmorrisdotca/ludishtein` |
+| Bun | `bun add @johnmorrisdotca/ludishtein` |
+| Deno | `deno add npm:@johnmorrisdotca/ludishtein` |
+| Deno, without installing | `import { closest } from "npm:@johnmorrisdotca/ludishtein";` |
 | A web page with no build step | [a script tag](#from-a-script-tag) |
-| Python | `pip install ludishtein-match`: see [Python](#python) |
-| Rust | `cargo add ludishtein-match`: see [Rust](#rust) |
+| Python | `pip install ludishtein`: see [Python](#python) |
+| Rust | `cargo add ludishtein`: see [Rust](#rust) |
 | C++ | header files from GitHub: see [C++](#c) |
 
 pnpm, Yarn and Bun use the npm registry, so there is nothing else to set up. The `import` line in your code is the same for all of them.
@@ -42,7 +42,7 @@ pnpm, Yarn and Bun use the npm registry, so there is nothing else to set up. The
 For `distance` and `closest` alone, in under 2 kB, import from `/small`. It is part of the same package, so there is nothing else to install.
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match/small";
+import { closest } from "@johnmorrisdotca/ludishtein/small";
 
 console.log(closest("comit", ["add", "commit", "push"])?.word);
 // commit
@@ -54,27 +54,27 @@ console.log(closest("comit", ["add", "commit", "push"])?.word);
 
 ```html
 <script type="module">
-  import { closest } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein-match@1/+esm";
+  import { closest } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein@1/+esm";
 
   console.log(closest("comit", ["add", "commit", "push"]).word);
 </script>
 ```
 
-unpkg works too: `https://unpkg.com/@johnmorrisdotca/ludishtein-match@1/dist/index.js`.
+unpkg works too: `https://unpkg.com/@johnmorrisdotca/ludishtein@1/dist/index.js`.
 
 **Pin the version.** `@1` means the newest version 1. If you do not plan to maintain the page, write `@1.0.0`, and the file never changes.
 
 **Host it yourself.** Then your page needs no other server:
 
 ```sh
-npm pack @johnmorrisdotca/ludishtein-match
-tar -xzf johnmorrisdotca-ludishtein-match-*.tgz
-cp -r package/dist my-site/ludishtein-match
+npm pack @johnmorrisdotca/ludishtein
+tar -xzf johnmorrisdotca-ludishtein-*.tgz
+cp -r package/dist my-site/ludishtein
 ```
 
 ```html
 <script type="module">
-  import { closest } from "/ludishtein-match/index.js";
+  import { closest } from "/ludishtein/index.js";
 </script>
 ```
 
@@ -83,28 +83,28 @@ cp -r package/dist my-site/ludishtein-match
 ## Python
 
 ```sh
-pip install ludishtein-match
-python -c 'from ludishtein_match import Matcher; print(Matcher(["add", "commit"]).closest("comit"))'
+pip install ludishtein
+python -c 'from ludishtein import Matcher; print(Matcher(["add", "commit"]).closest("comit"))'
 ```
 
 The second line prints `Match(word='commit', index=1, distance=1)`.
 
-It needs Python 3.10 or later. There are prebuilt wheels for Linux and macOS on x86-64 and arm64, and for Windows on x86-64. On any other system, pip builds the package from source, which needs a C++20 compiler. The [Python README](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/native/python/README.md) has the rest.
+It needs Python 3.10 or later. There are prebuilt wheels for Linux and macOS on x86-64 and arm64, and for Windows on x86-64. On any other system, pip builds the package from source, which needs a C++20 compiler. The [Python README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/python/README.md) has the rest.
 
 ## Rust
 
 ```sh
-cargo add ludishtein-match
+cargo add ludishtein
 ```
 
-It needs Rust 1.77 or later and has no dependencies. The [Rust README](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/rust/README.md) has the rest.
+It needs Rust 1.77 or later and has no dependencies. The [Rust README](https://github.com/johnmorrisdotca/ludishtein/blob/main/rust/README.md) has the rest.
 
 ## C++
 
-It is header files only, with nothing to build. The [C++ README](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/native/README.md#installation--インストール) has the lines for CMake. Without CMake, download the repository and add the folder of the header files to the include path:
+It is header files only, with nothing to build. The [C++ README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/README.md#installation--インストール) has the lines for CMake. Without CMake, download the repository and add the folder of the header files to the include path:
 
 ```sh
-clang++ -std=c++20 -O3 -I ludishtein-match/native/include my-program.cpp
+clang++ -std=c++20 -O3 -I ludishtein/native/include my-program.cpp
 ```
 
 ## Requirements
@@ -127,8 +127,8 @@ For JavaScript and TypeScript:
 It adds one folder to `node_modules`. No script runs when it is installed. The package itself opens no files and no network connections. You can check all of that:
 
 ```sh
-npm view @johnmorrisdotca/ludishtein-match dependencies scripts.install scripts.postinstall
-npm pack --dry-run @johnmorrisdotca/ludishtein-match
+npm view @johnmorrisdotca/ludishtein dependencies scripts.install scripts.postinstall
+npm pack --dry-run @johnmorrisdotca/ludishtein
 npm audit signatures
 ```
 
@@ -139,8 +139,8 @@ The first prints nothing, because there are no dependencies and no install scrip
 All four versions are in one repository:
 
 ```sh
-git clone https://github.com/johnmorrisdotca/ludishtein-match
-cd ludishtein-match
+git clone https://github.com/johnmorrisdotca/ludishtein
+cd ludishtein
 ```
 
 | Version | Commands, from the folder of the repository |
@@ -150,15 +150,15 @@ cd ludishtein-match
 | Rust | `cargo test --manifest-path rust/Cargo.toml` runs the tests |
 | C++ | `sh native/test/run.sh` runs the tests |
 
-To use the Rust version from source in your own project, run `cargo add --path ../ludishtein-match/rust` there.
+To use the Rust version from source in your own project, run `cargo add --path ../ludishtein/rust` there.
 
 ## Update, pin, remove
 
 ```sh
-npm outdated @johnmorrisdotca/ludishtein-match
-npm install @johnmorrisdotca/ludishtein-match@latest
-npm install --save-exact @johnmorrisdotca/ludishtein-match@1.0.0
-npm uninstall @johnmorrisdotca/ludishtein-match
+npm outdated @johnmorrisdotca/ludishtein
+npm install @johnmorrisdotca/ludishtein@latest
+npm install --save-exact @johnmorrisdotca/ludishtein@1.0.0
+npm uninstall @johnmorrisdotca/ludishtein
 ```
 
 The first says whether there is a newer version. The third keeps exactly that version until you change it. [Upgrading](upgrading.md) says what a new version may change.
@@ -168,10 +168,10 @@ The first says whether there is a newer version. The third keeps exactly that ve
 ### Cannot find package
 
 ```text
-Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@johnmorrisdotca/ludishtein-match' imported from …/hello.mjs
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@johnmorrisdotca/ludishtein' imported from …/hello.mjs
 ```
 
-It is not installed in this folder or one above it. Run the install command in the folder that has your `package.json`. `npm ls @johnmorrisdotca/ludishtein-match` shows whether it is there.
+It is not installed in this folder or one above it. Run the install command in the folder that has your `package.json`. `npm ls @johnmorrisdotca/ludishtein` shows whether it is there.
 
 ### Cannot use import statement outside a module
 
@@ -190,14 +190,14 @@ Error [ERR_REQUIRE_ESM]: require() of ES Module …/dist/index.js from …/app.c
 This Node is older than 22.12. Update Node, or load the package this way inside an `async` function:
 
 ```js no-check
-const { closest } = await import("@johnmorrisdotca/ludishtein-match");
+const { closest } = await import("@johnmorrisdotca/ludishtein");
 ```
 
 ### Unsupported engine
 
 ```text
 npm warn EBADENGINE Unsupported engine {
-npm warn EBADENGINE   package: '@johnmorrisdotca/ludishtein-match@1.0.0',
+npm warn EBADENGINE   package: '@johnmorrisdotca/ludishtein@1.0.0',
 npm warn EBADENGINE   required: { node: '>=22' },
 ```
 
@@ -206,7 +206,7 @@ This is a warning, not an error: the package was installed. It is not tested on 
 ### TypeScript cannot find the module
 
 ```text
-error TS2792: Cannot find module '@johnmorrisdotca/ludishtein-match'. Did you mean to set the 'moduleResolution' option to 'nodenext', or to add aliases to the 'paths' option?
+error TS2792: Cannot find module '@johnmorrisdotca/ludishtein'. Did you mean to set the 'moduleResolution' option to 'nodenext', or to add aliases to the 'paths' option?
 ```
 
 By default, TypeScript 5 uses an older way of finding packages. In `tsconfig.json`, set `"moduleResolution": "bundler"` if a bundler builds your code, or `"module": "nodenext"` if Node runs it.
@@ -222,10 +222,10 @@ You have `"module": "node16"`. Change it to `"nodenext"`, or add `"type": "modul
 ### The browser cannot resolve the name
 
 ```text
-Failed to resolve module specifier "@johnmorrisdotca/ludishtein-match". Relative references must start with either "/", "./", or "../".
+Failed to resolve module specifier "@johnmorrisdotca/ludishtein". Relative references must start with either "/", "./", or "../".
 ```
 
-That is the message in Chrome. Safari says `Module name, '@johnmorrisdotca/ludishtein-match' does not resolve to a valid URL.` A browser cannot look in `node_modules`. Use a bundler, or import from [an address](#from-a-script-tag).
+That is the message in Chrome. Safari says `Module name, '@johnmorrisdotca/ludishtein' does not resolve to a valid URL.` A browser cannot look in `node_modules`. Use a bundler, or import from [an address](#from-a-script-tag).
 
 ### Blocked by a Content Security Policy
 
@@ -256,11 +256,11 @@ npm could not reach the registry or the proxy. `npm config get registry` and `np
 
 ```text
 npm error code E404
-npm error 404 Not Found - GET https://…/@johnmorrisdotca%2fludishtein-match - Not found
+npm error 404 Not Found - GET https://…/@johnmorrisdotca%2fludishtein - Not found
 ```
 
 Either the name has a typo (check the spelling of `ludishtein`), or your company's registry does not have the package yet. Ask the people who run it to allow the scope `@johnmorrisdotca`.
 
 ### Something else
 
-[Open an issue](https://github.com/johnmorrisdotca/ludishtein-match/issues) with the command, the whole message, and what `node --version` prints. For wrong or missing results, see [Troubleshooting](troubleshooting.md).
+[Open an issue](https://github.com/johnmorrisdotca/ludishtein/issues) with the command, the whole message, and what `node --version` prints. For wrong or missing results, see [Troubleshooting](troubleshooting.md).

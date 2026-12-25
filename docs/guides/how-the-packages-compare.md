@@ -5,13 +5,13 @@ order: 2
 description: "Every package against every other, for JavaScript/TypeScript, C++, Rust and Python: which is faster, in how many tests, and one overall ranking."
 ---
 
-This page compares every package with every other, not only with ludishtein-match. Each language has its own tables, so that only packages for the same language are compared. [Benchmarks](comparison.md) has the time of every test and explains how it was measured.
+This page compares every package with every other, not only with ludishtein. Each language has its own tables, so that only packages for the same language are compared. [Benchmarks](comparison.md) has the time of every test and explains how it was measured.
 
 ## Every test
 
 Every timed test, against the fastest of all the other packages, whatever they are written in.
 
-![Graph: every test as a dot, by how many times faster or slower ludishtein-match was than the fastest of the other packages.](../images/every-test.svg)
+![Graph: every test as a dot, by how many times faster or slower ludishtein was than the fastest of the other packages.](../images/every-test.svg)
 
 ## JavaScript/TypeScript
 
@@ -19,7 +19,7 @@ Every timed test, against the fastest of all the other packages, whatever they a
 
 | Rank | Package | Version | Written in | Score | Tasks covered | Fastest in | Index, MB | Size, kB |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | **ludishtein-match** | 1.0.0 | TypeScript, WebAssembly | **1.02** | 100% | 193 of 203 | 7.78 | 22.5 |
+| 1 | **ludishtein** | 1.0.0 | TypeScript, WebAssembly | **1.02** | 100% | 193 of 203 | 7.78 | 22.5 |
 | 2 | levenjs | 0.2.0 | JavaScript | 26.8 | 70% | 0 of 118 | – | 1.19 |
 | 3 | rapidfuzz-js | 0.13.0 | TypeScript | 26.8 | 100% | 0 of 202 | 1.61 | 19.6 |
 | 4 | fastest-levenshtein | 1.0.16 | TypeScript | 49.2 | 70% | 0 of 124 | – | 1 |
@@ -39,7 +39,7 @@ Every package against every other. Each number is a percentage: the share of the
 
 |  | Package | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | ludishtein-match |  | 97 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 93 | 97 | 100 | 100 | 100 | 100 | 100 | 100 | 98 | 100 | (100) | (100) |
+| 1 | ludishtein |  | 97 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 93 | 97 | 100 | 100 | 100 | 100 | 100 | 100 | 98 | 100 | (100) | (100) |
 | 2 | levenjs | 3 |  | 68 | 60 | 92 | 94 | 86 | 90 | 99 | 90 | 95 | 4 | 6 | 7 | 17 | 16 | 50 | 56 | 95 | – | – |
 | 3 | rapidfuzz-js | 0 | 32 |  | 48 | 84 | 73 | 76 | 81 | 87 | 73 | 78 | 5 | 11 | 13 | 22 | 22 | 33 | 46 | 80 | (50) | (100) |
 | 4 | fastest-levenshtein | 0 | 40 | 52 |  | 67 | 86 | 70 | 70 | 81 | 89 | 89 | 7 | 10 | 12 | 21 | 22 | 38 | 52 | 100 | – | – |
@@ -67,7 +67,7 @@ The score for each kind of task, and the place there. A dash means that the pack
 
 | Package | Closest word | Two strings | With a limit | Scores (not counted) | Batches | Edits (not counted) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | **1.01 · 1st** | **1.02 · 1st** | **1.03 · 1st** | **1.01 · 1st** | **1.00 · 1st** | **1.00 · 1st** |
+| **ludishtein** | **1.01 · 1st** | **1.02 · 1st** | **1.03 · 1st** | **1.01 · 1st** | **1.00 · 1st** | **1.00 · 1st** |
 | levenjs | 271 · 10th | 2.19 · 2nd | 5.12 · 3rd | – | 13.4 · 2nd | – |
 | rapidfuzz-js | 273 · 11th | 2.38 · 3rd | 3.93 · 2nd | 4.06 · 4th | 17.1 · 5th | 2.50 · 2nd |
 | fastest-levenshtein | 249 · 9th | 2.65 · 4th | 81.3 · 8th | – | 14.3 · 4th | – |
@@ -89,11 +89,11 @@ The score for each kind of task, and the place there. A dash means that the pack
 
 A package has an overall rank if it can search a list, compare two strings and compare them with a limit. The others are at the end of this table, with no overall score: an average over other kinds of task could not be compared with the scores of the ranked ones.
 
-If every kind of task that counts has the same weight, the order is different: ludishtein-match, levenjs, rapidfuzz-js, fastest-levenshtein, ukkonen, rapid-fuzzy, distance-wasm, string-metrics-wasm, leven, js-levenshtein, talisman. The benchmarks that the other packages publish give no ranking of all of them: only ludishtein-match and rapidfuzz-js can do at least half of those tests, and ludishtein-match is the faster of the two.
+If every kind of task that counts has the same weight, the order is different: ludishtein, levenjs, rapidfuzz-js, fastest-levenshtein, ukkonen, rapid-fuzzy, distance-wasm, string-metrics-wasm, leven, js-levenshtein, talisman. The benchmarks that the other packages publish give no ranking of all of them: only ludishtein and rapidfuzz-js can do at least half of those tests, and ludishtein is the faster of the two.
 
-The weights are our choice, so we also tried 10,000 random sets of them. With every one, ludishtein-match was first. The other places are less certain: levenjs was 2nd to 3rd; rapidfuzz-js was 2nd to 4th; fastest-levenshtein was 2nd to 8th; ukkonen, rapid-fuzzy and string-metrics-wasm were 4th to 10th; distance-wasm was 5th to 9th; leven was 6th to 11th; js-levenshtein was 7th to 10th; talisman was 10th to 11th.
+The weights are our choice, so we also tried 10,000 random sets of them. With every one, ludishtein was first. The other places are less certain: levenjs was 2nd to 3rd; rapidfuzz-js was 2nd to 4th; fastest-levenshtein was 2nd to 8th; ukkonen, rapid-fuzzy and string-metrics-wasm were 4th to 10th; distance-wasm was 5th to 9th; leven was 6th to 11th; js-levenshtein was 7th to 10th; talisman was 10th to 11th.
 
-Without ludishtein-match, each package is compared with the fastest of the others. Only the tests that at least two of them can do are counted, so edit operations are not in this table. The packages with a dash have no overall score: to have one, a package must be able to search a list, compare two strings and compare them with a limit. At searching a list, mnemonist and symspell-ts are the fastest of the others.
+Without ludishtein, each package is compared with the fastest of the others. Only the tests that at least two of them can do are counted, so edit operations are not in this table. The packages with a dash have no overall score: to have one, a package must be able to search a list, compare two strings and compare them with a limit. At searching a list, mnemonist and symspell-ts are the fastest of the others.
 
 | Rank | Package | Score | Fastest in |
 | --- | --- | ---: | ---: |
@@ -130,7 +130,7 @@ Apple M5 Max, macOS 27.0.1, Node 26.15.1, 24 December 2026.
 
 | Rank | Package | Version | Written in | Score | Tasks covered | Fastest in |
 | --- | --- | --- | --- | ---: | ---: | ---: |
-| 1 | **ludishtein-match** | 1.0.0 | C++ | **1.00** | 100% | 109 of 109 |
+| 1 | **ludishtein** | 1.0.0 | C++ | **1.00** | 100% | 109 of 109 |
 | 2 | rapidfuzz-cpp | 4.1.0 | C++ | 13.8 | 100% | 0 of 109 |
 | 3 | WFA2-lib | 2.3.6 | C | 82.6 | 80% | 0 of 31 |
 | 4 | seqan3 | 3.4.2 | C++ | 135 | 80% | 0 of 32 |
@@ -145,7 +145,7 @@ Every package against every other. Each number is a percentage: the share of the
 
 |  | Package | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | ludishtein-match |  | 100 | 100 | 100 | 100 | 100 | 100 | (100) | (100) |
+| 1 | ludishtein |  | 100 | 100 | 100 | 100 | 100 | 100 | (100) | (100) |
 | 2 | rapidfuzz-cpp | 0 |  | 87 | 100 | 100 | 100 | 92 | (100) | (0) |
 | 3 | WFA2-lib | 0 | 13 |  | 65 | 50 | 87 | 18 | (29) | – |
 | 4 | seqan3 | 0 | 0 | 35 |  | 50 | 97 | 0 | (29) | – |
@@ -161,7 +161,7 @@ The score for each kind of task, and the place there. A dash means that the pack
 
 | Package | Closest word | Two strings | With a limit | Scores (not counted) | Batches | Edits (not counted) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** |
+| **ludishtein** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** |
 | rapidfuzz-cpp | 102 · 2nd | 2.61 · 2nd | 1.70 · 2nd | 3.16 · 2nd | 9.68 · 2nd | 2.07 · 2nd |
 | WFA2-lib | 868 · 5th | 6.90 · 4th | 4.17 · 3rd | – | 258 · 6th | 2.86 · 3rd |
 | seqan3 | 3,956 · 7th | 4.24 · 3rd | 5.81 · 4th | – | 111 · 4th | 13.6 · 4th |
@@ -174,9 +174,9 @@ A package has an overall rank if it can search a list, compare two strings and c
 
 If every kind of task that counts has the same weight, the order is the same.
 
-The weights are our choice, so we also tried 10,000 random sets of them. With every one, ludishtein-match was first. The other places are less certain: rapidfuzz-cpp was always 2nd; WFA2-lib and seqan3 were 3rd to 5th; levenshtein.c was 3rd to 6th; edlib was 5th to 6th.
+The weights are our choice, so we also tried 10,000 random sets of them. With every one, ludishtein was first. The other places are less certain: rapidfuzz-cpp was always 2nd; WFA2-lib and seqan3 were 3rd to 5th; levenshtein.c was 3rd to 6th; edlib was 5th to 6th.
 
-Without ludishtein-match, each package is compared with the fastest of the others. Only the tests that at least two of them can do are counted. The packages with a dash have no overall score: to have one, a package must be able to search a list, compare two strings and compare them with a limit.
+Without ludishtein, each package is compared with the fastest of the others. Only the tests that at least two of them can do are counted. The packages with a dash have no overall score: to have one, a package must be able to search a list, compare two strings and compare them with a limit.
 
 | Rank | Package | Score | Fastest in |
 | --- | --- | ---: | ---: |
@@ -202,7 +202,7 @@ Apple M5 Max, macOS 27.0.1, 24 December 2026.
 
 | Rank | Package | Version | Written in | Score | Tasks covered | Fastest in |
 | --- | --- | --- | --- | ---: | ---: | ---: |
-| 1 | **ludishtein-match** | 1.0.0 | Rust | **1.01** | 100% | 151 of 152 |
+| 1 | **ludishtein** | 1.0.0 | Rust | **1.01** | 100% | 151 of 152 |
 | 2 | symspell_rs | 7.0.1 | Rust | 2.78 | 70% | 0 of 34 |
 | 3 | rapidfuzz | 0.5.0 | Rust | 28.3 | 90% | 0 of 111 |
 | 4 | levenshtein | 1.0.5 | Rust | 214 | 70% | 0 of 34 |
@@ -219,7 +219,7 @@ Every package against every other. Each number is a percentage: the share of the
 
 |  | Package | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | ludishtein-match |  | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 97 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | (100) | (100) | (100) | 100 | (100) |
+| 1 | ludishtein |  | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 97 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | (100) | (100) | (100) | 100 | (100) |
 | 2 | symspell_rs | 0 |  | 100 | – | 100 | 100 | – | – | 100 | – | – | – | 91 | – | 93 | – | 100 | 100 | 100 | – | (100) | – | – | – | (100) | – | – |
 | 3 | rapidfuzz | 0 | 0 |  | 91 | 95 | 93 | 91 | 100 | 58 | 8 | 72 | 81 | 75 | 91 | 18 | 68 | 96 | 100 | 98 | 100 | 100 | 100 | – | (78) | (17) | 100 | – |
 | 4 | levenshtein | 0 | – | 9 |  | 69 | 41 | 94 | 100 | 33 | 5 | 0 | 25 | 9 | – | 0 | 40 | 36 | 57 | 86 | 100 | 100 | 40 | – | (44) | – | – | – |
@@ -253,7 +253,7 @@ The score for each kind of task, and the place there. A dash means that the pack
 
 | Package | Closest word | Two strings | With a limit | Scores (not counted) | Batches (not counted) | Edits (not counted) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | **1.00 · 1st** | **1.00 · 1st** | **1.01 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** |
+| **ludishtein** | **1.00 · 1st** | **1.00 · 1st** | **1.01 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** |
 | symspell_rs | 3.27 · 2nd | 1.78 · 3rd | 3.13 · 3rd | – | 8.12 · 2nd | – |
 | rapidfuzz | 251 · 4th | 2.45 · 5th | 4.16 · 5th | 3.27 · 2nd | 63.3 · 3rd | – |
 | levenshtein | 1,205 · 6th | 18.5 · 10th | 79.3 · 10th | – | 426 · 10th | – |
@@ -279,11 +279,11 @@ The score for each kind of task, and the place there. A dash means that the pack
 
 A package has an overall rank if it can search a list, compare two strings and compare them with a limit. The others are at the end of this table, with no overall score: an average over other kinds of task could not be compared with the scores of the ranked ones.
 
-If every kind of task that counts has the same weight, the order is different: ludishtein-match, symspell_rs, rapidfuzz, levenshtein, strsim, triple_accel, edit-distance, distance.
+If every kind of task that counts has the same weight, the order is different: ludishtein, symspell_rs, rapidfuzz, levenshtein, strsim, triple_accel, edit-distance, distance.
 
-The weights are our choice, so we also tried 10,000 random sets of them. With every one, ludishtein-match was first and distance last. The other places are less certain: symspell_rs was always 2nd; rapidfuzz was always 3rd; levenshtein was 4th to 6th; triple_accel and strsim were 4th to 7th; edit-distance was 6th to 7th.
+The weights are our choice, so we also tried 10,000 random sets of them. With every one, ludishtein was first and distance last. The other places are less certain: symspell_rs was always 2nd; rapidfuzz was always 3rd; levenshtein was 4th to 6th; triple_accel and strsim were 4th to 7th; edit-distance was 6th to 7th.
 
-Without ludishtein-match, each package is compared with the fastest of the others. Only the tests that at least two of them can do are counted. The packages with a dash have no overall score: to have one, a package must be able to search a list, compare two strings and compare them with a limit.
+Without ludishtein, each package is compared with the fastest of the others. Only the tests that at least two of them can do are counted. The packages with a dash have no overall score: to have one, a package must be able to search a list, compare two strings and compare them with a limit.
 
 | Rank | Package | Score | Fastest in |
 | --- | --- | ---: | ---: |
@@ -326,7 +326,7 @@ Provisional: the computer was busy with other work.
 
 | Rank | Package | Version | Written in | Score | Tasks covered | Fastest in |
 | --- | --- | --- | --- | ---: | ---: | ---: |
-| 1 | **ludishtein-match** | 1.0.0 | C++ | **1.00** | 100% | 109 of 109 |
+| 1 | **ludishtein** | 1.0.0 | C++ | **1.00** | 100% | 109 of 109 |
 | 2 | RapidFuzz | 4.0.1 | C++ | 12.4 | 100% | 0 of 109 |
 | 3 | Levenshtein | 0.28.0 | C++ | 78.6 | 80% | 0 of 54 |
 | 4 | polyleven | 0.12.0 | C | 87.8 | 70% | 0 of 25 |
@@ -346,7 +346,7 @@ Every package against every other. Each number is a percentage: the share of the
 
 |  | Package | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | ludishtein-match |  | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | (100) | (100) | (100) | (100) | 100 |
+| 1 | ludishtein |  | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | (100) | (100) | (100) | (100) | 100 |
 | 2 | RapidFuzz | 0 |  | 100 | 84 | 97 | 96 | 100 | 100 | 100 | 100 | 100 | 83 | (14) | (100) | (0) | (100) | 100 |
 | 3 | Levenshtein | 0 | 0 |  | 36 | 76 | 89 | 100 | 100 | 100 | 100 | 100 | 0 | (0) | (100) | – | – | (43) |
 | 4 | polyleven | 0 | 16 | 64 |  | 68 | 68 | 84 | 88 | 100 | 100 | 100 | 8 | (0) | (100) | – | – | – |
@@ -370,7 +370,7 @@ The score for each kind of task, and the place there. A dash means that the pack
 
 | Package | Closest word | Two strings | With a limit | Scores (not counted) | Batches | Edits (not counted) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** |
+| **ludishtein** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** | **1.00 · 1st** |
 | RapidFuzz | 99.5 · 3rd | 2.19 · 2nd | 1.85 · 2nd | 2.80 · 2nd | 5.86 · 2nd | 1.92 · 2nd |
 | Levenshtein | 2,097 · 6th | 2.51 · 3rd | 2.24 · 3rd | – | 149 · 5th | 4.30 · 3rd |
 | polyleven | 1,329 · 5th | 4.44 · 5th | 6.56 · 6th | – | 108 · 4th | – |
@@ -388,9 +388,9 @@ A package has an overall rank if it can search a list, compare two strings and c
 
 If every kind of task that counts has the same weight, the order is the same.
 
-The weights are our choice, so we also tried 10,000 random sets of them. With every one, ludishtein-match was first and nltk last. The other places are less certain: RapidFuzz was always 2nd; Levenshtein was 3rd to 4th; polyleven was 3rd to 6th; editdistpy was 4th to 5th; rustfuzz was 5th to 6th; textdistance was 7th to 10th; edlib and jellyfish were 8th to 10th; editdistance was 7th to 9th.
+The weights are our choice, so we also tried 10,000 random sets of them. With every one, ludishtein was first and nltk last. The other places are less certain: RapidFuzz was always 2nd; Levenshtein was 3rd to 4th; polyleven was 3rd to 6th; editdistpy was 4th to 5th; rustfuzz was 5th to 6th; textdistance was 7th to 10th; edlib and jellyfish were 8th to 10th; editdistance was 7th to 9th.
 
-Without ludishtein-match, each package is compared with the fastest of the others. Only the tests that at least two of them can do are counted. The packages with a dash have no overall score: to have one, a package must be able to search a list, compare two strings and compare them with a limit. At searching a list, symspellpy is the fastest of the others.
+Without ludishtein, each package is compared with the fastest of the others. Only the tests that at least two of them can do are counted. The packages with a dash have no overall score: to have one, a package must be able to search a list, compare two strings and compare them with a limit. At searching a list, symspellpy is the fastest of the others.
 
 | Rank | Package | Score | Fastest in |
 | --- | --- | ---: | ---: |
@@ -419,7 +419,7 @@ Apple M5 Max, macOS 27.0.1, 24 December 2026.
 
 <!-- bench:overall -->
 
-In each test, a package's time is divided by the time of the fastest package, so 1.0 is the best possible score and 2.0 means twice as long. The score for a kind of task is the geometric mean of these numbers. That is the usual mean for ratios: twice as long in one test and half as long in another cancel out. It is given if the package can do at least half of the tests of that kind. The overall score is the weighted geometric mean of the kinds of task that every ranked package of a language can do, with weights that we chose. For JavaScript/TypeScript, Python and C++, these are, in parts: closest word in a list 6, comparing two strings 3, comparing two strings with a limit 3, near-duplicates and batch distances 2. For Rust, these are, in parts: closest word in a list 2, comparing two strings 1, comparing two strings with a limit 1. The other kinds are shown as well but do not count, because only some of the packages have them. Only packages that can search a list, compare two strings and compare them with a limit have an overall rank. A test in which a package returned a different result does not count for that package. A test that only one package can do is left out. For ludishtein-match, the faster of `matcher` and `closest` counts in each test.
+In each test, a package's time is divided by the time of the fastest package, so 1.0 is the best possible score and 2.0 means twice as long. The score for a kind of task is the geometric mean of these numbers. That is the usual mean for ratios: twice as long in one test and half as long in another cancel out. It is given if the package can do at least half of the tests of that kind. The overall score is the weighted geometric mean of the kinds of task that every ranked package of a language can do, with weights that we chose. For JavaScript/TypeScript, Python and C++, these are, in parts: closest word in a list 6, comparing two strings 3, comparing two strings with a limit 3, near-duplicates and batch distances 2. For Rust, these are, in parts: closest word in a list 2, comparing two strings 1, comparing two strings with a limit 1. The other kinds are shown as well but do not count, because only some of the packages have them. Only packages that can search a list, compare two strings and compare them with a limit have an overall rank. A test in which a package returned a different result does not count for that package. A test that only one package can do is left out. For ludishtein, the faster of `matcher` and `closest` counts in each test.
 
 <!-- /bench:overall -->
 

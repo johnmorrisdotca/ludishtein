@@ -249,7 +249,7 @@ function atMost(first: string, second: string, limit: number, one: typeof scan, 
  *
  * @example
  * ```ts
- * import { distance } from "@johnmorrisdotca/ludishtein-match/small";
+ * import { distance } from "@johnmorrisdotca/ludishtein/small";
  *
  * console.log(distance("kitten", "sitting"), distance("kitten", "sitting", 1));
  * // 3 2
@@ -275,7 +275,7 @@ export function distance(first: string, second: string, limit?: number): number 
  *
  * @example
  * ```ts
- * import { closest } from "@johnmorrisdotca/ludishtein-match/small";
+ * import { closest } from "@johnmorrisdotca/ludishtein/small";
  *
  * console.log(closest("Quebeck", ["Ontario", "Quebec", "Manitoba"]));
  * // { word: 'Quebec', index: 1, distance: 1 }

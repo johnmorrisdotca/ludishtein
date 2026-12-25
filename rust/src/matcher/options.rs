@@ -23,7 +23,7 @@ type Normalize = Box<dyn Fn(&str) -> String + Send + Sync>;
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{Matcher, MatchOptions};
+/// use ludishtein::{Matcher, MatchOptions};
 ///
 /// // Ignore case, and count a swap as 1 edit.
 /// let options = MatchOptions::new().swaps(true).normalize(|text| text.to_lowercase());
@@ -44,7 +44,7 @@ impl MatchOptions {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::{closest_with, MatchOptions};
+    /// use ludishtein::{closest_with, MatchOptions};
     ///
     /// let words = ["push", "pull"];
     /// assert_eq!(closest_with("psuh", &words, None, &MatchOptions::new()).unwrap().distance, 2);
@@ -61,7 +61,7 @@ impl MatchOptions {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::{closest_with, MatchOptions};
+    /// use ludishtein::{closest_with, MatchOptions};
     ///
     /// let words = ["push", "pull"];
     /// let options = MatchOptions::new().swaps(true);
@@ -82,7 +82,7 @@ impl MatchOptions {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::{Matcher, MatchOptions};
+    /// use ludishtein::{Matcher, MatchOptions};
     ///
     /// // Ignore case, spaces and hyphens.
     /// let options = MatchOptions::new().normalize(|text| text.to_lowercase().replace([' ', '-'], ""));
@@ -112,7 +112,7 @@ impl MatchOptions {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::{Matcher, MatchOptions};
+    /// use ludishtein::{Matcher, MatchOptions};
     ///
     /// let provinces = ["Newfoundland and Labrador", "Prince Edward Island", "Saskatchewan"];
     /// let matcher = Matcher::with_options(&provinces, MatchOptions::new().prepare_for(3));

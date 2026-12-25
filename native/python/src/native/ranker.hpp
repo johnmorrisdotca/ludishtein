@@ -4,15 +4,15 @@
 #include <memory>
 #include <vector>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
 #include "measures.hpp"
 #include "words.hpp"
 
 namespace {
 
-namespace lm = ludishtein_match;
-namespace ld = ludishtein_match::detail;
+namespace lm = ludishtein;
+namespace ld = ludishtein::detail;
 
 struct RankerState : Words {
     Ref own;  // A scorer of the caller's own, and then the words as they are compared.

@@ -155,7 +155,7 @@ export function numbers(data: Data, name: string, { shown: tests = [], table: ma
     made?.() ?? (data.kind === "tests" ? ofTests(data, tests, state.follow) : ofRowsOrGrid(data as Rows | Grid));
   const save = element("a", say("download"));
   save.className = "fam-button lg-save";
-  save.download = `ludishtein-match-${name}.csv`;
+  save.download = `ludishtein-${name}.csv`;
   // A spreadsheet needs the mark at the start to read Japanese.
   save.href = `data:text/csv;charset=utf-8,${encodeURIComponent(`\ufeff${toFile(data, table, tests)}`)}`;
   return element("div", ...(data.kind === "grid" ? meaning(data) : []), sorted(table, data.title, state), save);

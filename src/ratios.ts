@@ -26,7 +26,7 @@ import { compareWords } from "./words.js";
  *
  * @example
  * ```ts
- * import { ratio } from "@johnmorrisdotca/ludishtein-match";
+ * import { ratio } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(ratio("this is a test", "this is a test!").toFixed(1));
  * // 96.6
@@ -47,7 +47,7 @@ export function ratio(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { quickRatio, ratio } from "@johnmorrisdotca/ludishtein-match";
+ * import { quickRatio, ratio } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(ratio("", ""), quickRatio("", ""), quickRatio("abcd", "abxd"));
  * // 100 0 75
@@ -68,7 +68,7 @@ export function quickRatio(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { partialRatio, ratio } from "@johnmorrisdotca/ludishtein-match";
+ * import { partialRatio, ratio } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(partialRatio("Blue Jays", "Toronto Blue Jays"), ratio("Blue Jays", "Toronto Blue Jays").toFixed(1));
  * // 100 69.2
@@ -91,7 +91,7 @@ export function partialRatio(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { partialMatch, type PartialMatch } from "@johnmorrisdotca/ludishtein-match";
+ * import { partialMatch, type PartialMatch } from "@johnmorrisdotca/ludishtein";
  *
  * const found: PartialMatch = partialMatch("Blue Jays", "Toronto Blue Jays");
  * console.log(found);
@@ -120,7 +120,7 @@ export interface PartialMatch {
  *
  * @example
  * ```ts
- * import { partialMatch } from "@johnmorrisdotca/ludishtein-match";
+ * import { partialMatch } from "@johnmorrisdotca/ludishtein";
  *
  * const title = "The Hockey Sweater, by Roch Carrier";
  * const { score, start, end } = partialMatch("Hockey Swaeter", title);
@@ -150,7 +150,7 @@ export function partialMatch(first: string, second: string): PartialMatch {
  *
  * @example
  * ```ts
- * import { ratio, tokenSortRatio } from "@johnmorrisdotca/ludishtein-match";
+ * import { ratio, tokenSortRatio } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(tokenSortRatio("Margaret Atwood", "Atwood Margaret"), ratio("Margaret Atwood", "Atwood Margaret").toFixed(1));
  * // 100 53.3
@@ -172,7 +172,7 @@ export function tokenSortRatio(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { tokenSetRatio } from "@johnmorrisdotca/ludishtein-match";
+ * import { tokenSetRatio } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(tokenSetRatio("University of Toronto", "Toronto University of of"));
  * // 100
@@ -195,7 +195,7 @@ export function tokenSetRatio(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { tokenRatio } from "@johnmorrisdotca/ludishtein-match";
+ * import { tokenRatio } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(tokenRatio("Banff National Park", "National Park Banff Alberta"));
  * // 100
@@ -216,7 +216,7 @@ export function tokenRatio(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { partialRatio, partialTokenSortRatio } from "@johnmorrisdotca/ludishtein-match";
+ * import { partialRatio, partialTokenSortRatio } from "@johnmorrisdotca/ludishtein";
  *
  * const [name, title] = ["Ontario Lake", "map of Lake Ontario"];
  * console.log(partialTokenSortRatio(name, title), partialRatio(name, title).toFixed(1));
@@ -239,7 +239,7 @@ export function partialTokenSortRatio(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { partialTokenSetRatio } from "@johnmorrisdotca/ludishtein-match";
+ * import { partialTokenSetRatio } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(partialTokenSetRatio("Port Moody", "Moody Blues"), partialTokenSetRatio("Regina", "Virginia Woolf").toFixed(1));
  * // 100 66.7
@@ -260,7 +260,7 @@ export function partialTokenSetRatio(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { partialTokenRatio } from "@johnmorrisdotca/ludishtein-match";
+ * import { partialTokenRatio } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(partialTokenRatio("Port Moody", "Moody Blues"));
  * // 100
@@ -283,7 +283,7 @@ export function partialTokenRatio(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { ratio, weightedRatio } from "@johnmorrisdotca/ludishtein-match";
+ * import { ratio, weightedRatio } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(weightedRatio("Atwood Margaret", "Margaret Atwood"), ratio("Atwood Margaret", "Margaret Atwood").toFixed(1));
  * // 95 53.3

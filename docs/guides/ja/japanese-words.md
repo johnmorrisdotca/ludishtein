@@ -8,7 +8,7 @@ description: "かなと漢字の上限、ひらがなとカタカナ、全角と
 特別な設定はいりません。ほかの言語の文字と同じように、かなも漢字も 1 文字と数えます。
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["図書館", "美術館", "博物館", "映画館"]);
 
@@ -27,7 +27,7 @@ console.log(didYouMean("図書間", 1));
 日常語の多くは、2〜3 文字で書きます。2 文字の単語には、1 文字違いの単語が何十もあります。上限を 1 にすると、意図した単語よりも、関係のない単語が見つかることのほうが多くなります。
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["会社", "会議", "会話", "会館", "社会"]);
 
@@ -42,7 +42,7 @@ console.log(didYouMean.search("会員", 9, 1).map(({ word }) => word));
 読みと表記を同じリストに入れ、`index` で元の項目を取り出します。
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const entries = [
   { reading: "としょかん", written: "図書館", meaning: "library" },
@@ -66,7 +66,7 @@ npm install @johnmorrisdotca/jisho
 ```
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 import { COMMON_WORDS } from "@johnmorrisdotca/jisho/words-common";
 
 const entries = COMMON_WORDS.rows.map((row) => row.split("\t"));
@@ -88,7 +88,7 @@ console.log(found && entries[found.index].slice(0, 2));
 「ｶﾞｸｾｲ」と「ガクセイ」、それに「カ」と濁点の 2 文字でできた「ガ」は、同じに見えても別の文字です。半角カナは、古いシステムからコピーした文字列によくあります。濁点が分かれた文字は、Mac のファイル名に出てくることがあります。`normalize("NFKC")` をかけると、すべて同じ文字になります。`fold` は、これに加えて大文字を小文字にします。
 
 ```ts
-import { distance, fold } from "@johnmorrisdotca/ludishtein-match";
+import { distance, fold } from "@johnmorrisdotca/ludishtein";
 
 const halfWidth = "ｶﾞｸｾｲ";
 const separateMark = "カ\u3099クセイ";
@@ -104,7 +104,7 @@ console.log(distance("ガクセイ", fold(halfWidth)), distance("ガクセイ", 
 ### ひらがなとカタカナを区別しない
 
 ```ts
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const kana = (text: string) => fold(text).replace(/[ァ-ヶ]/g, (one) => String.fromCharCode(one.charCodeAt(0) - 0x60));
 const didYouMean = matcher(["ラーメン", "うどん", "そば"], { normalize: kana });
@@ -118,7 +118,7 @@ console.log(didYouMean("らーめん", 0)?.word, didYouMean("ｳﾄﾞﾝ", 0)?.
 「コンピューター」を「コンピュータ」と書いたり、「ー」を付け忘れたりするのは、よくあることです。上限が 1 なら、そのままでも見つかります。違いとして数えたくないときは、この文字を取り除きます。
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 const loose = (text: string) => text.normalize("NFKC").replace(/[ーっッ]/g, "");
 
@@ -143,7 +143,7 @@ npm install @johnmorrisdotca/nanori
 ```
 
 ```js no-check
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 import { romajiKey, toRomaji } from "@johnmorrisdotca/nanori/romaji";
 
 const cities = [
@@ -170,7 +170,7 @@ console.log(cities[find("toukyuo", 1).index].written, cities[find("Saporo", 1).i
 日本語は単語の間に空白がありません。そのため、`tokenSetRatio` のように単語ごとに比べる関数では、文全体が一つの単語になります。`ratio` か `partialRatio` を使うか、先に単語に分けてください。
 
 ```ts
-import { partialRatio } from "@johnmorrisdotca/ludishtein-match";
+import { partialRatio } from "@johnmorrisdotca/ludishtein";
 
 console.log(partialRatio("美術館", "東京国立近代美術館"));
 // 100
@@ -186,7 +186,7 @@ console.log(words.join(" "));
 
 入力した単語一つにかかる時間（マイクロ秒）。小さいほど速いです。
 
-| 内容 | ludishtein-match | ほかで最速 | RapidFuzz（最速の呼び方） | ludishtein-match は |
+| 内容 | ludishtein | ほかで最速 | RapidFuzz（最速の呼び方） | ludishtein は |
 | --- | ---: | ---: | ---: | ---: |
 | 日本語の単語（かな）（23,101 語）、1 文字違いまで | **0.279** | symspell-ts 2.16 | RapidFuzz（全コア）2.98 · 10 倍速い | **7.7 倍速い** |
 | 日本語の単語（かな）（23,101 語）、2 文字違いまで | **0.744** | RapidFuzz（全コア）3.60 | RapidFuzz（全コア）3.60 · 4.8 倍速い | **4.8 倍速い** |

@@ -9,7 +9,7 @@
   1.95
  ],
  "versions": {
-  "ludishtein-match": "1.0.0",
+  "ludishtein": "1.0.0",
   "fst": "0.4.7",
   "bk-tree": "0.5.0",
   "rapidfuzz": "0.5.0",
@@ -45,7 +45,7 @@
    {
     "test": "1000 words, within 1",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 110.8,
       "wrong": 0
      },
@@ -99,7 +99,7 @@
    {
     "test": "1000 words, within 2",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 218.7,
       "wrong": 0
      },
@@ -153,7 +153,7 @@
    {
     "test": "10000 words, within 1",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 120.1,
       "wrong": 0
      },
@@ -207,7 +207,7 @@
    {
     "test": "10000 words, within 2",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 283.5,
       "wrong": 0
      },
@@ -261,7 +261,7 @@
    {
     "test": "100000 words, within 1",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 172.8,
       "wrong": 0
      },
@@ -315,7 +315,7 @@
    {
     "test": "100000 words, within 2",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 533.2,
       "wrong": 0
      },
@@ -369,7 +369,7 @@
    {
     "test": "20377 words of english.txt, within 1",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 101.9,
       "wrong": 0
      },
@@ -423,7 +423,7 @@
    {
     "test": "20377 words of english.txt, within 2",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 189.8,
       "wrong": 0
      },
@@ -477,7 +477,7 @@
    {
     "test": "46056 words of japanese.txt, within 1",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 162.1,
       "wrong": 0
      },
@@ -514,7 +514,7 @@
    {
     "test": "46056 words of japanese.txt, within 2",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 356.2,
       "wrong": 0
      },
@@ -551,7 +551,7 @@
    {
     "test": "1000 words, within 1, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 152.1,
       "wrong": 0
      },
@@ -585,7 +585,7 @@
    {
     "test": "1000 words, within 2, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 390.9,
       "wrong": 0
      },
@@ -619,7 +619,7 @@
    {
     "test": "10000 words, within 1, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 163.8,
       "wrong": 0
      },
@@ -653,7 +653,7 @@
    {
     "test": "10000 words, within 2, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 443.9,
       "wrong": 0
      },
@@ -687,7 +687,7 @@
    {
     "test": "100000 words, within 1, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 240,
       "wrong": 0
      },
@@ -721,7 +721,7 @@
    {
     "test": "100000 words, within 2, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 732.5,
       "wrong": 0
      },
@@ -755,7 +755,7 @@
    {
     "test": "20377 words of english.txt, within 1, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 140.4,
       "wrong": 0
      },
@@ -789,7 +789,7 @@
    {
     "test": "20377 words of english.txt, within 2, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 277.9,
       "wrong": 0
      },
@@ -823,7 +823,7 @@
    {
     "test": "46056 words of japanese.txt, within 1, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 231,
       "wrong": 0
      },
@@ -852,7 +852,7 @@
    {
     "test": "46056 words of japanese.txt, within 2, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 503.2,
       "wrong": 0
      },
@@ -883,7 +883,7 @@
    {
     "test": "4 letters, random",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 6.1,
       "wrong": 0
      },
@@ -961,7 +961,7 @@
    {
     "test": "8 letters, random",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 12.2,
       "wrong": 0
      },
@@ -1039,7 +1039,7 @@
    {
     "test": "16 letters, random",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 27,
       "wrong": 0
      },
@@ -1117,7 +1117,7 @@
    {
     "test": "31 letters, random",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 69.5,
       "wrong": 0
      },
@@ -1195,7 +1195,7 @@
    {
     "test": "64 letters, random",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 108.1,
       "wrong": 0
      },
@@ -1273,7 +1273,7 @@
    {
     "test": "256 letters, random",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 1500.2,
       "wrong": 0
      },
@@ -1351,7 +1351,7 @@
    {
     "test": "1024 letters, random",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 15095.3,
       "wrong": 0
      },
@@ -1429,7 +1429,7 @@
    {
     "test": "4 letters, typing mistakes",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 6.7,
       "wrong": 0
      },
@@ -1507,7 +1507,7 @@
    {
     "test": "8 letters, typing mistakes",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 4.6,
       "wrong": 0
      },
@@ -1585,7 +1585,7 @@
    {
     "test": "16 letters, typing mistakes",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 12.4,
       "wrong": 0
      },
@@ -1663,7 +1663,7 @@
    {
     "test": "31 letters, typing mistakes",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 14.6,
       "wrong": 0
      },
@@ -1741,7 +1741,7 @@
    {
     "test": "64 letters, typing mistakes",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 93.7,
       "wrong": 0
      },
@@ -1819,7 +1819,7 @@
    {
     "test": "256 letters, typing mistakes",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 541.6,
       "wrong": 0
      },
@@ -1897,7 +1897,7 @@
    {
     "test": "1024 letters, typing mistakes",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 4836.8,
       "wrong": 0
      },
@@ -1975,7 +1975,7 @@
    {
     "test": "4 letters, random, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 7.1,
       "wrong": 0
      },
@@ -2025,7 +2025,7 @@
    {
     "test": "8 letters, random, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 14.3,
       "wrong": 0
      },
@@ -2075,7 +2075,7 @@
    {
     "test": "16 letters, random, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 30.8,
       "wrong": 0
      },
@@ -2125,7 +2125,7 @@
    {
     "test": "31 letters, random, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 77,
       "wrong": 0
      },
@@ -2175,7 +2175,7 @@
    {
     "test": "64 letters, random, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 148.3,
       "wrong": 0
      },
@@ -2225,7 +2225,7 @@
    {
     "test": "256 letters, random, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 1897.8,
       "wrong": 0
      },
@@ -2275,7 +2275,7 @@
    {
     "test": "1024 letters, random, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 19037.3,
       "wrong": 0
      },
@@ -2325,7 +2325,7 @@
    {
     "test": "4 letters, typing mistakes, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 7.6,
       "wrong": 0
      },
@@ -2375,7 +2375,7 @@
    {
     "test": "8 letters, typing mistakes, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 5.2,
       "wrong": 0
      },
@@ -2425,7 +2425,7 @@
    {
     "test": "16 letters, typing mistakes, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 12.3,
       "wrong": 0
      },
@@ -2475,7 +2475,7 @@
    {
     "test": "31 letters, typing mistakes, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 13,
       "wrong": 0
      },
@@ -2525,7 +2525,7 @@
    {
     "test": "64 letters, typing mistakes, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 115.4,
       "wrong": 0
      },
@@ -2575,7 +2575,7 @@
    {
     "test": "256 letters, typing mistakes, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 798.2,
       "wrong": 0
      },
@@ -2625,7 +2625,7 @@
    {
     "test": "1024 letters, typing mistakes, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 6565.6,
       "wrong": 0
      },
@@ -2677,7 +2677,7 @@
    {
     "test": "8 letters, random, no more than 2",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 12.6,
       "wrong": 0
      },
@@ -2731,7 +2731,7 @@
    {
     "test": "31 letters, random, no more than 3",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 23.6,
       "wrong": 0
      },
@@ -2785,7 +2785,7 @@
    {
     "test": "256 letters, random, no more than 16",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 86.4,
       "wrong": 0
      },
@@ -2839,7 +2839,7 @@
    {
     "test": "1024 letters, random, no more than 64",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 672.3,
       "wrong": 0
      },
@@ -2893,7 +2893,7 @@
    {
     "test": "8 letters, typing mistakes, no more than 2",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 4.7,
       "wrong": 0
      },
@@ -2947,7 +2947,7 @@
    {
     "test": "31 letters, typing mistakes, no more than 3",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 13.4,
       "wrong": 0
      },
@@ -3001,7 +3001,7 @@
    {
     "test": "256 letters, typing mistakes, no more than 16",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 472.5,
       "wrong": 0
      },
@@ -3055,7 +3055,7 @@
    {
     "test": "1024 letters, typing mistakes, no more than 64",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 3417.9,
       "wrong": 0
      },
@@ -3109,7 +3109,7 @@
    {
     "test": "8 letters, random, no more than 2, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 14.5,
       "wrong": 0
      },
@@ -3139,7 +3139,7 @@
    {
     "test": "31 letters, random, no more than 3, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 26.1,
       "wrong": 0
      },
@@ -3169,7 +3169,7 @@
    {
     "test": "256 letters, random, no more than 16, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 97,
       "wrong": 0
      },
@@ -3199,7 +3199,7 @@
    {
     "test": "1024 letters, random, no more than 64, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 765.3,
       "wrong": 0
      },
@@ -3229,7 +3229,7 @@
    {
     "test": "8 letters, typing mistakes, no more than 2, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 4.6,
       "wrong": 0
      },
@@ -3259,7 +3259,7 @@
    {
     "test": "31 letters, typing mistakes, no more than 3, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 13.3,
       "wrong": 0
      },
@@ -3289,7 +3289,7 @@
    {
     "test": "256 letters, typing mistakes, no more than 16, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 802.5,
       "wrong": 0
      },
@@ -3319,7 +3319,7 @@
    {
     "test": "1024 letters, typing mistakes, no more than 64, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 4943.8,
       "wrong": 0
      },
@@ -3351,7 +3351,7 @@
    {
     "test": "distance, two words",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 5.7,
       "wrong": 0
      },
@@ -3413,7 +3413,7 @@
    {
     "test": "osa, two words",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 6,
       "wrong": 0
      },
@@ -3459,7 +3459,7 @@
    {
     "test": "damerau_distance, two words",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 9,
       "wrong": 0
      },
@@ -3500,7 +3500,7 @@
    {
     "test": "indel_distance, two words",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 7.4,
       "wrong": 0
      },
@@ -3513,7 +3513,7 @@
    {
     "test": "lcs_length, two words",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 7.2,
       "wrong": 0
      },
@@ -3530,7 +3530,7 @@
    {
     "test": "hamming_distance, two words",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 1.5,
       "wrong": 0
      },
@@ -3580,7 +3580,7 @@
    {
     "test": "jaro, two words",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 18,
       "wrong": 0
      },
@@ -3625,7 +3625,7 @@
    {
     "test": "jaro_winkler, two words",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 18.4,
       "wrong": 0
      },
@@ -3678,7 +3678,7 @@
    {
     "test": "distance, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 16.6,
       "wrong": 0
      },
@@ -3740,7 +3740,7 @@
    {
     "test": "osa, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 17.8,
       "wrong": 0
      },
@@ -3786,7 +3786,7 @@
    {
     "test": "damerau_distance, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 23.1,
       "wrong": 0
      },
@@ -3827,7 +3827,7 @@
    {
     "test": "indel_distance, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 11.7,
       "wrong": 0
      },
@@ -3840,7 +3840,7 @@
    {
     "test": "lcs_length, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 11.2,
       "wrong": 0
      },
@@ -3857,7 +3857,7 @@
    {
     "test": "hamming_distance, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 2,
       "wrong": 0
      },
@@ -3907,7 +3907,7 @@
    {
     "test": "jaro, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 26.9,
       "wrong": 0
      },
@@ -3952,7 +3952,7 @@
    {
     "test": "jaro_winkler, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 27.2,
       "wrong": 0
      },
@@ -4005,7 +4005,7 @@
    {
     "test": "ratio, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 11.9,
       "wrong": 0
      },
@@ -4030,7 +4030,7 @@
    {
     "test": "partial_ratio, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 52.7,
       "wrong": 0
      },
@@ -4051,7 +4051,7 @@
    {
     "test": "token_sort_ratio, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 76.3,
       "wrong": 0
      },
@@ -4072,7 +4072,7 @@
    {
     "test": "token_set_ratio, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 88.7,
       "wrong": 0
      },
@@ -4093,7 +4093,7 @@
    {
     "test": "token_ratio, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 92.3,
       "wrong": 0
      },
@@ -4106,7 +4106,7 @@
    {
     "test": "partial_token_sort_ratio, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 116.2,
       "wrong": 0
      },
@@ -4127,7 +4127,7 @@
    {
     "test": "partial_token_set_ratio, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 91.8,
       "wrong": 0
      },
@@ -4148,7 +4148,7 @@
    {
     "test": "partial_token_ratio, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 90.2,
       "wrong": 0
      },
@@ -4161,7 +4161,7 @@
    {
     "test": "weighted_ratio, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 87,
       "wrong": 0
      },
@@ -4182,7 +4182,7 @@
    {
     "test": "quick_ratio, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 12.1,
       "wrong": 0
      },
@@ -4203,7 +4203,7 @@
    {
     "test": "distance, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 165.1,
       "wrong": 0
      },
@@ -4265,7 +4265,7 @@
    {
     "test": "osa, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 196.5,
       "wrong": 0
      },
@@ -4311,7 +4311,7 @@
    {
     "test": "damerau_distance, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 320.4,
       "wrong": 0
      },
@@ -4352,7 +4352,7 @@
    {
     "test": "indel_distance, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 94.6,
       "wrong": 0
      },
@@ -4365,7 +4365,7 @@
    {
     "test": "lcs_length, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 94.8,
       "wrong": 0
      },
@@ -4382,7 +4382,7 @@
    {
     "test": "hamming_distance, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 4.8,
       "wrong": 0
      },
@@ -4432,7 +4432,7 @@
    {
     "test": "jaro, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 151.9,
       "wrong": 0
      },
@@ -4477,7 +4477,7 @@
    {
     "test": "jaro_winkler, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 156.3,
       "wrong": 0
      },
@@ -4530,7 +4530,7 @@
    {
     "test": "ratio, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 96.6,
       "wrong": 0
      },
@@ -4555,7 +4555,7 @@
    {
     "test": "partial_ratio, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 486.2,
       "wrong": 0
      },
@@ -4576,7 +4576,7 @@
    {
     "test": "token_sort_ratio, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 698.7,
       "wrong": 0
      },
@@ -4597,7 +4597,7 @@
    {
     "test": "token_set_ratio, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 890.1,
       "wrong": 0
      },
@@ -4618,7 +4618,7 @@
    {
     "test": "token_ratio, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 927.7,
       "wrong": 0
      },
@@ -4631,7 +4631,7 @@
    {
     "test": "partial_token_sort_ratio, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 1181.1,
       "wrong": 0
      },
@@ -4652,7 +4652,7 @@
    {
     "test": "partial_token_set_ratio, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 970.2,
       "wrong": 0
      },
@@ -4673,7 +4673,7 @@
    {
     "test": "partial_token_ratio, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 959.2,
       "wrong": 0
      },
@@ -4686,7 +4686,7 @@
    {
     "test": "weighted_ratio, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 1057.1,
       "wrong": 0
      },
@@ -4707,7 +4707,7 @@
    {
     "test": "quick_ratio, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 96.3,
       "wrong": 0
      },
@@ -4728,7 +4728,7 @@
    {
     "test": "distance, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 1576.7,
       "wrong": 0
      },
@@ -4790,7 +4790,7 @@
    {
     "test": "osa, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 1912,
       "wrong": 0
      },
@@ -4836,7 +4836,7 @@
    {
     "test": "damerau_distance, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 6454.9,
       "wrong": 0
      },
@@ -4877,7 +4877,7 @@
    {
     "test": "indel_distance, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 700.5,
       "wrong": 0
      },
@@ -4890,7 +4890,7 @@
    {
     "test": "lcs_length, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 703.8,
       "wrong": 0
      },
@@ -4907,7 +4907,7 @@
    {
     "test": "hamming_distance, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 12.6,
       "wrong": 0
      },
@@ -4957,7 +4957,7 @@
    {
     "test": "jaro, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 702.5,
       "wrong": 0
      },
@@ -5002,7 +5002,7 @@
    {
     "test": "jaro_winkler, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 702.2,
       "wrong": 0
      },
@@ -5055,7 +5055,7 @@
    {
     "test": "ratio, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 714,
       "wrong": 0
      },
@@ -5080,7 +5080,7 @@
    {
     "test": "partial_ratio, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 4704.3,
       "wrong": 0
      },
@@ -5101,7 +5101,7 @@
    {
     "test": "token_sort_ratio, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 3958.2,
       "wrong": 0
      },
@@ -5122,7 +5122,7 @@
    {
     "test": "token_set_ratio, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 4823,
       "wrong": 0
      },
@@ -5143,7 +5143,7 @@
    {
     "test": "token_ratio, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 5348.8,
       "wrong": 0
      },
@@ -5156,7 +5156,7 @@
    {
     "test": "partial_token_sort_ratio, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 7781.8,
       "wrong": 0
      },
@@ -5177,7 +5177,7 @@
    {
     "test": "partial_token_set_ratio, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 4897,
       "wrong": 0
      },
@@ -5198,7 +5198,7 @@
    {
     "test": "partial_token_ratio, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 4950.7,
       "wrong": 0
      },
@@ -5211,7 +5211,7 @@
    {
     "test": "weighted_ratio, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 5122.7,
       "wrong": 0
      },
@@ -5232,7 +5232,7 @@
    {
     "test": "quick_ratio, two paragraphs",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 693.4,
       "wrong": 0
      },
@@ -5253,7 +5253,7 @@
    {
     "test": "the best of 1,000 names, weighted_ratio",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 2157.3,
       "wrong": 0
      },
@@ -5274,7 +5274,7 @@
    {
     "test": "the 5 best of 1,000 names, weighted_ratio",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 25137.5,
       "wrong": 0
      },
@@ -5291,7 +5291,7 @@
    {
     "test": "the best of 1,000 names, ratio",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 2152.8,
       "wrong": 0
      },
@@ -5316,7 +5316,7 @@
    {
     "test": "the 5 best of 1,000 names, ratio",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 4130.8,
       "wrong": 0
      },
@@ -5337,7 +5337,7 @@
    {
     "test": "the best of 1,000 names, similarity",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 5256.6,
       "wrong": 0
      },
@@ -5366,7 +5366,7 @@
    {
     "test": "the 5 best of 1,000 names, similarity",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 15293.6,
       "wrong": 0
      },
@@ -5395,7 +5395,7 @@
    {
     "test": "the best of 10,000 names, weighted_ratio",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 11227.5,
       "wrong": 0
      },
@@ -5416,7 +5416,7 @@
    {
     "test": "the 5 best of 10,000 names, weighted_ratio",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 87523.4,
       "wrong": 0
      },
@@ -5433,7 +5433,7 @@
    {
     "test": "the best of 10,000 names, ratio",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 12439.5,
       "wrong": 0
      },
@@ -5458,7 +5458,7 @@
    {
     "test": "the 5 best of 10,000 names, ratio",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 21770.8,
       "wrong": 0
      },
@@ -5479,7 +5479,7 @@
    {
     "test": "the best of 10,000 names, similarity",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 20054.4,
       "wrong": 0
      },
@@ -5508,7 +5508,7 @@
    {
     "test": "the 5 best of 10,000 names, similarity",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 51024.1,
       "wrong": 0
      },
@@ -5539,7 +5539,7 @@
    {
     "test": "1000 names, every pair within 2",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 189515.1,
       "wrong": 0
      },
@@ -5593,7 +5593,7 @@
    {
     "test": "10000 names, every pair within 2",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 2272354,
       "wrong": 0
      },
@@ -5639,7 +5639,7 @@
    {
     "test": "1000 names, every pair within 2, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 448972.2,
       "wrong": 0
      },
@@ -5673,7 +5673,7 @@
    {
     "test": "10000 names, every pair within 2, swaps as one edit",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 5160291,
       "wrong": 0
      },
@@ -5709,7 +5709,7 @@
    {
     "test": "10 characters, typing mistakes",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 23.2,
       "wrong": 0
      },
@@ -5735,7 +5735,7 @@
    {
     "test": "100 characters, typing mistakes",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 315.5,
       "wrong": 0
      },
@@ -5761,7 +5761,7 @@
    {
     "test": "100 characters, random",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 874.9,
       "wrong": 0
      },
@@ -5787,7 +5787,7 @@
    {
     "test": "1000 characters, typing mistakes",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 6639.4,
       "wrong": 0
      },
@@ -5813,7 +5813,7 @@
    {
     "test": "edit operations, two words",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 32.5,
       "wrong": 0
      },
@@ -5839,7 +5839,7 @@
    {
     "test": "edit operations, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 64.6,
       "wrong": 0
      },
@@ -5865,7 +5865,7 @@
    {
     "test": "edit operations, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 503.6,
       "wrong": 0
      },
@@ -5891,7 +5891,7 @@
    {
     "test": "edit blocks, two words",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 50.6,
       "wrong": 0
      },
@@ -5909,7 +5909,7 @@
    {
     "test": "edit blocks, two names",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 103.7,
       "wrong": 0
      },
@@ -5927,7 +5927,7 @@
    {
     "test": "edit blocks, two sentences",
     "results": {
-     "ludishtein-match": {
+     "ludishtein": {
       "time": 642.6,
       "wrong": 0
      },

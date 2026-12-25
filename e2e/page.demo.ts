@@ -141,22 +141,22 @@ test("the install commands copy, and each language has its own", async ({ page, 
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
   await page.locator(".install").getByRole("button", { name: "Copy" }).click();
   await expect(page.locator(".install button")).toHaveText("Copied");
-  expect(await clipboard()).toBe("npm install @johnmorrisdotca/ludishtein-match");
+  expect(await clipboard()).toBe("npm install @johnmorrisdotca/ludishtein");
   for (const [way, command] of [
-    ["pnpm", "pnpm add @johnmorrisdotca/ludishtein-match"],
-    ["Yarn", "yarn add @johnmorrisdotca/ludishtein-match"],
-    ["Bun", "bun add @johnmorrisdotca/ludishtein-match"],
-    ["Deno", "deno add npm:@johnmorrisdotca/ludishtein-match"],
-    ["Python", "pip install ludishtein-match"],
-    ["Rust", "cargo add ludishtein-match"],
+    ["pnpm", "pnpm add @johnmorrisdotca/ludishtein"],
+    ["Yarn", "yarn add @johnmorrisdotca/ludishtein"],
+    ["Bun", "bun add @johnmorrisdotca/ludishtein"],
+    ["Deno", "deno add npm:@johnmorrisdotca/ludishtein"],
+    ["Python", "pip install ludishtein"],
+    ["Rust", "cargo add ludishtein"],
   ] as const) {
     await page.locator("#managers").getByRole("button", { name: way, exact: true }).click();
     await expect(page.locator("#command")).toHaveText(command);
   }
   await page.locator("#copy-command").click();
-  expect(await clipboard()).toBe("cargo add ludishtein-match");
+  expect(await clipboard()).toBe("cargo add ludishtein");
   await page.locator("#managers").getByRole("button", { name: "C++" }).click();
-  await expect(page.locator("#command")).toContainText("git clone https://github.com/johnmorrisdotca/ludishtein-match");
+  await expect(page.locator("#command")).toContainText("git clone https://github.com/johnmorrisdotca/ludishtein");
   await page.locator("#managers").getByRole("button", { name: "Script tag" }).click();
   await expect(page.locator("#command")).toContainText("cdn.jsdelivr.net");
   await expect(page.locator("#example-box")).toBeHidden();
@@ -198,7 +198,7 @@ for (const [group, name, rows] of [
       await expect(cell.locator("b")).toHaveText(/^(same speed|[\d,.]+×|\d+(nd|rd|th), [\d,.]+× slower)$/);
       await cell.click();
       await expect(page.locator("#bars li[data-ours]")).toHaveCount(1);
-      await expect(page.locator("#chosen-note")).not.toContainText("ludishtein-match returned other results");
+      await expect(page.locator("#chosen-note")).not.toContainText("ludishtein returned other results");
     }
     await page.screenshot({
       fullPage: info.project.name === "desk",
@@ -388,7 +388,7 @@ test("the packages are compared right under the search, in three kinds of table 
       continue;
     }
     for (const [view, name] of [
-      ["others", "Without ludishtein-match"],
+      ["others", "Without ludishtein"],
       ["all", "Overall ranking"],
       ["pairs", "Head to head"],
     ] as const) {
@@ -417,7 +417,7 @@ test("the packages are compared right under the search, in three kinds of table 
     "true",
   );
   if (info.project.name === "phone" && languages.some((one) => one.id === "rust")) {
-    const open = page.locator("#ranking").getByRole("button", { name: "ludishtein-match" });
+    const open = page.locator("#ranking").getByRole("button", { name: "ludishtein" });
     await open.click();
     await expect(open).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator("#ranking tr.detail").first()).toContainText("Closest word in a list");

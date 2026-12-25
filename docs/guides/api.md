@@ -5,7 +5,7 @@ order: 20
 description: "Every function, argument and default on one page."
 ---
 
-[The full reference](https://johnmorrisdotca.github.io/ludishtein-match/docs/) has a page for each function, with its types and an example. This page lists all of them.
+[The full reference](https://johnmorrisdotca.github.io/ludishtein/docs/) has a page for each function, with its types and an example. This page lists all of them.
 
 ## One lookup or many
 
@@ -49,7 +49,7 @@ description: "Every function, argument and default on one page."
 
 ## Measures in the second import
 
-From `@johnmorrisdotca/ludishtein-match/extra`. [Extra measures](extra-measures.md) has an example of each.
+From `@johnmorrisdotca/ludishtein/extra`. [Extra measures](extra-measures.md) has an example of each.
 
 | Call | Returns |
 |---|---|
@@ -69,7 +69,7 @@ From `@johnmorrisdotca/ludishtein-match/extra`. [Extra measures](extra-measures.
 
 ## The small import
 
-From `@johnmorrisdotca/ludishtein-match/small`: `distance` and `closest` in under 2 kB, minified and gzipped. They take the same arguments, give the same answers and throw the same errors as those of the main import.
+From `@johnmorrisdotca/ludishtein/small`: `distance` and `closest` in under 2 kB, minified and gzipped. They take the same arguments, give the same answers and throw the same errors as those of the main import.
 
 | Call | Returns |
 |---|---|
@@ -77,7 +77,7 @@ From `@johnmorrisdotca/ludishtein-match/small`: `distance` and `closest` in unde
 | `closest(query, words, maxDistance?, options?)` | a `Match`, or `undefined`; the options are `swaps` and `normalize` |
 
 ```ts
-import { closest, distance } from "@johnmorrisdotca/ludishtein-match/small";
+import { closest, distance } from "@johnmorrisdotca/ludishtein/small";
 
 console.log(distance("kitten", "sitting"), closest("comit", ["add", "commit", "push"])?.word);
 // 3 commit
@@ -117,7 +117,7 @@ It is plain JavaScript, without the WebAssembly and the shortcuts of the main im
 A `Match` has `word`, `index` (its position in the list) and `distance`. A `Pair` has `first` and `second` (the indexes of the two entries) and `distance`.
 
 ```ts
-import { type Match, type Matcher, type MatchOptions, closest, fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { type Match, type Matcher, type MatchOptions, closest, fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const options: MatchOptions = { swaps: true, normalize: fold };
 const lookup: Matcher = matcher(["Montréal", "Québec"], options);

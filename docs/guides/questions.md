@@ -24,7 +24,7 @@ No. The names are similar, but these are four projects by different people.
 | [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) | The best-known one, for Python, with C++ inside. It has many measures, and scores for phrases. |
 | [rapidfuzz-js](https://github.com/sarunast/rapidfuzz-js) | The same measures and scores in JavaScript, by another author. |
 | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) | A search like the one in `fzf`, for JavaScript: it finds entries that contain the typed letters in order, and can also allow typos. It is written in Rust, and has several of the measures. |
-| ludishtein-match | An index that finds the closest word by edit distance, and the same measures and scores. Nothing is compiled when you install it. For long strings it uses a small WebAssembly module that is part of the package, and it also works where WebAssembly is not allowed. |
+| ludishtein | An index that finds the closest word by edit distance, and the same measures and scores. Nothing is compiled when you install it. For long strings it uses a small WebAssembly module that is part of the package, and it also works where WebAssembly is not allowed. |
 
 If `mon` should find `Montréal`, or `gco` should find `git checkout`, use rapid-fuzzy. If `Montrael` should find `Montréal`, use this package.
 
@@ -84,7 +84,7 @@ No. The JavaScript and Rust versions use one processor core, and no version uses
 
 <!-- bench:score -->
 
-On an Apple M5 Max (macOS 27.0), ludishtein-match was fastest in 417 of 429 timed tests against the other npm packages, and in 299 of 429 when RapidFuzz's C++ on all 18 cores is included.
+On an Apple M5 Max (macOS 27.0), ludishtein was fastest in 417 of 429 timed tests against the other npm packages, and in 299 of 429 when RapidFuzz's C++ on all 18 cores is included.
 
 <!-- /bench:score -->
 
@@ -92,8 +92,8 @@ So it is not the fastest at everything. [Benchmarks](comparison.md#where-other-p
 
 ## How do I cite it?
 
-Use "Cite this repository" on [GitHub](https://github.com/johnmorrisdotca/ludishtein-match). For the methods, cite [the papers](references.md).
+Use "Cite this repository" on [GitHub](https://github.com/johnmorrisdotca/ludishtein). For the methods, cite [the papers](references.md).
 
 ## How can I help?
 
-Report a wrong result, a page that is hard to follow, or a package that is missing from the benchmarks. [Contributing](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/CONTRIBUTING.md) explains how.
+Report a wrong result, a page that is hard to follow, or a package that is missing from the benchmarks. [Contributing](https://github.com/johnmorrisdotca/ludishtein/blob/main/CONTRIBUTING.md) explains how.

@@ -20,7 +20,7 @@ Save it as `notes.mjs`:
 ```js
 #!/usr/bin/env node
 import process from "node:process";
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const notes = ["Buy milk", "Call Ann", "Water the plants"];
 
@@ -58,7 +58,7 @@ What it does with a command it does not know:
 Compare an option together with its dashes. All options start with them, so choose the limit by the length of the name alone:
 
 ```js
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 const options = ["--colour", "--json", "--quiet"];
 
@@ -71,7 +71,7 @@ console.log(closest("--jsno", options, 1, { swaps: true })?.word);
 [Commander](https://github.com/tj/commander.js#display-help-after-errors) suggests commands and options by itself. [yargs](https://yargs.js.org/docs/) does it for commands after `.recommendCommands()`. Use this package for the names they do not know: projects, branches, files or settings.
 
 ```js
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 const projects = ["website", "warehouse", "billing"];
 const asked = "webiste";

@@ -17,7 +17,7 @@ use crate::units::Unit;
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::closest;
+/// use ludishtein::closest;
 ///
 /// let provinces = ["Ontario", "Quebec", "Manitoba"];
 ///
@@ -37,7 +37,7 @@ pub fn closest<S: AsRef<str>>(query: &str, words: &[S], max: impl Into<Option<us
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{closest_with, MatchOptions};
+/// use ludishtein::{closest_with, MatchOptions};
 ///
 /// let provinces = ["Ontario", "Quebec", "Manitoba"];
 /// let options = MatchOptions::new().swaps(true).normalize(|text| text.to_lowercase());

@@ -14,7 +14,7 @@ use table::{edits_back, MOST};
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{edit_operations, Change};
+/// use ludishtein::{edit_operations, Change};
 ///
 /// let kinds: Vec<Change> = edit_operations("kitten", "sitting").iter().map(|edit| edit.kind).collect();
 /// assert_eq!(kinds, [Change::Replace, Change::Replace, Change::Insert]);
@@ -39,7 +39,7 @@ pub enum Change {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{edit_operations, Change, EditOperation};
+/// use ludishtein::{edit_operations, Change, EditOperation};
 ///
 /// // Insert the h, which has position 2 in the second string, before position 2 of the first.
 /// let edits = edit_operations("Jon", "John");
@@ -63,7 +63,7 @@ pub struct EditOperation {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{edit_blocks, Change, EditBlock};
+/// use ludishtein::{edit_blocks, Change, EditBlock};
 ///
 /// let blocks = edit_blocks("Jon", "John");
 /// assert_eq!(blocks[1], EditBlock { kind: Change::Insert, from_start: 2, from_end: 2, to_start: 2, to_end: 3 });
@@ -94,7 +94,7 @@ pub struct EditBlock {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{distance, edit_operations, Change, EditOperation};
+/// use ludishtein::{distance, edit_operations, Change, EditOperation};
 ///
 /// let edits = edit_operations("Winnepeg", "Winnipeg MB");
 /// assert_eq!(edits[0], EditOperation { kind: Change::Replace, from_index: 4, to_index: 4 });
@@ -115,7 +115,7 @@ pub fn edit_operations(from: &str, to: &str) -> Vec<EditOperation> {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{edit_blocks, Change};
+/// use ludishtein::{edit_blocks, Change};
 ///
 /// let (from, to) = ("Winnepeg MB", "Winnipeg");
 /// let mut shown = String::new();
@@ -173,7 +173,7 @@ fn blocks(n: usize, m: usize, edits: &[EditOperation]) -> Vec<EditBlock> {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{apply_edits, edit_operations};
+/// use ludishtein::{apply_edits, edit_operations};
 ///
 /// let edits = edit_operations("kitten", "sitting");
 /// assert_eq!(apply_edits(&edits, "kitten", "sitting").unwrap(), "sitting");

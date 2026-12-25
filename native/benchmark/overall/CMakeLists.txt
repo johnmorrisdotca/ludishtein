@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.24)
 project(overall LANGUAGES C CXX)
 
-set(PACKAGES ludishtein-match rapidfuzz-cpp edlib StringZilla WFA2-lib symspell-c99 seqan3 liblevenshtein-cpp
+set(PACKAGES ludishtein rapidfuzz-cpp edlib StringZilla WFA2-lib symspell-c99 seqan3 liblevenshtein-cpp
     levenshtein.c CACHE STRING "The packages to make a program for")
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -25,9 +25,9 @@ function(program name header package version library)
     target_compile_definitions(${name} PRIVATE PACKAGE_HEADER="${header}" NAME="${package}" VERSION="${version}")
     target_link_libraries(${name} PRIVATE ${library})
 endfunction()
-if("ludishtein-match" IN_LIST PACKAGES)
-    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../.. ludishtein_match)
-    program(overall-ludishtein-match with_ludishtein.hpp ludishtein-match 1.0.0 ludishtein_match::ludishtein_match)
+if("ludishtein" IN_LIST PACKAGES)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../.. ludishtein)
+    program(overall-ludishtein with_ludishtein.hpp ludishtein 1.0.0 ludishtein::ludishtein)
 endif()
 if("rapidfuzz-cpp" IN_LIST PACKAGES)
     FetchContent_Declare(rapidfuzz URL https://github.com/rapidfuzz/rapidfuzz-cpp/archive/refs/tags/v4.1.0.tar.gz)

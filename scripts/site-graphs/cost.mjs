@@ -11,7 +11,7 @@ export function cost({ words, figures: { names, times, views, first, findings, w
     notes: words.notes,
     first,
     packages: names.map((id) => ({
-      name: id === whole ? t("ludishtein-match, everything", "ludishtein-match（全部）") : nameOf(id, t),
+      name: id === whole ? t("ludishtein, everything", "ludishtein（全部）") : nameOf(id, t),
       version: versionOf(id, results),
       language: languageOf(id, results),
       sign: signOf(id),

@@ -214,7 +214,7 @@ describe("the table of the tests in which another package is faster", () => {
     );
     assert.match(
       make("score", made, "en"),
-      /^On an Apple M5 Max \(macOS 27\.0\), ludishtein-match was fastest in 1 of 4 timed tests against the other npm packages, and in 1 of 4 when/,
+      /^On an Apple M5 Max \(macOS 27\.0\), ludishtein was fastest in 1 of 4 timed tests against the other npm packages, and in 1 of 4 when/,
     );
     assert.match(
       make("slower", made, "en"),
@@ -373,7 +373,7 @@ describe("the overall ranking", () => {
     assert.deepEqual(
       packages.map(({ name, jobs }: Ranked) => [name, jobs]),
       [
-        ["ludishtein-match", { list: 1, strings: 2 }],
+        ["ludishtein", { list: 1, strings: 2 }],
         ["leven", { list: 2, strings: 1 }],
       ],
     );
@@ -412,7 +412,7 @@ describe("the overall ranking", () => {
     );
     // leven against ukkonen: 3 / 6 and 40 / 5, so on average twice. Against ours: the third root of 60 and the root of
     // 120, rounded up.
-    assert.deepEqual(pairs.names, ["ludishtein-match", "leven", "ukkonen"]);
+    assert.deepEqual(pairs.names, ["ludishtein", "leven", "ukkonen"]);
     assert.deepEqual(pairs.rows[1], [[0, 3, -3.91], null, [1, 2, 2]]);
     assert.deepEqual(pairs.rows[2], [[0, 2, -10.9], [1, 2, -2], null]);
     assert.deepEqual(pairs.rows[0], [null, [3, 3, 3.91], [2, 2, 10.9]]);

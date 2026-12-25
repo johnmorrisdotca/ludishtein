@@ -11,7 +11,7 @@ description: "fastest-levenshtein、js-levenshtein、leven、didyoumean2、Rapid
 
 ```diff
 -import { closest, distance } from "fastest-levenshtein";
-+import { closest, distance } from "@johnmorrisdotca/ludishtein-match";
++import { closest, distance } from "@johnmorrisdotca/ludishtein";
 
  distance("kitten", "sitting");
 -closest(typed, words);
@@ -24,7 +24,7 @@ description: "fastest-levenshtein、js-levenshtein、leven、didyoumean2、Rapid
 
 ```diff
 -const levenshtein = require("js-levenshtein");
-+import { distance } from "@johnmorrisdotca/ludishtein-match";
++import { distance } from "@johnmorrisdotca/ludishtein";
 
 -levenshtein("kitten", "sitting");
 +distance("kitten", "sitting");
@@ -34,7 +34,7 @@ description: "fastest-levenshtein、js-levenshtein、leven、didyoumean2、Rapid
 
 ```diff
 -import leven, { closestMatch } from "leven";
-+import { closest, distance } from "@johnmorrisdotca/ludishtein-match";
++import { closest, distance } from "@johnmorrisdotca/ludishtein";
 
 -leven("cat", "cow");
 +distance("cat", "cow");
@@ -48,7 +48,7 @@ description: "fastest-levenshtein、js-levenshtein、leven、didyoumean2、Rapid
 
 ```diff
 -import levenjs from "levenjs";
-+import { distance } from "@johnmorrisdotca/ludishtein-match";
++import { distance } from "@johnmorrisdotca/ludishtein";
 
 -levenjs("distance", "dist", 2);
 +distance("distance", "dist", 2);
@@ -61,7 +61,7 @@ description: "fastest-levenshtein、js-levenshtein、leven、didyoumean2、Rapid
 didyoumean2 は、何も指定しなくても、大文字と小文字、アクセント、余分な空白を無視します。こちらでは、次のように指定します。
 
 ```ts
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const tidy = (text: string) => fold(text.trim().replace(/\s+/g, " "));
 const didYouMean = matcher(["Montréal", "Québec", "Trois-Rivières"], { normalize: tidy });

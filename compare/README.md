@@ -1,8 +1,8 @@
 # The benchmarks / ベンチマーク
 
-ludishtein-match compared with other packages that do the same work. The figures are in [`results/`](https://github.com/johnmorrisdotca/ludishtein-match/tree/main/compare/results) in the repository, one file for each computer, and every graph and table is made from them. Every test in which another package is faster is listed in `results/slower.json` and on the [Benchmarks](../docs/guides/comparison.md#where-other-packages-are-faster) page.
+ludishtein compared with other packages that do the same work. The figures are in [`results/`](https://github.com/johnmorrisdotca/ludishtein/tree/main/compare/results) in the repository, one file for each computer, and every graph and table is made from them. Every test in which another package is faster is listed in `results/slower.json` and on the [Benchmarks](../docs/guides/comparison.md#where-other-packages-are-faster) page.
 
-ludishtein-match と、同じことができるほかのライブラリを比べます。結果は、リポジトリの [`results/`](https://github.com/johnmorrisdotca/ludishtein-match/tree/main/compare/results) にパソコンごとに 1 ファイルずつあり、グラフと表はすべてそこから作ります。ほかのライブラリのほうが速いテストは、すべて `results/slower.json` と[ベンチマーク](../docs/guides/ja/comparison.md#ほかのライブラリのほうが速いテスト)のページに載せています。
+ludishtein と、同じことができるほかのライブラリを比べます。結果は、リポジトリの [`results/`](https://github.com/johnmorrisdotca/ludishtein/tree/main/compare/results) にパソコンごとに 1 ファイルずつあり、グラフと表はすべてそこから作ります。ほかのライブラリのほうが速いテストは、すべて `results/slower.json` と[ベンチマーク](../docs/guides/ja/comparison.md#ほかのライブラリのほうが速いテスト)のページに載せています。
 
 ## Run it yourself / 自分で実行する
 
@@ -14,16 +14,16 @@ python3 -m venv .bench && .bench/bin/pip install RapidFuzz==4.0.1 numpy==2.5.5
 node compare/all.mjs --python .bench/bin/python                # everything, and in the repository the graphs and the tables too
 node compare/bench.mjs --python .bench/bin/python real-lists     # one benchmark
 node compare/bench.mjs --words my-words.txt real-lists          # with a list of your own
-node compare/bench.mjs --packages mine.mjs --only ludishtein-match,mine short
+node compare/bench.mjs --packages mine.mjs --only ludishtein,mine short
 ```
 
 `--resume` continues a run that was stopped. `--add --save <file> <name>` measures only the tests of a benchmark that are not in the file yet. `--quick` runs everything in two minutes on small lists. Use it to test the scripts, not to measure. For Linux in a container, see [`linux.sh`](linux.sh).
 
-All of these except the first line also work in the folder of the npm package. Our results and the [large English dictionary](https://github.com/johnmorrisdotca/ludishtein-match/tree/main/compare/scowl) are only in the repository, so without `--words` the package leaves out the tests that need the dictionary.
+All of these except the first line also work in the folder of the npm package. Our results and the [large English dictionary](https://github.com/johnmorrisdotca/ludishtein/tree/main/compare/scowl) are only in the repository, so without `--words` the package leaves out the tests that need the dictionary.
 
 途中で止めたベンチマークは `--resume` で続けられます。`--add --save <ファイル> <名前>` を付けると、指定したベンチマークのうち、ファイルにまだ結果がないテストだけを測定します。`--quick` は全体を 2 分ほどで試すもので、結果としては使えません。Linux のコンテナで実行する方法は [`linux.sh`](linux.sh) にあります。
 
-どのコマンドも、npm パッケージのフォルダーの中で同じように使えます（ビルドは済んでいるので、最初の行は要りません）。こちらで測定した結果と[大きな英語の辞書](https://github.com/johnmorrisdotca/ludishtein-match/tree/main/compare/scowl)は、リポジトリにだけあります。そのため、パッケージでは、`--words` を付けずに実行すると、この辞書を使うテストは省かれます。
+どのコマンドも、npm パッケージのフォルダーの中で同じように使えます（ビルドは済んでいるので、最初の行は要りません）。こちらで測定した結果と[大きな英語の辞書](https://github.com/johnmorrisdotca/ludishtein/tree/main/compare/scowl)は、リポジトリにだけあります。そのため、パッケージでは、`--words` を付けずに実行すると、この辞書を使うテストは省かれます。
 
 ## What keeps it fair / 公平にするための決まり
 
@@ -32,8 +32,8 @@ All of these except the first line also work in the folder of the npm package. O
 - Where a package has a distance but no function for lists, it gets a carefully written loop: the loop skips words whose length is too different, and lowers the limit after every match.
 - The first count compares like with like: JavaScript packages, each on one core. RapidFuzz, which is C++, is measured as well and counted separately. The C++ and Rust versions are compared with packages of their own languages in [`languages.mjs`](languages.mjs).
 - One clock for all: a warm-up, up to five rounds, and the median counts. Every query is used once, because a processor quickly learns a few that repeat. Tests of two strings use 1,000 different pairs. A package that needs more than 0.6 seconds for all of them gets as many as it can do in that time, and the graph says how many.
-- Each package runs in a process of its own, one after another, and each benchmark starts with a different one. For each kind of score it gets a new process, so that a package with many functions is not slowed by the tests before. ludishtein-match runs first and again at the end, and the slower of the two counts.
-- Factors are rounded against ludishtein-match: "faster" down, "slower" up. A difference of less than a tenth is called about the same.
+- Each package runs in a process of its own, one after another, and each benchmark starts with a different one. For each kind of score it gets a new process, so that a package with many functions is not slowed by the tests before. ludishtein runs first and again at the end, and the slower of the two counts.
+- Factors are rounded against ludishtein: "faster" down, "slower" up. A difference of less than a tenth is called about the same.
 - How busy the computer was is saved with each benchmark. Over 15%, the graphs and tables say "provisional".
 - If a package fails at a task, that is recorded, with its error message.
 - The overall ranking comes from [`overall.mjs`](overall.mjs), with its weights in [`weights.json`](weights.json). Change the weights and run it to see what happens to the order.
@@ -43,9 +43,9 @@ All of these except the first line also work in the folder of the npm package. O
 - 答えは [`plain.mjs`](plain.mjs) で確かめます。どのライブラリともコードを共有していない、単純な参照実装です。確かめるのは、各テストの最初の 100 件の入力または組で、参照実装が遅いテストでは 20〜30 件です。違う答えを返したライブラリは印を付けて載せ、最速には数えません。
 - どのライブラリも、ドキュメントにあるいちばん速い方法で使います。いくつかあるときは全部試して、いちばん速いものを採ります。RapidFuzz は、1 組ずつ、まとめて、全コアの 3 通りで測定します。
 - 距離の計算だけでリスト用の機能がないものは、ていねいに書いたループで使います。長さが違いすぎる単語は飛ばし、見つかるたびに上限を下げます。
-- まず同じ条件どうしで数えます。相手は JavaScript のライブラリで、どれも 1 コアです。C++ で書かれた RapidFuzz とも比べますが、別に数えます。C++ 版と Rust 版の ludishtein-match は、[`languages.mjs`](languages.mjs) で同じ言語のライブラリと比べます。
+- まず同じ条件どうしで数えます。相手は JavaScript のライブラリで、どれも 1 コアです。C++ で書かれた RapidFuzz とも比べますが、別に数えます。C++ 版と Rust 版の ludishtein は、[`languages.mjs`](languages.mjs) で同じ言語のライブラリと比べます。
 - 時間は、どのライブラリも同じ時計で測ります。ウォームアップのあと最大 5 回測定し、中央値を採ります。入力した単語は一度しか使いません。同じ単語をくり返すと、プロセッサーが覚えてしまうためです。二つの文字列を比べるテストでは、それぞれ違う 1,000 組の文字列を使います。全部に 0.6 秒以上かかるライブラリは、その時間でできる数だけにして、その数をグラフに書きます。
-- ライブラリごとに別のプロセスで、一つずつ順番に動かします。始める順番はテストごとに変えます。スコアの種類ごとにも新しいプロセスを使い、関数の多いライブラリが前のテストのせいで遅くならないようにしています。ludishtein-match は最初と最後に測定し、遅いほうを採ります。
+- ライブラリごとに別のプロセスで、一つずつ順番に動かします。始める順番はテストごとに変えます。スコアの種類ごとにも新しいプロセスを使い、関数の多いライブラリが前のテストのせいで遅くならないようにしています。ludishtein は最初と最後に測定し、遅いほうを採ります。
 - 倍率の端数は、こちらに不利なほうへ丸めます。差が 10% 未満なら「ほぼ同じ」とします。
 - 測定中にパソコンがどれだけ忙しかったかも記録します。15% を超えたら、グラフと表に「仮の結果」と書きます。
 - 計算できなかったものは、エラーの内容といっしょに残します。
@@ -99,6 +99,6 @@ The large dictionary has every size and spelling of SCOWL, but no possessives su
 - **独自の決まりで順位を付けるため、正しい答えを確かめられない：** similr の索引、cspell-trie-lib、dawg-text、spellcore-core、Fuse.js・uFuzzy・MiniSearch・fuzzysort などの検索エンジン。
 - **用途が違う：** 文章の中を探す approx-string-match。
 
-Is yours missing, or used in a slower way than it could be? Please [open an issue](https://github.com/johnmorrisdotca/ludishtein-match/issues): adding one takes a few lines in [`packages.mjs`](packages.mjs).
+Is yours missing, or used in a slower way than it could be? Please [open an issue](https://github.com/johnmorrisdotca/ludishtein/issues): adding one takes a few lines in [`packages.mjs`](packages.mjs).
 
-足りないライブラリや、もっと速い使い方があれば、[Issue](https://github.com/johnmorrisdotca/ludishtein-match/issues) で教えてください。追加は [`packages.mjs`](packages.mjs) に数行です。
+足りないライブラリや、もっと速い使い方があれば、[Issue](https://github.com/johnmorrisdotca/ludishtein/issues) で教えてください。追加は [`packages.mjs`](packages.mjs) に数行です。

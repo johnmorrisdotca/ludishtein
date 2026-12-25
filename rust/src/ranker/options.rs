@@ -12,7 +12,7 @@ use core::fmt;
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{RankOptions, Ranker, Scorer};
+/// use ludishtein::{RankOptions, Ranker, Scorer};
 ///
 /// let names = ["Alice Munro", "Margaret Atwood", "Gabrielle Roy"];
 /// let ranker = Ranker::with_options(&names, RankOptions::new().score(Scorer::TokenSortRatio));
@@ -65,7 +65,7 @@ pub(super) type Normalize = Box<dyn Fn(&str) -> String + Send + Sync>;
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{RankOptions, Ranker, Scorer};
+/// use ludishtein::{RankOptions, Ranker, Scorer};
 ///
 /// let options = RankOptions::new().score(Scorer::TokenSortRatio).normalize(|text| text.to_lowercase());
 /// let writers = Ranker::with_options(&["Gabrielle Roy", "Réjean Ducharme"], options);
@@ -84,7 +84,7 @@ impl RankOptions {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::{RankOptions, Ranker};
+    /// use ludishtein::{RankOptions, Ranker};
     ///
     /// let teams = Ranker::with_options(&["Toronto Blue Jays", "Montreal Expos"], RankOptions::new());
     /// assert_eq!(teams.best("Blue Jays", None).unwrap().score, 90.0);
@@ -99,7 +99,7 @@ impl RankOptions {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::{RankOptions, Ranker, Scorer};
+    /// use ludishtein::{RankOptions, Ranker, Scorer};
     ///
     /// let options = RankOptions::new().score(Scorer::JaroWinkler);
     /// let players = Ranker::with_options(&["Gordie Howe", "Bobby Orr"], options);
@@ -119,7 +119,7 @@ impl RankOptions {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::{hamming_distance, RankOptions, Ranker};
+    /// use ludishtein::{hamming_distance, RankOptions, Ranker};
     ///
     /// // The postal code with the fewest different characters.
     /// let options = RankOptions::new().score_with(|query, code| -(hamming_distance(query, code) as f64));
@@ -140,7 +140,7 @@ impl RankOptions {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::{RankOptions, Ranker};
+    /// use ludishtein::{RankOptions, Ranker};
     ///
     /// let options = RankOptions::new().normalize(|text| text.to_lowercase());
     /// let cities = Ranker::with_options(&["Toronto", "Montréal"], options);

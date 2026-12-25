@@ -20,7 +20,7 @@ Did you mean "search"?
 ```js
 #!/usr/bin/env node
 import process from "node:process";
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const notes = ["Buy milk", "Call Ann", "Water the plants"];
 
@@ -58,7 +58,7 @@ if (Object.hasOwn(commands, typed)) {
 オプションは、`--` を付けたまま比べます。どれも `--` で始まるので、上限は名前の部分の長さで決めます。
 
 ```js
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 const options = ["--colour", "--json", "--quiet"];
 
@@ -71,7 +71,7 @@ console.log(closest("--jsno", options, 1, { swaps: true })?.word);
 [Commander](https://github.com/tj/commander.js#display-help-after-errors) は、コマンドとオプションの候補を自動で出します。[yargs](https://yargs.js.org/docs/) は、`.recommendCommands()` を呼ぶとコマンドの候補を出します。このライブラリが役立つのは、プロジェクト、ブランチ、ファイル、設定など、それらが知らない名前を調べるときです。
 
 ```js
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 const projects = ["website", "warehouse", "billing"];
 const asked = "webiste";

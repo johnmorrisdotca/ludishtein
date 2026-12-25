@@ -116,7 +116,7 @@ Each column puts the pairs in a different order. By edit distance, `kitten` and 
 - what changed between two texts: the longest common subsequence.
 
 ```ts
-import { hammingDistance, indelDistance, lcsLength, ratio, similarity, tokenSortRatio } from "@johnmorrisdotca/ludishtein-match";
+import { hammingDistance, indelDistance, lcsLength, ratio, similarity, tokenSortRatio } from "@johnmorrisdotca/ludishtein";
 
 console.log(hammingDistance("10110", "11100"), lcsLength("kitten", "sitting"), indelDistance("kitten", "sitting"));
 // 2 4 5

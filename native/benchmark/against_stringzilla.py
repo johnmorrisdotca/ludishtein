@@ -50,7 +50,7 @@ class Alone(shared.Benchmark):
 
 
 def rows(benchmark, everything, who):
-    import ludishtein_match as lm
+    import ludishtein as lm
     import numpy as np
     import stringzilla as sz
     import stringzillas as szs
@@ -139,13 +139,13 @@ def main():
         print(json.dumps(alone.rows))
         return
 
-    import ludishtein_match as lm
+    import ludishtein as lm
     import rapidfuzz
     import stringzilla
 
     before = shared.load()
     print(
-        f"stringzilla: ludishtein-match, the faster of RapidFuzz {rapidfuzz.__version__} and StringZilla "
+        f"stringzilla: ludishtein, the faster of RapidFuzz {rapidfuzz.__version__} and StringZilla "
         f"{stringzilla.__version__}, and how many times as long that takes. Load {before} on {os.cpu_count()} cores.",
         flush=True,
     )

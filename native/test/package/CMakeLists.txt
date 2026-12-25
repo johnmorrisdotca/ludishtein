@@ -3,16 +3,16 @@
 #   cmake -S native/test/package -B other -DCMAKE_PREFIX_PATH=$PWD/prefix && cmake --build other && ctest --test-dir other
 # With -DFETCH=<folder of the repository> it takes the source as FetchContent does.
 cmake_minimum_required(VERSION 3.21)
-project(uses_ludishtein_match LANGUAGES CXX)
+project(uses_ludishtein LANGUAGES CXX)
 if(FETCH)
     include(FetchContent)
-    FetchContent_Declare(ludishtein_match SOURCE_DIR ${FETCH} SOURCE_SUBDIR native)
-    FetchContent_MakeAvailable(ludishtein_match)
+    FetchContent_Declare(ludishtein SOURCE_DIR ${FETCH} SOURCE_SUBDIR native)
+    FetchContent_MakeAvailable(ludishtein)
 else()
-    find_package(ludishtein_match 1.0 REQUIRED)
+    find_package(ludishtein 1.0 REQUIRED)
 endif()
 add_executable(example ../../example/example.cpp)
-target_link_libraries(example PRIVATE ludishtein_match::ludishtein_match)
+target_link_libraries(example PRIVATE ludishtein::ludishtein)
 if(WIN32)  # A program there often includes this one first, and it has macros with the names of ordinary functions.
     target_compile_options(example PRIVATE $<IF:$<CXX_COMPILER_ID:MSVC>,/FIwindows.h,-includewindows.h>)
 endif()

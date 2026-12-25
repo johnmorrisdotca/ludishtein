@@ -1,4 +1,4 @@
-// The tests with ludishtein-match.
+// The tests with ludishtein.
 #pragma once
 
 #include <cstddef>
@@ -7,11 +7,11 @@
 #include <string>
 #include <vector>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
 #include "ways.hpp"
 
-namespace lm = ludishtein_match;
+namespace lm = ludishtein;
 
 template <class S>
 Ways ways(const Test& test, const std::vector<S>& first, const std::vector<S>& second) {

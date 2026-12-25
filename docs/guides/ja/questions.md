@@ -24,7 +24,7 @@ JavaScript でよく使われているライブラリは、二つの文字列を
 | [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) | いちばんよく知られている Python 用のライブラリ。中身は C++。多くの計算方法と、文を比べるスコアがある。 |
 | [rapidfuzz-js](https://github.com/sarunast/rapidfuzz-js) | RapidFuzz と同じ計算方法とスコアを、別の作者が JavaScript で書いたもの。 |
 | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) | `fzf` のような検索を JavaScript で使うためのもの。入力した文字が順に出てくる項目を探し、指定すれば打ち間違いも許す。Rust で書かれていて、計算方法もいくつかある。 |
-| ludishtein-match | 編集距離がいちばん近い単語を、索引を使って探すもの。ほかの計算方法やスコアも使える。インストールのときに、コンパイルはしない。長い文字列には、パッケージに入っている小さな WebAssembly のモジュールを使う。WebAssembly が許可されていない環境でも動く。 |
+| ludishtein | 編集距離がいちばん近い単語を、索引を使って探すもの。ほかの計算方法やスコアも使える。インストールのときに、コンパイルはしない。長い文字列には、パッケージに入っている小さな WebAssembly のモジュールを使う。WebAssembly が許可されていない環境でも動く。 |
 
 `mon` で `Montréal` を、`gco` で `git checkout` を見つけたいなら、rapid-fuzzy が向いています。`Montrael` で `Montréal` を見つけたいなら、このライブラリを使ってください。
 
@@ -84,7 +84,7 @@ npm からダウンロードするサイズは約 200 kB で、依存パッケ�
 
 <!-- bench:score -->
 
-Apple M5 Max（macOS 27.0）で測った 429 件のテストのうち、ludishtein-match が最速だったのは、ほかの npm のライブラリとの比較では 417 件、全 18 コアを使う C++ の RapidFuzz も加えると 299 件です。
+Apple M5 Max（macOS 27.0）で測った 429 件のテストのうち、ludishtein が最速だったのは、ほかの npm のライブラリとの比較では 417 件、全 18 コアを使う C++ の RapidFuzz も加えると 299 件です。
 
 <!-- /bench:score -->
 
@@ -92,8 +92,8 @@ Apple M5 Max（macOS 27.0）で測った 429 件のテストのうち、ludishte
 
 ## どう引用すればよいですか
 
-[GitHub](https://github.com/johnmorrisdotca/ludishtein-match) の "Cite this repository" を使ってください。`CITATION.cff` の内容が出てきます。アルゴリズムを引用するときは、[もとの論文](references.md)を挙げてください。
+[GitHub](https://github.com/johnmorrisdotca/ludishtein) の "Cite this repository" を使ってください。`CITATION.cff` の内容が出てきます。アルゴリズムを引用するときは、[もとの論文](references.md)を挙げてください。
 
 ## どうすれば協力できますか
 
-間違った結果、わかりにくいページ、ベンチマークに足りないライブラリがあれば、知らせてください。方法は [CONTRIBUTING.md](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/CONTRIBUTING.md)（英語）にあります。
+間違った結果、わかりにくいページ、ベンチマークに足りないライブラリがあれば、知らせてください。方法は [CONTRIBUTING.md](https://github.com/johnmorrisdotca/ludishtein/blob/main/CONTRIBUTING.md)（英語）にあります。

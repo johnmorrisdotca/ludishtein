@@ -1,8 +1,8 @@
-# Ludishtein Match for C++ / C++ 版 Ludishtein Match
+# Ludishtein for C++ / C++ 版 Ludishtein
 
-Ludishtein Match (LDM) is a fuzzy string matching library for C++20 that finds the closest word in a list, with versions for JavaScript, TypeScript, Python and Rust.
+Ludishtein is a fuzzy string matching library for C++20 that finds the closest word in a list, with versions for JavaScript, TypeScript, Python and Rust.
 
-Ludishtein Match（LDM）は、入力にいちばん近い単語をリストの中から探す、C++20 用のあいまい検索ライブラリです。JavaScript、TypeScript、Python、Rust 版もあります。
+Ludishtein は、入力にいちばん近い単語をリストの中から探す、C++20 用のあいまい検索ライブラリです。JavaScript、TypeScript、Python、Rust 版もあります。
 
 ## Key features / 主な機能
 
@@ -28,12 +28,12 @@ CMake で、リポジトリから直接使う方法です。
 
 ```cmake
 include(FetchContent)
-FetchContent_Declare(ludishtein_match
-    GIT_REPOSITORY https://github.com/johnmorrisdotca/ludishtein-match.git
+FetchContent_Declare(ludishtein
+    GIT_REPOSITORY https://github.com/johnmorrisdotca/ludishtein.git
     GIT_TAG main
     SOURCE_SUBDIR native)
-FetchContent_MakeAvailable(ludishtein_match)
-target_link_libraries(your_program PRIVATE ludishtein_match::ludishtein_match)
+FetchContent_MakeAvailable(ludishtein)
+target_link_libraries(your_program PRIVATE ludishtein::ludishtein)
 ```
 
 Or install it first, and use `find_package`:
@@ -47,8 +47,8 @@ cmake --install build --prefix /usr/local
 ```
 
 ```cmake
-find_package(ludishtein_match 1.0 REQUIRED)
-target_link_libraries(your_program PRIVATE ludishtein_match::ludishtein_match)
+find_package(ludishtein 1.0 REQUIRED)
+target_link_libraries(your_program PRIVATE ludishtein::ludishtein)
 ```
 
 Without CMake, add `native/include` to the include path. On x86-64, compile with `-march=x86-64-v2` or higher, because the code uses the instruction that counts bits (POPCNT), and is slower without it. On Linux with glibc older than 2.34, also add `-pthread`.
@@ -65,15 +65,15 @@ CMake を使わないときは、`native/include` をインクルードパスに
 
 ## Other languages / ほかの言語
 
-ludishtein-match is also available for these languages. [Languages](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/languages.html) compares what each version can do.
+ludishtein is also available for these languages. [Languages](https://johnmorrisdotca.github.io/ludishtein/docs/guides/languages.html) compares what each version can do.
 
-ほかの言語でも使えます。それぞれの版でできることは、[対応言語](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/languages.html)のページにまとめています。
+ほかの言語でも使えます。それぞれの版でできることは、[対応言語](https://johnmorrisdotca.github.io/ludishtein/docs/ja/guides/languages.html)のページにまとめています。
 
 | Language / 言語 | Install / 入手方法 | Page / ページ |
 |---|---|---|
-| JavaScript, TypeScript | `npm install @johnmorrisdotca/ludishtein-match` | [npm](https://www.npmjs.com/package/@johnmorrisdotca/ludishtein-match) |
-| Python 3.10+ | `pip install ludishtein-match` | [PyPI](https://pypi.org/project/ludishtein-match/) |
-| Rust 1.77+ | `cargo add ludishtein-match` | [crates.io](https://crates.io/crates/ludishtein-match) |
+| JavaScript, TypeScript | `npm install @johnmorrisdotca/ludishtein` | [npm](https://www.npmjs.com/package/@johnmorrisdotca/ludishtein) |
+| Python 3.10+ | `pip install ludishtein` | [PyPI](https://pypi.org/project/ludishtein/) |
+| Rust 1.77+ | `cargo add ludishtein` | [crates.io](https://crates.io/crates/ludishtein) |
 
 ## Usage / 使い方
 
@@ -84,14 +84,14 @@ ludishtein-match is also available for these languages. [Languages](https://john
 #include <string_view>
 #include <vector>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
-namespace ldm = ludishtein_match;
+namespace ld = ludishtein;
 
 int main() {
     // Index a list once, then look up as many words as you like
     const std::vector<std::string> commands{"add", "commit", "comment", "push", "pull"};
-    const ldm::Matcher matcher(commands);
+    const ld::Matcher matcher(commands);
     const auto found = matcher.closest("comit");
     std::cout << found->word << ' ' << found->index << ' ' << found->distance << '\n';
     // commit 1 1
@@ -106,7 +106,7 @@ int main() {
     // comment
 
     // Count a swap of two adjacent characters as one edit
-    const ldm::Matcher with_swaps(commands, {.swaps = true});
+    const ld::Matcher with_swaps(commands, {.swaps = true});
     std::cout << with_swaps.closest("psuh", 1)->word << '\n';
     // push
 
@@ -116,25 +116,25 @@ int main() {
         for (char& one : changed) one = static_cast<char>(std::tolower(static_cast<unsigned char>(one)));
         return changed;
     };
-    const ldm::Matcher any_case(commands, {.normalize = lower});
+    const ld::Matcher any_case(commands, {.normalize = lower});
     std::cout << any_case.closest("COMMIT", 0)->word << '\n';
     // commit
 
     // Phrases: the best score from 0 to 100
     const std::vector<std::string> teams{"Montreal Canadiens", "Toronto Maple Leafs", "Vancouver Canucks"};
-    const ldm::Ranker ranker(teams);
+    const ld::Ranker ranker(teams);
     std::cout << ranker.best("maple leafs toronto")->word << '\n';
     // Toronto Maple Leafs
 
     // Near-duplicates within 1 edit, as pairs of indexes
     const std::vector<std::string> people{"Jon Smith", "Ann Lee", "John Smith"};
-    for (const auto& pair : ldm::near_duplicates(people, 1)) std::cout << pair.first << ' ' << pair.second << '\n';
+    for (const auto& pair : ld::near_duplicates(people, 1)) std::cout << pair.first << ' ' << pair.second << '\n';
     // 0 2
 
     // Two strings: an edit distance and a score
-    std::cout << ldm::distance("kitten", "sitting") << '\n';
+    std::cout << ld::distance("kitten", "sitting") << '\n';
     // 3
-    std::cout << ldm::token_sort_ratio("Atwood Margaret", "Margaret Atwood") << '\n';
+    std::cout << ld::token_sort_ratio("Atwood Margaret", "Margaret Atwood") << '\n';
     // 100
 }
 ```
@@ -155,9 +155,9 @@ The function names are the same as in the [Python version](python/README.md), wh
 
 関数の名前は [Python 版](python/README.md)と同じです。Python 版は、このヘッダーファイルをもとに作られています。
 
-A `Matcher` has a separate index for each number of edits, up to 5. It builds them when lookups need them: immediately for 1 and 2 edits, and after ten lookups for 3, 4 and 5. `ldm::Matcher(commands, {.prepare_for = 3})` builds those for up to 3 edits when it is created, so that no lookup has to wait. Values above 5 are treated as 5. For 100,000 words, each index takes about 3 milliseconds to build and uses 25 to 75 bytes per word.
+A `Matcher` has a separate index for each number of edits, up to 5. It builds them when lookups need them: immediately for 1 and 2 edits, and after ten lookups for 3, 4 and 5. `ld::Matcher(commands, {.prepare_for = 3})` builds those for up to 3 edits when it is created, so that no lookup has to wait. Values above 5 are treated as 5. For 100,000 words, each index takes about 3 milliseconds to build and uses 25 to 75 bytes per word.
 
-`Matcher` は、編集の回数ごとに別々の索引を持ちます（5 回まで）。索引は、検索で必要になったときに作られます。1 回と 2 回の分はすぐに、3 回から 5 回の分は、それを必要とする検索が 10 回になってから作られます。`ldm::Matcher(commands, {.prepare_for = 3})` とすると、`Matcher` を作るときに編集 3 回までの索引も作るので、検索で待たされることがありません。5 より大きい値は、5 とみなします。10 万語の場合、索引一つを作るのに約 3 ミリ秒かかり、その索引は 1 語あたり 25〜75 バイトのメモリーを使います。
+`Matcher` は、編集の回数ごとに別々の索引を持ちます（5 回まで）。索引は、検索で必要になったときに作られます。1 回と 2 回の分はすぐに、3 回から 5 回の分は、それを必要とする検索が 10 回になってから作られます。`ld::Matcher(commands, {.prepare_for = 3})` とすると、`Matcher` を作るときに編集 3 回までの索引も作るので、検索で待たされることがありません。5 より大きい値は、5 とみなします。10 万語の場合、索引一つを作るのに約 3 ミリ秒かかり、その索引は 1 語あたり 25〜75 バイトのメモリーを使います。
 
 ### What counts as a character / 1 文字の数え方
 
@@ -166,10 +166,10 @@ One element of the string. In a `std::string` that is one byte of UTF-8, and mos
 文字列の要素一つを 1 文字と数えます。`std::string` では要素一つが UTF-8 の 1 バイトで、英語以外の文字の多くは 2〜4 バイトになります。英語以外の言語には `std::u16string` か `std::u32string` を使ってください。
 
 ```cpp
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
 int main() {
-    return ludishtein_match::distance(u"とうきょう", u"とうきよう") == 1 ? 0 : 1;
+    return ludishtein::distance(u"とうきょう", u"とうきよう") == 1 ? 0 : 1;
 }
 ```
 
@@ -179,13 +179,13 @@ The C++ version does not have everything that the JavaScript version has. It is 
 
 - `fold`, which ignores case and accents. Pass a function of your own as `normalize`, as in the example above.
 - `add` and `clear` on a ranker. When the list changes, create a new `Ranker`.
-- The [extra measures](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/docs/guides/extra-measures.md): alignment, n-grams, names that sound alike, records ranked by several fields, and the others on that page.
+- The [extra measures](https://github.com/johnmorrisdotca/ludishtein/blob/main/docs/guides/extra-measures.md): alignment, n-grams, names that sound alike, records ranked by several fields, and the others on that page.
 
 JavaScript 版にあって、C++ 版にないものは次のとおりです。
 
 - 大文字と小文字、アクセントの違いを無視する `fold`。上の例のように、自分で書いた関数を `normalize` に渡してください。
 - `Ranker` の `add` と `clear`。リストが変わったら、`Ranker` を作り直してください。
-- [追加の計算方法](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/docs/guides/ja/extra-measures.md)。アラインメント、n-gram、発音の似た名前の比較、複数の項目による順位づけなどです。
+- [追加の計算方法](https://github.com/johnmorrisdotca/ludishtein/blob/main/docs/guides/ja/extra-measures.md)。アラインメント、n-gram、発音の似た名前の比較、複数の項目による順位づけなどです。
 
 ## Benchmarks / ベンチマーク
 
@@ -194,7 +194,7 @@ The C++ version is measured through the Python version, against packages that ar
 C++ 版は、Python 版を通して測ります。比べるライブラリも、C か C++ で書かれています。
 
 <!-- benchmark:about -->
-Measured on 2026-12-24 on one computer (macOS, arm64, 18 cores) with Python 3.14.11, against RapidFuzz 4.0.1 and StringZilla 5.3.2, each used in the fastest way that its documentation gives. All results of every test were compared, not only a sample. The factor is how many times as long the fastest other package takes. Below 1, ludishtein-match is slower.
+Measured on 2026-12-24 on one computer (macOS, arm64, 18 cores) with Python 3.14.11, against RapidFuzz 4.0.1 and StringZilla 5.3.2, each used in the fastest way that its documentation gives. All results of every test were compared, not only a sample. The factor is how many times as long the fastest other package takes. Below 1, ludishtein is slower.
 
 2026-12-24 に、1 台のパソコン（macOS、arm64、18 コア）で Python 3.14.11 を使って測りました。比較相手は RapidFuzz 4.0.1 と StringZilla 5.3.2 で、どちらもドキュメントにある中でいちばん速い方法で使いました。どのテストでも、一部だけではなく、すべての結果を照らし合わせて確かめました。倍率は、比較相手のうち速いほうにかかった時間が、このライブラリの何倍かを示します。1 より小さければ、このライブラリのほうが遅いという意味です。
 <!-- /benchmark:about -->
@@ -225,14 +225,14 @@ The [Python page](python/README.md#benchmarks--ベンチマーク) lists every b
 
 ## Documentation / ドキュメント
 
-- [Languages](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/docs/guides/languages.md): what each version has
-- [Guides](https://johnmorrisdotca.github.io/ludishtein-match/docs/), written for the JavaScript version: choosing a limit, scores and ranking, how it works
+- [Languages](https://github.com/johnmorrisdotca/ludishtein/blob/main/docs/guides/languages.md): what each version has
+- [Guides](https://johnmorrisdotca.github.io/ludishtein/docs/), written for the JavaScript version: choosing a limit, scores and ranking, how it works
 - [The algorithms and papers](python/README.md#how-it-works--しくみ)
 
 <!-- -->
 
-- [対応言語](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/docs/guides/ja/languages.md)：それぞれの版で使える機能
-- [ガイド](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/)：上限の決め方、スコアと順位、しくみなど（JavaScript 版の説明です）
+- [対応言語](https://github.com/johnmorrisdotca/ludishtein/blob/main/docs/guides/ja/languages.md)：それぞれの版で使える機能
+- [ガイド](https://johnmorrisdotca.github.io/ludishtein/docs/ja/)：上限の決め方、スコアと順位、しくみなど（JavaScript 版の説明です）
 - [アルゴリズムと論文](python/README.md#how-it-works--しくみ)
 
 ## Contributing / 開発への参加

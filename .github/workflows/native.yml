@@ -45,7 +45,7 @@ jobs:
       - run: cmake --build other --config Release
       - run: ctest --test-dir other --build-config Release --output-on-failure
       # The program that ranks this package has to compile on every system too.
-      - run: cmake -S native/benchmark/overall -B ranking -DCMAKE_BUILD_TYPE=Release -DPACKAGES=ludishtein-match
+      - run: cmake -S native/benchmark/overall -B ranking -DCMAKE_BUILD_TYPE=Release -DPACKAGES=ludishtein
       - run: cmake --build ranking --config Release
   # With the results of the TypeScript version, plain and with the address, undefined-behaviour and thread sanitizers.
   sanitizers:

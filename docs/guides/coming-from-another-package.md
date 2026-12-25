@@ -11,7 +11,7 @@ Two things differ from most packages. The result is an object, `{ word, index, d
 
 ```diff
 -import { closest, distance } from "fastest-levenshtein";
-+import { closest, distance } from "@johnmorrisdotca/ludishtein-match";
++import { closest, distance } from "@johnmorrisdotca/ludishtein";
 
  distance("kitten", "sitting");
 -closest(typed, words);
@@ -24,7 +24,7 @@ Both packages return the first of two equally close words. Here `closest` also t
 
 ```diff
 -const levenshtein = require("js-levenshtein");
-+import { distance } from "@johnmorrisdotca/ludishtein-match";
++import { distance } from "@johnmorrisdotca/ludishtein";
 
 -levenshtein("kitten", "sitting");
 +distance("kitten", "sitting");
@@ -34,7 +34,7 @@ Both packages return the first of two equally close words. Here `closest` also t
 
 ```diff
 -import leven, { closestMatch } from "leven";
-+import { closest, distance } from "@johnmorrisdotca/ludishtein-match";
++import { closest, distance } from "@johnmorrisdotca/ludishtein";
 
 -leven("cat", "cow");
 +distance("cat", "cow");
@@ -48,7 +48,7 @@ Both packages return the first of two equally close words. Here `closest` also t
 
 ```diff
 -import levenjs from "levenjs";
-+import { distance } from "@johnmorrisdotca/ludishtein-match";
++import { distance } from "@johnmorrisdotca/ludishtein";
 
 -levenjs("distance", "dist", 2);
 +distance("distance", "dist", 2);
@@ -61,7 +61,7 @@ Both packages return the first of two equally close words. Here `closest` also t
 It ignores case, accents and extra spaces by default. Here, a `normalize` function does that:
 
 ```ts
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const tidy = (text: string) => fold(text.trim().replace(/\s+/g, " "));
 const didYouMean = matcher(["Montréal", "Québec", "Trois-Rivières"], { normalize: tidy });

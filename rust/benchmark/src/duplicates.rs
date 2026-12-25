@@ -76,12 +76,12 @@ pub fn duplicates<'a>(
     }
 
     add(
-        "ludishtein-match",
+        "ludishtein",
         Box::new(move |_| {
-            let pairs = ludishtein_match::near_duplicates_with(
+            let pairs = ludishtein::near_duplicates_with(
                 names,
                 limit,
-                &ludishtein_match::MatchOptions::new().swaps(swaps),
+                &ludishtein::MatchOptions::new().swaps(swaps),
             );
             pairs.into_iter().map(|pair| (pair.first, pair.second, pair.distance)).collect()
         }),

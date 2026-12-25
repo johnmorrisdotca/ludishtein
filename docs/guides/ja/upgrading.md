@@ -23,4 +23,4 @@ description: "新しいバージョンで変わることがあるものと、変
 
 エラーメッセージの文は変わることがあります。判定には、文ではなく `RangeError` などの種類を使ってください。
 
-すべての変更は、[変更履歴](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/CHANGELOG.md)に載せます。
+すべての変更は、[変更履歴](https://github.com/johnmorrisdotca/ludishtein/blob/main/CHANGELOG.md)に載せます。

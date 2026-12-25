@@ -6,8 +6,8 @@
  "node": "26.15.1",
  "busy": 0.26,
  "versions": {
-  "ludishtein-match/small": "1.0.0",
-  "ludishtein-match": "1.0.0",
+  "ludishtein/small": "1.0.0",
+  "ludishtein": "1.0.0",
   "fastest-levenshtein": "1.0.16",
   "js-levenshtein": "1.1.6",
   "leven": "4.1.0",
@@ -60,7 +60,7 @@
   }
  ],
  "packages": {
-  "ludishtein-match/small": [
+  "ludishtein/small": [
    {
     "time": 36.79,
     "low": 36.03,
@@ -141,7 +141,7 @@
     "way": "own function"
    }
   ],
-  "ludishtein-match": [
+  "ludishtein": [
    {
     "time": 28.86,
     "low": 28.43,

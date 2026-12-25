@@ -10,7 +10,7 @@ description: "インストールから、打ち間違えた単語にいちばん
 ## インストール
 
 ```sh
-npm install @johnmorrisdotca/ludishtein-match
+npm install @johnmorrisdotca/ludishtein
 ```
 
 Node 22 以降か、最新のブラウザーで動きます。ES モジュールで、TypeScript の型も付いています。依存パッケージはありません。Yarn、Deno、script タグなど、ほかの方法は[インストール](installation.md)にまとめました。
@@ -20,7 +20,7 @@ Node 22 以降か、最新のブラウザーで動きます。ES モジュール
 次のコードを `cities.mjs` に保存し、`node cities.mjs` で実行します。
 
 ```js
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"]);
 
@@ -35,7 +35,7 @@ console.log(didYouMean("Tornto"));
 上限がないと、まったく似ていなくても、必ず何かが返ります。2 番目の引数で、何文字違いまで許すかを指定します。
 
 ```js
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"]);
 
@@ -50,7 +50,7 @@ console.log(didYouMean("pizza", 2));
 ## 大文字、アクセント、文字の入れ替えを気にしない
 
 ```js
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
 
@@ -65,7 +65,7 @@ console.log(didYouMean("QUEBCE", 2));
 `search` には、入力に続けて、ほしい数、上限の順に渡します。近いものから順に返ります。
 
 ```js
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["commit", "comment", "command", "push"]);
 
@@ -78,7 +78,7 @@ console.log(didYouMean.search("commt", 3, 2).map(({ word }) => word));
 リストに入れられるのは文字列だけです。オブジェクトを探したいときは、名前だけを渡し、`index` で元のオブジェクトを取り出します。
 
 ```js
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const cities = [
   { name: "Halifax", province: "Nova Scotia" },
@@ -96,7 +96,7 @@ if (found) console.log(cities[found.index].province);
 調べるのが一度だけなら、`closest` を使います。索引を作らずに、同じ結果を返します。
 
 ```js
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("Otawa", ["Halifax", "Ottawa", "Toronto"], 2)?.word);
 // Ottawa

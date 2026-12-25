@@ -10,8 +10,8 @@ import { isSpace } from "./words.js";
  *
  * @example
  * ```ts
- * import { jaroWinkler } from "@johnmorrisdotca/ludishtein-match";
- * import { mongeElkan, type WordOptions } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { jaroWinkler } from "@johnmorrisdotca/ludishtein";
+ * import { mongeElkan, type WordOptions } from "@johnmorrisdotca/ludishtein/extra";
  *
  * const byName: WordOptions = { score: jaroWinkler, symmetric: true };
  * console.log(mongeElkan("Gordie Howe", "Howe, Gordy", byName).toFixed(3));
@@ -169,7 +169,7 @@ const cut = (text: string, { count, starts, lengths }: Bounds): string[] =>
  *
  * @example
  * ```ts
- * import { mongeElkan } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { mongeElkan } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(mongeElkan("Munro Alice", "Alice Ann Munro"), mongeElkan("Alice Ann Munro", "Munro Alice").toFixed(3));
  * // 1 0.733

@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <array>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
 #include "arguments.hpp"
 #include "results.hpp"
@@ -12,10 +12,10 @@
 
 namespace {
 
-namespace lm = ludishtein_match;
-namespace ld = ludishtein_match::detail;
+namespace lm = ludishtein;
+namespace ld = ludishtein::detail;
 
-using ludishtein_match::Kind;
+using ludishtein::Kind;
 
 template <Kind K>
 inline constexpr const char* name_of = nullptr;

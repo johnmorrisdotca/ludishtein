@@ -1,6 +1,6 @@
 //! Every measure and score of two strings.
 
-use ludishtein_match::*;
+use ludishtein::*;
 
 use crate::plain;
 use crate::random::Random;

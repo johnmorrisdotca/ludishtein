@@ -1,8 +1,8 @@
-# ludishtein-match
+# ludishtein
 
-Ludishtein Match (LDM) is a fuzzy string matching library for Rust that finds the closest word in a list, with versions for JavaScript, TypeScript, Python and C++.
+Ludishtein is a fuzzy string matching library for Rust that finds the closest word in a list, with versions for JavaScript, TypeScript, Python and C++.
 
-Ludishtein Match（LDM）は、入力にいちばん近い単語をリストの中から探す、Rust 用のあいまい検索ライブラリです。JavaScript、TypeScript、Python、C++ 版もあります。
+Ludishtein は、入力にいちばん近い単語をリストの中から探す、Rust 用のあいまい検索ライブラリです。JavaScript、TypeScript、Python、C++ 版もあります。
 
 ## Key features / 主な機能
 
@@ -25,7 +25,7 @@ Ludishtein Match（LDM）は、入力にいちばん近い単語をリストの�
 ## Installation / インストール
 
 ```sh
-cargo add ludishtein-match
+cargo add ludishtein
 ```
 
 It needs Rust 1.77 or newer.
@@ -34,21 +34,21 @@ Rust 1.77 以降が必要です。
 
 ## Other languages / ほかの言語
 
-ludishtein-match is also available for these languages. [Languages](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/languages.html) compares what each version can do.
+ludishtein is also available for these languages. [Languages](https://johnmorrisdotca.github.io/ludishtein/docs/guides/languages.html) compares what each version can do.
 
-ほかの言語でも使えます。それぞれの版でできることは、[対応言語](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/languages.html)のページにまとめています。
+ほかの言語でも使えます。それぞれの版でできることは、[対応言語](https://johnmorrisdotca.github.io/ludishtein/docs/ja/guides/languages.html)のページにまとめています。
 
 | Language / 言語 | Install / 入手方法 | Page / ページ |
 |---|---|---|
-| JavaScript, TypeScript | `npm install @johnmorrisdotca/ludishtein-match` | [npm](https://www.npmjs.com/package/@johnmorrisdotca/ludishtein-match) |
-| Python 3.10+ | `pip install ludishtein-match` | [PyPI](https://pypi.org/project/ludishtein-match/) |
-| C++20 | Header files / ヘッダーファイル | [GitHub](https://github.com/johnmorrisdotca/ludishtein-match/tree/main/native) |
+| JavaScript, TypeScript | `npm install @johnmorrisdotca/ludishtein` | [npm](https://www.npmjs.com/package/@johnmorrisdotca/ludishtein) |
+| Python 3.10+ | `pip install ludishtein` | [PyPI](https://pypi.org/project/ludishtein/) |
+| C++20 | Header files / ヘッダーファイル | [GitHub](https://github.com/johnmorrisdotca/ludishtein/tree/main/native) |
 
 ## Usage / 使い方
 
 ```rust
-use ludishtein_match::{closest, distance, distance_within, near_duplicates, osa_distance};
-use ludishtein_match::{jaro_winkler, token_sort_ratio, Matcher, MatchOptions, RankOptions, Ranker};
+use ludishtein::{closest, distance, distance_within, near_duplicates, osa_distance};
+use ludishtein::{jaro_winkler, token_sort_ratio, Matcher, MatchOptions, RankOptions, Ranker};
 
 // The edit distance between two strings
 assert_eq!(distance("kitten", "sitting"), 3);
@@ -100,7 +100,7 @@ To show what changed between two strings, `edit_blocks` divides them into blocks
 二つの文字列の違いを表示するには、`edit_blocks` を使います。同じ部分、置き換えた部分、追加した部分、削除した部分に分けて返します。
 
 ```rust
-use ludishtein_match::{edit_blocks, Change};
+use ludishtein::{edit_blocks, Change};
 
 let (from, to) = ("colour", "color");
 for block in edit_blocks(from, to) {
@@ -119,13 +119,13 @@ The limit is the largest edit distance to accept; `None` means no limit. When tw
 
 | You have / 手元にあるもの | Use / 使うもの |
 | --- | --- |
-| Two strings<br>二つの文字列 | [`distance`](https://docs.rs/ludishtein-match/latest/ludishtein_match/fn.distance.html) or [`osa_distance`](https://docs.rs/ludishtein-match/latest/ludishtein_match/fn.osa_distance.html) |
-| Two strings, and a limit<br>二つの文字列と上限 | [`distance_within`](https://docs.rs/ludishtein-match/latest/ludishtein_match/fn.distance_within.html) or [`osa_distance_within`](https://docs.rs/ludishtein-match/latest/ludishtein_match/fn.osa_distance_within.html) |
-| A list and one lookup<br>リストを一度だけ調べる | [`closest`](https://docs.rs/ludishtein-match/latest/ludishtein_match/fn.closest.html) |
-| A list and many lookups<br>同じリストを何度も調べる | [`Matcher`](https://docs.rs/ludishtein-match/latest/ludishtein_match/struct.Matcher.html) |
-| A list of names, titles or addresses<br>名前、題名、住所のリスト | [`Ranker`](https://docs.rs/ludishtein-match/latest/ludishtein_match/struct.Ranker.html) |
-| A list that may contain duplicates<br>同じ項目が二重に登録されていそうなリスト | [`near_duplicates`](https://docs.rs/ludishtein-match/latest/ludishtein_match/fn.near_duplicates.html) |
-| Two strings, to show what changed<br>二つの文字列。どこが違うかを示す | [`edit_blocks`](https://docs.rs/ludishtein-match/latest/ludishtein_match/fn.edit_blocks.html) or [`edit_operations`](https://docs.rs/ludishtein-match/latest/ludishtein_match/fn.edit_operations.html) |
+| Two strings<br>二つの文字列 | [`distance`](https://docs.rs/ludishtein/latest/ludishtein/fn.distance.html) or [`osa_distance`](https://docs.rs/ludishtein/latest/ludishtein/fn.osa_distance.html) |
+| Two strings, and a limit<br>二つの文字列と上限 | [`distance_within`](https://docs.rs/ludishtein/latest/ludishtein/fn.distance_within.html) or [`osa_distance_within`](https://docs.rs/ludishtein/latest/ludishtein/fn.osa_distance_within.html) |
+| A list and one lookup<br>リストを一度だけ調べる | [`closest`](https://docs.rs/ludishtein/latest/ludishtein/fn.closest.html) |
+| A list and many lookups<br>同じリストを何度も調べる | [`Matcher`](https://docs.rs/ludishtein/latest/ludishtein/struct.Matcher.html) |
+| A list of names, titles or addresses<br>名前、題名、住所のリスト | [`Ranker`](https://docs.rs/ludishtein/latest/ludishtein/struct.Ranker.html) |
+| A list that may contain duplicates<br>同じ項目が二重に登録されていそうなリスト | [`near_duplicates`](https://docs.rs/ludishtein/latest/ludishtein/fn.near_duplicates.html) |
+| Two strings, to show what changed<br>二つの文字列。どこが違うかを示す | [`edit_blocks`](https://docs.rs/ludishtein/latest/ludishtein/fn.edit_blocks.html) or [`edit_operations`](https://docs.rs/ludishtein/latest/ludishtein/fn.edit_operations.html) |
 
 Create a `Matcher` when you look up many words in the same list. Creating it takes longer than one call of `closest`, but each lookup is then faster.
 
@@ -160,7 +160,7 @@ By default, strings are compared as they are. `normalize` takes a function that 
 何も指定しなければ、文字列をそのまま比べます。`normalize` に渡した関数は、リストの単語と入力の両方に使われます。語順の違いをなくすには、`sort_words` を使います。
 
 ```rust
-use ludishtein_match::{sort_words, Matcher, MatchOptions};
+use ludishtein::{sort_words, Matcher, MatchOptions};
 
 let options = MatchOptions::new().normalize(sort_words);
 let people = Matcher::with_options(&["Ann Lee", "John Smith"], options);
@@ -197,23 +197,23 @@ JavaScript 版と同じ結果になるように、UTF-16 のコード単位 1 �
 
 ### Not in this version / この版にないもの
 
-A function that removes accents, a search that uses several cores, and the extra measures of the JavaScript version, such as alignment and n-grams. [Languages](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/docs/guides/languages.md) compares the versions.
+A function that removes accents, a search that uses several cores, and the extra measures of the JavaScript version, such as alignment and n-grams. [Languages](https://github.com/johnmorrisdotca/ludishtein/blob/main/docs/guides/languages.md) compares the versions.
 
-アクセントを取り除く関数、複数のコアを使う検索、JavaScript 版の追加の計算方法（アラインメントや n-gram など）はありません。版ごとの違いは、[対応言語](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/docs/guides/ja/languages.md)のページにまとめています。
+アクセントを取り除く関数、複数のコアを使う検索、JavaScript 版の追加の計算方法（アラインメントや n-gram など）はありません。版ごとの違いは、[対応言語](https://github.com/johnmorrisdotca/ludishtein/blob/main/docs/guides/ja/languages.md)のページにまとめています。
 
 ## Benchmarks / ベンチマーク
 
-The [benchmark page](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/docs/guides/languages.md#benchmarks) compares this crate with other Rust crates. To run the benchmarks on your own computer, from the `rust` folder of the repository:
+The [benchmark page](https://github.com/johnmorrisdotca/ludishtein/blob/main/docs/guides/languages.md#benchmarks) compares this crate with other Rust crates. To run the benchmarks on your own computer, from the `rust` folder of the repository:
 
-Rust のほかのクレートと比べた結果は、[対応言語](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/docs/guides/ja/languages.md#ベンチマーク)のページにあります。お使いのパソコンで測るには、リポジトリの `rust` フォルダーで次のコマンドを実行してください。
+Rust のほかのクレートと比べた結果は、[対応言語](https://github.com/johnmorrisdotca/ludishtein/blob/main/docs/guides/ja/languages.md#ベンチマーク)のページにあります。お使いのパソコンで測るには、リポジトリの `rust` フォルダーで次のコマンドを実行してください。
 
 ```sh
 cargo run --release --manifest-path benchmark/Cargo.toml -- pairs limits list duplicates scores ranking edits
 ```
 
-The program prints the times and checks the results. Every result of another crate is compared with that of this one, and the results of this one with those of a simple reference implementation: all distances, limits and edits of two strings, and a sample of the rest, which the top of [`main.rs`](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/rust/benchmark/src/main.rs) describes. Add `--swaps` to count a swap as one edit, `--words` with a file to use your own list, or `--json` for JSON output.
+The program prints the times and checks the results. Every result of another crate is compared with that of this one, and the results of this one with those of a simple reference implementation: all distances, limits and edits of two strings, and a sample of the rest, which the top of [`main.rs`](https://github.com/johnmorrisdotca/ludishtein/blob/main/rust/benchmark/src/main.rs) describes. Add `--swaps` to count a swap as one edit, `--words` with a file to use your own list, or `--json` for JSON output.
 
-時間を表示し、結果も確かめます。ほかのクレートの結果は、すべてこのクレートの結果と比べます。このクレートの結果は、単純な参照実装の結果と照らし合わせます。二つの文字列の距離、上限を付けた距離、編集操作はすべて調べ、そのほかは一部を抜き出して調べます。調べる範囲は、[`main.rs`](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/rust/benchmark/src/main.rs) の先頭に書いてあります。`--swaps` を付けると、入れ替えを 1 回の編集と数えます。`--words` にファイルを渡すと、自分のリストで測れます。`--json` を付けると、JSON で出力します。
+時間を表示し、結果も確かめます。ほかのクレートの結果は、すべてこのクレートの結果と比べます。このクレートの結果は、単純な参照実装の結果と照らし合わせます。二つの文字列の距離、上限を付けた距離、編集操作はすべて調べ、そのほかは一部を抜き出して調べます。調べる範囲は、[`main.rs`](https://github.com/johnmorrisdotca/ludishtein/blob/main/rust/benchmark/src/main.rs) の先頭に書いてあります。`--swaps` を付けると、入れ替えを 1 回の編集と数えます。`--words` にファイルを渡すと、自分のリストで測れます。`--json` を付けると、JSON で出力します。
 
 On ARM processors, such as Apple chips, `triple_accel` runs its plain code, because its SIMD code is only for x86.
 
@@ -243,21 +243,21 @@ Searching a long list with no limit is the slowest case: when there is no close 
 
 ## Documentation / ドキュメント
 
-- [API reference](https://docs.rs/ludishtein-match)
-- [Guides](https://johnmorrisdotca.github.io/ludishtein-match/docs/), written for the JavaScript version: choosing a limit, how it works, and lessons on edit distance
-- [Changelog](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/rust/CHANGELOG.md)
+- [API reference](https://docs.rs/ludishtein)
+- [Guides](https://johnmorrisdotca.github.io/ludishtein/docs/), written for the JavaScript version: choosing a limit, how it works, and lessons on edit distance
+- [Changelog](https://github.com/johnmorrisdotca/ludishtein/blob/main/rust/CHANGELOG.md)
 
 <!-- -->
 
-- [API リファレンス](https://docs.rs/ludishtein-match)（英語）
-- [ガイド](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/)：上限の決め方、しくみ、編集距離の解説など（JavaScript 版の説明です）
-- [変更履歴](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/rust/CHANGELOG.md)（英語）
+- [API リファレンス](https://docs.rs/ludishtein)（英語）
+- [ガイド](https://johnmorrisdotca.github.io/ludishtein/docs/ja/)：上限の決め方、しくみ、編集距離の解説など（JavaScript 版の説明です）
+- [変更履歴](https://github.com/johnmorrisdotca/ludishtein/blob/main/rust/CHANGELOG.md)（英語）
 
 ## Contributing / 開発への参加
 
-`cargo test` runs the tests. They compare every function with a simple reference implementation on random strings, and with results saved from the TypeScript version. Report problems in the [issues](https://github.com/johnmorrisdotca/ludishtein-match/issues).
+`cargo test` runs the tests. They compare every function with a simple reference implementation on random strings, and with results saved from the TypeScript version. Report problems in the [issues](https://github.com/johnmorrisdotca/ludishtein/issues).
 
-`cargo test` でテストを実行できます。すべての関数の結果を、ランダムな文字列を使って、単純な参照実装の結果と比べます。保存してある TypeScript 版の結果とも比べます。問題を見つけたら、[Issue](https://github.com/johnmorrisdotca/ludishtein-match/issues) で知らせてください。
+`cargo test` でテストを実行できます。すべての関数の結果を、ランダムな文字列を使って、単純な参照実装の結果と比べます。保存してある TypeScript 版の結果とも比べます。問題を見つけたら、[Issue](https://github.com/johnmorrisdotca/ludishtein/issues) で知らせてください。
 
 ## Licence / ライセンス
 

@@ -5,8 +5,8 @@ import inspect
 import unittest
 from pathlib import Path
 
-import ludishtein_match as lm
-from ludishtein_match import _text
+import ludishtein as lm
+from ludishtein import _text
 
 
 class Examples(unittest.TestCase):
@@ -18,7 +18,7 @@ class Examples(unittest.TestCase):
         return result.attempted
 
     def test_docstrings(self):
-        self.assertGreater(self.run_text(lm.__doc__, "ludishtein_match"), 0)
+        self.assertGreater(self.run_text(lm.__doc__, "ludishtein"), 0)
         for name in lm.__all__:
             thing = getattr(lm, name)
             if not callable(thing):

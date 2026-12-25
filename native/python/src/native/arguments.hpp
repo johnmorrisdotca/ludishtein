@@ -6,14 +6,14 @@
 #include <cmath>
 #include <vector>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
 #include "python.hpp"
 
 namespace {
 
-namespace lm = ludishtein_match;
-namespace ld = ludishtein_match::detail;
+namespace lm = ludishtein;
+namespace ld = ludishtein::detail;
 
 // Puts the arguments of a call in the order of `names`. Those after `positional` can only be given by name, and those
 // left out are null.

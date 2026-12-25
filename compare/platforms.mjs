@@ -24,7 +24,7 @@ async function bundle(build) {
     import { closest, distance as theirs } from "fastest-levenshtein";
     import { run } from "./jobs.mjs";
     const packages = {
-      "ludishtein-match": { pairs: { levenshtein: distance }, prepare: (words) => { const find = matcher(words); return (typed, limit) => find(typed, limit)?.word; } },
+      "ludishtein": { pairs: { levenshtein: distance }, prepare: (words) => { const find = matcher(words); return (typed, limit) => find(typed, limit)?.word; } },
       "fastest-levenshtein": { pairs: { levenshtein: theirs }, closest, closestTakesNoLimit: true },
     };
     globalThis.measureHere = async (tasks) => {

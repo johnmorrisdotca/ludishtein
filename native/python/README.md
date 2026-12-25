@@ -1,8 +1,8 @@
-# Ludishtein Match for Python / Python 版 Ludishtein Match
+# Ludishtein for Python / Python 版 Ludishtein
 
-Ludishtein Match (LDM) is a fuzzy string matching library for Python that finds the closest word in a list, with versions for JavaScript, TypeScript, C++ and Rust.
+Ludishtein is a fuzzy string matching library for Python that finds the closest word in a list, with versions for JavaScript, TypeScript, C++ and Rust.
 
-Ludishtein Match（LDM）は、入力にいちばん近い単語をリストの中から探す、Python 用のあいまい検索ライブラリです。JavaScript、TypeScript、C++、Rust 版もあります。
+Ludishtein は、入力にいちばん近い単語をリストの中から探す、Python 用のあいまい検索ライブラリです。JavaScript、TypeScript、C++、Rust 版もあります。
 
 ## Key features / 主な機能
 
@@ -23,7 +23,7 @@ Ludishtein Match（LDM）は、入力にいちばん近い単語をリストの�
 ## Installation / インストール
 
 ```sh
-pip install ludishtein-match
+pip install ludishtein
 ```
 
 It needs Python 3.10 or later. There are prebuilt wheels for Linux and macOS on x86-64 and arm64, and for Windows on x86-64. On any other system, pip builds the package from source, which needs a C++20 compiler, and on Linux the Python headers as well (`python3-dev` on Debian and Ubuntu). On 32-bit x86, set `CFLAGS="-msse2 -mfpmath=sse"`, or the last digits of the scores can differ from the other versions.
@@ -32,23 +32,23 @@ Python 3.10 以降が必要です。ビルド済みのパッケージ（wheel）
 
 ## Other languages / ほかの言語
 
-ludishtein-match is also available for these languages. [Languages](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/languages.html) compares what each version can do.
+ludishtein is also available for these languages. [Languages](https://johnmorrisdotca.github.io/ludishtein/docs/guides/languages.html) compares what each version can do.
 
-ほかの言語でも使えます。それぞれの版でできることは、[対応言語](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/languages.html)のページにまとめています。
+ほかの言語でも使えます。それぞれの版でできることは、[対応言語](https://johnmorrisdotca.github.io/ludishtein/docs/ja/guides/languages.html)のページにまとめています。
 
 | Language / 言語 | Install / 入手方法 | Page / ページ |
 |---|---|---|
-| JavaScript, TypeScript | `npm install @johnmorrisdotca/ludishtein-match` | [npm](https://www.npmjs.com/package/@johnmorrisdotca/ludishtein-match) |
-| Rust 1.77+ | `cargo add ludishtein-match` | [crates.io](https://crates.io/crates/ludishtein-match) |
-| C++20 | Header files / ヘッダーファイル | [GitHub](https://github.com/johnmorrisdotca/ludishtein-match/tree/main/native) |
+| JavaScript, TypeScript | `npm install @johnmorrisdotca/ludishtein` | [npm](https://www.npmjs.com/package/@johnmorrisdotca/ludishtein) |
+| Rust 1.77+ | `cargo add ludishtein` | [crates.io](https://crates.io/crates/ludishtein) |
+| C++20 | Header files / ヘッダーファイル | [GitHub](https://github.com/johnmorrisdotca/ludishtein/tree/main/native) |
 
 ## Usage / 使い方
 
 ```python
->>> import ludishtein_match as ldm
+>>> import ludishtein as ld
 
 >>> # Index a list once, then look up as many words as you like
->>> did_you_mean = ldm.Matcher(["add", "commit", "comment", "push", "pull"])
+>>> did_you_mean = ld.Matcher(["add", "commit", "comment", "push", "pull"])
 >>> did_you_mean.closest("comit")
 Match(word='commit', index=1, distance=1)
 
@@ -61,24 +61,24 @@ True
 ['commit', 'comment']
 
 >>> # Count a swap of two adjacent characters as one edit
->>> ldm.Matcher(["pull", "push"], swaps=True).closest("psuh", 1)
+>>> ld.Matcher(["pull", "push"], swaps=True).closest("psuh", 1)
 Match(word='push', index=1, distance=1)
 
 >>> # Ignore case and accents
->>> ldm.Matcher(["Montréal", "Québec", "Toronto"], normalize=ldm.fold).closest("QUEBEC")
+>>> ld.Matcher(["Montréal", "Québec", "Toronto"], normalize=ld.fold).closest("QUEBEC")
 Match(word='Québec', index=1, distance=0)
 
 >>> # Phrases: the best score from 0 to 100
->>> teams = ldm.Ranker(["Montreal Canadiens", "Toronto Maple Leafs", "Vancouver Canucks"])
+>>> teams = ld.Ranker(["Montreal Canadiens", "Toronto Maple Leafs", "Vancouver Canucks"])
 >>> teams.best("maple leafs toronto").word
 'Toronto Maple Leafs'
 
 >>> # Near-duplicates within 1 edit, as pairs of indexes
->>> ldm.near_duplicates(["Jon Smith", "Ann Lee", "John Smith"], 1)
+>>> ld.near_duplicates(["Jon Smith", "Ann Lee", "John Smith"], 1)
 [Pair(first=0, second=2, distance=1)]
 
 >>> # The edit distance between two strings
->>> ldm.distance("kitten", "sitting")
+>>> ld.distance("kitten", "sitting")
 3
 
 ```
@@ -115,7 +115,7 @@ In most lists, the index saves more time than extra cores do.
 
 <!-- bench:one-core -->
 
-| List | ludishtein-match, 1 core | RapidFuzz, 1 core | RapidFuzz, 18 cores | ludishtein-match on 1 core, against RapidFuzz on 18 |
+| List | ludishtein, 1 core | RapidFuzz, 1 core | RapidFuzz, 18 cores | ludishtein on 1 core, against RapidFuzz on 18 |
 | --- | ---: | ---: | ---: | ---: |
 | 1,000 made-up words | 0.261 µs | 2.46 µs | 0.198 µs | 1.4× slower |
 | 10,000 made-up words | 0.336 µs | 25.6 µs | 1.70 µs | **5.0× faster** |
@@ -129,7 +129,7 @@ In most lists, the index saves more time than extra cores do.
 
 <!-- bench:one-core:ja -->
 
-| リスト | ludishtein-match、1 コア | RapidFuzz、1 コア | RapidFuzz、18 コア | 1 コアの ludishtein-match は、18 コアの RapidFuzz より |
+| リスト | ludishtein、1 コア | RapidFuzz、1 コア | RapidFuzz、18 コア | 1 コアの ludishtein は、18 コアの RapidFuzz より |
 | --- | ---: | ---: | ---: | ---: |
 | 架空の単語 1,000 語 | 0.261 µs | 2.46 µs | 0.198 µs | 1.4 倍遅い |
 | 架空の単語 10,000 語 | 0.336 µs | 25.6 µs | 1.70 µs | **5.0 倍速い** |
@@ -148,7 +148,7 @@ A `Matcher` has a separate index for each number of edits, up to 5. It builds th
 `Matcher` は、編集の回数ごとに別々の索引を持ちます（5 回まで）。索引は、検索で必要になったときに作られます。1 回と 2 回の分はすぐに、3 回から 5 回の分は、それを必要とする検索が 10 回になってから作られます。`prepare_for=3` とすると、`Matcher` を作るときに編集 3 回までの索引も作るので、検索で待たされることがありません。`None` と 5 より大きい値は、5 とみなします。10 万語の場合、索引一つを作るのに約 3 ミリ秒かかり、その索引は 1 語あたり 25〜75 バイトのメモリーを使います。
 
 ```python
->>> ldm.Matcher(["add", "commit", "push"], prepare_for=3).closest("compute", 3)
+>>> ld.Matcher(["add", "commit", "push"], prepare_for=3).closest("compute", 3)
 Match(word='commit', index=1, distance=3)
 
 ```
@@ -160,7 +160,7 @@ Match(word='commit', index=1, distance=3)
 `normalize` は、比べる前にすべての文字列に使う関数です。`fold` は大文字と小文字、アクセントの違いをなくし、`sort_words` は語順の違いをなくします。結果の単語は、リストに書いたままの形で返ります。
 
 ```python
->>> ldm.Matcher(["Ann Lee", "John Smith"], normalize=ldm.sort_words).closest("Smith Jon", 1)
+>>> ld.Matcher(["Ann Lee", "John Smith"], normalize=ld.sort_words).closest("Smith Jon", 1)
 Match(word='John Smith', index=1, distance=1)
 
 ```
@@ -179,9 +179,9 @@ Match(word='John Smith', index=1, distance=1)
 | `partial_token_sort_ratio`, `partial_token_set_ratio`, `partial_token_ratio` | The same, for the best matching part of the longer string<br>上と同じ。ただし、長いほうの文字列の中の、いちばんよく合う部分と比べる |
 
 ```python
->>> ldm.token_sort_ratio("Atwood Margaret", "Margaret Atwood")
+>>> ld.token_sort_ratio("Atwood Margaret", "Margaret Atwood")
 100.0
->>> ldm.score_table(ldm.distance, ["push", "pull"], ["push", "pul"], threads=None).tolist()
+>>> ld.score_table(ld.distance, ["push", "pull"], ["push", "pul"], threads=None).tolist()
 [[0, 2], [2, 1]]
 
 ```
@@ -205,17 +205,17 @@ A code point, as `len` counts. An emoji is one character here and two in the Typ
 The Python version does not have everything that the JavaScript version has. It is missing:
 
 - `add` and `clear` on a ranker. When the list changes, create a new `Ranker`.
-- The [extra measures](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/docs/guides/extra-measures.md): alignment, n-grams, names that sound alike, records ranked by several fields, and the others on that page.
+- The [extra measures](https://github.com/johnmorrisdotca/ludishtein/blob/main/docs/guides/extra-measures.md): alignment, n-grams, names that sound alike, records ranked by several fields, and the others on that page.
 
 JavaScript 版にあって、Python 版にないものは次のとおりです。
 
 - `Ranker` の `add` と `clear`。リストが変わったら、`Ranker` を作り直してください。
-- [追加の計算方法](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/docs/guides/ja/extra-measures.md)。アラインメント、n-gram、発音の似た名前の比較、複数の項目による順位づけなどです。
+- [追加の計算方法](https://github.com/johnmorrisdotca/ludishtein/blob/main/docs/guides/ja/extra-measures.md)。アラインメント、n-gram、発音の似た名前の比較、複数の項目による順位づけなどです。
 
 ## Benchmarks / ベンチマーク
 
 <!-- benchmark:about -->
-Measured on 2026-12-24 on one computer (macOS, arm64, 18 cores) with Python 3.14.11, against RapidFuzz 4.0.1 and StringZilla 5.3.2, each used in the fastest way that its documentation gives. All results of every test were compared, not only a sample. The factor is how many times as long the fastest other package takes. Below 1, ludishtein-match is slower.
+Measured on 2026-12-24 on one computer (macOS, arm64, 18 cores) with Python 3.14.11, against RapidFuzz 4.0.1 and StringZilla 5.3.2, each used in the fastest way that its documentation gives. All results of every test were compared, not only a sample. The factor is how many times as long the fastest other package takes. Below 1, ludishtein is slower.
 
 2026-12-24 に、1 台のパソコン（macOS、arm64、18 コア）で Python 3.14.11 を使って測りました。比較相手は RapidFuzz 4.0.1 と StringZilla 5.3.2 で、どちらもドキュメントにある中でいちばん速い方法で使いました。どのテストでも、一部だけではなく、すべての結果を照らし合わせて確かめました。倍率は、比較相手のうち速いほうにかかった時間が、このライブラリの何倍かを示します。1 より小さければ、このライブラリのほうが遅いという意味です。
 <!-- /benchmark:about -->
@@ -243,7 +243,7 @@ In these tests, another package is faster or about as fast:
 
 次のテストでは、ほかのライブラリのほうが速いか、ほぼ同じ速さです。
 
-| Test / 測定 | Cores / コア数 | ludishtein-match | Fastest other package / ほかで最速 | Factor / 倍率 |
+| Test / 測定 | Cores / コア数 | ludishtein | Fastest other package / ほかで最速 | Factor / 倍率 |
 |---|---|---|---|---|
 | 100,000 made-up words, building the index | 1 | 2.51 ms | 0.622 ms | 0.25 |
 | 527,291 words from SCOWL, building the index | 1 | 11.6 ms | 2.99 ms | 0.26 |
@@ -300,13 +300,13 @@ Two things to know with very long strings and lists: a call is not interrupted, 
 
 ## Documentation / ドキュメント
 
-- [Languages](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/docs/guides/languages.md): what each version has
-- [Guides](https://johnmorrisdotca.github.io/ludishtein-match/docs/), written for the JavaScript version: choosing a limit, scores and ranking, how it works
+- [Languages](https://github.com/johnmorrisdotca/ludishtein/blob/main/docs/guides/languages.md): what each version has
+- [Guides](https://johnmorrisdotca.github.io/ludishtein/docs/), written for the JavaScript version: choosing a limit, scores and ranking, how it works
 
 <!-- -->
 
-- [対応言語](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/docs/guides/ja/languages.md)：それぞれの版で使える機能
-- [ガイド](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/)：上限の決め方、スコアと順位、しくみなど（JavaScript 版の説明です）
+- [対応言語](https://github.com/johnmorrisdotca/ludishtein/blob/main/docs/guides/ja/languages.md)：それぞれの版で使える機能
+- [ガイド](https://johnmorrisdotca.github.io/ludishtein/docs/ja/)：上限の決め方、スコアと順位、しくみなど（JavaScript 版の説明です）
 
 ## Contributing / 開発への参加
 

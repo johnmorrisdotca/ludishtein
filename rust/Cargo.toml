@@ -1,13 +1,13 @@
 [package]
-name = "ludishtein-match"
+name = "ludishtein"
 version = "1.0.0"
 edition = "2021"
 rust-version = "1.77"
 description = "Did you mean? Finds the closest word in a list, near-duplicates and the similarity of two strings: Levenshtein, Jaro-Winkler, fuzzy ratios and more. Fast, no dependencies, no unsafe code."
 license = "MIT"
 authors = ["John Morris"]
-repository = "https://github.com/johnmorrisdotca/ludishtein-match"
-homepage = "https://johnmorrisdotca.github.io/ludishtein-match/"
+repository = "https://github.com/johnmorrisdotca/ludishtein"
+homepage = "https://johnmorrisdotca.github.io/ludishtein/"
 readme = "README.md"
 keywords = ["levenshtein", "jaro-winkler", "edit-distance", "did-you-mean", "fuzzy"]
 categories = ["text-processing", "algorithms", "no-std"]

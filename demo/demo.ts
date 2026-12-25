@@ -285,7 +285,7 @@ function speak() {
   header.texts = Object.fromEntries(
     Object.entries(WORDS).map(([name, words]) => [
       name,
-      { name: "Ludishtein Match", what: words.what, description: words.description },
+      { name: "Ludishtein", what: words.what, description: words.description },
     ]),
   );
   const credits = document.querySelector("kazoku-page-credits") as HTMLElement & { credits: unknown };

@@ -1,6 +1,6 @@
 //! Edit operations and blocks.
 
-use ludishtein_match::*;
+use ludishtein::*;
 
 use crate::plain;
 use crate::random::{Random, ALPHABETS};

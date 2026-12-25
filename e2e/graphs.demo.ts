@@ -115,7 +115,7 @@ test("the numbers sort by any column and are there as a file", async ({ page }) 
     page.waitForEvent("download"),
     graph(page, "measures").getByRole("link", { name: "Download as CSV" }).click(),
   ]);
-  expect(file.suggestedFilename()).toBe("ludishtein-match-measures.csv");
+  expect(file.suggestedFilename()).toBe("ludishtein-measures.csv");
   const lines = readFileSync(await file.path(), "utf8")
     .trim()
     .split("\r\n");
@@ -139,7 +139,7 @@ test("Japanese pages have Japanese graphs", async ({ page }) => {
   await open(page, ["growth", "measures"], { language: "ja" });
   await expect(graph(page, "growth").getByRole("button", { name: "数値" })).toBeVisible();
   for (const row of await graph(page, "measures").locator(".lg-strip").all())
-    await expect(row).toContainText(/ludishtein-match は(ほぼ同じ| [\d.,]+ 倍[速遅]い)/);
+    await expect(row).toContainText(/ludishtein は(ほぼ同じ| [\d.,]+ 倍[速遅]い)/);
 });
 
 test("the picture stays where there is nothing to draw, and without scripts", async ({ page }) => {
@@ -244,7 +244,7 @@ test("the keyboard goes along with a test that is opened, and back to its name",
 
 test("those who hear a graph are told in every row who is faster", async ({ page }) => {
   await open(page, ["measures", "wait", "cores"]);
-  const words = /ludishtein-match is (about the same|[\d.,]+× (faster|slower))/;
+  const words = /ludishtein is (about the same|[\d.,]+× (faster|slower))/;
   for (const name of ["measures", "wait", "cores"])
     for (const row of await graph(page, name).locator(".lg-strip").all()) await expect(row).toContainText(words);
   await press(page, "measures", "Hamming");
@@ -362,7 +362,7 @@ test("each cost has its own finding, scale and numbers", async ({ page }) => {
   }
   const slider = graph(page, "cost").getByRole("slider");
   await slider.press("Home");
-  await expect(slider).toHaveAttribute("aria-valuetext", /^ludishtein-match, /);
+  await expect(slider).toHaveAttribute("aria-valuetext", /^ludishtein, /);
 });
 
 test("the worst case of the index has a button of its own", async ({ page }) => {

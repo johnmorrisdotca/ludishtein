@@ -6,7 +6,7 @@ import {
   matcher,
   nearDuplicates,
   type Pair,
-} from "@johnmorrisdotca/ludishtein-match";
+} from "@johnmorrisdotca/ludishtein";
 
 export interface City {
   name: string;

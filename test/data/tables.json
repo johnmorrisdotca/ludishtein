@@ -1,7 +1,7 @@
 {
   "blocks": {
     "everyday": {
-      "columns": ["Job", "ludishtein-match", "fastest-levenshtein", "ludishtein-match is", "Would you notice?"],
+      "columns": ["Job", "ludishtein", "fastest-levenshtein", "ludishtein is", "Would you notice?"],
       "rows": [
         "Compare two words",
         "Find the closest of 20,377 English words",
@@ -12,9 +12,9 @@
       "packages": []
     },
     "headline": {
-      "columns": ["Package", "Written in", "Time", "ludishtein-match is"],
+      "columns": ["Package", "Written in", "Time", "ludishtein is"],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (all cores)",
         "symspell-ts",
         "node-symspell",
@@ -52,10 +52,10 @@
         "N=256",
         "N=512",
         "N=1,024",
-        "ludishtein-match is"
+        "ludishtein is"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (many at once)",
         "RapidFuzz (one at a time)",
         "rapid-fuzzy",
@@ -81,10 +81,10 @@
     "measures": {
       "columns": [
         "Task",
-        "ludishtein-match",
+        "ludishtein",
         "Fastest of the others",
         "RapidFuzz at its best",
-        "ludishtein-match is",
+        "ludishtein is",
         "Package",
         "Written in",
         "Levenshtein",
@@ -129,7 +129,7 @@
         "Jaro-Winkler, names",
         "Jaro-Winkler, sentences",
         "Jaro-Winkler, paragraphs",
-        "ludishtein-match",
+        "ludishtein",
         "levenjs",
         "fastest-levenshtein",
         "RapidFuzz (many at once)",
@@ -150,10 +150,10 @@
     "real-lists": {
       "columns": [
         "Task",
-        "ludishtein-match",
+        "ludishtein",
         "Fastest of the others",
         "RapidFuzz at its best",
-        "ludishtein-match is",
+        "ludishtein is",
         "Package",
         "Written in",
         "English words (20,377)",
@@ -178,7 +178,7 @@
         "Japanese words as written (29,518), within 2 edits",
         "Japanese names in kanji (10,000), within 2 edits",
         "Cities of the world in Japanese (4,341), within 2 edits",
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (all cores)",
         "symspell-ts",
         "node-symspell",
@@ -206,7 +206,7 @@
     "list": {
       "columns": ["Package", "Written in", "100 words", "1,000 words", "10,000 words", "100,000 words"],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (all cores)",
         "mnemonist (Pass-Join)",
         "symspell-ts",
@@ -243,7 +243,7 @@
         "10,000 order numbers, Within 3 edits"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (all cores)",
         "RapidFuzz (many at once)",
         "mnemonist (SymSpell)",
@@ -269,7 +269,7 @@
       "packages": []
     },
     "japanese": {
-      "columns": ["Task", "ludishtein-match", "Fastest of the others", "RapidFuzz at its best", "ludishtein-match is"],
+      "columns": ["Task", "ludishtein", "Fastest of the others", "RapidFuzz at its best", "ludishtein is"],
       "rows": [
         "Japanese words in kana (23,101), within 1 edit",
         "Japanese words in kana (23,101), within 2 edits",
@@ -291,7 +291,7 @@
         "100,000 made-up names, every pair within 2 edits"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (all cores)",
         "mnemonist (Pass-Join)",
         "RapidFuzz (many at once)",
@@ -316,7 +316,7 @@
     "short": {
       "columns": ["Package", "Written in", "4 characters", "8 characters", "16 characters", "31 characters"],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "fastest-levenshtein",
         "levenjs",
         "distance-wasm",
@@ -335,7 +335,7 @@
     "long": {
       "columns": ["Package", "Written in", "64 characters", "256 characters", "1,024 characters"],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (many at once)",
         "RapidFuzz (one at a time)",
         "rapid-fuzzy",
@@ -352,7 +352,7 @@
       "packages": []
     },
     "limit": {
-      "columns": ["Task", "ludishtein-match", "Fastest of the others", "RapidFuzz at its best", "ludishtein-match is"],
+      "columns": ["Task", "ludishtein", "Fastest of the others", "RapidFuzz at its best", "ludishtein is"],
       "rows": [
         "8 characters, a few typos, limit 1",
         "8 characters, a different string, limit 1",
@@ -394,7 +394,7 @@
       "rows": [
         "RapidFuzz (all cores)",
         "RapidFuzz (many at once)",
-        "ludishtein-match",
+        "ludishtein",
         "fastest-levenshtein",
         "levenjs",
         "distance-wasm",
@@ -412,10 +412,10 @@
     "ratios": {
       "columns": [
         "Task",
-        "ludishtein-match",
+        "ludishtein",
         "Fastest of the others",
         "RapidFuzz at its best",
-        "ludishtein-match is",
+        "ludishtein is",
         "Package",
         "Written in",
         "Ratio",
@@ -460,7 +460,7 @@
         "Quick ratio, names",
         "Quick ratio, sentences",
         "Quick ratio, paragraphs",
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (many at once)",
         "RapidFuzz (one at a time)",
         "rapid-fuzzy",
@@ -470,7 +470,7 @@
       "packages": []
     },
     "extra": {
-      "columns": ["Task", "ludishtein-match", "The others, and how ludishtein-match compares"],
+      "columns": ["Task", "ludishtein", "The others, and how ludishtein compares"],
       "rows": [
         "Longest common substring, names",
         "Longest common substring, sentences",
@@ -514,7 +514,7 @@
         "Sift4, sentences"
       ],
       "packages": [
-        "ludishtein-match",
+        "ludishtein",
         "talisman",
         "rapidfuzz-js",
         "rapid-fuzzy",
@@ -524,7 +524,7 @@
       ]
     },
     "ranking": {
-      "columns": ["Task", "ludishtein-match", "The others, and how ludishtein-match compares"],
+      "columns": ["Task", "ludishtein", "The others, and how ludishtein compares"],
       "rows": [
         "The best of 1,000, Weighted ratio",
         "The 5 best of 1,000, Weighted ratio",
@@ -542,7 +542,7 @@
         "The best of 10,000 names in two fields"
       ],
       "packages": [
-        "ludishtein-match",
+        "ludishtein",
         "rapidfuzz-js",
         "rapid-fuzzy",
         "string-metrics-wasm",
@@ -553,7 +553,7 @@
       ]
     },
     "edit-operations": {
-      "columns": ["Task", "ludishtein-match", "The others, and how ludishtein-match compares"],
+      "columns": ["Task", "ludishtein", "The others, and how ludishtein compares"],
       "rows": [
         "One by one, words",
         "One by one, names",
@@ -562,7 +562,7 @@
         "Joined into blocks, names",
         "Joined into blocks, sentences"
       ],
-      "packages": ["ludishtein-match", "rapidfuzz-js", "RapidFuzz (one at a time)"]
+      "packages": ["ludishtein", "rapidfuzz-js", "RapidFuzz (one at a time)"]
     },
     "prepare": {
       "columns": ["Package", "Written in", "100 words", "1,000 words", "10,000 words", "100,000 words"],
@@ -570,7 +570,7 @@
         "RapidFuzz (many at once)",
         "RapidFuzz (one at a time)",
         "RapidFuzz (all cores)",
-        "ludishtein-match",
+        "ludishtein",
         "mnemonist (Pass-Join)",
         "mnemonist (BK-tree)",
         "liblevenshtein",
@@ -586,7 +586,7 @@
       "rows": [
         "rapidfuzz-js",
         "RapidFuzz (many at once)",
-        "ludishtein-match",
+        "ludishtein",
         "mnemonist (Pass-Join)",
         "mnemonist (BK-tree)",
         "liblevenshtein",
@@ -614,11 +614,11 @@
         "fastest-damerau-levenshtein",
         "symspell-ts",
         "liblevenshtein",
-        "ludishtein-match, `distance` only",
-        "ludishtein-match, `closest` only",
-        "ludishtein-match, `matcher` only",
+        "ludishtein, `distance` only",
+        "ludishtein, `closest` only",
+        "ludishtein, `matcher` only",
         "rapidfuzz-js",
-        "ludishtein-match, everything",
+        "ludishtein, everything",
         "spellchecker-wasm",
         "distance-wasm",
         "node-symspell",
@@ -631,7 +631,7 @@
     "features": {
       "columns": [
         "Measure",
-        "ludishtein-match",
+        "ludishtein",
         "distance-wasm",
         "rapidfuzz-js",
         "RapidFuzz",
@@ -699,7 +699,7 @@
         "Common suffix",
         "Length",
         "Sift4",
-        "ludishtein-match",
+        "ludishtein",
         "fastest-levenshtein",
         "js-levenshtein",
         "leven",
@@ -733,7 +733,7 @@
         "[rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy)",
         "[mnemonist](https://github.com/yomguithereal/mnemonist)",
         "[rapidfuzz](https://github.com/rapidfuzz/RapidFuzz)",
-        "ludishtein-match",
+        "ludishtein",
         "[talisman](https://github.com/yomguithereal/talisman)",
         "[symspell-ts](https://github.com/pjlsergeant/symspell-ts)",
         "[spellchecker-wasm](https://github.com/justinwilaby/spellchecker-wasm)",
@@ -761,7 +761,7 @@
         "Case and accents ignored, within 2 edits"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (all cores)",
         "symspell-ts",
         "node-symspell",
@@ -820,9 +820,9 @@
       ],
       "rows": [
         "RapidFuzz (all cores)",
-        "ludishtein-match matcher",
+        "ludishtein matcher",
         "RapidFuzz (many at once)",
-        "ludishtein-match closest",
+        "ludishtein closest",
         "mnemonist (Pass-Join)",
         "RapidFuzz (one at a time)",
         "rapidfuzz-js",
@@ -839,7 +839,7 @@
     "growth": {
       "columns": ["Package", "Written in", "100 words", "1,000 words", "10,000 words", "100,000 words"],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (all cores)",
         "mnemonist (Pass-Join)",
         "symspell-ts",
@@ -881,7 +881,7 @@
         "64 characters"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (all cores)",
         "mnemonist (Pass-Join)",
         "symspell-ts",
@@ -917,7 +917,7 @@
         "No limit"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (all cores)",
         "symspell-ts",
         "node-symspell",
@@ -965,7 +965,7 @@
     "their-benchmark-js-levenshtein": {
       "columns": ["Package", "Written in", "50 paragraphs", "100 sentences", "2,000 words"],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (many at once)",
         "RapidFuzz (one at a time)",
         "distance-wasm",
@@ -986,7 +986,7 @@
     "their-benchmark-leven": {
       "columns": ["Package", "Written in", "15 pairs, from one letter to a paragraph"],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (many at once)",
         "RapidFuzz (one at a time)",
         "levenjs",
@@ -1018,7 +1018,7 @@
         "A long text, many differences, limit 40"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "levenjs",
         "RapidFuzz (one at a time)",
         "rapidfuzz-js",
@@ -1046,7 +1046,7 @@
         "Longer texts, many differences, limit 40"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "ukkonen",
         "RapidFuzz (one at a time)",
         "rapidfuzz-js",
@@ -1064,7 +1064,7 @@
     "their-benchmark-rapidfuzz-js": {
       "columns": ["Package", "Written in", "8 characters", "32 characters", "128 characters", "1,024 characters"],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "RapidFuzz (many at once)",
         "ukkonen",
         "RapidFuzz (one at a time)",
@@ -1092,7 +1092,7 @@
         "Hamming"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "levenjs",
         "fastest-levenshtein",
         "RapidFuzz (one at a time)",
@@ -1113,7 +1113,7 @@
       "rows": [
         "RapidFuzz (all cores)",
         "RapidFuzz (many at once)",
-        "ludishtein-match",
+        "ludishtein",
         "fastest-levenshtein",
         "distance-wasm",
         "rapid-fuzzy",
@@ -1129,7 +1129,7 @@
       "packages": []
     },
     "their-benchmark-rapidfuzz-ratios": {
-      "columns": ["Task", "ludishtein-match", "The others, and how ludishtein-match compares"],
+      "columns": ["Task", "ludishtein", "The others, and how ludishtein compares"],
       "rows": [
         "Ratio, 1 character",
         "Ratio, 3 characters",
@@ -1217,7 +1217,7 @@
         "Weighted ratio, 511 characters"
       ],
       "packages": [
-        "ludishtein-match",
+        "ludishtein",
         "rapidfuzz-js",
         "rapid-fuzzy",
         "string-metrics-wasm",
@@ -1239,7 +1239,7 @@
         "Jaro-Winkler"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "distance-wasm",
         "RapidFuzz (many at once)",
         "string-metrics-wasm",
@@ -1256,7 +1256,7 @@
       "packages": []
     },
     "their-benchmark-distance-wasm": {
-      "columns": ["Task", "ludishtein-match", "The others, and how ludishtein-match compares"],
+      "columns": ["Task", "ludishtein", "The others, and how ludishtein compares"],
       "rows": [
         "Levenshtein, short strings",
         "Levenshtein, medium strings",
@@ -1293,7 +1293,7 @@
         "Ratcliff-Obershelp, long strings"
       ],
       "packages": [
-        "ludishtein-match",
+        "ludishtein",
         "fastest-levenshtein",
         "js-levenshtein",
         "leven",
@@ -1320,7 +1320,7 @@
         "4,096 characters"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "fastest-damerau-levenshtein",
         "RapidFuzz (many at once)",
         "RapidFuzz (one at a time)",
@@ -1343,7 +1343,7 @@
         "500,000 words, within 3 edits, a swap as one edit"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "node-symspell",
         "symspell-ts",
         "mnemonist (SymSpell)",
@@ -1363,7 +1363,7 @@
         "102,305 words, every one within 3 edits"
       ],
       "rows": [
-        "ludishtein-match",
+        "ludishtein",
         "symspell-ts",
         "node-symspell",
         "mnemonist (SymSpell)",

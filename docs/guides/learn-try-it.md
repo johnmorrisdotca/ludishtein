@@ -170,7 +170,7 @@ Three pieces would have helped: `st`, `at`, `us`. In `sttaus`, both `st` and `us
 ### Answer 9
 
 ```js
-import { distance } from "@johnmorrisdotca/ludishtein-match";
+import { distance } from "@johnmorrisdotca/ludishtein";
 
 function editDistance(first, second) {
   let above = Array.from({ length: second.length + 1 }, (_, j) => j);
@@ -202,7 +202,7 @@ Four letters are enough for the random words. With 26, two random words have har
 ### Answer 10
 
 ```js
-import { damerauDistance, osaDistance } from "@johnmorrisdotca/ludishtein-match";
+import { damerauDistance, osaDistance } from "@johnmorrisdotca/ludishtein";
 
 function withSwaps(first, second) {
   let before = [];

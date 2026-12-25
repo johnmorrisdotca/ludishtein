@@ -12,7 +12,7 @@ The package counts UTF-16 code units, as `"text".length` does. In Latin, Greek a
 **Emoji** are two units or more:
 
 ```ts
-import { distance } from "@johnmorrisdotca/ludishtein-match";
+import { distance } from "@johnmorrisdotca/ludishtein";
 
 console.log(distance("ok", "ok👍"), distance("👍", "👎"));
 // 2 1
@@ -21,7 +21,7 @@ console.log(distance("ok", "ok👍"), distance("👍", "👎"));
 **An accent can be a character of its own.** Then `é` is two characters, and does not equal the `é` that is one:
 
 ```ts
-import { distance } from "@johnmorrisdotca/ludishtein-match";
+import { distance } from "@johnmorrisdotca/ludishtein";
 
 const typed = "cafe\u0301";
 
@@ -42,7 +42,7 @@ Pass `normalize: fold`, or `(text) => text.normalize("NFC")` to keep the accents
 The distance from an empty string to a word is the length of the word. So with no limit, an empty query finds the shortest word of the list.
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("", ["yes", "no"])?.word, closest("", ["yes", "no"], 0));
 // no undefined
@@ -63,7 +63,7 @@ Every entry of the list counts separately. `search` can return a repeated word m
 `matcher` copies the list, so it does not find a word that you add to your array later. Create a new matcher.
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const pets = ["cat"];
 const didYouMean = matcher(pets);

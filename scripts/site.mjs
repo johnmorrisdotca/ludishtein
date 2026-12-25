@@ -24,7 +24,7 @@ const answer = `<p class="mean" id="mean" data-count="${dictionary.length}" data
                 .map(({ word, distance }) => `<li><b>${word}</b> <span>${distance} edits</span></li>`)
                 .join("")}</ol>`;
 // The family's footer, with its words in both languages for the page to choose from.
-const footer = familyFooter({ id: "ludishtein-match" })
+const footer = familyFooter({ id: "ludishtein" })
   .replace('<span data-say="foot"></span>', "")
   .replace(/data-say="(\w+)">[^<]*/g, (_, key) => {
     const [english, japanese] = [FAMILY_WORDS.en[key], FAMILY_WORDS.ja[key]].map((text) =>

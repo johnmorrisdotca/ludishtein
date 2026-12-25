@@ -8,7 +8,7 @@ description: "Limits for kana and kanji, hiragana and katakana as one, full and 
 Japanese needs no special option. One kana or one kanji counts as one character.
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["図書館", "美術館", "博物館", "映画館"]);
 
@@ -27,7 +27,7 @@ The difference is the length of the words. *Library* has seven letters. 図書�
 Most common words are written in two or three characters. A two-character word has dozens of others one character away, so a limit of 1 finds an unrelated word more often than the intended one:
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["会社", "会議", "会話", "会館", "社会"]);
 
@@ -42,7 +42,7 @@ Searching by reading helps, because readings are longer.
 Put both in one list, and use `index` to get the entry:
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const entries = [
   { reading: "としょかん", written: "図書館", meaning: "library" },
@@ -66,7 +66,7 @@ npm install @johnmorrisdotca/jisho
 ```
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 import { COMMON_WORDS } from "@johnmorrisdotca/jisho/words-common";
 
 const entries = COMMON_WORDS.rows.map((row) => row.split("\t"));
@@ -88,7 +88,7 @@ Each of these is a function to pass as `normalize`. It is applied to the list an
 ｶﾞｸｾｲ, ガクセイ and a ガ made of カ and a separate mark ゛ look the same but are different characters. Text copied from old systems has the first. File names from a Mac can have the last. One call to `normalize("NFKC")` makes them the same, and `fold` does that and ignores case too.
 
 ```ts
-import { distance, fold } from "@johnmorrisdotca/ludishtein-match";
+import { distance, fold } from "@johnmorrisdotca/ludishtein";
 
 const halfWidth = "ｶﾞｸｾｲ";
 const separateMark = "カ\u3099クセイ";
@@ -104,7 +104,7 @@ console.log(distance("ガクセイ", fold(halfWidth)), distance("ガクセイ", 
 ### Hiragana and katakana as one
 
 ```ts
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const kana = (text: string) => fold(text).replace(/[ァ-ヶ]/g, (one) => String.fromCharCode(one.charCodeAt(0) - 0x60));
 const didYouMean = matcher(["ラーメン", "うどん", "そば"], { normalize: kana });
@@ -118,7 +118,7 @@ console.log(didYouMean("らーめん", 0)?.word, didYouMean("ｳﾄﾞﾝ", 0)?.
 People leave out ー, or write コンピュータ for コンピューター. A limit of 1 already finds these. To ignore the difference completely, remove the marks:
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 const loose = (text: string) => text.normalize("NFKC").replace(/[ーっッ]/g, "");
 
@@ -143,7 +143,7 @@ npm install @johnmorrisdotca/nanori
 ```
 
 ```js no-check
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 import { romajiKey, toRomaji } from "@johnmorrisdotca/nanori/romaji";
 
 const cities = [
@@ -170,7 +170,7 @@ Names are difficult. 斉藤, 斎藤, 齊藤 and 齋藤 are four family names, on
 Japanese has no spaces between words, so the scores that work on words, such as `tokenSetRatio`, see a whole sentence as one. Use `ratio` or `partialRatio`, or split the text into words first:
 
 ```ts
-import { partialRatio } from "@johnmorrisdotca/ludishtein-match";
+import { partialRatio } from "@johnmorrisdotca/ludishtein";
 
 console.log(partialRatio("美術館", "東京国立近代美術館"));
 // 100
@@ -186,7 +186,7 @@ console.log(words.join(" "));
 
 Microseconds for each lookup. Lower is better.
 
-| Task | ludishtein-match | Fastest of the others | RapidFuzz at its best | ludishtein-match is |
+| Task | ludishtein | Fastest of the others | RapidFuzz at its best | ludishtein is |
 | --- | ---: | ---: | ---: | ---: |
 | Japanese words in kana (23,101), within 1 edit | **0.279** | symspell-ts 2.16 | RapidFuzz (all cores) 2.98 · 10× faster | **7.7× faster** |
 | Japanese words in kana (23,101), within 2 edits | **0.744** | RapidFuzz (all cores) 3.60 | RapidFuzz (all cores) 3.60 · 4.8× faster | **4.8× faster** |

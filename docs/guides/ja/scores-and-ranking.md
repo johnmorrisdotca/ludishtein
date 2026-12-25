@@ -10,7 +10,7 @@ description: "文や商品名を 0 から 100 のスコアで比べ、最低ス�
 ## リストから探す
 
 ```ts
-import { fold, ranker } from "@johnmorrisdotca/ludishtein-match";
+import { fold, ranker } from "@johnmorrisdotca/ludishtein";
 
 const products = ["Pure maple syrup, 500 ml", "Maple candy, 100 g", "Pancake mix, 1 kg"];
 const rank = ranker(products, { normalize: fold });
@@ -24,7 +24,7 @@ console.log(rank("garlic", 60));
 `ranker` は、`matcher` と同じように、リストを一度だけ読み込み、関数を返します。2 番目の引数は、受け入れる最低スコアです。結果をいくつか取り出すには、次のようにします。スコアの高い順に返ります。
 
 ```ts
-import { fold, ranker } from "@johnmorrisdotca/ludishtein-match";
+import { fold, ranker } from "@johnmorrisdotca/ludishtein";
 
 const products = ["Pure maple syrup, 500 ml", "Maple candy, 100 g", "Pancake mix, 1 kg"];
 const rank = ranker(products, { normalize: fold });
@@ -37,7 +37,7 @@ for (const { word, score } of rank.search("syrup maple", 2, 60)) console.log(Mat
 リストはあとから変えられます。`add` に単語の配列を渡すと、リストの最後に加わります。`clear` は、すべての単語を取り除きます。`size` は単語の数です。
 
 ```ts
-import { ranker } from "@johnmorrisdotca/ludishtein-match";
+import { ranker } from "@johnmorrisdotca/ludishtein";
 
 const rank = ranker(["Maple candy, 100 g"]);
 rank.add(["Pancake mix, 1 kg", "Birch syrup, 250 ml"]);
@@ -66,7 +66,7 @@ console.log(rank("Birch syrup")?.word, rank.size);
 `weightedRatio` の計算は、長さによって変わります。長いほうの長さが短いほうの 1.5 倍より小さければ、`ratio` と 0.95 × `tokenRatio` のうち、高いほうです。そうでなければ、`ratio`、0.9 × `partialRatio`、0.9 × 0.95 × `partialTokenRatio` のうち、いちばん高いものです。長いほうが短いほうの 8 倍より長いときは、0.9 の代わりに 0.6 を使います。
 
 ```ts
-import { partialRatio, ratio, tokenSetRatio, tokenSortRatio } from "@johnmorrisdotca/ludishtein-match";
+import { partialRatio, ratio, tokenSetRatio, tokenSortRatio } from "@johnmorrisdotca/ludishtein";
 
 const pairs = [["maple leafs", "leafs maple"], ["maple leafs", "toronto maple leafs"]];
 
@@ -88,7 +88,7 @@ for (const score of [ratio, partialRatio, tokenSortRatio, tokenSetRatio]) {
 `partialMatch` は、長いほうの文字列のどこがいちばん合うかを返します。
 
 ```ts
-import { partialMatch } from "@johnmorrisdotca/ludishtein-match";
+import { partialMatch } from "@johnmorrisdotca/ludishtein";
 
 const label = "Pure maple syrup, 500 ml";
 const { start, end } = partialMatch("maple sirup", label);
@@ -104,8 +104,8 @@ console.log(label.slice(start, end));
 顧客のデータには、氏名、会社名、都市名などがあり、検索する人は、それぞれを少しずつ入力します。[`/extra`](extra-measures.md) の `recordRanker` は、項目ごとにスコアを出し、その平均を返します。`weight` は、その項目をどのくらい重く見るかです。
 
 ```js
-import { fold } from "@johnmorrisdotca/ludishtein-match";
-import { recordRanker } from "@johnmorrisdotca/ludishtein-match/extra";
+import { fold } from "@johnmorrisdotca/ludishtein";
+import { recordRanker } from "@johnmorrisdotca/ludishtein/extra";
 
 const customers = [
   { name: "Ann Lee", company: "Maple Press", city: "Ottawa" },
@@ -143,7 +143,7 @@ console.log(found.record.name, Math.round(found.score), found.scores.map(Math.ro
 スコアは、文字列をそのまま比べて計算します。`Maple` と `maple` は違うものとして扱われるので、`ranker` には `normalize: fold` を渡してください。記号も取り除くには、次のようにします。
 
 ```ts
-import { fold, ratio } from "@johnmorrisdotca/ludishtein-match";
+import { fold, ratio } from "@johnmorrisdotca/ludishtein";
 
 const words = (text: string) => fold(text).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
@@ -161,7 +161,7 @@ console.log(ratio(words("Blue Door Café (Halifax)"), words("blue door cafe, hal
 
 入力した名前一つにかかる時間（マイクロ秒）。小さいほど速いです。
 
-| 内容 | ludishtein-match | ほかのライブラリ（かっこ内は ludishtein-match と比べた速さ） |
+| 内容 | ludishtein | ほかのライブラリ（かっこ内は ludishtein と比べた速さ） |
 | --- | ---: | --- |
 | 1,000 件から 1 位、Weighted ratio | **6.05** | RapidFuzz（全コア）18.1 (2.9 倍速い)、rapidfuzz-js 173 (28 倍速い)、RapidFuzz（まとめて計算）251 (41 倍速い)、RapidFuzz（1 組ずつ）257 (42 倍速い)、rapid-fuzzy 675\* (111 倍速い) |
 | 1,000 件から上位 5 件、Weighted ratio | **61.3** | RapidFuzz（全コア）22.8 (2.7 倍遅い)、rapidfuzz-js 253 (4.1 倍速い)、RapidFuzz（まとめて計算）306 (4.9 倍速い)、RapidFuzz（1 組ずつ）312 (5.0 倍速い)、rapid-fuzzy 680\* (11 倍速い) |
@@ -182,7 +182,7 @@ console.log(ratio(words("Blue Door Café (Halifax)"), words("blue door cafe, hal
 
 入力した名前一つにかかる時間（マイクロ秒）。小さいほど速いです。
 
-| 内容 | ludishtein-match | ほかのライブラリ（かっこ内は ludishtein-match と比べた速さ） |
+| 内容 | ludishtein | ほかのライブラリ（かっこ内は ludishtein と比べた速さ） |
 | --- | ---: | --- |
 | 二つの項目に分けた名前 1,000 件から 1 件 | **17.0** | RapidFuzz（全コア）1.67 (11 倍遅い)、RapidFuzz（まとめて計算）6.20 (2.8 倍遅い)、RapidFuzz（1 組ずつ）45.7 (2.6 倍速い)、distance-wasm 91.3 (5.3 倍速い)、rapidfuzz-js 162 (9.5 倍速い)、string-metrics-wasm 218 (12 倍速い)、rapid-fuzzy 277 (16 倍速い) |
 | 二つの項目に分けた名前 10,000 件から 1 件 | **185** | RapidFuzz（全コア）16.4 (12 倍遅い)、RapidFuzz（まとめて計算）63.6 (3.0 倍遅い)、RapidFuzz（1 組ずつ）441 (2.3 倍速い)、distance-wasm 924 (4.9 倍速い)、rapidfuzz-js 1,614 (8.7 倍速い)、string-metrics-wasm 2,315 (12 倍速い)、rapid-fuzzy 2,894 (15 倍速い) |
@@ -193,9 +193,9 @@ console.log(ratio(words("Blue Door Café (Halifax)"), words("blue door cafe, hal
 
 <!-- bench:ratios -->
 
-1 組にかかる時間（ナノ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein-match が何倍速いか、何倍遅いかです。
+1 組にかかる時間（ナノ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein が何倍速いか、何倍遅いかです。
 
-| 内容 | ludishtein-match | ほかで最速 | RapidFuzz（最速の呼び方） | ludishtein-match は |
+| 内容 | ludishtein | ほかで最速 | RapidFuzz（最速の呼び方） | ludishtein は |
 | --- | ---: | ---: | ---: | ---: |
 | Ratio、名前 | **36.8** | RapidFuzz（まとめて計算）50.3 | RapidFuzz（まとめて計算）50.3 · 1.3 倍速い | **1.3 倍速い** |
 | Ratio、文 | **224** | RapidFuzz（まとめて計算）125 | RapidFuzz（まとめて計算）125 · 1.8 倍遅い | **1.8 倍遅い** |
@@ -232,7 +232,7 @@ console.log(ratio(words("Blue Door Café (Halifax)"), words("blue door cafe, hal
 
 | ライブラリ | 言語 | Ratio | Partial ratio | Token sort ratio | Token set ratio | Token ratio |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **36.8** | **138** | **126** | **164** | **182** |
+| **ludishtein** | TypeScript, WebAssembly | **36.8** | **138** | **126** | **164** | **182** |
 | RapidFuzz（まとめて計算） | C++, Python | 50.3 · 1.3 倍速い | 259 · 1.8 倍速い | 148 · 1.1 倍速い | 246 · 1.5 倍速い | 312 · 1.7 倍速い |
 | RapidFuzz（1 組ずつ） | C++, Python | 155 · 4.2 倍速い | 365 · 2.6 倍速い | 250 · 1.9 倍速い | 345 · 2.1 倍速い | 420 · 2.3 倍速い |
 | rapid-fuzzy | Rust, native | 133 · 3.6 倍速い | 352\* · 2.5 倍速い | 235\* · 1.8 倍速い | 534\* · 3.2 倍速い | – |
@@ -241,7 +241,7 @@ console.log(ratio(words("Blue Door Café (Halifax)"), words("blue door cafe, hal
 
 | ライブラリ | 言語 | Partial token sort ratio | Partial token set ratio | Partial token ratio | Weighted ratio | Quick ratio |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **228** | **183** | **178** | **176** | **39.8** |
+| **ludishtein** | TypeScript, WebAssembly | **228** | **183** | **178** | **176** | **39.8** |
 | RapidFuzz（まとめて計算） | C++, Python | 336 · 1.4 倍速い | 246 · 1.3 倍速い | 248 · 1.3 倍速い | 279 · 1.5 倍速い | 50.8 · 1.2 倍速い |
 | RapidFuzz（1 組ずつ） | C++, Python | 446 · 1.9 倍速い | 348 · 1.9 倍速い | 359 · 2.0 倍速い | 387 · 2.1 倍速い | 154 · 3.8 倍速い |
 | rapidfuzz-js | TypeScript | 885 · 3.8 倍速い | 771 · 4.2 倍速い | 822 · 4.6 倍速い | 731 · 4.1 倍速い | – |

@@ -8,7 +8,7 @@ description: "Alignment, n-grams, names and phrases: what each function of the /
 These functions have an import of their own:
 
 ```ts
-import { dice } from "@johnmorrisdotca/ludishtein-match/extra";
+import { dice } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(dice("night", "nacht", { size: 2 }));
 // 0.25
@@ -42,7 +42,7 @@ An alignment writes two strings one above the other, with gaps where one has cha
 **`smithWaterman`** scores the parts of the two strings that match best. The characters around those parts cost nothing.
 
 ```ts
-import { smithWaterman } from "@johnmorrisdotca/ludishtein-match/extra";
+import { smithWaterman } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(smithWaterman("maple", "a maple leaf"), smithWaterman("maple", "staple"));
 // 5 4
@@ -51,7 +51,7 @@ console.log(smithWaterman("maple", "a maple leaf"), smithWaterman("maple", "stap
 **`needlemanWunsch`** scores both strings from start to end.
 
 ```ts
-import { needlemanWunsch } from "@johnmorrisdotca/ludishtein-match/extra";
+import { needlemanWunsch } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(needlemanWunsch("kitten", "sitting"), needlemanWunsch("a", "maple"));
 // 3 -3
@@ -60,7 +60,7 @@ console.log(needlemanWunsch("kitten", "sitting"), needlemanWunsch("a", "maple"))
 **`gotoh`** does the same, but one long gap costs less than many short ones. An added word is one long gap.
 
 ```ts
-import { gotoh, needlemanWunsch } from "@johnmorrisdotca/ludishtein-match/extra";
+import { gotoh, needlemanWunsch } from "@johnmorrisdotca/ludishtein/extra";
 
 const [short, long] = ["Anne Shirley", "Anne of Green Gables Shirley"];
 
@@ -81,7 +81,7 @@ Pass your own costs as the third argument. The defaults are:
 `gapOpen` must be no higher than `gapExtend`, or `gotoh` throws a `RangeError`.
 
 ```ts
-import { needlemanWunsch, smithWaterman } from "@johnmorrisdotca/ludishtein-match/extra";
+import { needlemanWunsch, smithWaterman } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(needlemanWunsch("GATTACA", "GCATGCU", { match: 1, mismatch: -1, gap: -1 }));
 // 0
@@ -96,7 +96,7 @@ console.log(smithWaterman("ACACACTA", "AGCACACA", { match: 2, mismatch: -1, gap:
 **`commonSubstring`** finds the longest run of characters that both strings have, with nothing in between. (`lcsLength`, in the main import, allows other characters in between.)
 
 ```ts
-import { commonSubstring } from "@johnmorrisdotca/ludishtein-match/extra";
+import { commonSubstring } from "@johnmorrisdotca/ludishtein/extra";
 
 const { length, firstStart } = commonSubstring("Newfoundland", "the lost and found");
 
@@ -107,7 +107,7 @@ console.log("Newfoundland".slice(firstStart, firstStart + length));
 **`ratcliffObershelp`** takes that run, then the longest one on each side of it, and so on. The score is the share of characters that are in one of those runs.
 
 ```ts
-import { ratcliffObershelp } from "@johnmorrisdotca/ludishtein-match/extra";
+import { ratcliffObershelp } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(ratcliffObershelp("WIKIMEDIA", "WIKIMANIA").toFixed(3));
 // 0.778
@@ -118,7 +118,7 @@ console.log(ratcliffObershelp("WIKIMEDIA", "WIKIMANIA").toFixed(3));
 These functions compare which characters two strings have, and ignore their order, so *listen* and *silent* get a score of 1. To take some of the order into account, compare pairs of characters (bigrams) with `{ size: 2 }`. A run of n characters is called an n-gram, and a run of two a bigram. One that occurs twice in both strings counts twice.
 
 ```ts
-import { cosine, dice, jaccard, overlap } from "@johnmorrisdotca/ludishtein-match/extra";
+import { cosine, dice, jaccard, overlap } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(dice("listen", "silent"), dice("listen", "silent", { size: 2 }));
 // 1 0.2
@@ -142,7 +142,7 @@ for (const measure of [dice, jaccard, cosine, overlap]) console.log(measure.name
 **`tversky`** treats the two strings differently. Its third argument is the weight of what only the first string has, and its fourth the weight of what only the second has. Both are 1 by default, which gives the same result as `jaccard`. Here, what only the second string has does not count:
 
 ```ts
-import { tversky } from "@johnmorrisdotca/ludishtein-match/extra";
+import { tversky } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(tversky("maple", "maple syrup", 1, 0), tversky("maple syrup", "maple", 1, 0).toFixed(3));
 // 1 0.455
@@ -151,7 +151,7 @@ console.log(tversky("maple", "maple syrup", 1, 0), tversky("maple syrup", "maple
 **`bagDistance`** ignores the order. It counts the characters that only the first string has, and those that only the second has, and returns the larger number. For *kitten* and *sitting*, these are 2 (k, e) and 3 (s, i, g). It is never more than `distance`, and for long strings it is far less work.
 
 ```ts
-import { bagDistance } from "@johnmorrisdotca/ludishtein-match/extra";
+import { bagDistance } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(bagDistance("kitten", "sitting"), bagDistance("listen", "silent"));
 // 3 0
@@ -162,8 +162,8 @@ console.log(bagDistance("kitten", "sitting"), bagDistance("listen", "silent"));
 **`mongeElkan`** finds the most similar word of the second string for each word of the first, and returns the mean of those scores. The order of the words makes no difference.
 
 ```ts
-import { jaroWinkler } from "@johnmorrisdotca/ludishtein-match";
-import { mongeElkan } from "@johnmorrisdotca/ludishtein-match/extra";
+import { jaroWinkler } from "@johnmorrisdotca/ludishtein";
+import { mongeElkan } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(mongeElkan("Munro Alice", "Alice Ann Munro"));
 // 1
@@ -176,7 +176,7 @@ Without `symmetric`, words that only the second string has are ignored. `score` 
 **`matchRating`** was developed by an airline in 1977 to find passengers whose names sound alike. It is for names in English spelling.
 
 ```ts
-import { matchRating } from "@johnmorrisdotca/ludishtein-match/extra";
+import { matchRating } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(matchRating("Catherine", "Kathryn"));
 // { codes: [ 'CTHRN', 'KTHRYN' ], rating: 4, minimum: 3, match: true }
@@ -185,7 +185,7 @@ console.log(matchRating("Catherine", "Kathryn"));
 **`commonPrefixLength`**, **`commonSuffixLength`** and **`lengthSimilarity`** compare only the start, the end or the length.
 
 ```ts
-import { commonPrefixLength, commonSuffixLength, lengthSimilarity } from "@johnmorrisdotca/ludishtein-match/extra";
+import { commonPrefixLength, commonSuffixLength, lengthSimilarity } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(commonPrefixLength("Saskatoon", "Saskatchewan"), commonSuffixLength("Kingston", "Hamilton"), lengthSimilarity("Yukon", "Yellowknife").toFixed(2));
 // 6 3 0.45
@@ -194,7 +194,7 @@ console.log(commonPrefixLength("Saskatoon", "Saskatchewan"), commonSuffixLength(
 **`sift4`** estimates the distance in one pass over both strings. The estimate can be too low or too high. `distance` is exact, so use `sift4` only if you need the same results as a program that already uses it. The third argument, `maxOffset`, is how far apart two equal characters may be. The default is 5.
 
 ```ts
-import { sift4 } from "@johnmorrisdotca/ludishtein-match/extra";
+import { sift4 } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(sift4("kitten", "sitting"), sift4("Winnipeg", "Winipeg"));
 // 3 1
@@ -205,7 +205,7 @@ console.log(sift4("kitten", "sitting"), sift4("Winnipeg", "Winipeg"));
 `recordRanker` finds objects by several of their fields at once, each with a weight.
 
 ```ts
-import { recordRanker } from "@johnmorrisdotca/ludishtein-match/extra";
+import { recordRanker } from "@johnmorrisdotca/ludishtein/extra";
 
 const books = [
   { title: "The Stone Angel", author: "Margaret Laurence" },
@@ -224,7 +224,7 @@ console.log(find("blind asassin")?.record.author);
 `compare` runs any measure of the package by its name, the main ones included, and always returns 0 to 1. That makes it easy to try several on your own data:
 
 ```ts
-import { compare, type Measure } from "@johnmorrisdotca/ludishtein-match/extra";
+import { compare, type Measure } from "@johnmorrisdotca/ludishtein/extra";
 
 const tried: Measure[] = ["distance", "jaroWinkler", "dice", "mongeElkan"];
 
@@ -243,7 +243,7 @@ It brings every measure into your bundle. Once you have chosen one, import that 
 
 Nanoseconds for each pair. Lower is better.
 
-| Task | ludishtein-match | The others, and how ludishtein-match compares |
+| Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
 | Longest common substring, names | **70.3** | distance-wasm 243 (3.4× faster), talisman 4,169 (59× faster) |
 | Longest common substring, sentences | **331** | distance-wasm 4,901 (14× faster), talisman 19,574 (59× faster) |
