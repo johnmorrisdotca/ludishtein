@@ -8,7 +8,7 @@ New: a small import, splitting of words written without spaces, common words fir
 
 - `ludishtein-bench`: a benchmark of under a minute beside five other packages, run with `npx`. It uses no network, starts no program and writes no file, and the package still has no dependencies.
 - `@johnmorrisdotca/ludishtein/parallel`: `distanceTable`, `distancePairs` and `closestMany`, shared over every core with worker threads or Web Workers when that pays.
-- A large `distanceTable` compares many words at once, in the 128-bit vectors of WebAssembly: several times faster on one core, with the same answers. Without them it works one at a time.
+- A large `distanceTable` compares many words at once, in the 128-bit vectors of WebAssembly: several times faster on one core where the words have no more than 256 different characters, with the same answers. Without them it works one at a time.
 - Rust: `distance_table`, `osa_distance_table`, `score_table` and `Matcher::closest_many`, with the `threads` feature. The first two compare many words at once.
 - `@johnmorrisdotca/ludishtein/small`: `distance` and `closest` in under 2 kB, minified and gzipped, with the same answers and errors as the main import.
 - `splitter`: splits words written without spaces, such as `thequickbrownfox`, with typing mistakes allowed.

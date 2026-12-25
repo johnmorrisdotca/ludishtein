@@ -129,7 +129,7 @@ The options are `limit` (or `maxDistance` for `closestMany`), `swaps`, `normaliz
 
 Node, Bun and Deno use their worker threads; browsers use Web Workers. Where workers cannot be started, the calling thread does the work. A bundler has to see the worker being made: Vite finds it by itself, and with another bundler you can pass `worker: () => new Worker(new URL("@johnmorrisdotca/ludishtein/parallel-worker", import.meta.url), { type: "module" })`. An idle worker does not keep a program running, and ends after ten seconds.
 
-A large table compares many words in each step, with the 128-bit vectors of WebAssembly, when its words have up to 64 characters. Where WebAssembly or its vectors are not there, the words are compared one at a time, with the same answers.
+A large table compares many words in each step, with the 128-bit vectors of WebAssembly, when its words have up to 64 characters and the longer list has no more than 256 different characters between them. Where WebAssembly or its vectors are not there, the words are compared one at a time, with the same answers.
 
 The calling thread is busy while it does its own part, so in a page call these from a worker if the batch is large.
 

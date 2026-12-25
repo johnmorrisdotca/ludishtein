@@ -55,7 +55,7 @@ export const factBlocks = {
         bytes: one.gzipped,
         cells: [
           `**${OURS}**${t(`, \`${name}\` only`, `（\`${name}\` だけ）`)}`,
-          own.version,
+          (name === "splitter" && results.split?.versions.ludishtein) || own.version,
           languageOf("ludishtein", results),
           kb(one.gzipped),
           share(one.gzipped),
@@ -70,7 +70,7 @@ export const factBlocks = {
         bytes: one.gzipped,
         cells: [
           `**${OURS}**${t(`, ${which}`, `（${which}）`)}`,
-          own.version,
+          results.small?.versions.ludishtein ?? own.version,
           "TypeScript",
           kb(one.gzipped),
           share(one.gzipped),

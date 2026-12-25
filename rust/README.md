@@ -137,9 +137,9 @@ A `Matcher` has the indexes for 1 and 2 edits from the start. It builds those fo
 
 ### Many at once / まとめて計算
 
-With the `threads` feature (`cargo add ludishtein --features threads`), `score_table` computes every query with every choice, `distance_table` does that for the edit distance, many words at once and several times faster, and `Matcher::closest_many` looks up many words. All share the work over cores only when that is likely to save time, and the answers are those of one thread, in the same order. On a busy computer that can be misjudged; 1 thread rules it out.
+With the `threads` feature (`cargo add ludishtein --features threads`), `score_table` computes every query with every choice, `distance_table` does that for the edit distance, many words at once and several times faster where the words have no more than 256 different characters, and `Matcher::closest_many` looks up many words. All share the work over cores only when that is likely to save time, and the answers are those of one thread, in the same order. On a busy computer that can be misjudged; 1 thread rules it out.
 
-`threads` 機能を有効にすると（`cargo add ludishtein --features threads`）、`score_table` は検索語と候補のすべての組み合わせを計算します。`distance_table` は同じ計算を編集距離で行うもので、たくさんの単語をまとめて比べるため、何倍も速くなります。`Matcher::closest_many` はたくさんの単語をまとめて調べます。どれも、速くなりそうな場合だけ複数のコアに分けます。答えと順番は、1 スレッドのときと同じです。忙しいパソコンでは判断が外れることがあります。スレッド数を 1 にすれば、その心配はありません。
+`threads` 機能を有効にすると（`cargo add ludishtein --features threads`）、`score_table` は検索語と候補のすべての組み合わせを計算します。`distance_table` は同じ計算を編集距離で行うもので、単語全体で使われる文字が 256 種類以下なら、たくさんの単語をまとめて比べるため、何倍も速くなります。`Matcher::closest_many` はたくさんの単語をまとめて調べます。どれも、速くなりそうな場合だけ複数のコアに分けます。答えと順番は、1 スレッドのときと同じです。忙しいパソコンでは判断が外れることがあります。スレッド数を 1 にすれば、その心配はありません。
 
 ```rust,ignore
 use ludishtein::{distance, distance_table, score_table, Matcher};

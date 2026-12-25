@@ -232,10 +232,10 @@ export class CityFieldComponent {
 | ukkonen | 2.2.0 | JavaScript | 0.845 | 0.08× | 0 | MIT |
 | mnemonist (BK-tree) | 0.40.8 | JavaScript | 0.987 | 0.09× | 1 | MIT |
 | fastest-levenshtein | 1.0.16 | TypeScript | 1.00 | 0.09× | 0 | MIT |
-| **ludishtein**（`/small` の `distance` だけ） | 1.0.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
+| **ludishtein**（`/small` の `distance` だけ） | 1.1.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
 | talisman | 1.1.6 | JavaScript | 1.07 | 0.10× | 6 | MIT |
 | levenjs | 0.2.0 | JavaScript | 1.19 | 0.11× | 0 | MIT |
-| **ludishtein**（`/small`） | 1.0.0 | TypeScript | 1.76 | 0.16× | 0 | MIT |
+| **ludishtein**（`/small`） | 1.1.0 | TypeScript | 1.76 | 0.16× | 0 | MIT |
 | mnemonist (Pass-Join) | 0.40.8 | JavaScript | 1.98 | 0.18× | 1 | MIT |
 | mnemonist (SymSpell) | 0.40.8 | JavaScript | 2.11 | 0.19× | 1 | MIT |
 | didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.26× | 3 | MIT |
@@ -245,7 +245,7 @@ export class CityFieldComponent {
 | **ludishtein**（`distance` だけ） | 1.0.0 | TypeScript, WebAssembly | 7.03 | 0.63× | 0 | MIT |
 | **ludishtein**（`closest` だけ） | 1.0.0 | TypeScript, WebAssembly | 8.29 | 0.74× | 0 | MIT |
 | **ludishtein**（`matcher` だけ） | 1.0.0 | TypeScript, WebAssembly | 11.2 | 1.0× | 0 | MIT |
-| **ludishtein**（`splitter` だけ） | 1.0.0 | TypeScript, WebAssembly | 11.8 | 1.1× | 0 | MIT |
+| **ludishtein**（`splitter` だけ） | 1.1.0 | TypeScript, WebAssembly | 11.8 | 1.1× | 0 | MIT |
 | rapidfuzz-js | 0.13.0 | TypeScript | 19.6 | 1.8× | 0 | MIT |
 | **ludishtein**（全部） | 1.0.0 | TypeScript, WebAssembly | 23.6 | 2.1× | 0 | MIT |
 | spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.7× | 0 | MIT |

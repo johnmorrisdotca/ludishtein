@@ -78,7 +78,7 @@ The tests compare every function with a simple reference implementation that sha
 
 ## Do I need a fast computer or a GPU?
 
-No. The JavaScript and Rust versions use one processor core, and no version uses a graphics card. The Python and C++ versions use one core unless you ask for more. The [Overview](overview.md#on-an-ordinary-laptop) shows what to expect on an ordinary laptop.
+No. No version uses a graphics card, and each uses one processor core unless you ask for more: [many at once](api.md#many-at-once-on-every-core) in TypeScript, the `threads` feature in Rust, and a number of threads in Python and C++. The [Overview](overview.md#on-an-ordinary-laptop) shows what to expect on an ordinary laptop.
 
 ## Is it really the fastest?
 

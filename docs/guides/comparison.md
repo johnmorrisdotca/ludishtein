@@ -571,7 +571,7 @@ Left out of the longer lists, because each would take more than half a minute, b
 
 ![Graph: the time to find every near-duplicate in lists of names, one row for each list and one mark for each package.](../images/duplicates.svg)
 
-RapidFuzz can use every core for this. The JavaScript version of this package uses one core.
+RapidFuzz can use every core for this. This package does this job on one core in JavaScript.
 
 ## Two short strings
 
@@ -796,7 +796,7 @@ Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 25 December 2026. rapidf
 
 In this run the answers of every row were the same. In Python this package took less time than RapidFuzz in every row.
 
-In a large table, TypeScript and Rust now compare many words in each step, as the C++ and Python versions do: in TypeScript with the 128-bit vectors of WebAssembly, for words of up to 64 characters. On one core that is several times faster than one word at a time. In Rust it is also well ahead of RapidFuzz's crate on large tables; for one word against the whole list, which of the two is faster depends on the number of threads.
+In a large table, TypeScript and Rust now compare many words in each step, as the C++ and Python versions do: in TypeScript with the 128-bit vectors of WebAssembly, for words of up to 64 characters. On one core that is several times faster than one word at a time. It needs the longer list to have no more than 256 different characters, as text in a Latin alphabet or in kana does; with more, such as in kanji, words are compared one at a time. For a list of a hundred thousand words that are very long, or have many different characters, the gain is small. In Rust it is also well ahead of RapidFuzz's crate on large tables; for one word against the whole list, which of the two is faster depends on the number of threads.
 
 TypeScript on one core takes about as long for a large table as RapidFuzz's `cdist` does from Python. On all cores `cdist` is many times faster for a large table, because each worker has to be sent its strings and make them ready for itself. For that job on many cores, use RapidFuzz.
 
@@ -1310,10 +1310,10 @@ Kilobytes, minified and gzipped, of what the benchmarks use of each package, wit
 | ukkonen | 2.2.0 | JavaScript | 0.845 | 0.08× | 0 | MIT |
 | mnemonist (BK-tree) | 0.40.8 | JavaScript | 0.987 | 0.09× | 1 | MIT |
 | fastest-levenshtein | 1.0.16 | TypeScript | 1.00 | 0.09× | 0 | MIT |
-| **ludishtein**, `/small`, `distance` only | 1.0.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
+| **ludishtein**, `/small`, `distance` only | 1.1.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
 | talisman | 1.1.6 | JavaScript | 1.07 | 0.10× | 6 | MIT |
 | levenjs | 0.2.0 | JavaScript | 1.19 | 0.11× | 0 | MIT |
-| **ludishtein**, `/small` | 1.0.0 | TypeScript | 1.76 | 0.16× | 0 | MIT |
+| **ludishtein**, `/small` | 1.1.0 | TypeScript | 1.76 | 0.16× | 0 | MIT |
 | mnemonist (Pass-Join) | 0.40.8 | JavaScript | 1.98 | 0.18× | 1 | MIT |
 | mnemonist (SymSpell) | 0.40.8 | JavaScript | 2.11 | 0.19× | 1 | MIT |
 | didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.26× | 3 | MIT |
@@ -1323,7 +1323,7 @@ Kilobytes, minified and gzipped, of what the benchmarks use of each package, wit
 | **ludishtein**, `distance` only | 1.0.0 | TypeScript, WebAssembly | 7.03 | 0.63× | 0 | MIT |
 | **ludishtein**, `closest` only | 1.0.0 | TypeScript, WebAssembly | 8.29 | 0.74× | 0 | MIT |
 | **ludishtein**, `matcher` only | 1.0.0 | TypeScript, WebAssembly | 11.2 | 1.0× | 0 | MIT |
-| **ludishtein**, `splitter` only | 1.0.0 | TypeScript, WebAssembly | 11.8 | 1.1× | 0 | MIT |
+| **ludishtein**, `splitter` only | 1.1.0 | TypeScript, WebAssembly | 11.8 | 1.1× | 0 | MIT |
 | rapidfuzz-js | 0.13.0 | TypeScript | 19.6 | 1.8× | 0 | MIT |
 | **ludishtein**, everything | 1.0.0 | TypeScript, WebAssembly | 23.6 | 2.1× | 0 | MIT |
 | spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.7× | 0 | MIT |

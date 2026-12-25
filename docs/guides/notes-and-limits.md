@@ -108,6 +108,6 @@ This list is about the JavaScript package. [Languages](languages.md) says what t
 - **Arrays of numbers or tokens.** It compares strings only.
 - **Sound.** `night` and `knight` are close because of their letters, not their sound.
 - **Word frequency.** It comes with no counts of its own. Of two words that are equally close it returns the first, unless you give the `counts` option, and then the commoner one. A commoner word never beats a closer one.
-- **Multithreading.**
+- **More than one core in an ordinary call.** Only the many-at-once calls of [`/parallel`](api.md#many-at-once-on-every-core) share their work over cores.
 
 [When to use another package](comparison.md#when-to-use-another-package) names packages that do these.
