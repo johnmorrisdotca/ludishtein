@@ -7,6 +7,7 @@ Faster in places, with the same answers.
 - `matcher`: in a list whose words of one length all start alike, such as order numbers, that start is compared once for each query. Lookups in 10,000 order numbers take about half the time.
 - `distance` with a limit of 1: strings of 256 letters or more take about a quarter less time.
 - `lengthSimilarity`: faster when it is called for many pairs.
+- `ranker` with `similarity`, `ratio` or `quickRatio` compares many words at once, in the 128-bit vectors of WebAssembly. Lists of 1,000 words are two to three times faster, and the best few of 10,000 about twice as fast. The answers are the same, and without the vectors it works one word at a time. A bundle with `ranker` is about 2 kB larger, minified and gzipped.
 
 ## [1.1.0] - 2026-12-25
 
