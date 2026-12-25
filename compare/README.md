@@ -6,6 +6,22 @@ ludishtein と、同じことができるほかのライブラリを比べます
 
 ## Run it yourself / 自分で実行する
 
+For a look in less than a minute, without a copy of the repository ([`quick.mjs`](quick.mjs)):
+
+リポジトリを取得せずに、1 分以内で試すには（[`quick.mjs`](quick.mjs)）：
+
+```sh
+npx -p @johnmorrisdotca/ludishtein -p fastest-levenshtein@1.0.16 -p leven@4.1.0 -p js-levenshtein@1.1.6 -p rapidfuzz-js@0.13.0 -p symspell-ts@0.0.2 ludishtein-bench
+```
+
+With Bun or Deno, which have no command like this for several packages, install them into a folder and run `node_modules/@johnmorrisdotca/ludishtein/compare/quick.mjs` there.
+
+Bun と Deno には、このように複数のパッケージをまとめて指定できるコマンドがありません。パッケージをあるフォルダーにインストールして、そのフォルダーで `node_modules/@johnmorrisdotca/ludishtein/compare/quick.mjs` を実行してください。
+
+The full benchmarks:
+
+ベンチマーク一式：
+
 ```sh
 pnpm install && pnpm build                                     # not in the npm package, which is built already
 npm ci --prefix compare --ignore-scripts                       # the other packages, at exact versions

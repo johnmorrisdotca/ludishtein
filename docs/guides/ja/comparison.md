@@ -1490,6 +1490,14 @@ Apple M5 Max、macOS 27.0.1、Node 26.15.1、2026 年 12 月 24 日、18 コア�
 
 ## 手元で試す
 
+お使いのパソコンで速さを確かめるには、次のコマンドを使います。このライブラリと、ほかの五つのライブラリを測って比べます。1 分もかからず、表を一つ表示します。ほかのライブラリのほうが速い行も、そのまま表示します。
+
+```sh
+npx -p @johnmorrisdotca/ludishtein -p fastest-levenshtein@1.0.16 -p leven@4.1.0 -p js-levenshtein@1.1.6 -p rapidfuzz-js@0.13.0 -p symspell-ts@0.0.2 ludishtein-bench
+```
+
+ライブラリは npm が取得します。ベンチマーク自体は、ネットワークを使わず、ほかのプログラムを起動せず、ファイルも書き込みません。コマンドから外したライブラリは、表に出ません。架空の単語を使うので、結果はこのページの数値とは違います。このページの数値は、次のベンチマーク一式で測ったものです。
+
 ```sh
 git clone https://github.com/johnmorrisdotca/ludishtein
 cd ludishtein

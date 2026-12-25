@@ -275,6 +275,14 @@ Each one does a different job.
 
 ## Benchmarks / ベンチマーク
 
+To see it on your own computer, this command measures this package beside five others. It takes well under a minute and prints one table, with the rows where another package is ahead:
+
+お使いのパソコンで速さを確かめるには、次のコマンドを使います。このライブラリと、ほかの五つのライブラリを測って比べます。1 分もかからず、表を一つ表示します。ほかのライブラリのほうが速い行も、そのまま表示します。
+
+```sh
+npx -p @johnmorrisdotca/ludishtein -p fastest-levenshtein@1.0.16 -p leven@4.1.0 -p js-levenshtein@1.1.6 -p rapidfuzz-js@0.13.0 -p symspell-ts@0.0.2 ludishtein-bench
+```
+
 JavaScript and TypeScript packages that can both search a list and compare two strings, ranked by speed in the kinds of task that all of them can do. 1.0 would be the fastest in every test, and 2.0 means twice as long on average. Packages that only search lists are not ranked here. The fastest of them, Pass-Join and SymSpell, are second only to ludishtein at that task among the JavaScript and TypeScript packages: see [all the tables](docs/guides/how-the-packages-compare.md).
 
 リストの検索と、二つの文字列の比較の両方ができる JavaScript/TypeScript のライブラリの順位です。そのすべてが対応している種類の処理について、速さを比べました。どのテストでも最速なら 1.0 です。2.0 は、平均で 2 倍の時間がかかるという意味です。リストの検索しかできないライブラリは、ここには入れていません。その中で最速の Pass-Join と SymSpell は、リストの検索では、JavaScript/TypeScript のライブラリの中で ludishtein に次ぐ速さです。[すべての表](docs/guides/ja/how-the-packages-compare.md)もご覧ください。

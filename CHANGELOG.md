@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- `ludishtein-bench`: a benchmark of under a minute beside five other packages, run with `npx`. It uses no network, starts no program and writes no file, and the package still has no dependencies.
 - `@johnmorrisdotca/ludishtein/parallel`: `distanceTable`, `distancePairs` and `closestMany`, shared over every core with worker threads or Web Workers when that pays.
 - A large `distanceTable` compares many words at once, in the 128-bit vectors of WebAssembly: several times faster on one core, with the same answers. Without them it works one at a time.
 - Rust: `distance_table`, `osa_distance_table`, `score_table` and `Matcher::closest_many`, with the `threads` feature. The first two compare many words at once.

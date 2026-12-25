@@ -1490,6 +1490,14 @@ Apple M5 Max, macOS 27.0.1, Node 26.15.1, 24 December 2026, 18 cores; Apple M5 M
 
 ## Run it yourself
 
+To see it on your own computer, this command measures this package beside five others. It takes well under a minute and prints one table, with the rows where another package is ahead:
+
+```sh
+npx -p @johnmorrisdotca/ludishtein -p fastest-levenshtein@1.0.16 -p leven@4.1.0 -p js-levenshtein@1.1.6 -p rapidfuzz-js@0.13.0 -p symspell-ts@0.0.2 ludishtein-bench
+```
+
+npm fetches the packages; the benchmark itself uses no network, starts no other program and writes no file. A package that you leave out of the command is left out of the table. The words are made up, so the figures differ from those on this page, which come from the full benchmarks below.
+
 ```sh
 git clone https://github.com/johnmorrisdotca/ludishtein
 cd ludishtein
