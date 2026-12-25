@@ -30,26 +30,26 @@ fn rapid_table(queries: &[String], choices: &[String], threads: usize) -> Vec<us
     let mut out = vec![0; queries.len() * columns];
     // Lots of a part of a row at most, so that one query can be shared too.
     let lot = (out.len() / (threads * 8)).clamp(1, columns);
-    let lots = Mutex::new(
-        out.chunks_mut(columns)
-            .enumerate()
-            .flat_map(|(row, places)| places.chunks_mut(lot).enumerate().map(move |(at, part)| (row, at * lot, part))),
-    );
-    let work = || loop {
-        let next = lots.lock().expect("no panic").next();
-        let Some((row, from, part)) = next else { return };
-        let held = levenshtein::BatchComparator::new(queries[row].chars());
-        for (place, choice) in part.iter_mut().zip(&choices[from..]) {
-            *place = held.distance(choice.chars());
-        }
-    };
-    thread::scope(|scope| {
-        for _ in 1..threads {
-            scope.spawn(work);
-        }
-        work();
-    });
-    drop(lots);
+    {
+        let lots =
+            Mutex::new(out.chunks_mut(columns).enumerate().flat_map(|(row, places)| {
+                places.chunks_mut(lot).enumerate().map(move |(at, part)| (row, at * lot, part))
+            }));
+        let work = || loop {
+            let next = lots.lock().expect("no panic").next();
+            let Some((row, from, part)) = next else { return };
+            let held = levenshtein::BatchComparator::new(queries[row].chars());
+            for (place, choice) in part.iter_mut().zip(&choices[from..]) {
+                *place = held.distance(choice.chars());
+            }
+        };
+        thread::scope(|scope| {
+            for _ in 1..threads {
+                scope.spawn(work);
+            }
+            work();
+        });
+    }
     out
 }
 

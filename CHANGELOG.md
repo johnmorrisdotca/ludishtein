@@ -18,7 +18,7 @@ New: a small import, splitting of words written without spaces, common words fir
 
 The package has a new name, and better documentation. The code is the same as in 1.0.0.
 
-- The package is now `@johnmorrisdotca/ludishtein`. `@johnmorrisdotca/ludishtein-match` stays at 1.0.0 and points here.
+- The package is now `@johnmorrisdotca/ludishtein`. The old name, `@johnmorrisdotca/ludishtein-match`, is no longer on npm.
 - To move, change the name in your imports: `@johnmorrisdotca/ludishtein-match` to `@johnmorrisdotca/ludishtein`, and `@johnmorrisdotca/ludishtein-match/extra` to `@johnmorrisdotca/ludishtein/extra`.
 - For C++: include `ludishtein.hpp`, use the namespace `ludishtein`, and in CMake `find_package(ludishtein)` and the target `ludishtein::ludishtein`. Macros that began `LUDISHTEIN_MATCH_` begin `LUDISHTEIN_`.
 - The site and the README list the other packages of the family.
