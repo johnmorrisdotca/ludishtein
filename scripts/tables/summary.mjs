@@ -441,7 +441,7 @@ export const summaryBlocks = {
       const { size, list } = benchmark.tasks[at];
       const label =
         name === "unlucky"
-          ? `${thousands(size)}${t(" ", "件の")}${listName(list, t)}${t(" with a common prefix, ", "（先頭がどれも同じ）、")}${within(2, t)}`
+          ? `${t(`${thousands(size)} `, "")}${listName(list, t)}${t("", `${thousands(size)}件`)}${t(" with a common prefix, ", "（先頭がどれも同じ）、")}${within(2, t)}`
           : testName(benchmark.tasks[at], t, name);
       return [
         [

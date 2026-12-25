@@ -1,5 +1,5 @@
-// Fills the tables of the benchmarks in README.md and the guides, between <!-- bench:NAME --> and <!-- /bench:NAME -->.
-// Every figure in them comes from compare/results. The guides in docs/guides/ja are in Japanese, and so is a block of README.md
+// Fills the tables of the benchmarks in the READMEs and the guides, between <!-- bench:NAME --> and <!-- /bench:NAME -->.
+// Every figure in them comes from compare/results. The guides in docs/guides/ja are in Japanese, and so is a block of a README
 // that is called bench:NAME:ja.
 //
 //   node scripts/tables.mjs            fill them all
@@ -15,6 +15,7 @@ import { slowerText } from "../compare/slower.mjs";
 import { benchmarkBlocks } from "./tables/benchmarks.mjs";
 import { factBlocks } from "./tables/coverage.mjs";
 import { rankingBlocks } from "./tables/ranking.mjs";
+import { readmeBlocks } from "./tables/readme.mjs";
 import { summaryBlocks } from "./tables/summary.mjs";
 import { theirBlocks } from "./tables/their-benchmarks.mjs";
 
@@ -26,6 +27,7 @@ const BLOCKS = {
   ...benchmarkBlocks,
   ...factBlocks,
   ...theirBlocks,
+  ...readmeBlocks,
 };
 export const NAMES = Object.keys(BLOCKS);
 
@@ -47,6 +49,7 @@ export function fill(page, results, language) {
 
 export const pages = (root = ROOT) => [
   ["README.md", "en"],
+  ["native/python/README.md", "en"],
   ...[
     ["docs/guides", "en"],
     ["docs/guides/ja", "ja"],

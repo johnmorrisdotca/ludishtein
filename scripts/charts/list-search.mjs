@@ -184,7 +184,7 @@ listCharts.edits = (results, t) => {
 listCharts.unlucky = stripsOf("unlucky", {
   group: ({ kind: how }, t) => matching(how, t, true),
   label: ({ list: name, size, limit }, t) =>
-    `${thousands(size)}${t(" ", name === "order numbers" ? "件の" : "語の")}${listName(name, t)}${t(", ", "、")}${within(limit, t)}`,
+    `${t(`${thousands(size)} `, "")}${listName(name, t)}${t("", `${thousands(size)}${name === "order numbers" ? "件" : "語"}`)}${t(", ", "、")}${within(limit, t)}`,
   says: (t) => [
     t(
       "The order numbers all have a common prefix. With no close match and no limit, every word has to be compared.",

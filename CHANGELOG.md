@@ -5,7 +5,7 @@
 - The site and the README list the other packages of the family.
 - The guide to the measures says how `jaro` rounds.
 - The README and the overview point to the other text processing packages.
-- Each graph in the README opens its live version, and a table takes the place of the figure of the pieces.
+- The READMEs have tables in the place of their pictures.
 
 ## [1.0.0] - 2026-12-24
 

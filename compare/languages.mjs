@@ -77,7 +77,7 @@ function python(folder) {
           one,
           both(
             (t) =>
-              `${size}${t(" ", list === "order numbers" ? "件の" : "語の")}${t(list, LISTS[list])}${t(", ", "、")}${within(2, t)}${t(", ", "、")}${used(one.cores, t)}`,
+              `${t(`${size} ${list}`, `${LISTS[list]}${size}${list === "order numbers" ? "件" : "語"}`)}${t(", ", "、")}${within(2, t)}${t(", ", "、")}${used(one.cores, t)}`,
           ),
           Number(size.replaceAll(",", "")),
         ),
@@ -182,7 +182,7 @@ async function rust(from) {
     /^(\d+) words(?: of (english|japanese).txt)?, within 2$/,
     1e3,
     ([, size, list], t) =>
-      `${number(size)}${t(" ", "語の")}${{ english: t("English words", "英単語"), japanese: t("Japanese words", "日本語の単語") }[list] ?? t("made-up words", "架空の単語")}${t(", ", "、")}${within(2, t)}`,
+      `${t(`${number(size)} `, "")}${{ english: t("English words", "英単語"), japanese: t("Japanese words", "日本語の単語") }[list] ?? t("made-up words", "架空の単語")}${t("", `${number(size)}語`)}${t(", ", "、")}${within(2, t)}`,
   );
   const pairs = rows(
     /^(\d+) letters, (random|typing mistakes)$/,

@@ -113,9 +113,33 @@ In most lists, the index saves more time than extra cores do.
 
 たいていのリストでは、コアを増やすより、索引を使うほうが時間を節約できます。
 
-[![Graph: the time for one word in seven lists, for the Python versions of ludishtein-match and RapidFuzz, each on one core and on all cores.](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/cores.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/languages.html#one-core-or-all-of-them)
+<!-- bench:one-core -->
 
-[![グラフ：七つのリストで、1 語を調べる時間を、Python 版の ludishtein-match と RapidFuzz について、1 コアと全コアで比べたもの。](https://raw.githubusercontent.com/johnmorrisdotca/ludishtein-match/main/docs/images/cores.ja.svg)](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/languages.html#1-コアと全コア)
+| List | ludishtein-match, 1 core | RapidFuzz, 1 core | RapidFuzz, 18 cores | ludishtein-match on 1 core, against RapidFuzz on 18 |
+| --- | ---: | ---: | ---: | ---: |
+| 1,000 made-up words | 0.261 µs | 2.46 µs | 0.198 µs | 1.4× slower |
+| 10,000 made-up words | 0.336 µs | 25.6 µs | 1.70 µs | **5.0× faster** |
+| 10,000 order numbers | 0.661 µs | 71.7 µs | 4.80 µs | **7.2× faster** |
+| 20,377 English words | 0.259 µs | 48.5 µs | 3.28 µs | **12× faster** |
+| 46,059 Japanese words | 0.466 µs | 109 µs | 7.07 µs | **15× faster** |
+| 100,000 made-up words | 0.504 µs | 286 µs | 18.6 µs | **36× faster** |
+| 527,291 words from SCOWL | 0.520 µs | 1,572 µs | 102 µs | **196× faster** |
+
+<!-- /bench:one-core -->
+
+<!-- bench:one-core:ja -->
+
+| リスト | ludishtein-match、1 コア | RapidFuzz、1 コア | RapidFuzz、18 コア | 1 コアの ludishtein-match は、18 コアの RapidFuzz より |
+| --- | ---: | ---: | ---: | ---: |
+| 架空の単語 1,000 語 | 0.261 µs | 2.46 µs | 0.198 µs | 1.4 倍遅い |
+| 架空の単語 10,000 語 | 0.336 µs | 25.6 µs | 1.70 µs | **5.0 倍速い** |
+| 注文番号 10,000 件 | 0.661 µs | 71.7 µs | 4.80 µs | **7.2 倍速い** |
+| 英単語 20,377 語 | 0.259 µs | 48.5 µs | 3.28 µs | **12 倍速い** |
+| 日本語の単語 46,059 語 | 0.466 µs | 109 µs | 7.07 µs | **15 倍速い** |
+| 架空の単語 100,000 語 | 0.504 µs | 286 µs | 18.6 µs | **36 倍速い** |
+| SCOWL の英単語 527,291 語 | 0.520 µs | 1,572 µs | 102 µs | **196 倍速い** |
+
+<!-- /bench:one-core:ja -->
 
 ### When the index is built / 索引を作るとき
 

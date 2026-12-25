@@ -42,7 +42,7 @@ const lookups = tests(lookup.rows, ({ name, ours, others }) => {
   const [, size, list, limit] = /^([\d,]+) (.+), (?:within (\d+)|no limit), all in one call$/.exec(name) ?? [];
   return (
     size && {
-      label: both((t) => `${size}${t(" ", list === "order numbers" ? "件の" : "語の")}${t(list, LISTS[list])}`),
+      label: both((t) => t(`${size} ${list}`, `${LISTS[list]}${size}${list === "order numbers" ? "件" : "語"}`)),
       size: number(size),
       ...(limit ? { limit: Number(limit) } : {}),
       times: { "ludishtein-match": ours, RapidFuzz: Math.min(...Object.values(others)) },

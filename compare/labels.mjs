@@ -212,7 +212,7 @@ export const queryName = ({ about, list, length, kind: how }, t) =>
 const PARTS = {
   closest: ({ list, size, length, limit, kind: how }, t) => {
     if (how) {
-      const words = `${number(size)}${t(" ", list === "order numbers" ? "件の" : "語の")}${listName(list, t)}`;
+      const words = `${t(`${number(size)} `, "")}${listName(list, t)}${t("", `${number(size)}${list === "order numbers" ? "件" : "語"}`)}`;
       return [words, matching(how, t), within(limit, t)].join(t(", ", "、"));
     }
     const what = length

@@ -101,7 +101,7 @@ const ONE_BENCHMARK = {
     label: ({ list, size, limit }, t) => [
       t(
         `${thousands(size)} ${listName(list, t)}`,
-        `${thousands(size)}${list === "order numbers" ? "件の" : "語の"}${listName(list, t)}`,
+        `${listName(list, t)}${thousands(size)}${list === "order numbers" ? "件" : "語"}`,
       ),
       within(limit, t),
     ],

@@ -190,7 +190,7 @@ export const benchmarkBlocks = {
       label: (t) => matching(how, t, true),
       pick: only("kind", how),
       head: ({ list, size, limit }, t) =>
-        `${thousands(size)}${t(" ", list === "order numbers" ? "件の" : "語の")}${listName(list, t)}${t(", ", "、")}${limitHead({ limit }, t)}`,
+        `${t(`${thousands(size)} `, "")}${listName(list, t)}${t("", `${thousands(size)}${list === "order numbers" ? "件" : "語"}`)}${t(", ", "、")}${limitHead({ limit }, t)}`,
     })),
     after: (_results, t) => [
       t(

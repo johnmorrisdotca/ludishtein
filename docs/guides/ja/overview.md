@@ -127,7 +127,7 @@ console.log(didYouMean("xyzzy", 2));
 - **しくみ：** [図を使った説明](how-it-works.md)、[計算量とメモリー使用量](time-and-memory.md)、[参考文献](references.md)があります。
 - **基礎からの学習：** [Learn 1：編集距離](learn-edit-distance.md)から順に読んでください。中学校の数学がわかれば読めます。
 
-## テキスト処理のほかのライブラリ
+## そのほかのテキスト処理ライブラリ
 
 それぞれ役割が違います。
 
