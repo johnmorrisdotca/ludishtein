@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `score_table` and `Matcher::closest_many`, which share a batch over threads, behind the new `threads` feature. The answers and their order are those of one thread.
+
 ## 1.0.1
 
 The crate has a new name, `ludishtein`. The code is the same as in 1.0.0.

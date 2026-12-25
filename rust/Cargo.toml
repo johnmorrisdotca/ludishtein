@@ -18,10 +18,13 @@ default = ["std"]
 # Lets a `Matcher` make the index for 3 edits and more once enough lookups need it. Without it, `prepare_for` is the only
 # way to have one.
 std = []
+# `score_table` and `Matcher::closest_many`, which share their work over threads.
+threads = ["std"]
 
 # The documentation is the same on every platform, so docs.rs needs to build it only once.
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]
+features = ["threads"]
 
 [lints.rust]
 missing_docs = "warn"
