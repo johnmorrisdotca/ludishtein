@@ -55,6 +55,9 @@ const shown = (text: string): Shown => {
 const blocksOn = (page: string) =>
   [...readFileSync(join(root, page), "utf8").matchAll(/<!-- bench:([\w-]+(?::ja)?) -->/g)].map(([, name]) => name);
 
+/** A table with both languages in it. */
+const BOTH = "at-a-glance";
+
 describe("the tables of the benchmarks", () => {
   test("have every test and every package that they had", () => {
     for (const [name, had] of Object.entries(before.blocks)) {
@@ -89,7 +92,7 @@ describe("the tables of the benchmarks", () => {
           : here;
       assert.deepEqual(
         other,
-        here.filter((name) => !name.endsWith(":ja")),
+        here.filter((name) => !name.endsWith(":ja") && name !== BOTH),
         page,
       );
     }

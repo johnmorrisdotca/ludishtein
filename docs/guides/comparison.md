@@ -1463,7 +1463,7 @@ You can also run benchmarks in your browser. The [demo](https://johnmorrisdotca.
 | Search as in `fzf`: a few letters of a name, in order | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) |
 | Search in the fields of objects | [Fuse.js](https://github.com/krisk/Fuse) |
 | Phonetic codes, stemmers and other language tools | [Talisman](https://github.com/Yomguithereal/talisman) |
-| Only the distance between two short words, in a project that already has one of these | [fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein), [leven](https://github.com/sindresorhus/leven) or [js-levenshtein](https://github.com/gustf/js-levenshtein): keep it |
+| Only the distance between two short words, in the smallest download, or in a project that already has one of these | [fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein), [leven](https://github.com/sindresorhus/leven) or [js-levenshtein](https://github.com/gustf/js-levenshtein) |
 
 ## Acknowledgements
 

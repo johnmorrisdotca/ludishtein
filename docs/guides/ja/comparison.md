@@ -1463,7 +1463,7 @@ pnpm bench
 | `fzf` のように、名前の一部の文字を順に入力して検索する | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) |
 | オブジェクトの項目を検索する | [Fuse.js](https://github.com/krisk/Fuse) |
 | 発音コード（Soundex など）やステミングなど、自然言語処理の道具 | [Talisman](https://github.com/Yomguithereal/talisman) |
-| 短い単語二つの距離だけが必要で、すでに右のどれかを使っている | [fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)、[leven](https://github.com/sindresorhus/leven)、[js-levenshtein](https://github.com/gustf/js-levenshtein)。そのまま使い続ける |
+| 短い単語二つの距離だけが必要で、サイズをできるだけ小さくしたい。または、すでに右のどれかを使っている | [fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)、[leven](https://github.com/sindresorhus/leven)、[js-levenshtein](https://github.com/gustf/js-levenshtein) |
 
 ## 謝辞
 

@@ -13,7 +13,8 @@ The name is a joke: Levenshtein distance in [ludicrous mode](questions.md#why-th
 
 - **Search and compare.** Finds the closest words, the best matches by score and near-duplicates in a list, and compares two strings by [Levenshtein, Jaro-Winkler, the RapidFuzz ratios and other measures](choosing-a-measure.md).
 - **Fast on long lists.** An index lets a search skip most of the list. See the [benchmarks](comparison.md), which include the tests where other packages are faster.
-- **No dependencies.** It runs in Node 22 or later, Bun, Deno and current browsers, and sends no data anywhere. TypeScript types are included.
+- **No index for a small list.** `closest` compares the words directly. `matcher` is for a longer list, or one that is searched often.
+- **No dependencies.** It runs in Node 22 or later, Bun, Deno and current browsers, and sends no data anywhere. TypeScript types are included. WebAssembly only speeds up long strings: where a page does not allow it, JavaScript gives the same results.
 - **The same results in every language.** The C++, Python and Rust versions are tested against the results of the TypeScript version. Only [emoji and rare characters](languages.md#what-counts-as-a-character) can be counted differently.
 - **Unicode.** Works with text in any script, counted in [UTF-16 units](notes-and-limits.md#what-counts-as-a-character), and [Japanese](japanese-words.md) has its own guide.
 

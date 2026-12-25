@@ -7,7 +7,7 @@ export const SIZE = { title: 23, body: 18, small: 16.5 };
 
 // The colours of the graphs of the benchmarks. Green and ochre stay apart for every kind of colour vision, on both backgrounds. The
 // dark green is a little darker than on the graphs, because of the white letters in it. `on` is the ink on green, `ontwo` on ochre.
-const COLOURS = {
+export const COLOURS = {
   light: {
     surface: "#fbf8f1",
     ink: "#1f2320",
@@ -87,13 +87,13 @@ export function arrow(x1, y1, x2, y2, { ink = "muted", width = 2.5, head = 10 } 
 export const box = (x, y, width, height, kind = "panel", radius = 10) =>
   `<rect x="${round(x)}" y="${round(y)}" width="${round(width)}" height="${round(height)}" rx="${radius}" class="box-${kind}"/>`;
 
-const colours = (set) =>
+export const colours = (set) =>
   Object.entries(set)
     .map(([name, value]) => `--${name}:${value}`)
     .join(";");
-export const STYLE =
-  `:root{${colours(COLOURS.light)}}@media (prefers-color-scheme:dark){:root{${colours(COLOURS.dark)}}}` +
-  `text{font-family:${FONT};fill:var(--ink)}text.muted{fill:var(--muted)}text.on{fill:var(--on)}text.ontwo{fill:var(--ontwo)}line,path{stroke-linecap:round;stroke-linejoin:round;fill:none}` +
+/** The look of every shape, and of the letters but for their font, for a figure in a page. */
+export const SHAPES =
+  `text{fill:var(--ink)}text.muted{fill:var(--muted)}text.on{fill:var(--on)}text.ontwo{fill:var(--ontwo)}line,path{stroke-linecap:round;stroke-linejoin:round;fill:none}` +
   ["ink", "muted", "rule", "one", "two"]
     .map(
       (name) => `.line-${name}{stroke:var(--${name})}polygon.${name},circle.${name},rect.${name}{fill:var(--${name})}`,
@@ -101,3 +101,4 @@ export const STYLE =
     .join("") +
   `.surface{fill:var(--surface)}.box-plain{fill:var(--tile)}.box-one{fill:var(--one)}.box-two{fill:var(--two)}.box-onesoft{fill:var(--onesoft);stroke:var(--one);stroke-width:2}.box-twosoft{fill:var(--twosoft);stroke:var(--two);stroke-width:2}` +
   `.box-ghost{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:4 4}.box-panel{fill:none;stroke:var(--rule);stroke-width:1.5}.box-wash{fill:var(--onesoft)}.box-pale{fill:var(--pale)}.box-off{fill:var(--tile)}.box-band{fill:var(--onesoft)}.box-diamond{fill:var(--ink);stroke:var(--surface);stroke-width:2}.box-mark{fill:none;stroke:var(--one);stroke-width:2.5}.box-strong{fill:none;stroke:var(--ink);stroke-width:2}.wash{fill:var(--onesoft);opacity:.6}.onecircle{fill:var(--surface);stroke:var(--one);stroke-width:3}.offcircle{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}.ring{fill:none;stroke:var(--two);stroke-width:3}.ring-surface{stroke:var(--surface);stroke-width:2}.ring-two{fill:var(--surface);stroke:var(--two);stroke-width:2.5}`;
+export const STYLE = `:root{${colours(COLOURS.light)}}@media (prefers-color-scheme:dark){:root{${colours(COLOURS.dark)}}}${SHAPES.replace("text{", `text{font-family:${FONT};`)}`;

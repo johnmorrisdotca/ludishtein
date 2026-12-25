@@ -107,7 +107,7 @@ This list is about the JavaScript package. [Languages](languages.md) says what t
 - **Weighted edits**, such as a lower cost for neighbouring keys.
 - **Arrays of numbers or tokens.** It compares strings only.
 - **Sound.** `night` and `knight` are close because of their letters, not their sound.
-- **Word frequency.** It uses only the order of your list.
+- **Word frequency.** It uses only the order of your list. Of two words that are equally close it returns the first, so put common words first.
 - **Multithreading.**
 
 [When to use another package](comparison.md#when-to-use-another-package) names packages that do these.
