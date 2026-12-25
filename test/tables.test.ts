@@ -82,12 +82,11 @@ describe("the tables of the benchmarks", () => {
   test("are the same on the Japanese pages", () => {
     for (const [page] of pages() as [string][]) {
       const here = blocksOn(page);
-      const other =
-        page === "README.md"
-          ? here.filter((name) => name.endsWith(":ja")).map((name) => name.replace(":ja", ""))
-          : page.includes("/ja/")
-            ? blocksOn(join("docs/guides", basename(page)))
-            : here;
+      const other = page.endsWith("README.md")
+        ? here.filter((name) => name.endsWith(":ja")).map((name) => name.replace(":ja", ""))
+        : page.includes("/ja/")
+          ? blocksOn(join("docs/guides", basename(page)))
+          : here;
       assert.deepEqual(
         other,
         here.filter((name) => !name.endsWith(":ja")),

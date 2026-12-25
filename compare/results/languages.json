@@ -50,7 +50,7 @@
      "name": "20,377 English words, within 2 edits, 1 core",
      "label": [
       "20,377 English words, within 2 edits, 1 core",
-      "20,377語の英単語、2文字違いまで、1コア"
+      "英単語20,377語、2文字違いまで、1コア"
      ],
      "size": 20377,
      "cores": 1
@@ -59,7 +59,7 @@
      "name": "46,059 Japanese words, within 2 edits, 1 core",
      "label": [
       "46,059 Japanese words, within 2 edits, 1 core",
-      "46,059語の日本語の単語、2文字違いまで、1コア"
+      "日本語の単語46,059語、2文字違いまで、1コア"
      ],
      "size": 46059,
      "cores": 1
@@ -68,7 +68,7 @@
      "name": "527,291 words from SCOWL, within 2 edits, 1 core",
      "label": [
       "527,291 words from SCOWL, within 2 edits, 1 core",
-      "527,291語のSCOWL の英単語、2文字違いまで、1コア"
+      "SCOWL の英単語527,291語、2文字違いまで、1コア"
      ],
      "size": 527291,
      "cores": 1
@@ -77,7 +77,7 @@
      "name": "1,000 made-up words, within 2 edits, 1 core",
      "label": [
       "1,000 made-up words, within 2 edits, 1 core",
-      "1,000語の架空の単語、2文字違いまで、1コア"
+      "架空の単語1,000語、2文字違いまで、1コア"
      ],
      "size": 1000,
      "cores": 1
@@ -86,7 +86,7 @@
      "name": "10,000 made-up words, within 2 edits, 1 core",
      "label": [
       "10,000 made-up words, within 2 edits, 1 core",
-      "10,000語の架空の単語、2文字違いまで、1コア"
+      "架空の単語10,000語、2文字違いまで、1コア"
      ],
      "size": 10000,
      "cores": 1
@@ -95,7 +95,7 @@
      "name": "100,000 made-up words, within 2 edits, 1 core",
      "label": [
       "100,000 made-up words, within 2 edits, 1 core",
-      "100,000語の架空の単語、2文字違いまで、1コア"
+      "架空の単語100,000語、2文字違いまで、1コア"
      ],
      "size": 100000,
      "cores": 1
@@ -104,7 +104,7 @@
      "name": "10,000 order numbers, within 2 edits, 1 core",
      "label": [
       "10,000 order numbers, within 2 edits, 1 core",
-      "10,000件の注文番号、2文字違いまで、1コア"
+      "注文番号10,000件、2文字違いまで、1コア"
      ],
      "size": 10000,
      "cores": 1
@@ -113,7 +113,7 @@
      "name": "20,377 English words, within 2 edits, all cores",
      "label": [
       "20,377 English words, within 2 edits, all cores",
-      "20,377語の英単語、2文字違いまで、全コア"
+      "英単語20,377語、2文字違いまで、全コア"
      ],
      "size": 20377,
      "cores": 18
@@ -122,7 +122,7 @@
      "name": "46,059 Japanese words, within 2 edits, all cores",
      "label": [
       "46,059 Japanese words, within 2 edits, all cores",
-      "46,059語の日本語の単語、2文字違いまで、全コア"
+      "日本語の単語46,059語、2文字違いまで、全コア"
      ],
      "size": 46059,
      "cores": 18
@@ -131,7 +131,7 @@
      "name": "527,291 words from SCOWL, within 2 edits, all cores",
      "label": [
       "527,291 words from SCOWL, within 2 edits, all cores",
-      "527,291語のSCOWL の英単語、2文字違いまで、全コア"
+      "SCOWL の英単語527,291語、2文字違いまで、全コア"
      ],
      "size": 527291,
      "cores": 18
@@ -140,7 +140,7 @@
      "name": "1,000 made-up words, within 2 edits, all cores",
      "label": [
       "1,000 made-up words, within 2 edits, all cores",
-      "1,000語の架空の単語、2文字違いまで、全コア"
+      "架空の単語1,000語、2文字違いまで、全コア"
      ],
      "size": 1000,
      "cores": 18
@@ -149,7 +149,7 @@
      "name": "10,000 made-up words, within 2 edits, all cores",
      "label": [
       "10,000 made-up words, within 2 edits, all cores",
-      "10,000語の架空の単語、2文字違いまで、全コア"
+      "架空の単語10,000語、2文字違いまで、全コア"
      ],
      "size": 10000,
      "cores": 18
@@ -158,7 +158,7 @@
      "name": "100,000 made-up words, within 2 edits, all cores",
      "label": [
       "100,000 made-up words, within 2 edits, all cores",
-      "100,000語の架空の単語、2文字違いまで、全コア"
+      "架空の単語100,000語、2文字違いまで、全コア"
      ],
      "size": 100000,
      "cores": 18
@@ -167,7 +167,7 @@
      "name": "10,000 order numbers, within 2 edits, all cores",
      "label": [
       "10,000 order numbers, within 2 edits, all cores",
-      "10,000件の注文番号、2文字違いまで、全コア"
+      "注文番号10,000件、2文字違いまで、全コア"
      ],
      "size": 10000,
      "cores": 18
@@ -993,7 +993,7 @@
      "name": "1,000 made-up words, within 2 edits",
      "label": [
       "1,000 made-up words, within 2 edits",
-      "1,000語の架空の単語、2文字違いまで"
+      "架空の単語1,000語、2文字違いまで"
      ],
      "size": 1000
     },
@@ -1001,7 +1001,7 @@
      "name": "10,000 made-up words, within 2 edits",
      "label": [
       "10,000 made-up words, within 2 edits",
-      "10,000語の架空の単語、2文字違いまで"
+      "架空の単語10,000語、2文字違いまで"
      ],
      "size": 10000
     },
@@ -1009,7 +1009,7 @@
      "name": "100,000 made-up words, within 2 edits",
      "label": [
       "100,000 made-up words, within 2 edits",
-      "100,000語の架空の単語、2文字違いまで"
+      "架空の単語100,000語、2文字違いまで"
      ],
      "size": 100000
     },
@@ -1017,7 +1017,7 @@
      "name": "20,377 English words, within 2 edits",
      "label": [
       "20,377 English words, within 2 edits",
-      "20,377語の英単語、2文字違いまで"
+      "英単語20,377語、2文字違いまで"
      ],
      "size": 20377
     },
@@ -1025,7 +1025,7 @@
      "name": "46,056 Japanese words, within 2 edits",
      "label": [
       "46,056 Japanese words, within 2 edits",
-      "46,056語の日本語の単語、2文字違いまで"
+      "日本語の単語46,056語、2文字違いまで"
      ],
      "size": 46056
     }

@@ -271,7 +271,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 order numbers, no close match, no limit",
-    "ja": "10,000 件の注文番号、近い単語なし、上限なし"
+    "ja": "注文番号 10,000 件、近い単語なし、上限なし"
    },
    "where": {
     "en": "Apple M5 Max (macOS 27.0)",
@@ -460,7 +460,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 order numbers, no close match, no limit",
-    "ja": "10,000 件の注文番号、近い単語なし、上限なし"
+    "ja": "注文番号 10,000 件、近い単語なし、上限なし"
    },
    "where": {
     "en": "Apple M5 Max (Ubuntu 24.04, virtual machine)",
@@ -733,7 +733,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 order numbers, no close match, no limit",
-    "ja": "10,000 件の注文番号、近い単語なし、上限なし"
+    "ja": "注文番号 10,000 件、近い単語なし、上限なし"
    },
    "where": {
     "en": "Apple M2 (macOS 27.2)",
@@ -1657,7 +1657,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 English words, no close match, no limit",
-    "ja": "10,000 語の英単語、近い単語なし、上限なし"
+    "ja": "英単語 10,000 語、近い単語なし、上限なし"
    },
    "where": {
     "en": "Apple M5 Max (macOS 27.0)",
@@ -1741,7 +1741,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 order numbers, three edits from the nearest word, within 2 edits",
-    "ja": "10,000 件の注文番号、いちばん近い単語が 3 文字違い、2 文字違いまで"
+    "ja": "注文番号 10,000 件、いちばん近い単語が 3 文字違い、2 文字違いまで"
    },
    "where": {
     "en": "Apple M2 (macOS 27.2)",
@@ -2182,7 +2182,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 English words, no close match, no limit",
-    "ja": "10,000 語の英単語、近い単語なし、上限なし"
+    "ja": "英単語 10,000 語、近い単語なし、上限なし"
    },
    "where": {
     "en": "Apple M5 Max (Ubuntu 24.04, virtual machine)",
@@ -3106,7 +3106,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 order numbers, three edits from the nearest word, within 3 edits",
-    "ja": "10,000 件の注文番号、いちばん近い単語が 3 文字違い、3 文字違いまで"
+    "ja": "注文番号 10,000 件、いちばん近い単語が 3 文字違い、3 文字違いまで"
    },
    "where": {
     "en": "Apple M2 (macOS 27.2)",
@@ -3316,7 +3316,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 order numbers, three edits from the nearest word, within 3 edits",
-    "ja": "10,000 件の注文番号、いちばん近い単語が 3 文字違い、3 文字違いまで"
+    "ja": "注文番号 10,000 件、いちばん近い単語が 3 文字違い、3 文字違いまで"
    },
    "where": {
     "en": "Apple M5 Max (macOS 27.0)",
@@ -3526,7 +3526,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 order numbers, three edits from the nearest word, within 3 edits",
-    "ja": "10,000 件の注文番号、いちばん近い単語が 3 文字違い、3 文字違いまで"
+    "ja": "注文番号 10,000 件、いちばん近い単語が 3 文字違い、3 文字違いまで"
    },
    "where": {
     "en": "Apple M5 Max (Ubuntu 24.04, virtual machine)",
@@ -4597,7 +4597,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 English words, three edits from the nearest word, within 3 edits",
-    "ja": "10,000 語の英単語、いちばん近い単語が 3 文字違い、3 文字違いまで"
+    "ja": "英単語 10,000 語、いちばん近い単語が 3 文字違い、3 文字違いまで"
    },
    "where": {
     "en": "Apple M5 Max (macOS 27.0)",
@@ -5647,7 +5647,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 English words, three edits from the nearest word, within 3 edits",
-    "ja": "10,000 語の英単語、いちばん近い単語が 3 文字違い、3 文字違いまで"
+    "ja": "英単語 10,000 語、いちばん近い単語が 3 文字違い、3 文字違いまで"
    },
    "where": {
     "en": "Apple M5 Max (Ubuntu 24.04, virtual machine)",
@@ -8188,7 +8188,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 English words, three edits from the nearest word, no limit",
-    "ja": "10,000 語の英単語、いちばん近い単語が 3 文字違い、上限なし"
+    "ja": "英単語 10,000 語、いちばん近い単語が 3 文字違い、上限なし"
    },
    "where": {
     "en": "Apple M5 Max (Ubuntu 24.04, virtual machine)",
@@ -8356,7 +8356,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 English words, no close match, no limit",
-    "ja": "10,000 語の英単語、近い単語なし、上限なし"
+    "ja": "英単語 10,000 語、近い単語なし、上限なし"
    },
    "where": {
     "en": "Apple M2 (macOS 27.2)",
@@ -8524,7 +8524,7 @@
    "benchmark": "unlucky",
    "test": {
     "en": "10,000 order numbers, three edits from the nearest word, no limit",
-    "ja": "10,000 件の注文番号、いちばん近い単語が 3 文字違い、上限なし"
+    "ja": "注文番号 10,000 件、いちばん近い単語が 3 文字違い、上限なし"
    },
    "where": {
     "en": "Apple M5 Max (macOS 27.0)",

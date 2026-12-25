@@ -1377,7 +1377,18 @@
     }
   },
   "pages": {
-    "README.md": ["everyday", "overall-short", "headline", "not-fastest", "score", "machine", "their-benchmark"],
+    "README.md": [
+      "everyday",
+      "overall-short",
+      "headline",
+      "not-fastest",
+      "score",
+      "machine",
+      "their-benchmark",
+      "every-test",
+      "one-core",
+      "by-size"
+    ],
     "docs/guides/choosing-a-limit.md": ["found"],
     "docs/guides/choosing-a-measure.md": ["measures"],
     "docs/guides/comparison.md": [
