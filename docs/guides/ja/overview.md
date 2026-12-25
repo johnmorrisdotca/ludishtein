@@ -121,6 +121,7 @@ console.log(didYouMean("xyzzy", 2));
 | リストの中の二重に登録されていそうな項目を見つける | `nearDuplicates` | [重複チェック](finding-duplicates.md) |
 | 二つの文字列がどのくらい違うかを測る | `distance`、`similarity`、`jaroWinkler`、`ratio` など | [計算方法の選び方](choosing-a-measure.md) |
 | どの文字が変わったかを示す | `editBlocks`、`editOperations` | [違いを表示する](showing-differences.md) |
+| Web ページに、距離の計算か、いちばん近い単語の検索だけを、2 kB 未満で加える | `/small` の関数 | [小さいサイズの import](api.md#小さいサイズの-import) |
 | アラインメント、n-gram などの特殊な計算方法を使う | `/extra` の関数 | [追加の計算方法](extra-measures.md) |
 
 - **コピーして使える例：** HTML だけのページ、React、Vue、Svelte、Angular の例は[ウェブページで使う](in-a-web-page.md)に、コマンドの例は[コマンドラインの「もしかして」](command-line-suggestions.md)にあります。

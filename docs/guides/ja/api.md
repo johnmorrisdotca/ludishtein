@@ -69,7 +69,7 @@ description: "すべての関数、引数、初期値を 1 ページにまとめ
 
 ## 小さいサイズの import
 
-`@johnmorrisdotca/ludishtein/small` から import します。`distance` と `closest` が、圧縮後で 2 kB 未満で使えます。引数、答え、エラーは、ふつうの import の同じ関数と同じです。
+`@johnmorrisdotca/ludishtein/small` から import します。`distance` と `closest` が使えて、サイズはミニファイして gzip で圧縮して 2 kB 未満です。引数も、答えも、エラーも、ふつうの import の同名の関数と変わりません。
 
 | 呼び出し | 返すもの |
 |---|---|
@@ -83,7 +83,7 @@ console.log(distance("kitten", "sitting"), closest("comit", ["add", "commit", "p
 // 3 commit
 ```
 
-JavaScript だけで書かれていて、ふつうの import にある WebAssembly や近道は入っていません。そのため、多くの場合はふつうの import より遅く、特に長い文字列で差が出ます（[時間の比較](comparison.md#小さいサイズの-import)）。`matcher`、`fold`、ほかの計算方法はありません。自分で作った `normalize` 関数は使えます。ふつうの import の `fold` も使えますが、そのぶんサイズが増えます。
+`/small` は JavaScript だけで書かれていて、ふつうの import にある WebAssembly や近道は入っていません。そのため、多くの場合はふつうの import より遅く、特に長い文字列で差が出ます（[時間の比較](comparison.md#小さいサイズの-import)）。`matcher`、`fold`、ほかの計算方法はありません。自分で作った `normalize` 関数は使えます。ふつうの import の `fold` も使えますが、そのぶんサイズが増えます。
 
 ## 文字列を整える
 

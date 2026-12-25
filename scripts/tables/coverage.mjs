@@ -116,9 +116,9 @@ export const factBlocks = {
     const names = Object.keys(small.packages);
     const length = ({ length, kind }) =>
       kind === "closest"
-        ? t("Closest of 10,000 words, within 2 (µs)", "10,000 語から 2 文字違いまでで一番近い単語（µs）")
+        ? t("Closest of 10,000 words, within 2 (µs)", "いちばん近い単語：10,000 語、2 文字違いまで（µs）")
         : kind === "random"
-          ? t(`Unrelated, ${length} letters (ns)`, `無関係な ${length} 文字（ns）`)
+          ? t(`Unrelated, ${length} letters (ns)`, `共通点のない ${length} 文字（ns）`)
           : t(`Typing mistakes, ${length} letters (ns)`, `打ち間違いのある ${length} 文字（ns）`);
     const rows = small.tasks.map((task, at) => [
       length(task),

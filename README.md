@@ -249,7 +249,7 @@ For a single lookup, `closest(query, words, limit)` returns the same result with
 | You need / 必要なもの | Try / おすすめ |
 |---|---|
 | Python or C++ with years of use behind it, arrays, or many cores for every score<br>長く使われてきた Python や C++ のライブラリ、配列の比較、全コアを使ったスコア計算 | [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) |
-| A download of the fewest possible bytes, where size matters more than speed. For a distance or a closest word in under 2 kB, this package has [`/small`](docs/guides/comparison.md#the-small-import)<br>速さよりも、1 バイトでも小さいことを優先する場合。2 kB 未満で距離や一番近い単語を求めるなら、このライブラリの [`/small`](docs/guides/ja/comparison.md#小さいサイズの-import) があります | [leven](https://github.com/sindresorhus/leven), [js-levenshtein](https://github.com/gustf/js-levenshtein) |
+| A download of the fewest possible bytes, where size matters more than speed. For a distance or a closest word in under 2 kB, this package has [`/small`](docs/guides/comparison.md#the-small-import)<br>速さよりも、1 バイトでも小さいことを優先する場合。2 kB 未満で距離やいちばん近い単語を求めるなら、このライブラリにも [`/small`](docs/guides/ja/comparison.md#小さいサイズの-import) があります | [leven](https://github.com/sindresorhus/leven), [js-levenshtein](https://github.com/gustf/js-levenshtein) |
 | Suggestions that weigh how common a word is, or words written without a space<br>単語の使用頻度を考えた候補、区切らずに続けて書いた単語の分割 | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
 | Search in documents<br>文書の検索 | [MiniSearch](https://github.com/lucaong/minisearch), [Fuse.js](https://github.com/krisk/Fuse) |
 

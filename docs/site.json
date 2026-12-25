@@ -23,7 +23,7 @@
     },
     "./small": {
       "en": "The small import",
-      "ja": "小さいサイズの関数"
+      "ja": "小さいサイズの import"
     }
   }
 }
