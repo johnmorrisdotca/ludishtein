@@ -68,6 +68,10 @@
       "types": "./dist/extra.d.ts",
       "default": "./dist/extra.js"
     },
+    "./small": {
+      "types": "./dist/small.d.ts",
+      "default": "./dist/small.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

@@ -74,6 +74,18 @@ for (const [module, moduleResolution] of [
   });
 }
 
+// The small import, as a program and a type check see it in the packed package.
+await step("the small import", () => {
+  const code = `import { closest, distance } from "${name}/small";
+console.log(distance("kitten", "sitting"), closest("comit", ["add", "commit", "push"])?.word);
+`;
+  writeFileSync(join(usage, "small.mjs"), code);
+  writeFileSync(join(usage, "small.ts"), code.replace("console.log", "export const answers = Array.of<unknown>"));
+  assert.equal(node(join(usage, "small.mjs")).stdout, "3 commit\n");
+  const options = ["--noEmit", "--strict", "--target", "es2022", "--module", "nodenext"];
+  execFileSync(resolve("node_modules/.bin/tsc"), [...options, "small.ts"], { cwd: usage, encoding: "utf8" });
+});
+
 const browser = await chromium.launch();
 
 /** Serves a folder at app.test, and a bundle of the package where the page asks jsDelivr for one. */

@@ -1,6 +1,7 @@
 // The same questions on every platform. Prints or returns one line of answers, so that two platforms can be compared.
 export async function probe(address) {
   const { closest, distance, fold, matcher, nearDuplicates, sortWords, osaDistance } = await import(address);
+  const small = await import(address.replace(/index\.js$/, "small.js"));
   let seed = 20261223;
   const next = (n) => {
     seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
@@ -38,6 +39,11 @@ export async function probe(address) {
       osaDistance(one, other),
       folded(one),
       sortWords(`${one} ${typed}`),
+      small.distance(typed, words[i]),
+      small.distance(one, other),
+      small.distance(one, other, 40),
+      small.closest(typed, words.slice(0, 40), 2),
+      small.closest(one, words.slice(0, 40), undefined, { swaps: true }),
     ]);
   }
   add(nearDuplicates(words, 1));
