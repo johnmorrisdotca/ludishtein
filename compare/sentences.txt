@@ -1,0 +1,1000 @@
+one letter off means something to people
+pass a function of your own as
+you can leave it out and every cell further away as well
+many of the rejected words were on the list only misspelled
+to ignore the difference completely remove the marks
+and keep the limit low
+uses it to skip records
+what each version has
+the python version does not have everything that the javascript version has
+is created so that no lookup has to wait
+with one word to a line
+a program that does one lookup and ends
+nanoseconds for each distance
+where two packages are close the order can change too
+one edit takes away at most one kind of letter
+the fastest comparison though is the one you do not make
+the letter of this row is removed
+after the second
+these are its javascript ports
+the figures are in
+at least one piece is still there whole
+there edits stand for changes over many generations
+if it prints that line the package works
+the other packages build an index
+a swap of two adjacent characters also counts as one edit
+tests on all cores are shown separately and do not count here
+in one line each
+every test in which another package is faster is listed in
+javascript computes the same results more slowly
+for the table this means
+so a word one edit away from
+this list is about the javascript package
+lines kept added and removed as
+we could read only the summary
+double the edits and the second part becomes four times as large
+then two letters share a bit
+counts how often that is the intended word
+the garbage that one call creates once the program is warm
+each number is a percentage
+the order numbers are made up
+the fourth two adjacent letters in the wrong order is two
+the functions of the
+skips nearly all of them
+is one edit from
+the second one is generous
+the overview shows what to expect on an ordinary laptop
+they are all one edit away if a swap counts as one
+it uses a distance in which the edits have different costs
+names are only one of the things compared
+that is what makes these two methods fast on a long list
+and it works only with a distance that keeps the triangle rule
+it is never counted as the fastest and never left out
+we show a little more
+and variants of them
+for single words
+we have not read either in full
+the indexes of the two entries and
+it takes about a dozen lines
+there are two rules and they do not always agree
+complexity and memory use section
+single instruction multiple data
+remove that letter from both and they are the same
+a difference of less than a tenth is called about the same
+update node or load the package this way inside an
+where a page does not allow it javascript gives the same results
+javascript packages each on one core
+the links go to the page that explains it
+it was not spelling
+what to use for sounds meaning and japanese readings
+a command of two letters gets no suggestion and
+how the table works
+pass the same two strings as to
+beyond the index it compares every word whose length and letters fit
+the second argument is the lowest score you accept
+the javascript package has no dependencies
+the pieces stay long and few words share a long piece
+builds an index once so that each lookup does less work
+it is the first rule optimal string alignment
+equal letters cost nothing so you slide over them
+you can run it
+and the target
+speech and text recognition
+the other four commands
+choosing a limit section
+all but very short strings
+this is behind
+the table below does the same for this package
+where it is used and where it is the wrong tool section
+always the start of each word up to and including that letter
+runs one benchmark
+open an issue with the command the whole message and what
+when nothing is within a few edits none of these helps much
+it is not installed in this folder or one above it
+as one character or as an
+at the front add one at the end
+by default every difference counts
+how it works goes through the steps
+with one or two measures
+so keep one row and write the next one over it
+the index cuts every word into pieces
+before you raise the limit
+the package leaves out the tests that need the dictionary
+to compare pairs of different lengths take the length into account
+counts in each test
+replacing a character counts as two edits
+the result still has the word as it is in the list
+the word does not mean two letters that changed places
+all of them look for the same thing the fewest edits and
+in a web page has a complete page to copy
+solves this by removing the accent
+keeps both as they are
+was the first
+a package that accepts a limit can stop early
+this library does what the program does
+that is why a low limit is faster than none
+has a japanese version in
+are letters of their own not letters with an accent so
+cities of the world in japanese
+the whole table for kitten and sitting
+the argument with the line is ours
+japanese words section
+in these tests another package is faster or about as fast
+when no word is that close the result is
+choosing a limit turns that into a rule
+it is the other side of the longest common subsequence
+the conference version
+the two in a pair are unrelated
+skipping most of the list saves more time
+packages that prepare nothing are not shown
+both of them return the limit when the distance is higher
+the packages with a dash have no overall score
+indexes the list once
+takes care of that
+so you need not store the values
+returns the same result without building an index
+the largest number of edits characters added removed or replaced allowed
+others always give it
+or check the result first
+new letters are taken from the letters of the list
+thank you to the authors of every package here
+one line for each term with the japanese beside it
+the three scales cannot be compared
+with optimal string alignment it takes three edits
+was replaced with
+by default case accents and swapped letters all count as edits
+its benchmark compares random strings made of nine letters from three scripts
+builds no index
+a code point as
+it is not tested on older versions of node
+which ignores case and accents
+how it works explains which words this package skips
+planet mistyped in four ways
+and git asks whether you meant
+unless you choose another score with
+that costs one comparison and does no harm
+which by their letters
+or split the text into words first
+it is free where the letters are equal
+on the same computer as above
+we have read neither this nor the paper before it
+can return a repeated word more than once and
+this page has the time of every test
+is the function that compares two words
+here it is called
+in a web page has complete examples
+makes sure that the list of changes is the shortest possible
+the best limit depends on your names
+with a score function of your own every entry is scored
+is how many there are
+start with the same table as for english
+removes all the words and
+these two have the same seven letters
+are one edit apart and are not duplicates
+unless you pass another as
+it does not show which package is faster
+after two letters of five the comparison can stop
+add a line to
+one column of the table for kitten and sitting
+which piece is still whole in each of these
+first because capitals sort before small letters
+by their reading they are the same
+the types come with the package
+the time of each measure on the same pairs of strings
+that sounds wasteful but it is not
+to find yours
+it has no unsafe code
+the large english dictionary for the benchmarks
+a copy of the conference version
+japanese words shows how
+they are still counted as slower
+benchmarks against other packages which anyone can run
+set aside the words that both have then compare
+for codes of the same length such as serial numbers
+they were not the first to find it
+are at the same position in both
+how good is a program that writes down what it hears
+the result is an object
+the later ones explain the methods that search engines use
+there are others and each was made for a particular job
+four words are compared five are not and
+here what only the second string has does not count
+it was busy with other work
+two adjacent letters that are swapped count as one edit
+for text with accents or japanese
+which helps nobody
+the package was installed
+the calls side by side
+its list is split at spaces so it cannot hold these names
+one small number for each word
+it stores every word with letters taken out
+they do not even put the same pairs in the same order
+it ignores case accents and extra spaces by default
+to count a swap as one edit
+save this as
+at worst the time of
+both start with
+in this package is an index for one distance
+in the middle
+every package is timed the same way and its results are checked
+the question was yes or no for one mistake
+for a spelling checker its result can be the better one
+add or remove only
+if it is too low real typos get no suggestion
+does not load them
+divides them into blocks that are equal replaced inserted or deleted
+none of the lists are in the package you install
+before you compare numbers from two programs check four things
+take the average of three fractions
+a search in a list of ordinary words never needs it
+for an edit of an unknown kind it throws a
+that is one
+a browser cannot look in
+by another they are quite close
+who is on both
+an added word is one long gap
+and the page
+texts that differ in many places and no limit
+with the query
+the best thing to read after these pages
+then run the script
+weighted edits such as a lower cost for neighbouring keys
+maple against a maple leaf scored three ways
+how it works has the details and what changes with
+with words you know and with random ones
+the slow case is in between
+where there are several ways all are tried and the fastest counts
+it makes no network requests and writes no files
+for all the words that start with
+how to find the closest word without comparing them all
+lowers the score of partial matches
+a close pair is only a possible duplicate
+both commands are for a copy of the repository
+the two rules
+to look up a word in a list of words use
+a large english dictionary
+when you look up many words in the same list
+the carry has run through three digits by itself
+so it is not the fastest at everything
+see case and accents
+microseconds for each pair
+each one does a different job
+look at the diagonal below the main one
+the same for several letters
+many people cannot see the difference between red and green
+in this library counts every extra letter as one more difference
+what each limit finds has the whole table
+are the letters possible
+javascript stores it as two units
+you can turn
+it says nothing about mistakes in the program
+slower in counts all such tests on every computer
+many screen readers do not announce
+real words and names
+if you compare two words and look at the number no
+a survey of all of these and more
+a command runs once and does one lookup so
+one edit changes little about that
+if your strings mix
+every benchmark against other packages
+distances are the same either way
+leave these as they are and show both when both are close
+skips most of the list
+options make it ignore them
+the last cell with that value
+the swap took one letter from each side of the cut
+latin arabic and tibetan
+applies a list of edits
+as one character and as two use
+then save this as
+every function is tested against a simple reference implementation in
+these are counts not times and the list is small
+continues a run that was stopped
+use this package
+even the papers differ
+did you mean commit
+they are one letter apart and both are real words
+the timing and the checks are the same for every package
+its position in the list and
+that is why the first long pair takes longest
+you can check all of that
+a distance or a result of nan raises
+the two questions
+can always be paired
+the ratios compare strings as they are so
+means no limit
+it is one
+microseconds for each name looked up
+the time is for one lookup
+four ways to mistype planet
+put any one letter at the end of each word
+the limit is the largest edit distance to accept
+five pairs of words with a bar for each of five measures
+three edits from the nearest word
+for longer words the saving grows
+not only the word
+put any word at the top
+you get the number of edits not the edits themselves
+this page lists all of them
+time for one call
+an edit distance sees letters
+a tree from what you compare to the function
+works with text in any script and counts characters as
+ignores the order
+you can keep
+it compares whole words
+extra measures has an example of each
+it runs only once for each word of the list
+lower is better
+if a swap of two neighbouring letters counts as one edit
+all results of every test were compared not only a sample
+for what was removed and
+to match the start of a word
+getting started is next
+the loop over the first word is gone
+indexes the list once and returns a function
+to rank records by the similarity of whole fields see
+references and credits lists what this library itself is built on
+a ratio with the words sorted
+if it was added one edit is saved
+how many words one lookup of
+removing the second
+this page builds a did you mean for a list of cities
+see the benchmarks which include the tests where other packages are faster
+in those rows they do more work than the task needs
+then run the release workflow from
+the two look the same but are not equal
+if that matters compare
+for what was added
+how long is the longest common subsequence
+is another question
+say which ones
+records of two fields
+the cost of the index
+when to use another package names packages that do these
+each query has one or two typos
+it is not the fastest everywhere
+scores and ranking section
+these functions compare characters
+they share the tables and each adds only its own list
+no close match
+it does not happen often
+finding duplicates section
+cities of the world
+each of these is a function to pass as
+to keep accents use
+and your fingers made one mistake
+can take more words with
+is two characters and does not equal the
+in a cell
+save it as
+if you do not plan to maintain the page write
+it does not need the standard library only
+here are the reasons
+most programs never need them and a page that uses only
+so for such a string it gives a different result in firefox
+the javascript package
+where there are several all are tried and the fastest one counts
+are one edit apart but differ at three positions
+to get every word that is as close as the closest one
+but most people would call it a match
+matcher for a word ranker for a phrase
+projects branches files or settings
+when the bonus is given
+there is no build that adds a global variable for a
+benchmarks says which list comes from where
+matches add to the score and gaps subtract from it
+no time here is exact
+so did the next one because
+each other cell is the smallest of three
+random strings have no common prefix or suffix
+microseconds for each lookup
+count the positions that differ
+not for the message
+a higher number means that they are more similar
+converts a string to lower case and removes its accents
+nothing is converted to a string for you
+with the thousands of characters of japanese or chinese it is hopeless
+bad for typed words
+or replace the first two letters
+every entry of the list counts separately
+in the main import allows other characters in between
+myers uses an addition for that
+without installing it first
+the word error rate is in the chapter on speech recognition
+that is safe
+a distance counts edits
+by default strings are compared as they are
+an edit distance suits single words
+now let a swap of two neighbouring letters count as one edit
+if yours removes comments add the text to your page of credits
+makes the whole index at the start
+the second argument is the largest number of edits you allow
+what has to be compared and what is found
+the computer was busy with other work
+the longest common subsequence is
+choosing a limit has a table
+alone for a web page where every kilobyte counts
+after the dot
+each round needs only the points of the round before
+one word against a list of words
+is the best
+faster but with some different results and so not counted
+for wrong or missing results see troubleshooting
+an index takes time and memory before the first lookup
+why no word is missed section
+host it yourself
+they are the fourth argument
+performance shows how it affects the time
+keller used the distance itself to organize the list
+deletions take several times the memory
+they work in
+to wait until somebody has finished typing listen for
+it rests on two facts about the table
+both ways of searching a list with programs
+there is another way which keeps the pieces longer
+is many edits from
+that is the triangle inequality
+a time includes the language and the way a package is called
+it returns the same result as comparing the query with every word
+it is never more than
+knowing that a piece is there is not enough
+removes differences of case and accents
+many have more than what is measured here
+choosing a limit scores and ranking how it works
+is removed and
+is cut into
+names are difficult
+must be no higher than
+commander suggests commands and options by itself
+scores the parts of the two strings that match best
+are the same one
+entries of the same length are scored many at a time
+a program picks one by a fixed rule
+and a second
+the benchmarks use word lists from other packages
+the cell in row
+there is no number that both lists share
+the average for one query
+for several results best first
+a slow package is timed on fewer words
+no script runs when it is installed
+an archived copy
+all of them found the same words
+the table again as a university textbook teaches it
+so change that line
+either the name has a typo check the spelling of
+does not compile
+created once and kept
+a difference here matters only if you compare millions of pairs
+it also has a chart named relative performance
+different does not always mean wrong
+still has the other piece intact
+scores and ranking has a longer example
+the best matches by score for titles names and addresses
+there is no other case
+a list as a field of dots one for each word
+it does not search a list either
+their times are then for other work and are not compared
+in our terms that is a replaced letter
+so store every word of the list under each of its pieces
+thank you to the people who wrote these packages
+counts as much as typing
+that last step was luck
+how often the intended word ranks first
+the tests run on these
+to ignore case too call
+skips more of the list than a score can
+edit distance asks something else
+this step needs a little binary
+this page shows two ways to use it
+function of your own works and so does
+takes longer than in packages without an index
+check it against
+there is no limit or it is too high
+how far is
+return a function that you call with the query
+take one too
+no letter is at the same position in both
+cut in two the swap spoils both pieces
+each uses one core
+creating it takes longer than one call of
+the columns without a limit show the slow case
+that is one swap and both pieces are gone
+should also match
+why are three neighbours enough
+for word order there is
+if you do not know which string is longer check
+so once a whole row is over the limit you can stop
+the names are the same in each language in its usual style
+the distance does not get smaller
+are more similar than
+choosing a limit how it works and lessons on edit distance
+edits are counted between the normalized strings so a
+are two different words
+languages compares what each version can do
+the first word ends in
+the word they typed is the query
+one call two words
+the solution is to split the phrase into words first
+followed by a separate accent that is drawn on top of it
+the blocks cover both strings from start to end
+it counts a swap as one edit so add
+removing a letter takes away at most one kind
+pieces and swaps
+japanese names in latin letters
+the javascript version of this package uses one core
+is still missing from the second word
+bad for comparing pairs of different lengths
+install the package and import it by name
+where are two different words
+how much faster is rounded down how much slower is rounded up
+very short words do not need that table
+a combining accent counts as a character of its own
+how many pieces would have helped
+in the other languages you call
+you cannot swap and then put an
+a search that misses a word now and then does not
+the swapped characters may not be edited again
+at the next cut it is below
+searching a long list with no limit is the slowest case
+you can change the list later
+in the rows that are left
+migrating from another package section
+for rust these are in parts
+is how far apart two equal characters may be
+the times are in benchmarks
+measures of two strings
+the overall score of each python package one row for each
+now somebody searches for
+has none of the three
+and tells you how far apart the two are
+a score is not a probability
+for phrases use
+the distances and the scores
+point into your own list
+is added and
+the graphs on this page are from one computer
+what you send us is released under the same licence
+so the reading does not tell them apart either
+are left to compare
+and split after it
+one of them can check a single pair or thousands
+the letter of this column is added
+installation has the command for each package manager
+the candidates do increase but more slowly than the list
+every one of them test by test
+takes the number of results you want and then the limit
+and the file never changes
+they need counting and nothing harder
+glossary and further reading section
+notes and limitations section
+counts the words that a lookup checks
+to drop punctuation as well
+if somebody types
+how far apart they may be is called the window
+the javascript version is the reference
+this is a warning not an error
+that is the first bound
+list what changed between two strings and apply those changes
+the positions for the whole piece
+there was no exception
+could two be
+that is why the factors in those columns are so large
+ask the people who run it to allow the scope
+beyond that the whole list is scanned
+indexes the list first and each lookup after that is much faster
+use a score instead
+this page is about using the package well
+platforms lists the ones it is tested on
+the methods come from published papers which are listed in
+otherwise it is the highest of
+print the best result and its score for each
+the entry at that index is
+we have read neither of these two
+the defaults are
+a similarity has a drawback of its own
+create a new matcher
+now walk along the word and at every cut write down
+we looked for
+one call to
+japanese needs no special option
+show the whole list or a search instead
+so a column needs no numbers
+the index of a list not counting the words themselves
+they do different things
+count the letters that are out of order
+how many edits are there between these words
+every difference counts by default
+the tree has lost a word it should have found
+function does that
+remove those with
+report problems in the issues
+much of their paper is about where to look
+a tree of nine words
+library has seven letters
+one element of the string
+in a web page section
+host the file yourself or add
+in this package several of them are in the
+it is whole
+a threshold that suits one does not suit another
+store the strings in a
+do not copy code from another package whatever its licence
+the longest common subsequence
+if the content security policy of a page does not allow that
+which of the two rules have you written
+use this to search not to decide that two entries are duplicates
+in the figure it is
+usually gives a more useful result
+made for codes
+why the table is slow and five ways to improve on it
+the first says whether there is a newer version
+the benchmark page compares this crate with other rust crates
+you reach the end of the first word
+the relay computers are on its first pages
+the crate is
+they are separate so that the main import stays small
+to see the bonus alone put one wrong letter into
+a list against itself
+check the length and compare every word that fits
+created in one of them cannot be passed to another
+add it and you are in the last corner
+to build the package from source and run the tests
+one that occurs twice in both strings counts twice
+these are the versions that were measured
+he looked at the words that had been rejected for their spelling
+to bring them to one form
+for six letters or more few do
+that includes words that differ only in what you chose to ignore
+the united states differ in one block of two
+the ratios on pairs of phrases
+strictly it is not defined for strings of different lengths
+for a single lookup
+that is three kinds of letter so at least three edits
+languages compares the versions
+how to use the package well
+the program prints the times and checks the results
+on arm processors such as apple chips
+runs on one thread and returns all the pairs at once
+run it with them
+the typos are generated
+the second does without the table
+for such pairs the whole columns in one number are better
+benchmarks has the times
+estimates the distance in one pass over both strings
+divides both strings into blocks
+returns one more than the limit
+what it leaves out
+the largest number of edits allowed
+it must always return the same result for the same string
+lists of people
+the earlier letter has lost its partner so remove it
+takes the count second and the limit third
+a high limit takes the most time
+three of them are one edit
+two options change that
+with a limit they stop early if the two are further apart
+move the work to a worker
+into two pieces
+the solution is a fourth edit
+in the repository
+how it works section
+that makes it easy to try several on your own data
+makes a screen reader read the suggestion aloud when it appears
+in that case the changed words are kept too
+if it is too high people see unrelated words
+could it be this one with one of these four mistakes
+from the main import which then adds to the size
+makes them the same and
+so never use a limit chosen for one measure with another
+see the benchmarks
+they follow its colours and their words can be selected
+it does badly with
+an empty string is only a few edits from a short word
+uses a rule from it
+for the methods cite the papers
+is the step from above left free
+in that case all words that short are compared
+compare only the start the end or the length
+often you do not want the distance itself
+an index saves less when many words share their pieces
+on most of the tests the main import is faster than both
+the package itself opens no files and no network connections
+takes three added letters
+pass your own costs as the third argument
+it compares strings only
+if you know the country search only its cities
+depends on the lengths
+measures the figures on this page again and
+this is the pigeonhole principle
+one word in the translation misleads people
+so people have looked for ways to do less
+can be any function that takes a string and returns one
+can be stored as one character or as an
+for other languages use
+yes and in any script
+which builds nothing
+kitten above sitting
+and needs only
+show the addresses it uses
+other measures section
+send the words not the matcher
+the second line prints
+shows the difference
+time both on your own list
+on debian and ubuntu
+there is nothing to build and nothing to store
+we have not read it
+extending the index to three four and five edits adds to that
+it tests the bonus and the adjustments and rounds half transpositions down
+the number of edits between the two words
+references and credits lists the papers behind each step with links
+the answers of these loops are checked like all the others
+the same or swap two adjacent characters
+that is the message in chrome
+that is the second bound
+so a typical mistake is not a wrong letter
+this is a complete program
+compares every word whose length and letters fit
+remember where each value came from and print the edits
+that is the usual mean for ratios
+run the install command in the folder that has your
+is exact so use
+from nothing to
+milliseconds for the whole list
+there is one loop over the letters of the second word
+a swap is one edit as in
+what is left out here
+for one swap that is three
+two positions differ
+does not change them
+this table is generated from the results of every benchmark
+create a new one
+all the methods on this page try to see that without comparing
+by the third time it hardly does
+one more than twice the limit
+still shows them by default
+set the lowest score a little above that
+leave out the last letter of each
+the first makes the table narrower
+the matcher copied the list when it was created
+do it before you compare
+their results are checked by their own rule
+or install it first and use
+why does it change nothing
+showing differences section
+it brings every measure into your bundle
+what else each one does
+it was made for names in english and does poorly elsewhere
+can be reached with tab and pressed with enter or space
+its first pages name the people who found the table independently
+you may do three things and each of them is one edit
+and on the benchmarks page
+typescript types are included
+and the last
+so a short list has no index at all
+every one of these goes into a table
+for one part only add its name for example
+to keep the accents
+one addition adds sixteen pairs of small numbers
+one edit can spoil only one of them
+the rises are six ones
+and your program knows
+both packages return the first of two equally close words
+what it does with a command it does not know
+swap the characters back
+pairs of names all packages
+it can also use every core
+the next typo may be close to
+there are many versions of this measure
+the drawback is that the path back is lost
+the package is now
+find the letters that match
+the words are not copied unless
+each table says what a package is written in
+that rules out
+an edit of an unknown kind is a
+many programs do
+the best matches among records with several fields
+and a function that returns
+for more than that
+below it hangs
+a distance does not compile
+unless you need their indexes
+compares the words directly
+kitten becomes sitting in three edits
+half of that is the number of transpositions
+takes an array of words and puts them at the end
+the table came later
+inside a line that changed
+for text in any script
+file names from a mac can have the last
+results are exact the same as comparing every word
+the first column compares like with like
+is how much a field counts compared with the others
+nothing is compiled when you install it
+without its default feature
+if the query is in the list one table lookup finds it
+both lists contain plant
+the index only skips words that cannot be close enough
+do not turn certificate checks off
+more tests do not make a package better by themselves
+the filters let them through and the comparison rejects them
+there are often several shortest lists of edits
+the method with pictures complexity and memory use and the papers
+that only helps with a list
+codes misspelled index words a census
+what happens to
+notes and limitations says what that means
+wilkerson and alex aiken winnowing
+from there try all three edits
+the third keeps exactly that version until you change it
+it says how the cost grows not how large it is
+have two letters and cannot be cut in three
+many programs need only the second and ask the first
+the same but the swapped characters may be edited again
+the same table works by the number of characters
+most common words are written in two or three characters
+loads it as well
+and look each one up
+edit distance section
+its benchmark has short medium and long texts and eleven measures
+for javascript and typescript
+counts as two
+they are not the same scale though
+the first row and the first column are given
+use it to test the scripts not to measure
+the names are confusing
+to the include path
+japanese words in kana
+the bottom right corner compares the two whole words
+three pieces would have helped
+so we need a method that always works
+searching a list section
+there are two exceptions
+the names are similar but these are four projects by different people
+the columns for the letters of
+a number field that is empty often reads as
+please open an issue
+and hardly anything in
+and your page can show no suggestion
+japanese is typed by sound and then turned into kanji
+fastest means the fastest of the packages measured on this computer
+another way is to make every word that is one edit from
+too many properties to enumerate
+the path back through the table says which ones
+that is part of its time
+it leads to the same positions
+that is closer to real use than random strings
+change it to
+the matcher is created once outside the component
+the same as
+four units and five two edits apart
+so show both strings in full nearby
+that rules it out as well
+header files only with nothing to build
+case accents and swapped letters has more
+pin the version
+it depends on who is typing and what
+the number of edits is the
+this is the list
+they promise one thing
+the result is the same as from comparing every word
+martin speech and language processing third edition draft
+every test counts the same and every difference counts however small
+the algorithms and papers
+and for lists
+the same code runs on every platform
+to use the rust version from source in your own project run
+folder of the repository
+sometimes two paths are equally short
+returns every pair of entries within a limit
+marked with its distance from
+the site only allows scripts from its own server
+and for long strings it is far less work
+the others were not
+which edits turn
+under unreleased for every change
+the numbers come from this computer
+the two letters are paired
+are close because of their letters not their sound
+the first eight need paper and a pencil
+the second result shows the disadvantage
+the second lists every file in the package
+japanese names in kanji
+the bytes do not include the words themselves
+a position has to satisfy both
+beyond its index it compares every word whose length is close enough
+two things differ from most packages
+would get did you mean
+what the benchmarks do not show lists their limits
+bug reports and ideas go in the issues
+how many tests each package has
+that is one swap
+the table itself was found several times over
+which words can you rule out by their length
+below a line shows edits minus pieces at each cut
+a lookup checks a few more pieces of the index
+higher is better
+the second table has queries with no close match
+sort the words then compare
+often it only matters whether the distance is small enough
+to ignore case
+an edit distance is useful afterwards to look closely at two passages
+the edits so far minus the pieces so far
+compared with is the size next to the
+it adds one folder to
+memory is not in these counts
+the name is a joke
+import scores every field and returns the mean
+the smallest of the three goes into the cell
+and little for
+one edit is a third of
+the faster methods below do not contradict that
+for linux in a container see
+every guide in
+nanoseconds for each pair
+at first the index covers one edit and two
+at the top is
+in this repository
+the characters around those parts cost nothing
+removing letters is enough if you do it on both sides
+the paper does not say why
+for sorting a list of candidates by similarity it does not matter
+compares whole strings so
+it does not get smaller either
+look at one column of the table for
+are four edits apart
+a package with different results is marked
+for the common subsequence more is better
+reads the list once and returns a function as
+it is header files only with nothing to build
+only words that share one with it are compared
+the distance to
+you do not need either
+the positions that
+gets a hint to run
+and the other engines keep it
+the same tests on each of them
+the linker then reports it as missing
+not by itself
+references and credits section
+now ask the question the other way round
+first puts the words of each string in alphabetical order
+it already compares the kinds of letter before the words
+packages that take no limit have to compute the whole distance
+or split the text into words first and join them with spaces
+here the distance alone does badly
+if most are real duplicates try a limit one higher
+how moss works
+how it works explains how
+any string type works
+two rows of bits hold them
+programs had packed several cells into one number before
+the path back through the table
+three things are worth settling beforehand
+the fourth letters are
+one word is replaced and one is missing
+scores both strings from start to end
+it does not matter where the cuts are
+all of them count characters as javascript does
+ann lee and anne lee may be two people
+in the order in which they appeared
+lists the edits one character at a time
+put a letter at the end of one of the words
+if your list has objects pass their names and use
+that is useful too but it is a different question
+a difference in time is not only a difference in method
+how often does it happen
+and no other measure
+line in your code is the same for all of them
+it happens with real words too
+runs everything in two minutes on small lists
+in how many timed tests this package was the fastest
+can be stored in two ways
+scores and ranking says how to keep that in check
+with a file to use your own list or
+in every version
+the header files
+upgrading says what a new version may change

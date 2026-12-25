@@ -18,6 +18,23 @@ import {
   unitOf,
 } from "./markdown.mjs";
 
+// The computer of a benchmark that has its own results file, and whether it was busy.
+const machineOf = ({ busy, cpu, cores, system, node, date, versions }, t) => {
+  const listed = Object.entries(versions).map(([name, version]) => `${name} ${version}`);
+  return [
+    busy > 0.15
+      ? t(
+          "Provisional: the computer was busy with other work.",
+          "仮の結果です。測定中、パソコンではほかの処理も動いていました。",
+        )
+      : [],
+    t(
+      `${cpu} with ${cores} cores, ${system}, Node ${node}, ${dateIn(date, t)}. ${listed.join(", ")}. Each uses one core.`,
+      `${cpu}（${cores} コア）、${system}、Node ${node}、${dateIn(date, t)}。${listed.join("、")}。どれも 1 コアで動きます。`,
+    ),
+  ];
+};
+
 export const factBlocks = {
   size(results, t) {
     const { packages, date } = results.facts ?? {};
@@ -29,20 +46,38 @@ export const factBlocks = {
       return `${times >= 10 ? Math.round(times).toLocaleString("en") : times.toFixed(times < 1 ? 2 : 1)}×`;
     };
     const lines = [
-      ...Object.entries({ distance: parts.distance, closest: parts.closest, matcher: parts.matcher }).map(
-        ([name, one]) => ({
-          bytes: one.gzipped,
-          cells: [
-            `**${OURS}**${t(`, \`${name}\` only`, `（\`${name}\` だけ）`)}`,
-            own.version,
-            languageOf("ludishtein", results),
-            kb(one.gzipped),
-            share(one.gzipped),
-            own.dependencies,
-            own.licence,
-          ],
-        }),
-      ),
+      ...Object.entries({
+        distance: parts.distance,
+        closest: parts.closest,
+        matcher: parts.matcher,
+        splitter: parts.splitter,
+      }).map(([name, one]) => ({
+        bytes: one.gzipped,
+        cells: [
+          `**${OURS}**${t(`, \`${name}\` only`, `（\`${name}\` だけ）`)}`,
+          (name === "splitter" && results.split?.versions.ludishtein) || own.version,
+          languageOf("ludishtein", results),
+          kb(one.gzipped),
+          share(one.gzipped),
+          own.dependencies,
+          own.licence,
+        ],
+      })),
+      ...[
+        [parts["small distance"], t("`/small`, `distance` only", "`/small` の `distance` だけ")],
+        [parts.small, t("`/small`", "`/small`")],
+      ].map(([one, which]) => ({
+        bytes: one.gzipped,
+        cells: [
+          `**${OURS}**${t(`, ${which}`, `（${which}）`)}`,
+          results.small?.versions.ludishtein ?? own.version,
+          "TypeScript",
+          kb(one.gzipped),
+          share(one.gzipped),
+          own.dependencies,
+          own.licence,
+        ],
+      })),
       {
         bytes: gzipped,
         cells: [
@@ -91,6 +126,171 @@ export const factBlocks = {
       t(
         `RapidFuzz is the whole package for one system. Counted on ${dateIn(date, t)}.`,
         `RapidFuzz は一つの環境向けのパッケージ全体です。${dateIn(date, t)}に調べました。`,
+      ),
+    );
+  },
+
+  small(results, t) {
+    const { small } = results;
+    if (!small) return NOT_YET(t);
+    const names = Object.keys(small.packages);
+    const length = ({ length, kind }) =>
+      kind === "closest"
+        ? t("Closest of 10,000 words, within 2 (µs)", "いちばん近い単語：10,000 語、2 文字違いまで（µs）")
+        : kind === "random"
+          ? t(`Unrelated, ${length} letters (ns)`, `共通点のない ${length} 文字（ns）`)
+          : t(`Typing mistakes, ${length} letters (ns)`, `打ち間違いのある ${length} 文字（ns）`);
+    const rows = small.tasks.map((task, at) => [
+      length(task),
+      ...names.map((name) => {
+        const one = small.packages[name][at];
+        if (one.time === undefined) return "–";
+        const words = `${figure(one.time)}${one.wrong ? "\\*" : ""}`;
+        return name === "ludishtein/small" ? `**${words}**` : words;
+      }),
+    ]);
+    return join2(
+      t("Time for one call. Lower is better.", "1 回の呼び出しにかかる時間です。小さいほど速いです。"),
+      table([t("Test", "テスト"), ...names], rows),
+      small.busy > 0.15
+        ? t(
+            "Provisional: the computer was busy with other work.",
+            "仮の結果です。測定中、パソコンではほかの処理も動いていました。",
+          )
+        : [],
+      t(
+        `${small.cpu} with ${small.cores} cores, ${small.system}, Node ${small.node}, ${dateIn(small.date, t)}. ${names.map((name) => `${name} ${small.versions[name]}`).join(", ")}. Each uses one core.`,
+        `${small.cpu}（${small.cores} コア）、${small.system}、Node ${small.node}、${dateIn(small.date, t)}。${names.map((name) => `${name} ${small.versions[name]}`).join("、")}。どれも 1 コアで動きます。`,
+      ),
+    );
+  },
+
+  split(results, t) {
+    const { split } = results;
+    if (!split) return NOT_YET(t);
+    const percent = (share) => `${(share * 100).toFixed(1)}%`;
+    const rows = split.split.map((one) => {
+      const name = `${one.name === "ludishtein" ? "**ludishtein**" : one.name}${t(", ", "、")}${t(`${one.limit} edit${one.limit === 1 ? "" : "s"}`, `${one.limit} 文字違いまで`)}${one.name !== "ludishtein" && one.limit ? t(`, counts × ${split.factor}`, `、使用回数 × ${split.factor}`) : ""}`;
+      return [
+        name,
+        ...one.texts.map(({ whole }) => percent(whole)),
+        ...one.texts.map(({ words }) => percent(words)),
+        figure(one.texts[0].time),
+        figure(one.texts[1].time),
+        figure(one.ready),
+      ];
+    });
+    const noisy = t(["none", "1 in 20", "1 in 8"], ["間違いなし", "間違い 20 文字に 1 つ", "間違い 8 文字に 1 つ"]);
+    return join2(
+      t(
+        `${thousands(split.sentences)} sentences from the documents of this repository, typed without spaces, with a dictionary of ${thousands(split.dictionary)} words and their counts. "Edits" is the most in one word. Mistakes are one in that many letters.`,
+        `このリポジトリの文書から取った ${thousands(split.sentences)} の英文を、空白を抜いて入力しました。辞書は ${thousands(split.dictionary)} 語で、使用回数が付いています。「文字違いまで」は 1 語あたりの上限です。「20 文字に 1 つ」は、20 文字につき 1 つの割合で打ち間違いを入れたことを示します。`,
+      ),
+      table(
+        [
+          t("Package and edits", "ライブラリと違いの上限"),
+          ...noisy.map((level) => t(`Sentences right, mistakes ${level}`, `文の正解率（${level}）`)),
+          ...noisy.map((level) => t(`Words right, mistakes ${level}`, `単語の正解率（${level}）`)),
+          t("ms a sentence, mistakes none", "1 文の時間（ms、間違いなし）"),
+          t("ms a sentence, mistakes 1 in 20", "1 文の時間（ms、間違い 20 文字に 1 つ）"),
+          t("ms to get ready", "準備の時間（ms）"),
+        ],
+        rows,
+      ),
+      ...machineOf(split, t),
+    );
+  },
+
+  common(results, t) {
+    const { split } = results;
+    if (!split) return NOT_YET(t);
+    const percent = (share) => `${(share * 100).toFixed(1)}%`;
+    const rows = split.word.map(({ name, typed, ready }) => [
+      name.startsWith("ludishtein")
+        ? `**ludishtein**${name.endsWith("counts") ? t(", without counts", "（使用回数なし）") : t(", with counts", "（使用回数あり）")}`
+        : name,
+      ...typed.map(({ right }) => percent(right)),
+      ...typed.map(({ time }) => figure(time * 1000)),
+      figure(ready),
+    ]);
+    return join2(
+      t(
+        `${thousands(split.typed)} words of four letters or more, each drawn as often as it is used and typed with one mistake, then ${thousands(split.typed)} with two. Each is asked for the closest word of ${thousands(split.dictionary)}, within 2 edits, with a swap of two letters as one. A higher share and a lower time are better.`,
+        `よく使う単語ほど選ばれやすいようにして、4 文字以上の単語を ${thousands(split.typed)} 語選び、打ち間違いを 1 つ入れました。さらに ${thousands(split.typed)} 語を選び、打ち間違いを 2 つ入れました。${thousands(split.dictionary)} 語の中から、2 文字違いまでで、いちばん近い単語を探します。隣り合う文字の入れ替えは 1 文字違いと数えます。割合は高いほど、時間は短いほど良い結果です。`,
+      ),
+      table(
+        [
+          t("Package", "ライブラリ"),
+          t("Right, one mistake", "正解率（間違い 1 つ）"),
+          t("Right, two", "正解率（間違い 2 つ）"),
+          t("µs, one mistake", "時間（µs、間違い 1 つ）"),
+          t("µs, two", "時間（µs、間違い 2 つ）"),
+          t("ms to get ready", "準備の時間（ms）"),
+        ],
+        rows,
+      ),
+      ...machineOf(split, t),
+    );
+  },
+
+  many(results, t) {
+    const { parallel } = results;
+    if (!parallel) return NOT_YET(t);
+    const words = thousands(parallel.words);
+    const taskName = (task) => {
+      const [kind, count] = task.split(" ");
+      if (kind === "pairs") return t(`${thousands(parallel.pairs)} pairs`, `${thousands(parallel.pairs)} 組`);
+      const many = thousands(Number(count));
+      return kind === "table"
+        ? `${many} × ${words}`
+        : t(`closest of ${words} for each of ${many}`, `${many} 語それぞれに、${words} 語の中でいちばん近い単語`);
+    };
+    const threads = [...new Set(parallel.results.map((one) => one.threads))];
+    const rows = new Map();
+    for (const { language, task, name, threads: count, time } of parallel.results) {
+      const key = `${language} ${task} ${name}`;
+      const own = name === "ludishtein";
+      const label = own ? "**ludishtein**" : language === "Rust" ? "rapidfuzz" : "RapidFuzz";
+      if (!rows.has(key)) rows.set(key, [language, taskName(task), label]);
+      rows.get(key)[3 + threads.indexOf(count)] = figure(time);
+    }
+    const first = parallel.cold.map(({ task, time, alone }) => [taskName(task), figure(alone), figure(time)]);
+    const listed = Object.entries(parallel.versions).map(([name, version]) => `${name} ${version}`);
+    return join2(
+      t(
+        "Time for the whole batch, in ms. Lower is better. The columns are the most threads that may be used: in TypeScript, workers. Compare within one language. Closest words are within 2 edits.",
+        "処理全体にかかった時間（ミリ秒）です。小さいほど速いです。列の見出しは、使ってよいスレッドの最大数です。TypeScript ではワーカーの数です。同じ言語の中で比べてください。いちばん近い単語は、2 文字違いまでで探します。",
+      ),
+      table(
+        [
+          t("Language", "言語"),
+          t("Batch", "処理の内容"),
+          t("Package", "ライブラリ"),
+          ...threads.map((count) => t(`${count} thread${count === 1 ? "" : "s"}`, `${count} スレッド`)),
+        ],
+        rows.values().toArray(),
+      ),
+      t(
+        "The first call in TypeScript, which has its workers to start:",
+        "次の表は、TypeScript で最初に呼び出したときの時間です。ワーカーを起動する時間も含まれます。",
+      ),
+      table(
+        [
+          t("Batch", "処理の内容"),
+          t("1 thread", "1 スレッド"),
+          t("First call, workers as needed", "最初の呼び出し（ワーカーは必要な数だけ）"),
+        ],
+        first,
+      ),
+      parallel.busy > 0.15
+        ? t(
+            "Provisional: the computer was busy with other work.",
+            "仮の結果です。測定中、パソコンではほかの処理も動いていました。",
+          )
+        : [],
+      t(
+        `${parallel.cpu} with ${parallel.cores} cores, ${parallel.system}, Node ${parallel.node}, ${dateIn(parallel.date, t)}. ${listed.join(", ")}. rapidfuzz's Rust crate has no threads of its own, so its rows are shared over the same number of threads by the benchmark.`,
+        `${parallel.cpu}（${parallel.cores} コア）、${parallel.system}、Node ${parallel.node}、${dateIn(parallel.date, t)}。${listed.join("、")}。Rust の rapidfuzz には自分でスレッドに分ける機能がないので、測定プログラムの側で同じ数のスレッドに分けています。`,
       ),
     );
   },

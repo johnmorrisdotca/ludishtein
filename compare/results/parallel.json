@@ -1,0 +1,580 @@
+{
+ "date": "2026-12-25",
+ "cpu": "Apple M5 Max",
+ "cores": 18,
+ "system": "macOS 27.0.1",
+ "node": "26.15.1",
+ "busy": 0.07,
+ "versions": {
+  "rapidfuzz": "4.0.1",
+  "rapidfuzz (Rust)": "0.5.0",
+  "kotoba": "1.15.1"
+ },
+ "words": 20377,
+ "pairs": 200000,
+ "results": [
+  {
+   "language": "TypeScript",
+   "task": "table 1",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 0.8864
+  },
+  {
+   "language": "TypeScript",
+   "task": "table 100",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 4.732
+  },
+  {
+   "language": "TypeScript",
+   "task": "table 1000",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 32.18
+  },
+  {
+   "language": "TypeScript",
+   "task": "pairs",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 8.552
+  },
+  {
+   "language": "TypeScript",
+   "task": "closest 1000",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 2.051
+  },
+  {
+   "language": "TypeScript",
+   "task": "closest 100000",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 30.08
+  },
+  {
+   "language": "TypeScript",
+   "task": "table 1",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 0.5495
+  },
+  {
+   "language": "TypeScript",
+   "task": "table 100",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 4.284
+  },
+  {
+   "language": "TypeScript",
+   "task": "table 1000",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 18.38
+  },
+  {
+   "language": "TypeScript",
+   "task": "pairs",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 8.165
+  },
+  {
+   "language": "TypeScript",
+   "task": "closest 1000",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 1.797
+  },
+  {
+   "language": "TypeScript",
+   "task": "closest 100000",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 29.7
+  },
+  {
+   "language": "TypeScript",
+   "task": "table 1",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 0.8057
+  },
+  {
+   "language": "TypeScript",
+   "task": "table 100",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 4.084
+  },
+  {
+   "language": "TypeScript",
+   "task": "table 1000",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 31.87
+  },
+  {
+   "language": "TypeScript",
+   "task": "pairs",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 8.131
+  },
+  {
+   "language": "TypeScript",
+   "task": "closest 1000",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 1.996
+  },
+  {
+   "language": "TypeScript",
+   "task": "closest 100000",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 28.72
+  },
+  {
+   "language": "Python",
+   "task": "table 1",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 0.176
+  },
+  {
+   "language": "Python",
+   "task": "table 1",
+   "name": "rapidfuzz",
+   "threads": 1,
+   "time": 0.2978
+  },
+  {
+   "language": "Python",
+   "task": "table 100",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 1.875
+  },
+  {
+   "language": "Python",
+   "task": "table 100",
+   "name": "rapidfuzz",
+   "threads": 1,
+   "time": 3.018
+  },
+  {
+   "language": "Python",
+   "task": "table 1000",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 17.2
+  },
+  {
+   "language": "Python",
+   "task": "table 1000",
+   "name": "rapidfuzz",
+   "threads": 1,
+   "time": 27.81
+  },
+  {
+   "language": "Python",
+   "task": "pairs",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 5.263
+  },
+  {
+   "language": "Python",
+   "task": "pairs",
+   "name": "rapidfuzz",
+   "threads": 1,
+   "time": 12.38
+  },
+  {
+   "language": "Python",
+   "task": "closest 1000",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 0.1384
+  },
+  {
+   "language": "Python",
+   "task": "closest 1000",
+   "name": "rapidfuzz",
+   "threads": 1,
+   "time": 45.99
+  },
+  {
+   "language": "Python",
+   "task": "closest 100000",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 17.95
+  },
+  {
+   "language": "Python",
+   "task": "closest 100000",
+   "name": "rapidfuzz",
+   "threads": 1,
+   "time": 4570
+  },
+  {
+   "language": "Python",
+   "task": "table 1",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 0.05879
+  },
+  {
+   "language": "Python",
+   "task": "table 1",
+   "name": "rapidfuzz",
+   "threads": 4,
+   "time": 0.1349
+  },
+  {
+   "language": "Python",
+   "task": "table 100",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 0.5826
+  },
+  {
+   "language": "Python",
+   "task": "table 100",
+   "name": "rapidfuzz",
+   "threads": 4,
+   "time": 0.8756
+  },
+  {
+   "language": "Python",
+   "task": "table 1000",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 4.932
+  },
+  {
+   "language": "Python",
+   "task": "table 1000",
+   "name": "rapidfuzz",
+   "threads": 4,
+   "time": 7.974
+  },
+  {
+   "language": "Python",
+   "task": "pairs",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 2.135
+  },
+  {
+   "language": "Python",
+   "task": "pairs",
+   "name": "rapidfuzz",
+   "threads": 4,
+   "time": 4.43
+  },
+  {
+   "language": "Python",
+   "task": "closest 1000",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 0.0915
+  },
+  {
+   "language": "Python",
+   "task": "closest 1000",
+   "name": "rapidfuzz",
+   "threads": 4,
+   "time": 11.93
+  },
+  {
+   "language": "Python",
+   "task": "closest 100000",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 7.779
+  },
+  {
+   "language": "Python",
+   "task": "closest 100000",
+   "name": "rapidfuzz",
+   "threads": 4,
+   "time": 1192
+  },
+  {
+   "language": "Python",
+   "task": "table 1",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 0.08025
+  },
+  {
+   "language": "Python",
+   "task": "table 1",
+   "name": "rapidfuzz",
+   "threads": 18,
+   "time": 0.1948
+  },
+  {
+   "language": "Python",
+   "task": "table 100",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 0.3347
+  },
+  {
+   "language": "Python",
+   "task": "table 100",
+   "name": "rapidfuzz",
+   "threads": 18,
+   "time": 0.4799
+  },
+  {
+   "language": "Python",
+   "task": "table 1000",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 1.651
+  },
+  {
+   "language": "Python",
+   "task": "table 1000",
+   "name": "rapidfuzz",
+   "threads": 18,
+   "time": 2.473
+  },
+  {
+   "language": "Python",
+   "task": "pairs",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 1.235
+  },
+  {
+   "language": "Python",
+   "task": "pairs",
+   "name": "rapidfuzz",
+   "threads": 18,
+   "time": 2.495
+  },
+  {
+   "language": "Python",
+   "task": "closest 1000",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 0.0935
+  },
+  {
+   "language": "Python",
+   "task": "closest 1000",
+   "name": "rapidfuzz",
+   "threads": 18,
+   "time": 3.553
+  },
+  {
+   "language": "Python",
+   "task": "closest 100000",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 4.976
+  },
+  {
+   "language": "Python",
+   "task": "closest 100000",
+   "name": "rapidfuzz",
+   "threads": 18,
+   "time": 342.3
+  },
+  {
+   "language": "Rust",
+   "task": "table 1",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 0.1901
+  },
+  {
+   "language": "Rust",
+   "task": "table 1",
+   "name": "rapidfuzz",
+   "threads": 1,
+   "time": 0.2098
+  },
+  {
+   "language": "Rust",
+   "task": "table 100",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 2.159
+  },
+  {
+   "language": "Rust",
+   "task": "table 100",
+   "name": "rapidfuzz",
+   "threads": 1,
+   "time": 20.7
+  },
+  {
+   "language": "Rust",
+   "task": "table 1000",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 16.87
+  },
+  {
+   "language": "Rust",
+   "task": "table 1000",
+   "name": "rapidfuzz",
+   "threads": 1,
+   "time": 207.9
+  },
+  {
+   "language": "Rust",
+   "task": "closest 1000",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 0.0666
+  },
+  {
+   "language": "Rust",
+   "task": "closest 100000",
+   "name": "ludishtein",
+   "threads": 1,
+   "time": 11.54
+  },
+  {
+   "language": "Rust",
+   "task": "table 1",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 0.1916
+  },
+  {
+   "language": "Rust",
+   "task": "table 1",
+   "name": "rapidfuzz",
+   "threads": 4,
+   "time": 0.104
+  },
+  {
+   "language": "Rust",
+   "task": "table 100",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 1.391
+  },
+  {
+   "language": "Rust",
+   "task": "table 100",
+   "name": "rapidfuzz",
+   "threads": 4,
+   "time": 5.45
+  },
+  {
+   "language": "Rust",
+   "task": "table 1000",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 7.895
+  },
+  {
+   "language": "Rust",
+   "task": "table 1000",
+   "name": "rapidfuzz",
+   "threads": 4,
+   "time": 55.27
+  },
+  {
+   "language": "Rust",
+   "task": "closest 1000",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 0.0689
+  },
+  {
+   "language": "Rust",
+   "task": "closest 100000",
+   "name": "ludishtein",
+   "threads": 4,
+   "time": 3.391
+  },
+  {
+   "language": "Rust",
+   "task": "table 1",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 0.2103
+  },
+  {
+   "language": "Rust",
+   "task": "table 1",
+   "name": "rapidfuzz",
+   "threads": 18,
+   "time": 0.2558
+  },
+  {
+   "language": "Rust",
+   "task": "table 100",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 1.318
+  },
+  {
+   "language": "Rust",
+   "task": "table 100",
+   "name": "rapidfuzz",
+   "threads": 18,
+   "time": 2.09
+  },
+  {
+   "language": "Rust",
+   "task": "table 1000",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 5.199
+  },
+  {
+   "language": "Rust",
+   "task": "table 1000",
+   "name": "rapidfuzz",
+   "threads": 18,
+   "time": 19.87
+  },
+  {
+   "language": "Rust",
+   "task": "closest 1000",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 0.0699
+  },
+  {
+   "language": "Rust",
+   "task": "closest 100000",
+   "name": "ludishtein",
+   "threads": 18,
+   "time": 1.184
+  }
+ ],
+ "cold": [
+  {
+   "task": "table 1",
+   "time": 4.508,
+   "alone": 0.8864
+  },
+  {
+   "task": "table 100",
+   "time": 26.95,
+   "alone": 4.732
+  },
+  {
+   "task": "table 1000",
+   "time": 59.7,
+   "alone": 32.18
+  }
+ ]
+}

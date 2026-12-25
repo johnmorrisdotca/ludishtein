@@ -37,6 +37,19 @@ If it prints that line, the package works. [Getting started](getting-started.md)
 
 pnpm, Yarn and Bun use the npm registry, so there is nothing else to set up. The `import` line in your code is the same for all of them.
 
+## The small import
+
+For `distance` and `closest` alone, in under 2 kB, import from `/small`. It is part of the same package, so there is nothing else to install.
+
+```ts
+import { closest } from "@johnmorrisdotca/ludishtein/small";
+
+console.log(closest("comit", ["add", "commit", "push"])?.word);
+// commit
+```
+
+[The API page](api.md#the-small-import) says what it has and what it leaves out.
+
 ## From a script tag
 
 ```html
@@ -49,7 +62,7 @@ pnpm, Yarn and Bun use the npm registry, so there is nothing else to set up. The
 
 unpkg works too: `https://unpkg.com/@johnmorrisdotca/ludishtein@1/dist/index.js`.
 
-**Pin the version.** `@1` means the newest version 1. If you do not plan to maintain the page, write `@1.0.0`, and the file never changes.
+**Pin the version.** `@1` means the newest version 1. If you do not plan to maintain the page, write `@1.1.0`, and the file never changes.
 
 **Host it yourself.** Then your page needs no other server:
 
@@ -144,7 +157,7 @@ To use the Rust version from source in your own project, run `cargo add --path .
 ```sh
 npm outdated @johnmorrisdotca/ludishtein
 npm install @johnmorrisdotca/ludishtein@latest
-npm install --save-exact @johnmorrisdotca/ludishtein@1.0.0
+npm install --save-exact @johnmorrisdotca/ludishtein@1.1.0
 npm uninstall @johnmorrisdotca/ludishtein
 ```
 
@@ -184,7 +197,7 @@ const { closest } = await import("@johnmorrisdotca/ludishtein");
 
 ```text
 npm warn EBADENGINE Unsupported engine {
-npm warn EBADENGINE   package: '@johnmorrisdotca/ludishtein@1.0.0',
+npm warn EBADENGINE   package: '@johnmorrisdotca/ludishtein@1.1.0',
 npm warn EBADENGINE   required: { node: '>=22' },
 ```
 

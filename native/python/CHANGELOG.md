@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+The version number follows the TypeScript and Rust versions. The code is the same as in 1.0.1.
+
 ## 1.0.1
 
 The package has a new name, `ludishtein`. The code is the same as in 1.0.0, and the README has a table in place of a graph.

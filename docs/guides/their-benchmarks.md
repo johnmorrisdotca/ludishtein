@@ -640,7 +640,7 @@ The benchmark published by [SymSpell](https://github.com/wolfgarbe/SymSpell). Th
 
 ![Graph: the time of one lookup in each dictionary, by limit, one mark for each package.](../images/their-benchmark-symspell.svg)
 
-**What it leaves out.** The cost of the index. SymSpell stores many copies of each word with letters removed, and that takes time and memory. [Benchmarks](comparison.md#build-time-and-memory) measures both. SymSpell also uses word frequency to choose between words, and this package does not. For a spelling checker, its result can be the better one.
+**What it leaves out.** The cost of the index. SymSpell stores many copies of each word with letters removed, and that takes time and memory. [Benchmarks](comparison.md#build-time-and-memory) measures both. SymSpell also comes with word counts to choose between words. This package uses counts only when you give them with the `counts` option.
 
 ## mnemonist
 

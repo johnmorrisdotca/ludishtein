@@ -135,6 +135,26 @@ A `Matcher` has the indexes for 1 and 2 edits from the start. It builds those fo
 
 `Matcher` は、編集 1 回と 2 回の索引を最初に作ります。3 回、4 回、5 回の索引は、それを必要とする検索が 32 回になってから作ります。入れ替えを 1 回の編集と数える場合、このとき作るのは編集 3 回の索引だけで、16,000 語以上のリストに限ります。`MatchOptions::new().prepare_for(3)` とすると、`Matcher` を作るときに編集 3 回までの索引も作るので、検索で待たされることがありません。5 より大きい値は、5 とみなします。機能 `std` を外した場合、3 回以上の索引は、`prepare_for` を使ったときだけ作ります。
 
+### Many at once / まとめて計算
+
+With the `threads` feature (`cargo add ludishtein --features threads`), `score_table` computes every query with every choice, `distance_table` does that for the edit distance, many words at once and several times faster where the words have no more than 256 different characters, and `Matcher::closest_many` looks up many words. All share the work over cores only when that is likely to save time, and the answers are those of one thread, in the same order. On a busy computer that can be misjudged; 1 thread rules it out.
+
+`threads` 機能を有効にすると（`cargo add ludishtein --features threads`）、`score_table` は検索語と候補のすべての組み合わせを計算します。`distance_table` は同じ計算を編集距離で行うもので、単語全体で使われる文字が 256 種類以下なら、たくさんの単語をまとめて比べるため、何倍も速くなります。`Matcher::closest_many` はたくさんの単語をまとめて調べます。どれも、速くなりそうな場合だけ複数のコアに分けます。答えと順番は、1 スレッドのときと同じです。忙しいパソコンでは判断が外れることがあります。スレッド数を 1 にすれば、その心配はありません。
+
+```rust,ignore
+use ludishtein::{distance, distance_table, score_table, Matcher};
+
+// 0 threads means one for each core
+let table = score_table(distance, &["comit", "psh"], &["commit", "push"], 0);
+assert_eq!(table, [1, 5, 6, 1]);
+
+assert_eq!(distance_table(&["comit", "psh"], &["commit", "push"], 0), table);
+
+let matcher = Matcher::new(&["commit", "push"]);
+let found = matcher.closest_many(&["comit", "psh"], 2, 0);
+assert_eq!(found.iter().flatten().count(), 2);
+```
+
 ### Distances and scores / 距離とスコア
 
 | Measure / 計算方法 | Function / 関数 | What it counts / 数えるもの |

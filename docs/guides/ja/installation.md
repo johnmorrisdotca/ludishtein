@@ -37,6 +37,19 @@ console.log(closest("comit", ["add", "commit", "push"]));
 
 pnpm、Yarn、Bun も npm と同じレジストリーを使うので、ほかの設定はいりません。コードの `import` は、どのツールでも同じです。
 
+## 小さいサイズの import
+
+`distance` と `closest` だけを 2 kB 未満で使うには、`/small` から import します。同じパッケージに入っているので、追加のインストールはいりません。
+
+```ts
+import { closest } from "@johnmorrisdotca/ludishtein/small";
+
+console.log(closest("comit", ["add", "commit", "push"])?.word);
+// commit
+```
+
+使える関数と、入っていないものは、[API のページ](api.md#小さいサイズの-import)で説明しています。
+
 ## script タグで使う
 
 ```html
@@ -49,7 +62,7 @@ pnpm、Yarn、Bun も npm と同じレジストリーを使うので、ほかの
 
 unpkg も使えます。URL は `https://unpkg.com/@johnmorrisdotca/ludishtein@1/dist/index.js` です。
 
-**バージョンを固定する。** `@1` は、バージョン 1 の中でいちばん新しいものを指します。しばらく手を入れないページでは、`@1.0.0` と書いてください。読み込むファイルがずっと変わりません。
+**バージョンを固定する。** `@1` は、バージョン 1 の中でいちばん新しいものを指します。しばらく手を入れないページでは、`@1.1.0` と書いてください。読み込むファイルがずっと変わりません。
 
 **自分のサーバーに置く。** ほかのサーバーに頼らずに済みます。
 
@@ -144,7 +157,7 @@ Rust 版のソースを自分のプロジェクトで使うには、そのプロ
 ```sh
 npm outdated @johnmorrisdotca/ludishtein
 npm install @johnmorrisdotca/ludishtein@latest
-npm install --save-exact @johnmorrisdotca/ludishtein@1.0.0
+npm install --save-exact @johnmorrisdotca/ludishtein@1.1.0
 npm uninstall @johnmorrisdotca/ludishtein
 ```
 
@@ -184,7 +197,7 @@ const { closest } = await import("@johnmorrisdotca/ludishtein");
 
 ```text
 npm warn EBADENGINE Unsupported engine {
-npm warn EBADENGINE   package: '@johnmorrisdotca/ludishtein@1.0.0',
+npm warn EBADENGINE   package: '@johnmorrisdotca/ludishtein@1.1.0',
 npm warn EBADENGINE   required: { node: '>=22' },
 ```
 

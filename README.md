@@ -35,7 +35,8 @@ Finding the closest of 20,377 English words, within 2 edits. RapidFuzz, fastest-
 - **Search and compare.** Finds the closest words, the best matches by score and near-duplicates in a list, and compares two strings by Levenshtein, Damerau-Levenshtein, Jaro-Winkler, the RapidFuzz ratios and [other measures](#distances-and-scores--計算方法).
 - **Fast.** An index lets a search skip most of the list. Making one for 10,000 words takes about 2 ms.
 - **No index for a small list.** `closest` compares the words directly. `matcher` is for a longer list, or one that is searched often.
-- **No dependencies.** ES modules with TypeScript types, for Node, Bun, Deno and browsers. WebAssembly only speeds up long strings: where a page does not allow it, JavaScript gives the same results.
+- **Many at once.** [`/parallel`](docs/guides/api.md#many-at-once-on-every-core) computes a large batch of distances or lookups on every core.
+- **No dependencies.** ES modules with TypeScript types, for Node, Bun, Deno and browsers. WebAssembly only speeds up long strings and large tables: where a page does not allow it, JavaScript gives the same results.
 - **The same results in every language.** The Python, C++ and Rust versions are tested against the results of the TypeScript version. Only [emoji and rare characters](docs/guides/languages.md#what-counts-as-a-character) can be counted differently.
 - **Unicode.** Works with text in any script, counted in [UTF-16 units](docs/guides/notes-and-limits.md#what-counts-as-a-character), and has a guide for [Japanese words](docs/guides/japanese-words.md).
 
@@ -44,7 +45,8 @@ Finding the closest of 20,377 English words, within 2 edits. RapidFuzz, fastest-
 - **検索と比較。** リストの中から、いちばん近い単語、スコアがいちばん高いもの、二重に登録されていそうな項目を見つけます。二つの文字列を、レーベンシュタイン距離、ダメラウ・レーベンシュタイン距離、ジャロ・ウィンクラー、RapidFuzz と同じスコアなど、[いろいろな計算方法](#distances-and-scores--計算方法)で比べることもできます。
 - **速い。** 索引を使って、リストの大部分を省きます。10,000 語の索引は、約 2 ミリ秒で作れます。
 - **短いリストなら索引は不要。** `closest` は、索引を作らずに単語を直接比べます。長いリストや、何度も検索するリストには `matcher` を使います。
-- **依存パッケージなし。** TypeScript の型が付いた ES モジュールで、Node、Bun、Deno、ブラウザーで動きます。WebAssembly は、長い文字列を速く比べるためだけに使います。WebAssembly を許可していないページでは、代わりに JavaScript が同じ結果を出します。
+- **まとめて計算。** [`/parallel`](docs/guides/ja/api.md#たくさんの計算を全コアで行う) は、大量の距離の計算や検索を、全コアで行います。
+- **依存パッケージなし。** TypeScript の型が付いた ES モジュールで、Node、Bun、Deno、ブラウザーで動きます。WebAssembly は、長い文字列の比較や大きな表の計算を速くするためだけに使います。WebAssembly を許可していないページでは、代わりに JavaScript が同じ結果を出します。
 - **どの版でも同じ結果。** Python、C++、Rust 版は、TypeScript 版の結果と一致するかをテストしています。版によって数え方が違うことがあるのは、[絵文字とまれな文字](docs/guides/ja/languages.md#1-文字の数え方)だけです。
 - **Unicode に対応。** どの言語の文字でも使えます。文字は [UTF-16 のコード単位](docs/guides/ja/notes-and-limits.md#1-文字の数え方)で数えます。[日本語の単語を探す](docs/guides/ja/japanese-words.md)ためのガイドもあります。
 
@@ -104,7 +106,7 @@ You do not need a fast computer, several cores or a graphics card (GPU). These s
 | Find near-duplicates in 1,000 names | **0.659 ms** | 31.7 ms | 48× faster | No, both feel instant |
 | Find near-duplicates in 10,000 names | **10.9 ms** | 3.12 seconds | 286× faster | Yes |
 
-Measured on one core of an Apple M2, macOS 27.2, Node 26.13.0, 24 December 2026. A wait of less than a tenth of a second counts as instant. The English words are indexed once, in 1.83 ms. An index of 10,000 words takes 0.785 MB of memory, and the search adds 10.8 kB to a web page (gzipped).
+Measured on one core of an Apple M2, macOS 27.2, Node 26.13.0, 24 December 2026. A wait of less than a tenth of a second counts as instant. The English words are indexed once, in 1.83 ms. An index of 10,000 words takes 0.785 MB of memory, and the search adds 11.2 kB to a web page (gzipped).
 
 <!-- /bench:everyday -->
 
@@ -138,7 +140,7 @@ For a short list, any package is fast enough, so choose by [what it can do](docs
 | 1,000 件の名前から、よく似た組を探す | **0.659 ミリ秒** | 31.7 ミリ秒 | 48 倍速い | いいえ。どちらも一瞬です |
 | 10,000 件の名前から、よく似た組を探す | **10.9 ミリ秒** | 3.12 秒 | 286 倍速い | はい |
 
-測定環境：Apple M2、macOS 27.2、Node 26.13.0、2026 年 12 月 24 日。使ったのは CPU の 1 コアだけです。待ち時間が 0.1 秒未満なら「一瞬」としています。英単語の索引を作るのは最初の 1 回だけで、1.83 ミリ秒かかります。10,000 語の索引が使うメモリーは 0.785 MB です。検索機能を入れると、Web ページは圧縮後で 10.8 kB 大きくなります。
+測定環境：Apple M2、macOS 27.2、Node 26.13.0、2026 年 12 月 24 日。使ったのは CPU の 1 コアだけです。待ち時間が 0.1 秒未満なら「一瞬」としています。英単語の索引を作るのは最初の 1 回だけで、1.83 ミリ秒かかります。10,000 語の索引が使うメモリーは 0.785 MB です。検索機能を入れると、Web ページは圧縮後で 11.2 kB 大きくなります。
 
 <!-- /bench:everyday:ja -->
 
@@ -183,7 +185,7 @@ One edit adds, removes or replaces one character. The number of edits between tw
 1 文字の追加、削除、置き換えを、それぞれ 1 回の編集と数えます。一方の文字列をもう一方に変えるのに必要な編集の回数が、編集距離（レーベンシュタイン距離）です。
 
 ```ts
-import { distance, fold, matcher, nearDuplicates, ranker } from "@johnmorrisdotca/ludishtein";
+import { distance, fold, matcher, nearDuplicates, ranker, splitter } from "@johnmorrisdotca/ludishtein";
 
 // Index a list once, then look up as many words as you like
 const didYouMean = matcher(["add", "commit", "comment", "push", "pull"]);
@@ -221,6 +223,14 @@ console.log(nearDuplicates(["Jon Smith", "Mary Jones", "John Smith"], 1));
 // The edit distance between two strings
 console.log(distance("kitten", "sitting"));
 // 3
+
+// Of words equally close, the commonest: a count for each word
+console.log(matcher(["cart", "care"], { counts: [3, 90] })("car")?.word);
+// care
+
+// Words typed without spaces, with a mistake
+console.log(splitter(["the", "quick", "brown", "fox"])("thequikbrownfox").text);
+// the quick brown fox
 ```
 
 For a single lookup, `closest(query, words, limit)` returns the same result without building an index. The [API quick reference](docs/guides/api.md) lists every function, and [In a web page](docs/guides/in-a-web-page.md) has a complete text field with a suggestion for plain HTML, React, Vue, Svelte and Angular.
@@ -249,8 +259,8 @@ For a single lookup, `closest(query, words, limit)` returns the same result with
 | You need / 必要なもの | Try / おすすめ |
 |---|---|
 | Python or C++ with years of use behind it, arrays, or many cores for every score<br>長く使われてきた Python や C++ のライブラリ、配列の比較、全コアを使ったスコア計算 | [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) |
-| The smallest download, for the distance between two words and nothing else<br>二つの単語の距離だけを計算する、いちばん小さいライブラリ | [fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein) |
-| Suggestions that weigh how common a word is, or words written without a space<br>単語の使用頻度を考えた候補、区切らずに続けて書いた単語の分割 | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
+| A download of the fewest possible bytes, where size matters more than speed. For a distance or a closest word in under 2 kB, this package has [`/small`](docs/guides/comparison.md#the-small-import)<br>速さよりも、1 バイトでも小さいことを優先する場合。2 kB 未満で距離やいちばん近い単語を求めるなら、このライブラリにも [`/small`](docs/guides/ja/comparison.md#小さいサイズの-import) があります | [leven](https://github.com/sindresorhus/leven), [js-levenshtein](https://github.com/gustf/js-levenshtein) |
+| A whole line corrected, with spaces typed in the wrong places. For common words first and words written without spaces, this package has [`counts` and `splitter`](docs/guides/comparison.md#splitting-words-and-common-words)<br>空白の位置を間違えた文を丸ごと直す場合。よく使う単語を先に出したり、続けて書いた単語を分けたりするなら、このライブラリの [`counts` と `splitter`](docs/guides/ja/comparison.md#単語の分割とよく使う単語) が使えます | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
 | Search in documents<br>文書の検索 | [MiniSearch](https://github.com/lucaong/minisearch), [Fuse.js](https://github.com/krisk/Fuse) |
 
 ## More text processing packages / そのほかのテキスト処理ライブラリ
@@ -264,6 +274,14 @@ Each one does a different job.
 | [Kirimoji](https://github.com/johnmorrisdotca/kirimoji) | Splits Japanese text into words, with their readings, dictionary forms and furigana<br>日本語の文章を単語に分け、読みと辞書形を調べます。ふりがなも付けられます |
 
 ## Benchmarks / ベンチマーク
+
+To see it on your own computer, this command measures this package beside five others. It takes well under a minute and prints one table, with the rows where another package is ahead:
+
+お使いのパソコンで速さを確かめるには、次のコマンドを使います。このライブラリと、ほかの五つのライブラリの速さを測って比べます。1 分もかからず、表を一つ表示します。ほかのライブラリのほうが速い行も、そのまま表示します。
+
+```sh
+npx -p @johnmorrisdotca/ludishtein -p fastest-levenshtein@1.0.16 -p leven@4.1.0 -p js-levenshtein@1.1.6 -p rapidfuzz-js@0.13.0 -p symspell-ts@0.0.2 ludishtein-bench
+```
 
 JavaScript and TypeScript packages that can both search a list and compare two strings, ranked by speed in the kinds of task that all of them can do. 1.0 would be the fastest in every test, and 2.0 means twice as long on average. Packages that only search lists are not ranked here. The fastest of them, Pass-Join and SymSpell, are second only to ludishtein at that task among the JavaScript and TypeScript packages: see [all the tables](docs/guides/how-the-packages-compare.md).
 
@@ -632,6 +650,7 @@ console.log(closest("Ludishtein", ["Einstein", "Levenshtein", "Rubinstein"])?.wo
 | Find duplicates<br>重複を見つける | `nearDuplicates` | [Finding duplicates](docs/guides/finding-duplicates.md)<br>[重複チェック](docs/guides/ja/finding-duplicates.md) |
 | Compare two strings<br>二つの文字列を比べる | `distance`, `similarity`, `jaroWinkler`, `ratio` … | [Choosing a measure](docs/guides/choosing-a-measure.md)<br>[計算方法の選び方](docs/guides/ja/choosing-a-measure.md) |
 | Show what changed between two strings<br>どこが違うかを示す | `editBlocks`, `editOperations` | [Showing differences](docs/guides/showing-differences.md)<br>[違いを表示する](docs/guides/ja/showing-differences.md) |
+| Only `distance` and `closest`, in under 2 kB<br>2 kB 未満で `distance` と `closest` だけを使う | the `/small` import<br>`/small` の関数 | [API](docs/guides/api.md#the-small-import)<br>[API](docs/guides/ja/api.md#小さいサイズの-import) |
 | Align strings, count shared characters, match names by sound<br>文字列を並べて比べる、共通する文字を数える、発音の近い名前を探す | the `/extra` import<br>`/extra` の関数 | [Extra measures](docs/guides/extra-measures.md)<br>[追加の計算方法](docs/guides/ja/extra-measures.md) |
 
 | English | 日本語 |

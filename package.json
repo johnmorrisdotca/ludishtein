@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/ludishtein",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Ludishtein ルーディシュタイン — did you mean? Finds the closest word in a list, near-duplicates and the similarity of two strings: Levenshtein, Jaro-Winkler, fuzzy ratios and more. Fast, zero dependencies. Also for Python, C++ and Rust.",
   "keywords": [
     "did-you-mean",
@@ -8,8 +8,11 @@
     "levenshtein",
     "levenshtein-distance",
     "edit-distance",
+    "distance",
     "damerau-levenshtein",
     "jaro-winkler",
+    "sorensen-dice",
+    "cosine-similarity",
     "hamming-distance",
     "longest-common-subsequence",
     "token-sort-ratio",
@@ -19,24 +22,21 @@
     "webassembly",
     "string-distance",
     "closest-word",
-    "fuzzy-match",
     "fuzzy-matching",
+    "fuzzy",
     "fuzzy-search",
     "approximate-string-matching",
     "string-similarity",
-    "spelling",
+    "similarity",
+    "string-comparison",
+    "string-matching",
     "spell-check",
     "spelling-suggestions",
     "typo",
     "autocorrect",
     "deduplication",
     "near-duplicates",
-    "duplicate-detection",
     "record-linkage",
-    "myers",
-    "benchmark",
-    "typescript",
-    "esm",
     "zero-dependencies",
     "もしかして",
     "編集距離",
@@ -55,7 +55,12 @@
   "author": "John Morris",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/parallel-worker.js"
+  ],
+  "bin": {
+    "ludishtein-bench": "compare/quick.mjs"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -68,6 +73,18 @@
       "types": "./dist/extra.d.ts",
       "default": "./dist/extra.js"
     },
+    "./small": {
+      "types": "./dist/small.d.ts",
+      "default": "./dist/small.js"
+    },
+    "./parallel": {
+      "types": "./dist/parallel.d.ts",
+      "default": "./dist/parallel.js"
+    },
+    "./parallel-worker": {
+      "types": "./dist/parallel-worker.d.ts",
+      "default": "./dist/parallel-worker.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -79,6 +96,9 @@
     "!compare/platforms.mjs",
     "!compare/by-cores.mjs",
     "!compare/places.mjs",
+    "!compare/small.mjs",
+    "!compare/split.mjs",
+    "!compare/parallel.mjs",
     "compare/*.json",
     "compare/Dockerfile",
     "compare/linux.sh",

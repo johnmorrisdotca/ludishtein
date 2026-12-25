@@ -12,6 +12,10 @@ extern crate std;
 mod blocks;
 mod distance;
 mod edits;
+#[cfg(feature = "threads")]
+mod lanes;
+#[cfg(feature = "threads")]
+mod many;
 mod matcher;
 mod measures;
 mod places;
@@ -23,6 +27,10 @@ mod units;
 
 pub use distance::{distance, distance_within, osa_distance, osa_distance_within};
 pub use edits::{apply_edits, edit_blocks, edit_operations, Change, EditBlock, EditOperation};
+#[cfg(feature = "threads")]
+pub use lanes::{distance_table, osa_distance_table};
+#[cfg(feature = "threads")]
+pub use many::score_table;
 pub use matcher::{closest, closest_with, near_duplicates, near_duplicates_with, Match, MatchOptions, Matcher, Pair};
 pub use measures::{
     damerau_distance, hamming_distance, indel_distance, jaro, jaro_winkler, jaro_winkler_with, lcs_length, similarity,

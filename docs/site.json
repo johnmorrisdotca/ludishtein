@@ -20,6 +20,10 @@
     "./extra": {
       "en": "Extra measures",
       "ja": "追加の計算方法"
+    },
+    "./small": {
+      "en": "The small import",
+      "ja": "小さいサイズの import"
     }
   }
 }

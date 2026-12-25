@@ -153,7 +153,7 @@ console.log(ratio(words("Blue Door Café (Halifax)"), words("blue door cafe, hal
 
 ## 単語の間に空白がない文
 
-日本語や中国語は単語の間に空白がないので、`token` の付く関数では、文全体が一つの長い単語になります。`partialRatio` を使うか、先に単語に分けて空白でつないでください。
+日本語や中国語は単語の間に空白がないので、`token` の付く関数では、文全体が一つの長い単語になります。`partialRatio` を使うか、先に単語に分けて空白でつないでください。単語のリストがあれば、[`splitter`](api.md#空白を入れずに書いた単語) で分けられます。
 
 ## ベンチマーク
 

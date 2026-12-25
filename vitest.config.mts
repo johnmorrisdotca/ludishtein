@@ -7,7 +7,8 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts"],
-      exclude: ["src/index.ts"],
+      // The worker file only passes messages, and runs in threads of its own, where coverage is not counted.
+      exclude: ["src/index.ts", "src/parallel-worker.ts"],
       thresholds: { lines: 100, branches: 93, functions: 100, statements: 99 },
     },
   },

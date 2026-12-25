@@ -571,7 +571,7 @@ Left out of the longer lists, because each would take more than half a minute, b
 
 ![Graph: the time to find every near-duplicate in lists of names, one row for each list and one mark for each package.](../images/duplicates.svg)
 
-RapidFuzz can use every core for this. The JavaScript version of this package uses one core.
+RapidFuzz can use every core for this. This package does this job on one core in JavaScript.
 
 ## Two short strings
 
@@ -718,7 +718,7 @@ Nanoseconds for each pair. Lower is better.
 
 ## Batch distances
 
-RapidFuzz and rapid-fuzzy can compare a whole list in one call. The JavaScript version of this package has no such function, so it is called in a loop. The [C++ and Python versions](languages.md) have one, `score_table`.
+RapidFuzz and rapid-fuzzy can compare a whole list in one call. This benchmark calls this package's `distance` in a loop. A table can also be computed in one call, with [`/parallel`](#many-at-once-on-every-core). The [C++ and Python versions](languages.md) have one, `score_table`.
 
 <!-- bench:batches -->
 
@@ -744,6 +744,65 @@ Nanoseconds for each distance. Lower is better. After the dot: how much faster o
 <!-- /bench:batches -->
 
 ![Graph: the time for each distance when many are computed in one call, one mark for each package.](../images/batches.svg)
+
+## Many at once, on every core
+
+A batch can be shared over cores: [`/parallel`](api.md#many-at-once-on-every-core) in TypeScript, `score_table` and `closest_many` in Python, C++ and [Rust](https://docs.rs/ludishtein/latest/ludishtein/). Here it is beside RapidFuzz's `cdist`, `cpdist` and `Matcher.topk` in Python and its crate in Rust, all on the same number of threads.
+
+<!-- bench:many -->
+
+Time for the whole batch, in ms. Lower is better. The columns are the most threads that may be used: in TypeScript, workers. Compare within one language. Closest words are within 2 edits.
+
+| Language | Batch | Package | 1 thread | 4 threads | 18 threads |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TypeScript | 1 × 20,377 | **ludishtein** | 0.886 | 0.549 | 0.806 |
+| TypeScript | 100 × 20,377 | **ludishtein** | 4.73 | 4.28 | 4.08 |
+| TypeScript | 1,000 × 20,377 | **ludishtein** | 32.2 | 18.4 | 31.9 |
+| TypeScript | 200,000 pairs | **ludishtein** | 8.55 | 8.16 | 8.13 |
+| TypeScript | closest of 20,377 for each of 1,000 | **ludishtein** | 2.05 | 1.80 | 2.00 |
+| TypeScript | closest of 20,377 for each of 100,000 | **ludishtein** | 30.1 | 29.7 | 28.7 |
+| Python | 1 × 20,377 | **ludishtein** | 0.176 | 0.059 | 0.080 |
+| Python | 1 × 20,377 | RapidFuzz | 0.298 | 0.135 | 0.195 |
+| Python | 100 × 20,377 | **ludishtein** | 1.88 | 0.583 | 0.335 |
+| Python | 100 × 20,377 | RapidFuzz | 3.02 | 0.876 | 0.480 |
+| Python | 1,000 × 20,377 | **ludishtein** | 17.2 | 4.93 | 1.65 |
+| Python | 1,000 × 20,377 | RapidFuzz | 27.8 | 7.97 | 2.47 |
+| Python | 200,000 pairs | **ludishtein** | 5.26 | 2.13 | 1.24 |
+| Python | 200,000 pairs | RapidFuzz | 12.4 | 4.43 | 2.50 |
+| Python | closest of 20,377 for each of 1,000 | **ludishtein** | 0.138 | 0.091 | 0.093 |
+| Python | closest of 20,377 for each of 1,000 | RapidFuzz | 46.0 | 11.9 | 3.55 |
+| Python | closest of 20,377 for each of 100,000 | **ludishtein** | 17.9 | 7.78 | 4.98 |
+| Python | closest of 20,377 for each of 100,000 | RapidFuzz | 4,570 | 1,192 | 342 |
+| Rust | 1 × 20,377 | **ludishtein** | 0.190 | 0.192 | 0.210 |
+| Rust | 1 × 20,377 | rapidfuzz | 0.210 | 0.104 | 0.256 |
+| Rust | 100 × 20,377 | **ludishtein** | 2.16 | 1.39 | 1.32 |
+| Rust | 100 × 20,377 | rapidfuzz | 20.7 | 5.45 | 2.09 |
+| Rust | 1,000 × 20,377 | **ludishtein** | 16.9 | 7.89 | 5.20 |
+| Rust | 1,000 × 20,377 | rapidfuzz | 208 | 55.3 | 19.9 |
+| Rust | closest of 20,377 for each of 1,000 | **ludishtein** | 0.067 | 0.069 | 0.070 |
+| Rust | closest of 20,377 for each of 100,000 | **ludishtein** | 11.5 | 3.39 | 1.18 |
+
+The first call in TypeScript, which has its workers to start:
+
+| Batch | 1 thread | First call, workers as needed |
+| --- | ---: | ---: |
+| 1 × 20,377 | 0.886 | 4.51 |
+| 100 × 20,377 | 4.73 | 26.9 |
+| 1,000 × 20,377 | 32.2 | 59.7 |
+
+Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 25 December 2026. rapidfuzz 4.0.1, rapidfuzz (Rust) 0.5.0, kotoba 1.15.1. rapidfuzz's Rust crate has no threads of its own, so its rows are shared over the same number of threads by the benchmark.
+
+<!-- /bench:many -->
+
+In this run the answers of every row were the same. In Python this package took less time than RapidFuzz in every row.
+
+In a large table, TypeScript and Rust now compare many words in each step, as the C++ and Python versions do: in TypeScript with the 128-bit vectors of WebAssembly, for words of up to 64 characters. On one core that is several times faster than one word at a time. It needs the longer list to have no more than 256 different characters, as text in a Latin alphabet or in kana does; with more, such as in kanji, words are compared one at a time. For a list of a hundred thousand words that are very long, or have many different characters, the gain is small. In Rust it is also well ahead of RapidFuzz's crate on large tables; for one word against the whole list, which of the two is faster depends on the number of threads.
+
+TypeScript on one core takes about as long for a large table as RapidFuzz's `cdist` does from Python. On all cores `cdist` is many times faster for a large table, because each worker has to be sent its strings and make them ready for itself. For that job on many cores, use RapidFuzz.
+
+In TypeScript, more cores pay only for large batches. The calling thread does the first part and times it, and shares out the rest only when the time saved is likely to be more than twice what sharing costs. Separate runs on the same computer showed where that happens. With workers already running, a table was shared every time from about 2,000 queries against 20,000 words (40 million comparisons, about 60 ms on one thread) and then took about two thirds as long; with 8,000 queries it took under a third as long. With 1,000 queries (about 35 ms) it was shared only now and then, although sharing would already have saved time. When workers had to be started first, sharing began at about 4,000 queries (about 130 ms) and happened every time from 8,000. One word against a list is never shared, and lists of pairs, up to four million, were almost never shared. Closest words were shared every time from 200,000 queries against 20,000 words (about 100 ms) with workers running, and from 400,000 when they had to be started, because each worker has to make its own index. One other program kept one of the 18 cores busy during all these runs.
+
+For batches far above or below the point where sharing starts to pay, this decides well on a computer with nothing else to do. Near that point it can go either way: now and then a batch that takes 10 to 40 ms on one thread was shared and took longer, once several times as long. On a computer busy with other work this happens more. `threads: 1` rules it out.
 
 ## C++, Python and Rust versions
 
@@ -1245,31 +1304,34 @@ Kilobytes, minified and gzipped, of what the benchmarks use of each package, wit
 
 | Package | Version | Written in | kB | Compared with `matcher` | Dependencies | Licence |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| leven | 4.1.0 | JavaScript | 0.603 | 0.06× | 0 | MIT |
+| leven | 4.1.0 | JavaScript | 0.603 | 0.05× | 0 | MIT |
 | damerau-levenshtein | 1.0.8 | JavaScript | 0.689 | 0.06× | 0 | BSD-2-Clause |
 | js-levenshtein | 1.1.6 | JavaScript | 0.757 | 0.07× | 0 | MIT |
 | ukkonen | 2.2.0 | JavaScript | 0.845 | 0.08× | 0 | MIT |
 | mnemonist (BK-tree) | 0.40.8 | JavaScript | 0.987 | 0.09× | 1 | MIT |
 | fastest-levenshtein | 1.0.16 | TypeScript | 1.00 | 0.09× | 0 | MIT |
+| **ludishtein**, `/small`, `distance` only | 1.1.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
 | talisman | 1.1.6 | JavaScript | 1.07 | 0.10× | 6 | MIT |
 | levenjs | 0.2.0 | JavaScript | 1.19 | 0.11× | 0 | MIT |
+| **ludishtein**, `/small` | 1.1.0 | TypeScript | 1.76 | 0.16× | 0 | MIT |
 | mnemonist (Pass-Join) | 0.40.8 | JavaScript | 1.98 | 0.18× | 1 | MIT |
 | mnemonist (SymSpell) | 0.40.8 | JavaScript | 2.11 | 0.19× | 1 | MIT |
-| didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.27× | 3 | MIT |
+| didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.26× | 3 | MIT |
 | fastest-damerau-levenshtein | 2.0.3 | TypeScript | 2.96 | 0.27× | 0 | MIT |
-| symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.48× | 0 | MIT |
-| liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.50× | 0 | MIT |
-| **ludishtein**, `distance` only | 1.0.0 | TypeScript, WebAssembly | 6.95 | 0.64× | 0 | MIT |
-| **ludishtein**, `closest` only | 1.0.0 | TypeScript, WebAssembly | 8.08 | 0.75× | 0 | MIT |
-| **ludishtein**, `matcher` only | 1.0.0 | TypeScript, WebAssembly | 10.8 | 1.0× | 0 | MIT |
+| symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.47× | 0 | MIT |
+| liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.49× | 0 | MIT |
+| **ludishtein**, `distance` only | 1.0.0 | TypeScript, WebAssembly | 7.03 | 0.63× | 0 | MIT |
+| **ludishtein**, `closest` only | 1.0.0 | TypeScript, WebAssembly | 8.29 | 0.74× | 0 | MIT |
+| **ludishtein**, `matcher` only | 1.0.0 | TypeScript, WebAssembly | 11.2 | 1.0× | 0 | MIT |
+| **ludishtein**, `splitter` only | 1.1.0 | TypeScript, WebAssembly | 11.8 | 1.1× | 0 | MIT |
 | rapidfuzz-js | 0.13.0 | TypeScript | 19.6 | 1.8× | 0 | MIT |
-| **ludishtein**, everything | 1.0.0 | TypeScript, WebAssembly | 22.5 | 2.1× | 0 | MIT |
-| spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.8× | 0 | MIT |
-| distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.4× | 0 | MIT |
-| node-symspell | 0.1.0 | JavaScript | 55.3 | 5.1× | 13 | MIT |
+| **ludishtein**, everything | 1.0.0 | TypeScript, WebAssembly | 23.6 | 2.1× | 0 | MIT |
+| spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.7× | 0 | MIT |
+| distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.3× | 0 | MIT |
+| node-symspell | 0.1.0 | JavaScript | 55.3 | 5.0× | 13 | MIT |
 | string-metrics-wasm | 0.3.11 | Rust, WebAssembly | 135 | 12× | 0 | MIT |
-| rapid-fuzzy | 2.3.2 | Rust, native | 1,137 | 105× | 0 | MIT |
-| RapidFuzz | 4.0.1 | C++, Python | 1,291 | 119× | 0 | MIT |
+| rapid-fuzzy | 2.3.2 | Rust, native | 1,137 | 102× | 0 | MIT |
+| RapidFuzz | 4.0.1 | C++, Python | 1,291 | 116× | 0 | MIT |
 
 RapidFuzz is the whole package for one system. Counted on 24 December 2026.
 
@@ -1426,6 +1488,14 @@ Apple M5 Max, macOS 27.0.1, Node 26.15.1, 24 December 2026, 18 cores; Apple M5 M
 
 ## Run it yourself
 
+To see it on your own computer, this command measures this package beside five others. It takes well under a minute and prints one table, with the rows where another package is ahead:
+
+```sh
+npx -p @johnmorrisdotca/ludishtein -p fastest-levenshtein@1.0.16 -p leven@4.1.0 -p js-levenshtein@1.1.6 -p rapidfuzz-js@0.13.0 -p symspell-ts@0.0.2 ludishtein-bench
+```
+
+npm fetches the packages; the benchmark itself uses no network, starts no other program and writes no file. A package that you leave out of the command is left out of the table. The words are made up, so the figures differ from those on this page, which come from the full benchmarks below.
+
 ```sh
 git clone https://github.com/johnmorrisdotca/ludishtein
 cd ludishtein
@@ -1449,6 +1519,88 @@ You can also run benchmarks in your browser. The [demo](https://johnmorrisdotca.
 - **Different designs.** RapidFuzz's `Matcher` works with any of its scores and compares every choice, on as many cores as you like. `matcher` in this package is an index for one distance. That is why it can skip most of the list, and why it is faster at that task.
 - **Bias.** These benchmarks were written together with this package, by people who know it better than the others, and this package was improved with their help. The others were not. If yours could be used better, please [open an issue](https://github.com/johnmorrisdotca/ludishtein/issues), and it will be measured again.
 
+## The small import
+
+`@johnmorrisdotca/ludishtein/small` has `distance` and `closest` alone, for a web page where every kilobyte counts: its size is in [the table of sizes](#bundle-size). Here is its time beside the main import and the packages that compare two words. A figure in bold is that of the small import. It is not the fastest everywhere: in this table fastest-levenshtein is faster on unrelated words of 4 letters, ukkonen on strings of 1,024 letters with a few typing mistakes, and js-levenshtein, by a little, on strings of 16 letters with a few typing mistakes. On most of the tests the main import is faster than fastest-levenshtein and ukkonen.
+
+<!-- bench:small -->
+
+Time for one call. Lower is better.
+
+| Test | ludishtein/small | ludishtein | fastest-levenshtein | js-levenshtein | leven | levenjs | ukkonen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unrelated, 4 letters (ns) | **20.6** | 15.0 | 17.1 | 28.8 | 65.6 | 22.3 | 102 |
+| Unrelated, 8 letters (ns) | **34.4** | 28.4 | 38.0 | 64.6 | 134 | 42.5 | 216 |
+| Unrelated, 16 letters (ns) | **57.9** | 50.2 | 77.5 | 203 | 485 | 98.1 | 609 |
+| Unrelated, 32 letters (ns) | **118** | 104 | 155 | 963 | 2,134 | 228 | 2,181 |
+| Unrelated, 64 letters (ns) | **443** | 268 | 711 | 3,898 | 8,361 | 848 | 7,956 |
+| Unrelated, 256 letters (ns) | **5,736** | 2,178 | 11,800 | 60,640 | 128,500 | 12,260 | 114,800 |
+| Unrelated, 1024 letters (ns) | **84,030** | 19,700 | 181,700 | 950,300 | 2,021,000 | 187,000 | 1,834,000 |
+| Typing mistakes, 16 letters (ns) | **33.2** | 39.4 | 62.2 | 31.0 | 52.0 | 37.8 | 72.3 |
+| Typing mistakes, 64 letters (ns) | **307** | 229 | 578 | 1,319 | 2,368 | 363 | 322 |
+| Typing mistakes, 1024 letters (ns) | **55,740** | 10,200 | 105,100 | 569,700 | 987,800 | 101,000 | 25,520 |
+| Closest of 10,000 words, within 2 (µs) | **84.7** | 77.7 | 179 | 334 | 291 | 179 | 257 |
+
+Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 25 December 2026. ludishtein/small 1.1.0, ludishtein 1.1.0, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0. Each uses one core.
+
+<!-- /bench:small -->
+
+## Splitting words and common words
+
+`splitter` splits words written without spaces, with typing mistakes allowed, and the `counts` option chooses between words equally close by how common they are.
+
+SymSpell does both. Here are its two JavaScript ports beside this package, all with the same words and counts. SymSpell is shown with 0, 1 and 2 edits, because it splits best with a different number for typed text with and without mistakes.
+
+With edits its counts are multiplied by 300, the factor that was right most often on other sentences: its method depends on how large the counts are, and with the counts as they come it got under half of the sentences with no mistakes right.
+
+<!-- bench:split -->
+
+1,000 sentences from the documents of this repository, typed without spaces, with a dictionary of 82,834 words and their counts. "Edits" is the most in one word. Mistakes are one in that many letters.
+
+| Package and edits | Sentences right, mistakes none | Sentences right, mistakes 1 in 20 | Sentences right, mistakes 1 in 8 | Words right, mistakes none | Words right, mistakes 1 in 20 | Words right, mistakes 1 in 8 | ms a sentence, mistakes none | ms a sentence, mistakes 1 in 20 | ms to get ready |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **ludishtein**, 1 edit | 95.5% | 51.0% | 14.3% | 98.9% | 89.8% | 72.8% | 0.086 | 0.093 | 54.7 |
+| **ludishtein**, 2 edits | 95.5% | 53.0% | 20.5% | 98.9% | 90.4% | 76.4% | 0.229 | 0.287 | 51.5 |
+| symspell-ts, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 68.8% | 46.2% | 0.076 | 0.083 | 286 |
+| symspell-ts, 1 edit, counts × 300 | 76.4% | 33.4% | 7.5% | 93.5% | 80.9% | 63.0% | 0.480 | 0.490 | 275 |
+| symspell-ts, 2 edits, counts × 300 | 76.3% | 33.1% | 10.4% | 93.5% | 80.9% | 65.0% | 2.41 | 2.43 | 997 |
+| node-symspell, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 67.9% | 44.8% | 0.082 | 0.088 | 251 |
+| node-symspell, 1 edit, counts × 300 | 76.4% | 33.4% | 7.5% | 93.5% | 80.9% | 63.0% | 0.464 | 0.482 | 293 |
+| node-symspell, 2 edits, counts × 300 | 76.3% | 33.1% | 10.4% | 93.5% | 80.9% | 65.0% | 2.39 | 2.35 | 751 |
+
+Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 25 December 2026. ludishtein 1.1.0, symspell-ts 0.0.2, node-symspell 0.1.0. Each uses one core.
+
+<!-- /bench:split -->
+
+With no mistakes, every package at its best splits the same share of the sentences correctly. There symspell-ts with 0 edits takes a little less time than this package, and it also does with mistakes, but it cannot correct one. The sentences come from technical writing about this package, so other texts will give other figures. All the words in them are in the dictionary.
+
+With edits, SymSpell stays behind this package in these sentences, because it changes words that were typed correctly.
+
+With 1 edit and the counts multiplied by 300, `tryityourselfsection` becomes "try it your self section", and `thereisnofourthcase` becomes "the re is no fourth case". With the counts as they come, it drops short words instead: in `makestwowordsthesamealookupreturnsthefirst` the "a" before "lookup" is lost.
+
+The likely reason is that its method weighs each count against a fixed total: large counts favour more words, and small counts favour fewer.
+
+The second table is for single words.
+
+<!-- bench:common -->
+
+5,000 words of four letters or more, each drawn as often as it is used and typed with one mistake, then 5,000 with two. Each is asked for the closest word of 82,834, within 2 edits, with a swap of two letters as one. A higher share and a lower time are better.
+
+| Package | Right, one mistake | Right, two | µs, one mistake | µs, two | ms to get ready |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **ludishtein**, without counts | 66.1% | 43.0% | 0.508 | 1.92 | 37.8 |
+| **ludishtein**, with counts | 84.8% | 64.1% | 0.423 | 1.51 | 43.3 |
+| symspell-ts | 84.8% | 64.1% | 4.21 | 10.5 | 844 |
+| node-symspell | 84.8% | 64.1% | 3.88 | 9.85 | 686 |
+
+Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 25 December 2026. ludishtein 1.1.0, symspell-ts 0.0.2, node-symspell 0.1.0. Each uses one core.
+
+<!-- /bench:common -->
+
+With the same list and counts, the three are right equally often, as they follow the same rule: the fewest edits, then the commonest word.
+
+Not covered: a space typed in the wrong place inside a word, capital letters and punctuation, and which words are likely to follow each other. SymSpell's `lookupCompound` handles wrong spaces and can use pairs of words; this package has nothing like it.
+
 ## When to use another package
 
 | Task | Package |
@@ -1458,12 +1610,14 @@ You can also run benchmarks in your browser. The [demo](https://johnmorrisdotca.
 | Every score of a large table, on many cores, or arrays that are not text | RapidFuzz |
 | Many pairs of strings of about 64 characters | RapidFuzz: see [the benchmark](#two-long-strings) |
 | Edits with different weights, in JavaScript | [rapidfuzz-js](https://github.com/sarunast/rapidfuzz-js) |
-| Spelling suggestions that use word frequency, or words written without a space | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
+| Spelling suggestions that use word frequency, or words written without a space | This one: [splitting words and common words](#splitting-words-and-common-words) |
+| Correcting a whole line with spaces typed in the wrong places | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
 | Search in documents, a word at a time | [MiniSearch](https://github.com/lucaong/minisearch) |
 | Search as in `fzf`: a few letters of a name, in order | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) |
-| Search in the fields of objects | [Fuse.js](https://github.com/krisk/Fuse) |
+| Search in the fields of objects | [Fuse.js](https://github.com/krisk/Fuse), or [quickfuse](https://github.com/rajat12826/quickfuse), a new Rust version with the same interface (published in December 2026, not tested here) |
 | Phonetic codes, stemmers and other language tools | [Talisman](https://github.com/Yomguithereal/talisman) |
-| Only the distance between two short words, in the smallest download, or in a project that already has one of these | [fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein), [leven](https://github.com/sindresorhus/leven) or [js-levenshtein](https://github.com/gustf/js-levenshtein) |
+| Only a distance or a closest word, in a download of under 2 kB | This one: [the small import](#the-small-import) |
+| The fewest possible bytes, where size matters more than speed. [The sizes](#bundle-size) show which packages are smaller than the small import | [leven](https://github.com/sindresorhus/leven) or [js-levenshtein](https://github.com/gustf/js-levenshtein) |
 
 ## Acknowledgements
 

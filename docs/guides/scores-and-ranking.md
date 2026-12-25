@@ -153,7 +153,7 @@ console.log(ratio(words("Blue Door Café (Halifax)"), words("blue door cafe, hal
 
 ## Text without spaces
 
-Japanese and Chinese have no spaces between words, so the token ratios see one long word. Use `partialRatio`, or split the text into words first and join them with spaces.
+Japanese and Chinese have no spaces between words, so the token ratios see one long word. Use `partialRatio`, or split the text into words first and join them with spaces. [`splitter`](api.md#words-written-without-spaces) can do that with a list of words.
 
 ## Benchmarks
 
