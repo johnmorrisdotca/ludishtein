@@ -235,6 +235,9 @@ export function matcher(
     indexes.push([edits, edits + 1]);
   const list = prepare(keys, indexes, true);
 
+  // Whether the words of some length all start alike for long enough, as order numbers do.
+  const starts = list.shared.some((shared) => shared >= LONG_START);
+
   // How many lookups have needed the next index.
   let missed = 0;
 
@@ -253,7 +256,7 @@ export function matcher(
   const first = (place: number) => {
     met++;
     const key = keys[place];
-    if (editsAfter(key, limit, list.shared[key.length]) <= limit) best = place;
+    if ((starts ? editsAfter(key, limit, list.shared[key.length]) : editsTo(key, limit)) <= limit) best = place;
     return best;
   };
 
@@ -299,7 +302,7 @@ export function matcher(
 
   function closer(place: number): void {
     const key = keys[place];
-    const edits = editsAfter(key, limit, list.shared[key.length]);
+    const edits = starts ? editsAfter(key, limit, list.shared[key.length]) : editsTo(key, limit);
     if (edits < limit || (edits === limit && place < best)) {
       best = place;
       limit = edits;
@@ -334,7 +337,7 @@ export function matcher(
     let inside = 0;
     const take = (place: number) => {
       const key = keys[place];
-      const edits = editsAfter(key, limit, list.shared[key.length]);
+      const edits = starts ? editsAfter(key, limit, list.shared[key.length]) : editsTo(key, limit);
       if (edits > limit || found.has(place)) return total;
       found.set(place, edits);
       tally[edits] = (tally[edits] ?? 0) + 1;
