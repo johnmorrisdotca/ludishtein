@@ -43,6 +43,21 @@ export const factBlocks = {
           ],
         }),
       ),
+      ...[
+        [parts["small distance"], t("`/small`, `distance` only", "`/small` の `distance` だけ")],
+        [parts.small, t("`/small`", "`/small`")],
+      ].map(([one, which]) => ({
+        bytes: one.gzipped,
+        cells: [
+          `**${OURS}**${t(`, ${which}`, `（${which}）`)}`,
+          own.version,
+          "TypeScript",
+          kb(one.gzipped),
+          share(one.gzipped),
+          own.dependencies,
+          own.licence,
+        ],
+      })),
       {
         bytes: gzipped,
         cells: [
@@ -91,6 +106,41 @@ export const factBlocks = {
       t(
         `RapidFuzz is the whole package for one system. Counted on ${dateIn(date, t)}.`,
         `RapidFuzz は一つの環境向けのパッケージ全体です。${dateIn(date, t)}に調べました。`,
+      ),
+    );
+  },
+
+  small(results, t) {
+    const { small } = results;
+    if (!small) return NOT_YET(t);
+    const names = Object.keys(small.packages);
+    const length = ({ length, kind }) =>
+      kind === "closest"
+        ? t("Closest of 10,000 words, within 2 (µs)", "10,000 語から 2 文字違いまでで一番近い単語（µs）")
+        : kind === "random"
+          ? t(`Unrelated, ${length} letters (ns)`, `無関係な ${length} 文字（ns）`)
+          : t(`Typing mistakes, ${length} letters (ns)`, `打ち間違いのある ${length} 文字（ns）`);
+    const rows = small.tasks.map((task, at) => [
+      length(task),
+      ...names.map((name) => {
+        const one = small.packages[name][at];
+        if (one.time === undefined) return "–";
+        const words = `${figure(one.time)}${one.wrong ? "\\*" : ""}`;
+        return name === "ludishtein-match/small" ? `**${words}**` : words;
+      }),
+    ]);
+    return join2(
+      t("Time for one call. Lower is better.", "1 回の呼び出しにかかる時間です。小さいほど速いです。"),
+      table([t("Test", "テスト"), ...names], rows),
+      small.busy > 0.15
+        ? t(
+            "Provisional: the computer was busy with other work.",
+            "仮の結果です。測定中、パソコンではほかの処理も動いていました。",
+          )
+        : [],
+      t(
+        `${small.cpu} with ${small.cores} cores, ${small.system}, Node ${small.node}, ${dateIn(small.date, t)}. ${names.map((name) => `${name} ${small.versions[name]}`).join(", ")}. Each uses one core.`,
+        `${small.cpu}（${small.cores} コア）、${small.system}、Node ${small.node}、${dateIn(small.date, t)}。${names.map((name) => `${name} ${small.versions[name]}`).join("、")}。どれも 1 コアで動きます。`,
       ),
     );
   },

@@ -16,6 +16,7 @@ const steps = [
   ["compare/facts.mjs", ...python],
   ["compare/found.mjs"],
   ["compare/platforms.mjs"],
+  ["compare/small.mjs"],
   ["compare/demo.mjs"],
   ["scripts/charts.mjs"],
   ["scripts/tables.mjs"],

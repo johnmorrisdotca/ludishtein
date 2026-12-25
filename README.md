@@ -233,7 +233,7 @@ For a single lookup, `closest(query, words, limit)` returns the same result with
 | You need / 必要なもの | Try / おすすめ |
 |---|---|
 | Python or C++ with years of use behind it, arrays, or many cores for every score<br>長く使われてきた Python や C++ のライブラリ、配列の比較、全コアを使ったスコア計算 | [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) |
-| The smallest download, for the distance between two words and nothing else<br>二つの単語の距離だけを、できるだけ小さいサイズで計算すること | [fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein) |
+| A download of the fewest possible bytes, where size matters more than speed. For a distance or a closest word in under 2 kB, this package has [`/small`](docs/guides/comparison.md#the-small-import)<br>速さよりも、1 バイトでも小さいことを優先する場合。2 kB 未満で距離や一番近い単語を求めるなら、このライブラリの [`/small`](docs/guides/ja/comparison.md#小さいサイズの-import) があります | [leven](https://github.com/sindresorhus/leven), [js-levenshtein](https://github.com/gustf/js-levenshtein) |
 | Suggestions that weigh how common a word is, or words written without a space<br>単語の使用頻度を考えた候補、区切らずに続けて書いた単語の分割 | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
 | Search in documents<br>文書の検索 | [MiniSearch](https://github.com/lucaong/minisearch), [Fuse.js](https://github.com/krisk/Fuse) |
 
@@ -616,6 +616,7 @@ console.log(closest("Ludishtein", ["Einstein", "Levenshtein", "Rubinstein"])?.wo
 | Find duplicates<br>重複を見つける | `nearDuplicates` | [Finding duplicates](docs/guides/finding-duplicates.md)<br>[重複チェック](docs/guides/ja/finding-duplicates.md) |
 | Compare two strings<br>二つの文字列を比べる | `distance`, `similarity`, `jaroWinkler`, `ratio` … | [Choosing a measure](docs/guides/choosing-a-measure.md)<br>[計算方法の選び方](docs/guides/ja/choosing-a-measure.md) |
 | Show what changed between two strings<br>どこが違うかを示す | `editBlocks`, `editOperations` | [Showing differences](docs/guides/showing-differences.md)<br>[違いを表示する](docs/guides/ja/showing-differences.md) |
+| Only `distance` and `closest`, in under 2 kB<br>2 kB 未満で `distance` と `closest` だけを使う | the `/small` import<br>`/small` の関数 | [API](docs/guides/api.md#the-small-import)<br>[API](docs/guides/ja/api.md#小さいサイズの-import) |
 | Align strings, count shared characters, match names by sound<br>文字列を並べて比べる、共通する文字を数える、発音の近い名前を探す | the `/extra` import<br>`/extra` の関数 | [Extra measures](docs/guides/extra-measures.md)<br>[追加の計算方法](docs/guides/ja/extra-measures.md) |
 
 | English | 日本語 |

@@ -1251,8 +1251,10 @@ Apple M5 Max、2026 年 12 月 24 日。
 | ukkonen | 2.2.0 | JavaScript | 0.845 | 0.08× | 0 | MIT |
 | mnemonist (BK-tree) | 0.40.8 | JavaScript | 0.987 | 0.09× | 1 | MIT |
 | fastest-levenshtein | 1.0.16 | TypeScript | 1.00 | 0.09× | 0 | MIT |
+| **ludishtein-match**（`/small` の `distance` だけ） | 1.0.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
 | talisman | 1.1.6 | JavaScript | 1.07 | 0.10× | 6 | MIT |
 | levenjs | 0.2.0 | JavaScript | 1.19 | 0.11× | 0 | MIT |
+| **ludishtein-match**（`/small`） | 1.0.0 | TypeScript | 1.64 | 0.15× | 0 | MIT |
 | mnemonist (Pass-Join) | 0.40.8 | JavaScript | 1.98 | 0.18× | 1 | MIT |
 | mnemonist (SymSpell) | 0.40.8 | JavaScript | 2.11 | 0.19× | 1 | MIT |
 | didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.27× | 3 | MIT |
@@ -1449,6 +1451,34 @@ pnpm bench
 - **設計の違い。** RapidFuzz の `Matcher` は、どのスコアでも使え、すべての項目を、指定した数のコアで計算します。このライブラリの `matcher` は、一つの距離のための索引です。そのためリストの大部分を省くことができ、この処理では速くなります。
 - **偏り。** これらのベンチマークは、このライブラリと一緒に作られました。書いた人は、ほかのライブラリよりも、このライブラリのことをよく知っています。このライブラリは、ベンチマークの結果を見ながら改良しました。ほかのライブラリは、そうではありません。比べたライブラリにもっとよい使い方があれば、[Issues](https://github.com/johnmorrisdotca/ludishtein-match/issues) で知らせてください。測り直します。
 
+## 小さいサイズの import
+
+`@johnmorrisdotca/ludishtein-match/small` は `distance` と `closest` だけの import です。1 キロバイトでも小さくしたい Web ページ向けです。サイズは[サイズの表](#バンドルサイズ)にあります。下の表は、ふつうの import や、単語二つを比べるライブラリと時間を比べたものです。太字が小さいサイズの import です。どの場合でもいちばん速いわけではありません。この表では、無関係な 4 文字の単語では fastest-levenshtein が、打ち間違いが少しある 1,024 文字の文字列では ukkonen が、それぞれ速くなっています。多くのテストでは、ふつうの import がいちばん速いです。
+
+<!-- bench:small -->
+
+1 回の呼び出しにかかる時間です。小さいほど速いです。
+
+| テスト | ludishtein-match/small | ludishtein-match | fastest-levenshtein | js-levenshtein | leven | levenjs | ukkonen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 無関係な 4 文字（ns） | **36.8** | 28.9 | 31.6 | 50.9 | 112 | 40.7 | 183 |
+| 無関係な 8 文字（ns） | **55.6** | 50.4 | 67.1 | 109 | 216 | 78.7 | 452 |
+| 無関係な 16 文字（ns） | **102** | 86.9 | 136 | 410 | 843 | 148 | 1,297 |
+| 無関係な 32 文字（ns） | **195** | 170 | 293 | 1,493 | 3,226 | 305 | 4,190 |
+| 無関係な 64 文字（ns） | **729** | 465 | 1,253 | 5,552 | 11,750 | 1,341 | 14,300 |
+| 無関係な 256 文字（ns） | **8,312** | 3,655 | 17,190 | 84,120 | 181,700 | 18,010 | 201,100 |
+| 無関係な 1024 文字（ns） | **119,600** | 32,160 | 255,800 | 1,324,000 | 2,826,000 | 269,300 | 3,147,000 |
+| 打ち間違いのある 16 文字（ns） | **63.2** | 75.7 | 112 | 62.4 | 86.8 | 69.3 | 127 |
+| 打ち間違いのある 64 文字（ns） | **506** | 378 | 891 | 2,195 | 3,800 | 617 | 658 |
+| 打ち間違いのある 1024 文字（ns） | **83,620** | 17,020 | 147,200 | 876,700 | 1,659,000 | 146,800 | 44,630 |
+| 10,000 語から 2 文字違いまでで一番近い単語（µs） | **133** | 124 | 258 | 497 | 429 | 267 | 423 |
+
+仮の結果です。測定中、パソコンではほかの処理も動いていました。
+
+Apple M1 Ultra（20 コア）、macOS 27.2.1、Node 26.15.1、2026 年 12 月 25 日。ludishtein-match/small 1.0.0、ludishtein-match 1.0.0、fastest-levenshtein 1.0.16、js-levenshtein 1.1.6、leven 4.1.0、levenjs 0.2.0、ukkonen 2.2.0。どれも 1 コアで動きます。
+
+<!-- /bench:small -->
+
 ## ほかのライブラリが向く場合
 
 | 用途 | ライブラリ |
@@ -1463,7 +1493,8 @@ pnpm bench
 | `fzf` のように、名前の一部の文字を順に入力して検索する | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) |
 | オブジェクトの項目を検索する | [Fuse.js](https://github.com/krisk/Fuse) |
 | 発音コード（Soundex など）やステミングなど、自然言語処理の道具 | [Talisman](https://github.com/Yomguithereal/talisman) |
-| 短い単語二つの距離だけが必要で、サイズをできるだけ小さくしたい。または、すでに右のどれかを使っている | [fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)、[leven](https://github.com/sindresorhus/leven)、[js-levenshtein](https://github.com/gustf/js-levenshtein) |
+| 距離か、いちばん近い単語だけを、2 kB 未満で使いたい | このライブラリ（[小さいサイズの import](#小さいサイズの-import)） |
+| 速さよりも、1 バイトでも小さいことを優先する。小さいサイズの import より小さいライブラリは、[サイズの表](#バンドルサイズ)で分かります | [leven](https://github.com/sindresorhus/leven)、[js-levenshtein](https://github.com/gustf/js-levenshtein) |
 
 ## 謝辞
 

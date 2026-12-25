@@ -37,6 +37,19 @@ console.log(closest("comit", ["add", "commit", "push"]));
 
 pnpm、Yarn、Bun も npm と同じレジストリーを使うので、ほかの設定はいりません。コードの `import` は、どのツールでも同じです。
 
+## 小さいサイズの import
+
+`distance` と `closest` だけを 2 kB 未満で使うには、`/small` から import します。同じパッケージに入っているので、追加のインストールはいりません。
+
+```ts
+import { closest } from "@johnmorrisdotca/ludishtein-match/small";
+
+console.log(closest("comit", ["add", "commit", "push"])?.word);
+// commit
+```
+
+使える関数と、入っていないものは、[API のページ](api.md#小さいサイズの-import)で説明しています。
+
 ## script タグで使う
 
 ```html

@@ -67,6 +67,24 @@ From `@johnmorrisdotca/ludishtein-match/extra`. [Extra measures](extra-measures.
 | `compare(one, other, name, options?)` | 0 to 1, for any measure of the package |
 | `recordRanker(records, keys, options?)` | a `RecordRanker`, which ranks records by several fields |
 
+## The small import
+
+From `@johnmorrisdotca/ludishtein-match/small`: `distance` and `closest` in under 2 kB, minified and gzipped. They take the same arguments, give the same answers and throw the same errors as those of the main import.
+
+| Call | Returns |
+|---|---|
+| `distance(one, other, limit?)` | a number of edits; `limit + 1` when there are more than `limit` |
+| `closest(query, words, maxDistance?, options?)` | a `Match`, or `undefined`; the options are `swaps` and `normalize` |
+
+```ts
+import { closest, distance } from "@johnmorrisdotca/ludishtein-match/small";
+
+console.log(distance("kitten", "sitting"), closest("comit", ["add", "commit", "push"])?.word);
+// 3 commit
+```
+
+It is plain JavaScript, without the WebAssembly and the shortcuts of the main import, so it is slower on many inputs, most of all on long strings: [the times](comparison.md#the-small-import). It has no `matcher`, no `fold` and no other measure. A `normalize` function of your own works, and so does `fold` from the main import, which then adds to the size.
+
 ## One string
 
 | Call | Returns |

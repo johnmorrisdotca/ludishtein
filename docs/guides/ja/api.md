@@ -67,6 +67,24 @@ description: "すべての関数、引数、初期値を 1 ページにまとめ
 | `compare(one, other, name, options?)` | 0〜1。すべての計算方法に使える |
 | `recordRanker(records, keys, options?)` | `RecordRanker`。複数の項目を比べて、データに順位を付ける関数 |
 
+## 小さいサイズの import
+
+`@johnmorrisdotca/ludishtein-match/small` から import します。`distance` と `closest` が、圧縮後で 2 kB 未満で使えます。引数、答え、エラーは、ふつうの import の同じ関数と同じです。
+
+| 呼び出し | 返すもの |
+|---|---|
+| `distance(one, other, limit?)` | 編集の回数。`limit` を超えると `limit + 1` |
+| `closest(query, words, maxDistance?, options?)` | `Match`。なければ `undefined`。オプションは `swaps` と `normalize` |
+
+```ts
+import { closest, distance } from "@johnmorrisdotca/ludishtein-match/small";
+
+console.log(distance("kitten", "sitting"), closest("comit", ["add", "commit", "push"])?.word);
+// 3 commit
+```
+
+JavaScript だけで書かれていて、ふつうの import にある WebAssembly や近道は入っていません。そのため、多くの場合はふつうの import より遅く、特に長い文字列で差が出ます（[時間の比較](comparison.md#小さいサイズの-import)）。`matcher`、`fold`、ほかの計算方法はありません。自分で作った `normalize` 関数は使えます。ふつうの import の `fold` も使えますが、そのぶんサイズが増えます。
+
 ## 文字列を整える
 
 | 呼び出し | 返すもの |

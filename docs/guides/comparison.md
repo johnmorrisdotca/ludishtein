@@ -1251,8 +1251,10 @@ Kilobytes, minified and gzipped, of what the benchmarks use of each package, wit
 | ukkonen | 2.2.0 | JavaScript | 0.845 | 0.08× | 0 | MIT |
 | mnemonist (BK-tree) | 0.40.8 | JavaScript | 0.987 | 0.09× | 1 | MIT |
 | fastest-levenshtein | 1.0.16 | TypeScript | 1.00 | 0.09× | 0 | MIT |
+| **ludishtein-match**, `/small`, `distance` only | 1.0.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
 | talisman | 1.1.6 | JavaScript | 1.07 | 0.10× | 6 | MIT |
 | levenjs | 0.2.0 | JavaScript | 1.19 | 0.11× | 0 | MIT |
+| **ludishtein-match**, `/small` | 1.0.0 | TypeScript | 1.64 | 0.15× | 0 | MIT |
 | mnemonist (Pass-Join) | 0.40.8 | JavaScript | 1.98 | 0.18× | 1 | MIT |
 | mnemonist (SymSpell) | 0.40.8 | JavaScript | 2.11 | 0.19× | 1 | MIT |
 | didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.27× | 3 | MIT |
@@ -1449,6 +1451,34 @@ You can also run benchmarks in your browser. The [demo](https://johnmorrisdotca.
 - **Different designs.** RapidFuzz's `Matcher` works with any of its scores and compares every choice, on as many cores as you like. `matcher` in this package is an index for one distance. That is why it can skip most of the list, and why it is faster at that task.
 - **Bias.** These benchmarks were written together with this package, by people who know it better than the others, and this package was improved with their help. The others were not. If yours could be used better, please [open an issue](https://github.com/johnmorrisdotca/ludishtein-match/issues), and it will be measured again.
 
+## The small import
+
+`@johnmorrisdotca/ludishtein-match/small` has `distance` and `closest` alone, for a web page where every kilobyte counts: its size is in [the table of sizes](#bundle-size). Here is its time beside the main import and the packages that compare two words. A figure in bold is that of the small import. It is not the fastest everywhere: in this table fastest-levenshtein is faster on unrelated words of 4 letters, and ukkonen on strings of 1,024 letters with a few typing mistakes. On most of the tests the main import is faster than both.
+
+<!-- bench:small -->
+
+Time for one call. Lower is better.
+
+| Test | ludishtein-match/small | ludishtein-match | fastest-levenshtein | js-levenshtein | leven | levenjs | ukkonen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unrelated, 4 letters (ns) | **36.8** | 28.9 | 31.6 | 50.9 | 112 | 40.7 | 183 |
+| Unrelated, 8 letters (ns) | **55.6** | 50.4 | 67.1 | 109 | 216 | 78.7 | 452 |
+| Unrelated, 16 letters (ns) | **102** | 86.9 | 136 | 410 | 843 | 148 | 1,297 |
+| Unrelated, 32 letters (ns) | **195** | 170 | 293 | 1,493 | 3,226 | 305 | 4,190 |
+| Unrelated, 64 letters (ns) | **729** | 465 | 1,253 | 5,552 | 11,750 | 1,341 | 14,300 |
+| Unrelated, 256 letters (ns) | **8,312** | 3,655 | 17,190 | 84,120 | 181,700 | 18,010 | 201,100 |
+| Unrelated, 1024 letters (ns) | **119,600** | 32,160 | 255,800 | 1,324,000 | 2,826,000 | 269,300 | 3,147,000 |
+| Typing mistakes, 16 letters (ns) | **63.2** | 75.7 | 112 | 62.4 | 86.8 | 69.3 | 127 |
+| Typing mistakes, 64 letters (ns) | **506** | 378 | 891 | 2,195 | 3,800 | 617 | 658 |
+| Typing mistakes, 1024 letters (ns) | **83,620** | 17,020 | 147,200 | 876,700 | 1,659,000 | 146,800 | 44,630 |
+| Closest of 10,000 words, within 2 (µs) | **133** | 124 | 258 | 497 | 429 | 267 | 423 |
+
+Provisional: the computer was busy with other work.
+
+Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludishtein-match/small 1.0.0, ludishtein-match 1.0.0, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0. Each uses one core.
+
+<!-- /bench:small -->
+
 ## When to use another package
 
 | Task | Package |
@@ -1463,7 +1493,8 @@ You can also run benchmarks in your browser. The [demo](https://johnmorrisdotca.
 | Search as in `fzf`: a few letters of a name, in order | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) |
 | Search in the fields of objects | [Fuse.js](https://github.com/krisk/Fuse) |
 | Phonetic codes, stemmers and other language tools | [Talisman](https://github.com/Yomguithereal/talisman) |
-| Only the distance between two short words, in the smallest download, or in a project that already has one of these | [fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein), [leven](https://github.com/sindresorhus/leven) or [js-levenshtein](https://github.com/gustf/js-levenshtein) |
+| Only a distance or a closest word, in a download of under 2 kB | This one: [the small import](#the-small-import) |
+| The fewest possible bytes, where size matters more than speed. [The sizes](#bundle-size) show which packages are smaller than the small import | [leven](https://github.com/sindresorhus/leven) or [js-levenshtein](https://github.com/gustf/js-levenshtein) |
 
 ## Acknowledgements
 

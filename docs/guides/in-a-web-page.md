@@ -232,8 +232,10 @@ Kilobytes, minified and gzipped, of what the benchmarks use of each package, wit
 | ukkonen | 2.2.0 | JavaScript | 0.845 | 0.08× | 0 | MIT |
 | mnemonist (BK-tree) | 0.40.8 | JavaScript | 0.987 | 0.09× | 1 | MIT |
 | fastest-levenshtein | 1.0.16 | TypeScript | 1.00 | 0.09× | 0 | MIT |
+| **ludishtein-match**, `/small`, `distance` only | 1.0.0 | TypeScript | 1.01 | 0.09× | 0 | MIT |
 | talisman | 1.1.6 | JavaScript | 1.07 | 0.10× | 6 | MIT |
 | levenjs | 0.2.0 | JavaScript | 1.19 | 0.11× | 0 | MIT |
+| **ludishtein-match**, `/small` | 1.0.0 | TypeScript | 1.64 | 0.15× | 0 | MIT |
 | mnemonist (Pass-Join) | 0.40.8 | JavaScript | 1.98 | 0.18× | 1 | MIT |
 | mnemonist (SymSpell) | 0.40.8 | JavaScript | 2.11 | 0.19× | 1 | MIT |
 | didyoumean2 | 7.0.4 | TypeScript | 2.88 | 0.27× | 3 | MIT |

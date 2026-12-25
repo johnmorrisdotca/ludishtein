@@ -121,6 +121,7 @@ Most of the other packages compare the query with every word, so the difference 
 | Find entries of a list that are probably the same | `nearDuplicates` | [Finding duplicates](finding-duplicates.md) |
 | Measure how different two strings are | `distance`, `similarity`, `jaroWinkler`, `ratio` and more | [Choosing a measure](choosing-a-measure.md) |
 | Show what changed between two strings | `editBlocks`, `editOperations` | [Showing differences](showing-differences.md) |
+| Add only a distance or a closest word to a web page, in under 2 kB | the `/small` import | [The small import](api.md#the-small-import) |
 | Use an alignment, n-grams or another special measure | the `/extra` import | [Extra measures](extra-measures.md) |
 
 - **Examples to copy:** [a web page](in-a-web-page.md) with plain HTML, React, Vue, Svelte or Angular, and [a command line](command-line-suggestions.md).

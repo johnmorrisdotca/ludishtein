@@ -448,6 +448,8 @@ export async function facts({ python, count } = {}) {
       closest: await weigh('export { closest } from "./index.js"', dist),
       matcher: await weigh('export { matcher } from "./index.js"', dist),
       extra: await weigh('export * from "./extra.js"', dist),
+      "small distance": await weigh('export { distance } from "./small.js"', dist),
+      small: await weigh('export * from "./small.js"', dist),
     },
   };
   for (const [name, { package: from }] of Object.entries(PACKAGES)) {

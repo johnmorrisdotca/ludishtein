@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- `@johnmorrisdotca/ludishtein-match/small`: `distance` and `closest` in under 2 kB, minified and gzipped, with the same answers and errors as the main import.
 - The site and the README list the other packages of the family.
 - The guide to the measures says how `jaro` rounds.
 - The README and the overview point to the other text processing packages.

@@ -37,6 +37,19 @@ If it prints that line, the package works. [Getting started](getting-started.md)
 
 pnpm, Yarn and Bun use the npm registry, so there is nothing else to set up. The `import` line in your code is the same for all of them.
 
+## The small import
+
+For `distance` and `closest` alone, in under 2 kB, import from `/small`. It is part of the same package, so there is nothing else to install.
+
+```ts
+import { closest } from "@johnmorrisdotca/ludishtein-match/small";
+
+console.log(closest("comit", ["add", "commit", "push"])?.word);
+// commit
+```
+
+[The API page](api.md#the-small-import) says what it has and what it leaves out.
+
 ## From a script tag
 
 ```html
