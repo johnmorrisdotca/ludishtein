@@ -103,7 +103,7 @@ The large dictionary has every size and spelling of SCOWL, but no possessives su
 - **The same code or method as one that is here:** node-symspell-new, @maieuticallabs/symspell-wasm, @nlptools/distance.
 - **Small packages that do the same as several here:** damerau-levenshtein-js, @crob/damerau-levenshtein, fuzzykit.
 - **Needs an install script, and none are run here:** symspell-ex.
-- **Rank by their own rules, so there is no correct result to check against:** similr's index, cspell-trie-lib, dawg-text, spellcore-core, and search engines such as Fuse.js, uFuzzy, MiniSearch and fuzzysort.
+- **Rank by their own rules, so there is no correct result to check against:** similr's index, cspell-trie-lib, dawg-text, spellcore-core, and search engines such as Fuse.js, quickfuse, uFuzzy, MiniSearch and fuzzysort.
 - **A different task:** approx-string-match, which searches inside a text.
 
 <!-- -->
@@ -112,7 +112,7 @@ The large dictionary has every size and spelling of SCOWL, but no possessives su
 - **ここにあるものと同じコード、または同じ方法：** node-symspell-new、@maieuticallabs/symspell-wasm、@nlptools/distance。
 - **ここにあるいくつかと同じ用途の小さなもの：** damerau-levenshtein-js、@crob/damerau-levenshtein、fuzzykit。
 - **インストール時にスクリプトの実行が必要（ここでは実行しません）：** symspell-ex。
-- **独自の決まりで順位を付けるため、正しい答えを確かめられない：** similr の索引、cspell-trie-lib、dawg-text、spellcore-core、Fuse.js・uFuzzy・MiniSearch・fuzzysort などの検索エンジン。
+- **独自の決まりで順位を付けるため、正しい答えを確かめられない：** similr の索引、cspell-trie-lib、dawg-text、spellcore-core、Fuse.js・quickfuse・uFuzzy・MiniSearch・fuzzysort などの検索エンジン。
 - **用途が違う：** 文章の中を探す approx-string-match。
 
 Is yours missing, or used in a slower way than it could be? Please [open an issue](https://github.com/johnmorrisdotca/ludishtein/issues): adding one takes a few lines in [`packages.mjs`](packages.mjs).

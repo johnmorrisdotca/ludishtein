@@ -1614,7 +1614,7 @@ Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 25 �
 | 空白の位置を間違えた文を、丸ごと直す | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
 | 文書を単語で検索する | [MiniSearch](https://github.com/lucaong/minisearch) |
 | `fzf` のように、名前の一部の文字を順に入力して検索する | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) |
-| オブジェクトの項目を検索する | [Fuse.js](https://github.com/krisk/Fuse) |
+| オブジェクトの項目を検索する | [Fuse.js](https://github.com/krisk/Fuse)。Rust で書かれた [quickfuse](https://github.com/rajat12826/quickfuse) も同じ書き方で使えます（2026 年 12 月公開。ここでは試していません） |
 | 発音コード（Soundex など）やステミングなど、自然言語処理の道具 | [Talisman](https://github.com/Yomguithereal/talisman) |
 | 距離か、いちばん近い単語だけが必要で、2 kB 未満に抑えたい | このライブラリ（[小さいサイズの import](#小さいサイズの-import)） |
 | 速さよりも、1 バイトでも小さいことを優先する。小さいサイズの import より小さいライブラリは、[サイズの表](#バンドルサイズ)で分かります | [leven](https://github.com/sindresorhus/leven)、[js-levenshtein](https://github.com/gustf/js-levenshtein) |

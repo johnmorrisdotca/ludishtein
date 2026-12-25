@@ -1614,7 +1614,7 @@ Not covered: a space typed in the wrong place inside a word, capital letters and
 | Correcting a whole line with spaces typed in the wrong places | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
 | Search in documents, a word at a time | [MiniSearch](https://github.com/lucaong/minisearch) |
 | Search as in `fzf`: a few letters of a name, in order | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) |
-| Search in the fields of objects | [Fuse.js](https://github.com/krisk/Fuse) |
+| Search in the fields of objects | [Fuse.js](https://github.com/krisk/Fuse), or [quickfuse](https://github.com/rajat12826/quickfuse), a new Rust version with the same interface (published in December 2026, not tested here) |
 | Phonetic codes, stemmers and other language tools | [Talisman](https://github.com/Yomguithereal/talisman) |
 | Only a distance or a closest word, in a download of under 2 kB | This one: [the small import](#the-small-import) |
 | The fewest possible bytes, where size matters more than speed. [The sizes](#bundle-size) show which packages are smaller than the small import | [leven](https://github.com/sindresorhus/leven) or [js-levenshtein](https://github.com/gustf/js-levenshtein) |
