@@ -103,69 +103,69 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Task | ludishtein | Fastest of the others | RapidFuzz at its best | ludishtein is |
 | --- | ---: | ---: | ---: | ---: |
-| Levenshtein, words | **16.5** | levenjs 18.2 | RapidFuzz (many at once) 38.5 · 2.3× faster | **1.1× faster** |
-| Levenshtein, names | **38.0** | levenjs 40.3 | RapidFuzz (many at once) 60.0 · 1.5× faster | **about the same** |
-| Levenshtein, sentences | **316** | RapidFuzz (many at once) 308 | RapidFuzz (many at once) 308 · about the same | **about the same** |
-| Levenshtein, paragraphs | **2,783** | RapidFuzz (many at once) 3,683 | RapidFuzz (many at once) 3,683 · 1.3× faster | **1.3× faster** |
-| OSA (a swap as one edit), words | **17.1** | rapidfuzz-js 36.1 | RapidFuzz (many at once) 36.4 · 2.1× faster | **2.1× faster** |
-| OSA (a swap as one edit), names | **43.5** | RapidFuzz (many at once) 60.0 | RapidFuzz (many at once) 60.0 · 1.3× faster | **1.3× faster** |
-| OSA (a swap as one edit), sentences | **403** | RapidFuzz (many at once) 338 | RapidFuzz (many at once) 338 · 1.2× slower | **1.2× slower** |
-| OSA (a swap as one edit), paragraphs | **3,379** | RapidFuzz (one at a time) 3,979 | RapidFuzz (one at a time) 3,979 · 1.1× faster | **1.1× faster** |
-| Damerau-Levenshtein, words | **26.4** | RapidFuzz (many at once) 47.1 | RapidFuzz (many at once) 47.1 · 1.7× faster | **1.7× faster** |
-| Damerau-Levenshtein, names | **68.1** | RapidFuzz (many at once) 217 | RapidFuzz (many at once) 217 · 3.1× faster | **3.1× faster** |
-| Damerau-Levenshtein, sentences | **701** | fastest-damerau-levenshtein 2,065 | RapidFuzz (one at a time) 9,171 · 13× faster | **2.9× faster** |
-| Damerau-Levenshtein, paragraphs | **13,440** | fastest-damerau-levenshtein 33,242 | RapidFuzz (one at a time) 274,080 · 20× faster | **2.4× faster** |
-| Indel, words | **17.6** | RapidFuzz (many at once) 35.0 | RapidFuzz (many at once) 35.0 · 1.9× faster | **1.9× faster** |
-| Indel, names | **36.7** | RapidFuzz (many at once) 48.1 | RapidFuzz (many at once) 48.1 · 1.3× faster | **1.3× faster** |
-| Indel, sentences | **224** | RapidFuzz (many at once) 124 | RapidFuzz (many at once) 124 · 1.9× slower | **1.9× slower** |
-| Indel, paragraphs | **1,400** | RapidFuzz (many at once) 701 | RapidFuzz (many at once) 701 · 2.0× slower | **2.0× slower** |
-| LCSseq, words | **16.8** | RapidFuzz (many at once) 34.2 | RapidFuzz (many at once) 34.2 · 2.0× faster | **2.0× faster** |
-| LCSseq, names | **35.5** | RapidFuzz (many at once) 48.8 | RapidFuzz (many at once) 48.8 · 1.3× faster | **1.3× faster** |
-| LCSseq, sentences | **226** | RapidFuzz (many at once) 125 | RapidFuzz (many at once) 125 · 1.9× slower | **1.9× slower** |
-| LCSseq, paragraphs | **1,410** | RapidFuzz (many at once) 699 | RapidFuzz (many at once) 699 · 2.1× slower | **2.1× slower** |
-| Hamming, words | **12.5** | RapidFuzz (many at once) 12.5 | RapidFuzz (many at once) 12.5 · about the same | **about the same** |
-| Hamming, names | **27.3** | RapidFuzz (many at once) 13.0 | RapidFuzz (many at once) 13.0 · 2.1× slower | **2.1× slower** |
-| Hamming, sentences | **59.4** | RapidFuzz (many at once) 20.7 | RapidFuzz (many at once) 20.7 · 2.9× slower | **2.9× slower** |
-| Hamming, paragraphs | **103** | RapidFuzz (many at once) 67.9 | RapidFuzz (many at once) 67.9 · 1.6× slower | **1.6× slower** |
-| Jaro, words | **31.6** | RapidFuzz (many at once) 53.5 | RapidFuzz (many at once) 53.5 · 1.6× faster | **1.6× faster** |
-| Jaro, names | **61.9** | RapidFuzz (many at once) 69.6 | RapidFuzz (many at once) 69.6 · 1.1× faster | **1.1× faster** |
-| Jaro, sentences | **341** | RapidFuzz (many at once) 254 | RapidFuzz (many at once) 254 · 1.4× slower | **1.4× slower** |
-| Jaro, paragraphs | **1,748** | RapidFuzz (many at once) 2,035 | RapidFuzz (many at once) 2,035 · 1.1× faster | **1.1× faster** |
-| Jaro-Winkler, words | **39.2** | RapidFuzz (many at once) 54.8 | RapidFuzz (many at once) 54.8 · 1.3× faster | **1.3× faster** |
-| Jaro-Winkler, names | **63.7** | RapidFuzz (many at once) 73.1 | RapidFuzz (many at once) 73.1 · 1.1× faster | **1.1× faster** |
-| Jaro-Winkler, sentences | **341** | RapidFuzz (many at once) 256 | RapidFuzz (many at once) 256 · 1.4× slower | **1.4× slower** |
-| Jaro-Winkler, paragraphs | **1,717** | RapidFuzz (many at once) 2,040 | RapidFuzz (many at once) 2,040 · 1.1× faster | **1.1× faster** |
+| Levenshtein, words | **17.3** | levenjs 19.9 | RapidFuzz (many at once) 39.5 · 2.2× faster | **1.1× faster** |
+| Levenshtein, names | **37.4** | levenjs 42.9 | RapidFuzz (many at once) 62.3 · 1.6× faster | **1.1× faster** |
+| Levenshtein, sentences | **326** | RapidFuzz (many at once) 326 | RapidFuzz (many at once) 326 · about the same | **about the same** |
+| Levenshtein, paragraphs | **2,821** | RapidFuzz (many at once) 3,775 | RapidFuzz (many at once) 3,775 · 1.3× faster | **1.3× faster** |
+| OSA (a swap as one edit), words | **17.4** | RapidFuzz (many at once) 37.1 | RapidFuzz (many at once) 37.1 · 2.1× faster | **2.1× faster** |
+| OSA (a swap as one edit), names | **42.0** | RapidFuzz (many at once) 62.5 | RapidFuzz (many at once) 62.5 · 1.4× faster | **1.4× faster** |
+| OSA (a swap as one edit), sentences | **411** | RapidFuzz (many at once) 349 | RapidFuzz (many at once) 349 · 1.2× slower | **1.2× slower** |
+| OSA (a swap as one edit), paragraphs | **3,444** | RapidFuzz (many at once) 4,070 | RapidFuzz (many at once) 4,070 · 1.1× faster | **1.1× faster** |
+| Damerau-Levenshtein, words | **28.8** | RapidFuzz (many at once) 45.5 | RapidFuzz (many at once) 45.5 · 1.5× faster | **1.5× faster** |
+| Damerau-Levenshtein, names | **68.5** | RapidFuzz (many at once) 218 | RapidFuzz (many at once) 218 · 3.1× faster | **3.1× faster** |
+| Damerau-Levenshtein, sentences | **706** | fastest-damerau-levenshtein 2,129 | RapidFuzz (one at a time) 9,743 · 13× faster | **3.0× faster** |
+| Damerau-Levenshtein, paragraphs | **13,547** | fastest-damerau-levenshtein 34,008 | RapidFuzz (one at a time) 287,080 · 21× faster | **2.5× faster** |
+| Indel, words | **17.9** | RapidFuzz (many at once) 37.7 | RapidFuzz (many at once) 37.7 · 2.1× faster | **2.1× faster** |
+| Indel, names | **36.4** | RapidFuzz (many at once) 50.6 | RapidFuzz (many at once) 50.6 · 1.3× faster | **1.3× faster** |
+| Indel, sentences | **230** | RapidFuzz (many at once) 132 | RapidFuzz (many at once) 132 · 1.8× slower | **1.8× slower** |
+| Indel, paragraphs | **1,428** | RapidFuzz (many at once) 713 | RapidFuzz (many at once) 713 · 2.1× slower | **2.1× slower** |
+| LCSseq, words | **17.6** | RapidFuzz (many at once) 35.7 | RapidFuzz (many at once) 35.7 · 2.0× faster | **2.0× faster** |
+| LCSseq, names | **36.5** | RapidFuzz (many at once) 50.3 | RapidFuzz (many at once) 50.3 · 1.3× faster | **1.3× faster** |
+| LCSseq, sentences | **230** | RapidFuzz (many at once) 134 | RapidFuzz (many at once) 134 · 1.8× slower | **1.8× slower** |
+| LCSseq, paragraphs | **1,421** | RapidFuzz (many at once) 718 | RapidFuzz (many at once) 718 · 2.0× slower | **2.0× slower** |
+| Hamming, words | **14.2** | RapidFuzz (many at once) 11.9 | RapidFuzz (many at once) 11.9 · 1.2× slower | **1.2× slower** |
+| Hamming, names | **24.1** | RapidFuzz (many at once) 12.6 | RapidFuzz (many at once) 12.6 · 2.0× slower | **2.0× slower** |
+| Hamming, sentences | **60.2** | RapidFuzz (many at once) 20.9 | RapidFuzz (many at once) 20.9 · 2.9× slower | **2.9× slower** |
+| Hamming, paragraphs | **102** | RapidFuzz (many at once) 68.5 | RapidFuzz (many at once) 68.5 · 1.5× slower | **1.5× slower** |
+| Jaro, words | **30.8** | RapidFuzz (many at once) 56.6 | RapidFuzz (many at once) 56.6 · 1.8× faster | **1.8× faster** |
+| Jaro, names | **67.0** | RapidFuzz (many at once) 73.7 | RapidFuzz (many at once) 73.7 · 1.1× faster | **1.1× faster** |
+| Jaro, sentences | **333** | RapidFuzz (many at once) 260 | RapidFuzz (many at once) 260 · 1.3× slower | **1.3× slower** |
+| Jaro, paragraphs | **1,762** | RapidFuzz (many at once) 2,107 | RapidFuzz (many at once) 2,107 · 1.1× faster | **1.1× faster** |
+| Jaro-Winkler, words | **39.5** | RapidFuzz (many at once) 57.3 | RapidFuzz (many at once) 57.3 · 1.4× faster | **1.4× faster** |
+| Jaro-Winkler, names | **65.2** | RapidFuzz (many at once) 75.2 | RapidFuzz (many at once) 75.2 · 1.1× faster | **1.1× faster** |
+| Jaro-Winkler, sentences | **348** | RapidFuzz (many at once) 262 | RapidFuzz (many at once) 262 · 1.4× slower | **1.4× slower** |
+| Jaro-Winkler, paragraphs | **1,735** | RapidFuzz (many at once) 2,122 | RapidFuzz (many at once) 2,122 · 1.2× faster | **1.2× faster** |
 
 **Pairs of names, all packages**
 
 | Package | Written in | Levenshtein | OSA (a swap as one edit) | Damerau-Levenshtein | Indel |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **38.0** | **43.5** | **68.1** | **36.7** |
-| levenjs | JavaScript | 40.3 · about the same | – | – | – |
-| fastest-levenshtein | TypeScript | 58.3 · 1.5× faster | – | – | – |
-| RapidFuzz (many at once) | C++, Python | 60.0 · 1.5× faster | 60.0 · 1.3× faster | 217 · 3.1× faster | 48.1 · 1.3× faster |
-| RapidFuzz (one at a time) | C++, Python | 86.7 · 2.2× faster | 83.0 · 1.9× faster | 228 · 3.3× faster | 71.2 · 1.9× faster |
-| rapidfuzz-js | TypeScript | 69.9 · 1.8× faster | 71.9 · 1.6× faster | 412 · 6.0× faster | 74.3 · 2.0× faster |
-| js-levenshtein | JavaScript | 103 · 2.6× faster | – | – | – |
-| string-metrics-wasm | Rust, WebAssembly | 118 · 3.1× faster | 126 · 2.9× faster | 364 · 5.3× faster | 110 · 3.0× faster |
-| distance-wasm | Rust, WebAssembly | 86.4 · 2.2× faster | – | 410 · 6.0× faster | – |
-| rapid-fuzzy | Rust, native | 135 · 3.5× faster | – | 372 · 5.4× faster | 129 · 3.5× faster |
-| leven | JavaScript | 183 · 4.7× faster | – | – | – |
-| fastest-damerau-levenshtein | TypeScript | – | – | 345 · 5.0× faster | – |
-| talisman | JavaScript | 177 · 4.6× faster | 331 · 7.5× faster | – | – |
-| ukkonen | JavaScript | 254 · 6.6× faster | – | – | – |
-| damerau-levenshtein | JavaScript | – | 1,688 · 38× faster | – | – |
+| **ludishtein** | TypeScript, WebAssembly | **37.4** | **42.0** | **68.5** | **36.4** |
+| levenjs | JavaScript | 42.9 · 1.1× faster | – | – | – |
+| fastest-levenshtein | TypeScript | 58.5 · 1.5× faster | – | – | – |
+| RapidFuzz (many at once) | C++, Python | 62.3 · 1.6× faster | 62.5 · 1.4× faster | 218 · 3.1× faster | 50.6 · 1.3× faster |
+| RapidFuzz (one at a time) | C++, Python | 91.7 · 2.4× faster | 87.3 · 2.0× faster | 236 · 3.4× faster | 74.6 · 2.0× faster |
+| rapidfuzz-js | TypeScript | 76.1 · 2.0× faster | 74.8 · 1.7× faster | 432 · 6.3× faster | 78.7 · 2.1× faster |
+| js-levenshtein | JavaScript | 108 · 2.8× faster | – | – | – |
+| string-metrics-wasm | Rust, WebAssembly | 125 · 3.3× faster | 130 · 3.0× faster | 382 · 5.5× faster | 104 · 2.8× faster |
+| distance-wasm | Rust, WebAssembly | 89.0 · 2.3× faster | – | 424 · 6.1× faster | – |
+| rapid-fuzzy | Rust, native | 140 · 3.7× faster | – | 375 · 5.4× faster | 130 · 3.5× faster |
+| fastest-damerau-levenshtein | TypeScript | – | – | 359 · 5.2× faster | – |
+| leven | JavaScript | 200 · 5.3× faster | – | – | – |
+| talisman | JavaScript | 174 · 4.6× faster | 354 · 8.4× faster | – | – |
+| ukkonen | JavaScript | 256 · 6.8× faster | – | – | – |
+| damerau-levenshtein | JavaScript | – | 1,835 · 43× faster | – | – |
 
 | Package | Written in | LCSseq | Hamming | Jaro | Jaro-Winkler |
 | --- | --- | ---: | ---: | ---: | ---: |
-| RapidFuzz (many at once) | C++, Python | 48.8 · 1.3× faster | 13.0 · 2.1× slower | 69.6 · 1.1× faster | 73.1 · 1.1× faster |
-| **ludishtein** | TypeScript, WebAssembly | **35.5** | **27.3** | **61.9** | **63.7** |
-| RapidFuzz (one at a time) | C++, Python | 70.5 · 1.9× faster | 36.7 · 1.3× faster | 171 · 2.7× faster | 175 · 2.7× faster |
-| talisman | JavaScript | – | 25.1 · about the same | 228 · 3.6× faster | 229 · 3.5× faster |
-| rapidfuzz-js | TypeScript | 73.3 · 2.0× faster | 38.2 · 1.3× faster | 241 · 3.8× faster | 245 · 3.8× faster |
-| string-metrics-wasm | Rust, WebAssembly | 108 · 3.0× faster | – | 164 · 2.6× faster | 164 · 2.5× faster |
-| distance-wasm | Rust, WebAssembly | 228 · 6.4× faster | 51.4 · 1.8× faster | 145\* · 2.3× faster | 144\* · 2.2× faster |
-| rapid-fuzzy | Rust, native | – | 87.8 · 3.2× faster | 166 · 2.6× faster | 173 · 2.7× faster |
+| RapidFuzz (many at once) | C++, Python | 50.3 · 1.3× faster | 12.6 · 2.0× slower | 73.7 · 1.1× faster | 75.2 · 1.1× faster |
+| **ludishtein** | TypeScript, WebAssembly | **36.5** | **24.1** | **67.0** | **65.2** |
+| RapidFuzz (one at a time) | C++, Python | 73.9 · 2.0× faster | 39.6 · 1.6× faster | 173 · 2.5× faster | 180 · 2.7× faster |
+| talisman | JavaScript | – | 24.1 · about the same | 218 · 3.2× faster | 241 · 3.7× faster |
+| rapidfuzz-js | TypeScript | 75.2 · 2.0× faster | 39.3 · 1.6× faster | 239 · 3.5× faster | 246 · 3.7× faster |
+| string-metrics-wasm | Rust, WebAssembly | 104 · 2.8× faster | – | 169 · 2.5× faster | 164 · 2.5× faster |
+| rapid-fuzzy | Rust, native | – | 88.6 · 3.6× faster | 174 · 2.5× faster | 183 · 2.8× faster |
+| distance-wasm | Rust, WebAssembly | 254 · 6.9× faster | 52.4 · 2.1× faster | 158\* · 2.3× faster | 154\* · 2.3× faster |
 
 \* Some results were different, so it is not counted as the fastest: distance-wasm in 8 of 32.
 

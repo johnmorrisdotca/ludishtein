@@ -63,7 +63,7 @@ console.log(closest("comit", ["add", "commit", "push"])?.word);
 
 unpkg works too: `https://unpkg.com/@johnmorrisdotca/ludishtein@1/dist/index.js`.
 
-**Pin the version.** `@1` means the newest version 1. If you do not plan to maintain the page, write `@1.1.0`, and the file never changes.
+**Pin the version.** `@1` means the newest version 1. If you do not plan to maintain the page, write `@1.2.0`, and the file never changes.
 
 **Host it yourself.** Then your page needs no other server:
 
@@ -173,7 +173,7 @@ To use the Rust version from source in your own project, run `cargo add --path .
 ```sh
 npm outdated @johnmorrisdotca/ludishtein
 npm install @johnmorrisdotca/ludishtein@latest
-npm install --save-exact @johnmorrisdotca/ludishtein@1.1.0
+npm install --save-exact @johnmorrisdotca/ludishtein@1.2.0
 npm uninstall @johnmorrisdotca/ludishtein
 ```
 
@@ -213,7 +213,7 @@ const { closest } = await import("@johnmorrisdotca/ludishtein");
 
 ```text
 npm warn EBADENGINE Unsupported engine {
-npm warn EBADENGINE   package: '@johnmorrisdotca/ludishtein@1.1.0',
+npm warn EBADENGINE   package: '@johnmorrisdotca/ludishtein@1.2.0',
 npm warn EBADENGINE   required: { node: '>=22' },
 ```
 

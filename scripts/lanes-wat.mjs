@@ -76,6 +76,38 @@ ${step(shape, swaps)}
 (br_if $group (local.tee $groups (i32.sub ${get("groups")} (i32.const 1))))))`;
 }
 
+// The same walk over the table for the longest common subsequence, a bit for each place not yet matched (Allison and
+// Dix, 1986), as Hyyrö (2004) writes it: v = (v + (v & same)) | (v - (v & same)).
+function lcs(bits) {
+  const shape = SHAPES[bits];
+  return `(func (export "lcs${bits}")
+(param $table i32) (param $all i32) (param $stride i32) (param $groups i32) (param $text i32) (param $end i32) (param $out i32)
+(local $at i32) (local $rest v128) (local $same v128)
+(loop $group
+(local.set $rest ${ONES})
+(local.set $at ${get("text")})
+(block $read (loop $letter
+(br_if $read (i32.ge_u ${get("at")} ${get("end")}))
+(local.set $same (v128.load (i32.add ${get("table")} (i32.load ${get("at")}))))
+(local.set $rest (v128.or (${shape}.add ${get("rest")} (v128.and ${get("rest")} ${get("same")})) (v128.andnot ${get("rest")} ${get("same")})))
+(local.set $at (i32.add ${get("at")} (i32.const 4)))
+(br $letter)))
+;; The places of each string that were matched.
+(v128.store ${get("out")} ${counted(bits, `(v128.andnot (v128.load (i32.add ${get("table")} ${get("all")})) ${get("rest")})`)})
+(local.set $table (i32.add ${get("table")} ${get("stride")}))
+(local.set $out (i32.add ${get("out")} (i32.const 16)))
+(br_if $group (local.tee $groups (i32.sub ${get("groups")} (i32.const 1))))))`;
+}
+
+/** What `ranker` needs: the distance without swaps, and the longest common subsequence. */
+export const rankSource = `;; Made by \`node scripts/lanes-wat.mjs\`. Change that file, not this one.
+;; As lanes.wat, with what a ranker compares by: Myers' distance (1999) and the longest common subsequence.
+(module
+(memory (export "memory") 1)
+${[8, 16, 32, 64].flatMap((bits) => [func(bits, false), lcs(bits)]).join("\n")}
+)
+`;
+
 export const source = `;; Made by \`node scripts/lanes-wat.mjs\`. Change that file, not this one.
 ;; Strings side by side, each in a lane of a 128-bit register, against one text: a bit for each place of a string, and
 ;; Myers' method (1999), with Hyyrö's swaps (2003), for all of them at once.
@@ -85,5 +117,7 @@ ${[8, 16, 32, 64].flatMap((bits) => [func(bits, false), func(bits, true)]).join(
 )
 `;
 
-if (process.argv[1] === fileURLToPath(import.meta.url))
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(new URL("../src/lanes.wat", import.meta.url), source);
+  writeFileSync(new URL("../src/rank.wat", import.meta.url), rankSource);
+}

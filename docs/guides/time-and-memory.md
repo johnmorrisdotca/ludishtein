@@ -76,15 +76,15 @@ The two tables below were measured by calling each package as its documentation 
 
 | Twice as long | Unrelated, 8 to 32 characters | Unrelated, 2,048 to 16,384 | 8 characters changed, 2,048 to 16,384 | Unrelated, limit 3, 2,048 to 16,384 | Memory kept, kB | Garbage per call, bytes |
 |---|---|---|---|---|---|---|
-| ludishtein | ×1.9 | ×3.8 | ×1.2 | ×1.1 | 2,447 | 84 |
+| ludishtein | ×1.8 | ×3.8 | ×1.2 | ×1.1 | 2,447 | 84 |
 | fastest-levenshtein | ×1.8 | ×4.0 | ×4.0 | – | 262 | 1,092 |
-| js-levenshtein | ×3.3 | ×4.0 | ×2.3 | – | 0 | 69,922 |
+| js-levenshtein | ×3.2 | ×4.0 | ×2.3 | – | 0 | 69,922 |
 | leven | ×2.9 | ×4.0 | ×2.4 | ×2.0 | 0 | 4 |
 | levenjs | ×1.9 | ×4.0 | ×3.5 | ×1.0 | 262 | 1,092 |
-| rapidfuzz-js | ×1.7 | ×3.9 | ×3.4 | ×1.0 | 7 | 252 |
-| ukkonen | ×2.8 | ×4.0 | ×1.9 | ×2.1 | 0 | 32,762 |
+| rapidfuzz-js | ×1.6 | ×3.9 | ×3.3 | ×1.0 | 7 | 252 |
+| ukkonen | ×2.9 | ×4.0 | ×1.9 | ×2.1 | 0 | 32,762 |
 
-Measured on 2026-12-24, Apple M5 Max, Node 26.15.1.
+Measured on 2026-12-25, Apple M5 Max, Node 26.15.1.
 
 <!-- /table:other-strings -->
 
@@ -96,15 +96,15 @@ The second is for finding a word with one typo in a list of 12,500 to 100,000 wo
 
 | Twice as many words | Building the index | One lookup | Bytes per word, 10,000 words | Bytes per word, 100,000 words |
 |---|---|---|---|---|
-| ludishtein, `matcher` | ×2.1 | ×1.1 | 83 | 79 |
-| rapidfuzz-js, `createMatcher` | ×2.1 | ×2.3 | 17 | 16 |
+| ludishtein, `matcher` | ×2.2 | ×1.1 | 83 | 79 |
+| rapidfuzz-js, `createMatcher` | ×2.1 | ×2.3 | 18 | 16 |
 | mnemonist (SymSpell) | ×2.2 | ×1.2 | 4,226 | 3,987 |
 | mnemonist (Pass-Join) | ×2.0 | ×1.9 | 278 | 152 |
 | ludishtein, `closest` | – | ×2.1 | – | – |
 | fastest-levenshtein, `closest` | – | ×2.0 | – | – |
-| leven, `closestMatch` | – | ×2.1 | – | – |
+| leven, `closestMatch` | – | ×2.0 | – | – |
 
-Measured on 2026-12-24, Apple M5 Max, Node 26.15.1.
+Measured on 2026-12-25, Apple M5 Max, Node 26.15.1.
 
 <!-- /table:other-lists -->
 
@@ -122,7 +122,7 @@ Each time was measured at three to five lengths, each twice the one before. The 
 
 | What is measured | Expected | Measured |
 |---|---|---|
-| `distance`, unrelated, 8 to 32 characters | ×2 | **×1.8** |
+| `distance`, unrelated, 8 to 32 characters | ×2 | **×1.9** |
 | `distance`, unrelated, 2,048 to 16,384 characters | ×4 | **×3.8** |
 | `distance`, 8 characters changed, 16,384 to 131,072 characters | ×1 to ×2 | **×1.4** |
 | `distance` with a limit of 3, unrelated, 2,048 to 16,384 characters | ×1 | **×1.0** |
@@ -130,15 +130,15 @@ Each time was measured at three to five lengths, each twice the one before. The 
 | `jaroWinkler`, unrelated, 2,048 to 16,384 characters | ×2 | **×2.0** |
 | `editOperations`, unrelated, 512 to 4,096 characters | ×4 | **×3.8** |
 | `partialRatio`, 256 to 2,048 characters in a string ten times as long | ×4 to ×6 | **×5.4** |
-| `matcher`, building the index | ×2 | **×2.1** |
+| `matcher`, building the index | ×2 | **×2.0** |
 | `matcher`, a word with one typo | ×1 to ×2 | **×1.1** |
 | `matcher`, no close match, limit 2 | ×1 to ×2 | **×1.3** |
-| `matcher`, no close match, no limit | ×2 | **×2.2** |
+| `matcher`, no close match, no limit | ×2 | **×2.4** |
 | `closest` | ×2 | **×2.1** |
 | `nearDuplicates`, limit 1 | ×2 to ×4 | **×2.5** |
-| `ranker`, one lookup | ×1 to ×2 | **×1.9** |
+| `ranker`, one lookup | ×1 to ×2 | **×1.8** |
 
-Measured on 2026-12-24, Apple M5 Max, Node 26.15.1.
+Measured on 2026-12-25, Apple M5 Max, Node 26.15.1.
 
 <!-- /table:growth -->
 
@@ -150,10 +150,10 @@ How many words one lookup of `matcher` checks, which takes one or two steps for 
 |---|---|---|
 | 1,000 dictionary words, a match within 2 edits | 14 | 2 |
 | 10,000 dictionary words, a match within 2 edits | 43 | 3 |
-| 100,000 dictionary words, a match within 2 edits | 197 | 9 |
-| 10,000 order numbers, a match within 2 edits | 312 | 102 |
-| 10,000 English words, no close match, no limit | 3,324 | 765 |
-| 10,000 order numbers, no close match, no limit | 10,500 | 10,000 |
+| 100,000 dictionary words, a match within 2 edits | 196 | 9 |
+| 10,000 order numbers, a match within 2 edits | 311 | 6 |
+| 10,000 English words, no close match, no limit | 3,261 | 764 |
+| 10,000 order numbers, no close match, no limit | 10,500 | 0 |
 
 <!-- /table:work -->
 
@@ -165,7 +165,7 @@ The index of a list, not counting the words themselves:
 
 | Bytes per word, by the number of words | `matcher` | `matcher`, indexed for 3 to 5 edits too | `ranker` |
 |---|---|---|---|
-| 10,000 | 83 | 236 | 209 |
+| 10,000 | 83 | 236 | 210 |
 | 100,000 | 79 | 222 | 187 |
 | 500,000 | 70 | 211 | 171 |
 
@@ -194,10 +194,10 @@ The garbage that one call creates, once the program is warm:
 |---|---|
 | `distance`, 7 characters | 3 |
 | `distance`, 1,000 characters, limit 10 | 2,064 |
-| `matcher`, one lookup | 52 |
+| `matcher`, one lookup | 51 |
 | `closest`, 500 words | 107 |
 | `editOperations`, 7 characters | 272 |
-| `ranker`, one lookup in 10,000 | 12,187 |
+| `ranker`, one lookup in 10,000 | 12,310 |
 
 <!-- /table:calls -->
 
@@ -206,6 +206,7 @@ The garbage that one call creates, once the program is warm:
 | When the package is imported | the tables above. Most have an entry for each of the 65,536 UTF-16 units | never |
 | With the first long pair | the memory of the WebAssembly module | never |
 | With each `matcher` or `ranker` | a copy of the list's array, the index, and a few numbers for each word | when nothing refers to it |
+| The 32nd time a `ranker` would gain from comparing all words at once | tables for them, under half a megabyte for 10,000 short names in Latin letters and at most 16 MiB, in WebAssembly memory | with the `ranker`. The first 64 such lists of a program have a memory each. All later ones share one, which stays as large as the largest of their tables |
 | After 32 lookups that needed more than 2 edits | the index of that `matcher` for 3 edits. Later the same for 4 and for 5. With `prepareFor`, at the start | together with the `matcher` |
 | During a call | buffers for the strings being compared, reused by the next call | those over 65,536 characters: as soon as the running code has finished |
 
@@ -221,9 +222,9 @@ V8 is the engine in Node, Deno and Chrome. It runs new code slowly at first and 
 
 | Microseconds per call | 1st | 2nd to 10th | 11th to 1,000th | Warm |
 |---|---|---|---|---|
-| `distance`, 7 characters | 100 | 4.8 | 0.33 | 0.022 |
-| `distance`, 100 characters | 530 | 8.9 | 1.5 | 0.51 |
-| `matcher`, a lookup in 10,000 words | 180 | 6.5 | 1.3 | 0.11 |
+| `distance`, 7 characters | 100 | 4.4 | 0.33 | 0.022 |
+| `distance`, 100 characters | 520 | 9.2 | 1.5 | 0.54 |
+| `matcher`, a lookup in 10,000 words | 210 | 6.7 | 1.3 | 0.12 |
 
 <!-- /table:first -->
 

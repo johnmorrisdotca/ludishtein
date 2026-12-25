@@ -113,12 +113,12 @@ for (let count = 0; count <= edits.length; count++) console.log(applyEdits(edits
 
 | 内容 | ludishtein | ほかのライブラリ（かっこ内は ludishtein と比べた速さ） |
 | --- | ---: | --- |
-| 一つずつ、単語 | **69.2** | RapidFuzz（1 組ずつ）117 (1.6 倍速い)、rapidfuzz-js 159 (2.3 倍速い) |
-| 一つずつ、名前 | **134** | RapidFuzz（1 組ずつ）161 (1.2 倍速い)、rapidfuzz-js 267 (1.9 倍速い) |
-| 一つずつ、文 | **780** | RapidFuzz（1 組ずつ）573 (1.4 倍遅い)、rapidfuzz-js 2,352 (3.0 倍速い) |
-| まとまりごと、単語 | **90.5** | RapidFuzz（1 組ずつ）170 (1.8 倍速い)、rapidfuzz-js 224 (2.4 倍速い) |
-| まとまりごと、名前 | **162** | RapidFuzz（1 組ずつ）238 (1.4 倍速い)、rapidfuzz-js 386 (2.3 倍速い) |
-| まとまりごと、文 | **905** | RapidFuzz（1 組ずつ）734 (1.3 倍遅い)、rapidfuzz-js 2,729 (3.0 倍速い) |
+| 一つずつ、単語 | **73.8** | RapidFuzz（1 組ずつ）126 (1.7 倍速い)、rapidfuzz-js 165 (2.2 倍速い) |
+| 一つずつ、名前 | **146** | RapidFuzz（1 組ずつ）178 (1.2 倍速い)、rapidfuzz-js 287 (1.9 倍速い) |
+| 一つずつ、文 | **818** | RapidFuzz（1 組ずつ）616 (1.4 倍遅い)、rapidfuzz-js 2,484 (3.0 倍速い) |
+| まとまりごと、単語 | **96.5** | RapidFuzz（1 組ずつ）183 (1.8 倍速い)、rapidfuzz-js 236 (2.4 倍速い) |
+| まとまりごと、名前 | **171** | RapidFuzz（1 組ずつ）245 (1.4 倍速い)、rapidfuzz-js 397 (2.3 倍速い) |
+| まとまりごと、文 | **955** | RapidFuzz（1 組ずつ）787 (1.3 倍遅い)、rapidfuzz-js 2,833 (2.9 倍速い) |
 
 <!-- /bench:edit-operations -->
 

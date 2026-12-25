@@ -10,10 +10,12 @@ import {
   letGoOfAll,
   lettersOf,
   oneEdit,
+  passStart,
   read,
   sumOf,
   textNumber,
   within,
+  withinAfter,
   withinSwaps,
 } from "./typed.js";
 
@@ -123,6 +125,10 @@ let typedWord = "";
 let typedLetters = 0;
 let swapping = false;
 let held = false;
+// The length of the words whose shared start the typed word was compared with last, or -1.
+let passed = -1;
+// A shared start shorter than this is compared again with every word, which costs less than keeping count of it.
+const LONG_START = 8;
 
 /**
  * The kinds of letter it has, as `read` gives them. A function, because with the variable itself exported
@@ -135,6 +141,7 @@ export function begin(typed: string, swaps: boolean): void {
   // A stack overflow that the caller caught broke off the lookup before this one.
   if (held) letGoOfAll();
   held = false;
+  passed = -1;
   typedWord = typed;
   typedLetters = typed.length <= LONGEST ? read(typed) : lettersOf(typed);
   swapping = swaps;
@@ -163,6 +170,20 @@ export function editsTo(word: string, limit: number): number {
   if (limit === 1 && n <= LONGEST) return oneEdit(word, n);
   if (!held) take();
   return held ? within(word, n, limit) : atMost(typedWord, word, limit, false);
+}
+
+// As `editsTo`, for a word of a list in which all words of its length start with the same `shared` units, as order
+// numbers do. That start is compared once for the typed word, and each word from there on.
+function editsAfter(word: string, limit: number, shared: number): number {
+  const n = typedWord.length;
+  if (shared < LONG_START || swapping || limit === 1) return editsTo(word, limit);
+  if (!held) take();
+  if (!held) return atMost(typedWord, word, limit, false);
+  if (passed !== word.length) {
+    passStart(word, n, shared);
+    passed = word.length;
+  }
+  return withinAfter(word, n, limit);
 }
 
 /**
@@ -214,6 +235,10 @@ export function matcher(
     indexes.push([edits, edits + 1]);
   const list = prepare(keys, indexes, true);
 
+  // Whether the words of some length all start alike for long enough, as order numbers do.
+  // A length with one word does too, so most lists with long words come this way: measured, it costs them nothing.
+  const starts = list.shared.some((shared) => shared >= LONG_START);
+
   // How many lookups have needed the next index.
   let missed = 0;
 
@@ -231,7 +256,8 @@ export function matcher(
   let met = 0;
   const first = (place: number) => {
     met++;
-    if (editsTo(keys[place], limit) <= limit) best = place;
+    const key = keys[place];
+    if ((starts ? editsAfter(key, limit, list.shared[key.length]) : editsTo(key, limit)) <= limit) best = place;
     return best;
   };
 
@@ -276,7 +302,8 @@ export function matcher(
   }
 
   function closer(place: number): void {
-    const edits = editsTo(keys[place], limit);
+    const key = keys[place];
+    const edits = starts ? editsAfter(key, limit, list.shared[key.length]) : editsTo(key, limit);
     if (edits < limit || (edits === limit && place < best)) {
       best = place;
       limit = edits;
@@ -310,7 +337,8 @@ export function matcher(
     const tally: number[] = [];
     let inside = 0;
     const take = (place: number) => {
-      const edits = editsTo(keys[place], limit);
+      const key = keys[place];
+      const edits = starts ? editsAfter(key, limit, list.shared[key.length]) : editsTo(key, limit);
       if (edits > limit || found.has(place)) return total;
       found.set(place, edits);
       tally[edits] = (tally[edits] ?? 0) + 1;

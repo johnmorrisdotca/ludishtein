@@ -163,18 +163,18 @@ Microseconds for each name looked up. Lower is better.
 
 | Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
-| The best of 1,000, Weighted ratio | **6.05** | RapidFuzz (all cores) 18.1 (2.9× faster), rapidfuzz-js 173 (28× faster), RapidFuzz (many at once) 251 (41× faster), RapidFuzz (one at a time) 257 (42× faster), rapid-fuzzy 675\* (111× faster) |
-| The 5 best of 1,000, Weighted ratio | **61.3** | RapidFuzz (all cores) 22.8 (2.7× slower), rapidfuzz-js 253 (4.1× faster), RapidFuzz (many at once) 306 (4.9× faster), RapidFuzz (one at a time) 312 (5.0× faster), rapid-fuzzy 680\* (11× faster) |
-| The best of 1,000, Ratio | **14.4** | RapidFuzz (all cores) 0.319 (46× slower), RapidFuzz (many at once) 4.22 (3.5× slower), RapidFuzz (one at a time) 19.1 (1.3× faster), rapidfuzz-js 23.2 (1.6× faster), rapid-fuzzy 61.0 (4.2× faster), string-metrics-wasm 110 (7.6× faster) |
-| The 5 best of 1,000, Ratio | **18.9** | RapidFuzz (all cores) 0.422 (45× slower), RapidFuzz (many at once) 5.62 (3.4× slower), RapidFuzz (one at a time) 19.1 (about the same), rapidfuzz-js 32.0 (1.6× faster), rapid-fuzzy 65.5 (3.4× faster), string-metrics-wasm 118 (6.2× faster) |
-| The best of 1,000, Levenshtein similarity | **17.5** | RapidFuzz (all cores) 0.592 (30× slower), RapidFuzz (many at once) 7.96 (2.3× slower), RapidFuzz (one at a time) 30.5 (1.7× faster), distance-wasm 57.2 (3.2× faster), rapid-fuzzy 73.7 (4.2× faster), rapidfuzz-js 74.1 (4.2× faster), string-metrics-wasm 127 (7.2× faster) |
-| The 5 best of 1,000, Levenshtein similarity | **28.5** | RapidFuzz (all cores) 0.688 (42× slower), RapidFuzz (many at once) 9.47 (3.1× slower), RapidFuzz (one at a time) 34.6 (1.2× faster), distance-wasm 57.8 (2.0× faster), rapid-fuzzy 78.0 (2.7× faster), rapidfuzz-js 99.1 (3.4× faster), string-metrics-wasm 135 (4.7× faster) |
-| The best of 10,000, Weighted ratio | **37.9** | RapidFuzz (all cores) 168 (4.4× faster), rapidfuzz-js 1,661 (43× faster), RapidFuzz (many at once) 2,393 (63× faster), RapidFuzz (one at a time) 2,408 (63× faster), rapid-fuzzy 6,902\* (182× faster) |
-| The 5 best of 10,000, Weighted ratio | **203** | RapidFuzz (all cores) 224 (1.1× faster), rapidfuzz-js 2,405 (11× faster), RapidFuzz (one at a time) 2,954 (14× faster), RapidFuzz (many at once) 2,999 (14× faster), rapid-fuzzy 6,956\* (34× faster) |
-| The best of 10,000, Ratio | **63.4** | RapidFuzz (all cores) 2.71 (24× slower), RapidFuzz (many at once) 38.1 (1.7× slower), RapidFuzz (one at a time) 203 (3.1× faster), rapidfuzz-js 237 (3.7× faster), rapid-fuzzy 648 (10× faster), string-metrics-wasm 1,113 (17× faster) |
-| The 5 best of 10,000, Ratio | **121** | RapidFuzz (all cores) 2.97 (41× slower), RapidFuzz (many at once) 41.3 (3.0× slower), RapidFuzz (one at a time) 180 (1.4× faster), rapidfuzz-js 307 (2.5× faster), rapid-fuzzy 660 (5.4× faster), string-metrics-wasm 1,138 (9.3× faster) |
-| The best of 10,000, Levenshtein similarity | **76.4** | RapidFuzz (all cores) 5.40 (15× slower), RapidFuzz (many at once) 75.3 (about the same), RapidFuzz (one at a time) 279 (3.6× faster), distance-wasm 556 (7.2× faster), rapidfuzz-js 639 (8.3× faster), rapid-fuzzy 803 (10× faster), string-metrics-wasm 1,294 (16× faster) |
-| The 5 best of 10,000, Levenshtein similarity | **155** | RapidFuzz (all cores) 5.62 (28× slower), RapidFuzz (many at once) 78.9 (2.0× slower), RapidFuzz (one at a time) 312 (2.0× faster), distance-wasm 551 (3.5× faster), rapid-fuzzy 780 (5.0× faster), rapidfuzz-js 810 (5.2× faster), string-metrics-wasm 1,364 (8.7× faster) |
+| The best of 1,000, Weighted ratio | **6.15** | RapidFuzz (all cores) 21.8 (3.5× faster), rapidfuzz-js 174 (28× faster), RapidFuzz (many at once) 265 (43× faster), RapidFuzz (one at a time) 270 (43× faster), rapid-fuzzy 717\* (116× faster) |
+| The 5 best of 1,000, Weighted ratio | **62.0** | RapidFuzz (all cores) 26.5 (2.4× slower), rapidfuzz-js 264 (4.2× faster), RapidFuzz (one at a time) 325 (5.2× faster), RapidFuzz (many at once) 326 (5.2× faster), rapid-fuzzy 721\* (11× faster) |
+| The best of 1,000, Ratio | **6.39** | RapidFuzz (all cores) 0.338 (19× slower), RapidFuzz (many at once) 4.51 (1.5× slower), RapidFuzz (one at a time) 19.0 (2.9× faster), rapidfuzz-js 24.4 (3.8× faster), rapid-fuzzy 62.3 (9.7× faster), string-metrics-wasm 113 (17× faster) |
+| The 5 best of 1,000, Ratio | **7.07** | RapidFuzz (all cores) 0.456 (16× slower), RapidFuzz (many at once) 6.05 (1.2× slower), RapidFuzz (one at a time) 18.7 (2.6× faster), rapidfuzz-js 33.0 (4.6× faster), rapid-fuzzy 65.4 (9.2× faster), string-metrics-wasm 122 (17× faster) |
+| The best of 1,000, Levenshtein similarity | **8.13** | RapidFuzz (all cores) 0.656 (13× slower), RapidFuzz (many at once) 8.53 (about the same), RapidFuzz (one at a time) 30.3 (3.7× faster), distance-wasm 60.2 (7.3× faster), rapidfuzz-js 77.6 (9.5× faster), rapid-fuzzy 78.6 (9.6× faster), string-metrics-wasm 133 (16× faster) |
+| The 5 best of 1,000, Levenshtein similarity | **9.34** | RapidFuzz (all cores) 0.759 (13× slower), RapidFuzz (many at once) 10.2 (about the same), RapidFuzz (one at a time) 35.5 (3.7× faster), distance-wasm 60.9 (6.5× faster), rapid-fuzzy 83.6 (8.9× faster), rapidfuzz-js 104 (11× faster), string-metrics-wasm 145 (15× faster) |
+| The best of 10,000, Weighted ratio | **39.7** | RapidFuzz (all cores) 210 (5.2× faster), rapidfuzz-js 1,738 (43× faster), RapidFuzz (many at once) 2,525 (63× faster), RapidFuzz (one at a time) 2,545 (64× faster), rapid-fuzzy 7,411\* (186× faster) |
+| The 5 best of 10,000, Weighted ratio | **205** | RapidFuzz (all cores) 271 (1.3× faster), rapidfuzz-js 2,419 (11× faster), RapidFuzz (many at once) 3,140 (15× faster), RapidFuzz (one at a time) 3,152 (15× faster), rapid-fuzzy 7,230\* (35× faster) |
+| The best of 10,000, Ratio | **66.5** | RapidFuzz (all cores) 2.90 (23× slower), RapidFuzz (many at once) 41.0 (1.7× slower), RapidFuzz (one at a time) 224 (3.3× faster), rapidfuzz-js 247 (3.7× faster), rapid-fuzzy 703 (10× faster), string-metrics-wasm 1,148 (17× faster) |
+| The 5 best of 10,000, Ratio | **61.3** | RapidFuzz (all cores) 3.07 (20× slower), RapidFuzz (many at once) 44.3 (1.4× slower), RapidFuzz (one at a time) 201 (3.2× faster), rapidfuzz-js 320 (5.2× faster), rapid-fuzzy 666 (10× faster), string-metrics-wasm 1,206 (19× faster) |
+| The best of 10,000, Levenshtein similarity | **80.0** | RapidFuzz (all cores) 5.92 (14× slower), RapidFuzz (many at once) 80.7 (about the same), RapidFuzz (one at a time) 295 (3.6× faster), distance-wasm 583 (7.2× faster), rapidfuzz-js 663 (8.2× faster), rapid-fuzzy 860 (10× faster), string-metrics-wasm 1,359 (16× faster) |
+| The 5 best of 10,000, Levenshtein similarity | **78.9** | RapidFuzz (all cores) 6.02 (14× slower), RapidFuzz (many at once) 84.2 (about the same), RapidFuzz (one at a time) 331 (4.1× faster), distance-wasm 582 (7.3× faster), rapid-fuzzy 851 (10× faster), rapidfuzz-js 856 (10× faster), string-metrics-wasm 1,392 (17× faster) |
 
 \* Some results were different, so it is not counted as the fastest: rapid-fuzzy in 4 of 12.
 
@@ -184,8 +184,8 @@ Microseconds for each name looked up. Lower is better.
 
 | Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
-| The best of 1,000 names in two fields | **17.0** | RapidFuzz (all cores) 1.67 (11× slower), RapidFuzz (many at once) 6.20 (2.8× slower), RapidFuzz (one at a time) 45.7 (2.6× faster), distance-wasm 91.3 (5.3× faster), rapidfuzz-js 162 (9.5× faster), string-metrics-wasm 218 (12× faster), rapid-fuzzy 277 (16× faster) |
-| The best of 10,000 names in two fields | **185** | RapidFuzz (all cores) 16.4 (12× slower), RapidFuzz (many at once) 63.6 (3.0× slower), RapidFuzz (one at a time) 441 (2.3× faster), distance-wasm 924 (4.9× faster), rapidfuzz-js 1,614 (8.7× faster), string-metrics-wasm 2,315 (12× faster), rapid-fuzzy 2,894 (15× faster) |
+| The best of 1,000 names in two fields | **17.4** | RapidFuzz (all cores) 1.78 (9.8× slower), RapidFuzz (many at once) 6.48 (2.7× slower), RapidFuzz (one at a time) 46.4 (2.6× faster), distance-wasm 93.6 (5.3× faster), rapidfuzz-js 168 (9.6× faster), string-metrics-wasm 221 (12× faster), rapid-fuzzy 289 (16× faster) |
+| The best of 10,000 names in two fields | **192** | RapidFuzz (all cores) 17.0 (12× slower), RapidFuzz (many at once) 66.4 (3.0× slower), RapidFuzz (one at a time) 452 (2.3× faster), distance-wasm 929 (4.8× faster), rapidfuzz-js 1,710 (8.8× faster), string-metrics-wasm 2,412 (12× faster), rapid-fuzzy 3,003 (15× faster) |
 
 <!-- /bench:ranking -->
 
@@ -197,55 +197,55 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Task | ludishtein | Fastest of the others | RapidFuzz at its best | ludishtein is |
 | --- | ---: | ---: | ---: | ---: |
-| Ratio, names | **36.8** | RapidFuzz (many at once) 50.3 | RapidFuzz (many at once) 50.3 · 1.3× faster | **1.3× faster** |
-| Ratio, sentences | **224** | RapidFuzz (many at once) 125 | RapidFuzz (many at once) 125 · 1.8× slower | **1.8× slower** |
-| Ratio, paragraphs | **1,381** | RapidFuzz (many at once) 695 | RapidFuzz (many at once) 695 · 2.0× slower | **2.0× slower** |
-| Partial ratio, names | **138** | RapidFuzz (many at once) 259 | RapidFuzz (many at once) 259 · 1.8× faster | **1.8× faster** |
-| Partial ratio, sentences | **1,195** | RapidFuzz (many at once) 1,240 | RapidFuzz (many at once) 1,240 · about the same | **about the same** |
-| Partial ratio, paragraphs | **17,038** | RapidFuzz (many at once) 11,227 | RapidFuzz (many at once) 11,227 · 1.6× slower | **1.6× slower** |
-| Token sort ratio, names | **126** | RapidFuzz (many at once) 148 | RapidFuzz (many at once) 148 · 1.1× faster | **1.1× faster** |
-| Token sort ratio, sentences | **862** | RapidFuzz (many at once) 835 | RapidFuzz (many at once) 835 · about the same | **about the same** |
-| Token sort ratio, paragraphs | **6,928** | RapidFuzz (many at once) 5,990 | RapidFuzz (many at once) 5,990 · 1.2× slower | **1.2× slower** |
-| Token set ratio, names | **164** | RapidFuzz (many at once) 246 | RapidFuzz (many at once) 246 · 1.5× faster | **1.5× faster** |
-| Token set ratio, sentences | **1,232** | RapidFuzz (many at once) 1,057 | RapidFuzz (many at once) 1,057 · 1.2× slower | **1.2× slower** |
-| Token set ratio, paragraphs | **7,922** | RapidFuzz (many at once) 7,476 | RapidFuzz (many at once) 7,476 · about the same | **about the same** |
-| Token ratio, names | **182** | RapidFuzz (many at once) 312 | RapidFuzz (many at once) 312 · 1.7× faster | **1.7× faster** |
-| Token ratio, sentences | **1,379** | RapidFuzz (many at once) 1,286 | RapidFuzz (many at once) 1,286 · about the same | **about the same** |
-| Token ratio, paragraphs | **9,525** | RapidFuzz (many at once) 8,618 | RapidFuzz (many at once) 8,618 · 1.2× slower | **1.2× slower** |
-| Partial token sort ratio, names | **228** | RapidFuzz (many at once) 336 | RapidFuzz (many at once) 336 · 1.4× faster | **1.4× faster** |
-| Partial token sort ratio, sentences | **1,855** | RapidFuzz (many at once) 1,994 | RapidFuzz (many at once) 1,994 · about the same | **about the same** |
-| Partial token sort ratio, paragraphs | **21,721** | RapidFuzz (many at once) 16,560 | RapidFuzz (many at once) 16,560 · 1.4× slower | **1.4× slower** |
-| Partial token set ratio, names | **183** | RapidFuzz (many at once) 246 | RapidFuzz (many at once) 246 · 1.3× faster | **1.3× faster** |
-| Partial token set ratio, sentences | **1,442** | RapidFuzz (many at once) 1,221 | RapidFuzz (many at once) 1,221 · 1.2× slower | **1.2× slower** |
-| Partial token set ratio, paragraphs | **8,750** | RapidFuzz (many at once) 7,852 | RapidFuzz (many at once) 7,852 · 1.2× slower | **1.2× slower** |
-| Partial token ratio, names | **178** | RapidFuzz (many at once) 248 | RapidFuzz (many at once) 248 · 1.3× faster | **1.3× faster** |
-| Partial token ratio, sentences | **1,382** | RapidFuzz (many at once) 1,221 | RapidFuzz (many at once) 1,221 · 1.2× slower | **1.2× slower** |
-| Partial token ratio, paragraphs | **9,523** | RapidFuzz (many at once) 8,512 | RapidFuzz (many at once) 8,512 · 1.2× slower | **1.2× slower** |
-| Weighted ratio, names | **176** | RapidFuzz (many at once) 279 | RapidFuzz (many at once) 279 · 1.5× faster | **1.5× faster** |
-| Weighted ratio, sentences | **1,638** | RapidFuzz (many at once) 1,536 | RapidFuzz (many at once) 1,536 · about the same | **about the same** |
-| Weighted ratio, paragraphs | **8,663** | RapidFuzz (many at once) 7,975 | RapidFuzz (many at once) 7,975 · about the same | **about the same** |
-| Quick ratio, names | **39.8** | RapidFuzz (many at once) 50.8 | RapidFuzz (many at once) 50.8 · 1.2× faster | **1.2× faster** |
-| Quick ratio, sentences | **230** | RapidFuzz (many at once) 124 | RapidFuzz (many at once) 124 · 1.9× slower | **1.9× slower** |
-| Quick ratio, paragraphs | **1,386** | RapidFuzz (many at once) 699 | RapidFuzz (many at once) 699 · 2.0× slower | **2.0× slower** |
+| Ratio, names | **35.3** | RapidFuzz (many at once) 53.9 | RapidFuzz (many at once) 53.9 · 1.5× faster | **1.5× faster** |
+| Ratio, sentences | **231** | RapidFuzz (many at once) 140 | RapidFuzz (many at once) 140 · 1.7× slower | **1.7× slower** |
+| Ratio, paragraphs | **1,425** | RapidFuzz (many at once) 714 | RapidFuzz (many at once) 714 · 2.0× slower | **2.0× slower** |
+| Partial ratio, names | **138** | RapidFuzz (many at once) 270 | RapidFuzz (many at once) 270 · 1.9× faster | **1.9× faster** |
+| Partial ratio, sentences | **1,200** | RapidFuzz (many at once) 1,324 | RapidFuzz (many at once) 1,324 · 1.1× faster | **1.1× faster** |
+| Partial ratio, paragraphs | **17,327** | RapidFuzz (one at a time) 11,699 | RapidFuzz (one at a time) 11,699 · 1.5× slower | **1.5× slower** |
+| Token sort ratio, names | **131** | RapidFuzz (many at once) 155 | RapidFuzz (many at once) 155 · 1.1× faster | **1.1× faster** |
+| Token sort ratio, sentences | **890** | RapidFuzz (many at once) 849 | RapidFuzz (many at once) 849 · about the same | **about the same** |
+| Token sort ratio, paragraphs | **7,285** | RapidFuzz (many at once) 6,366 | RapidFuzz (many at once) 6,366 · 1.2× slower | **1.2× slower** |
+| Token set ratio, names | **172** | RapidFuzz (many at once) 261 | RapidFuzz (many at once) 261 · 1.5× faster | **1.5× faster** |
+| Token set ratio, sentences | **1,220** | RapidFuzz (many at once) 1,147 | RapidFuzz (many at once) 1,147 · about the same | **about the same** |
+| Token set ratio, paragraphs | **8,350** | RapidFuzz (many at once) 8,014 | RapidFuzz (many at once) 8,014 · about the same | **about the same** |
+| Token ratio, names | **185** | RapidFuzz (many at once) 333 | RapidFuzz (many at once) 333 · 1.7× faster | **1.7× faster** |
+| Token ratio, sentences | **1,338** | RapidFuzz (many at once) 1,375 | RapidFuzz (many at once) 1,375 · about the same | **about the same** |
+| Token ratio, paragraphs | **9,705** | RapidFuzz (many at once) 9,276 | RapidFuzz (many at once) 9,276 · about the same | **about the same** |
+| Partial token sort ratio, names | **222** | RapidFuzz (many at once) 350 | RapidFuzz (many at once) 350 · 1.5× faster | **1.5× faster** |
+| Partial token sort ratio, sentences | **1,819** | RapidFuzz (many at once) 2,126 | RapidFuzz (many at once) 2,126 · 1.1× faster | **1.1× faster** |
+| Partial token sort ratio, paragraphs | **21,719** | RapidFuzz (many at once) 17,443 | RapidFuzz (many at once) 17,443 · 1.3× slower | **1.3× slower** |
+| Partial token set ratio, names | **178** | RapidFuzz (many at once) 259 | RapidFuzz (many at once) 259 · 1.4× faster | **1.4× faster** |
+| Partial token set ratio, sentences | **1,462** | RapidFuzz (many at once) 1,275 | RapidFuzz (many at once) 1,275 · 1.2× slower | **1.2× slower** |
+| Partial token set ratio, paragraphs | **9,121** | RapidFuzz (many at once) 8,469 | RapidFuzz (many at once) 8,469 · about the same | **about the same** |
+| Partial token ratio, names | **192** | RapidFuzz (many at once) 266 | RapidFuzz (many at once) 266 · 1.3× faster | **1.3× faster** |
+| Partial token ratio, sentences | **1,457** | RapidFuzz (many at once) 1,303 | RapidFuzz (many at once) 1,303 · 1.2× slower | **1.2× slower** |
+| Partial token ratio, paragraphs | **9,910** | RapidFuzz (many at once) 9,215 | RapidFuzz (many at once) 9,215 · about the same | **about the same** |
+| Weighted ratio, names | **168** | RapidFuzz (many at once) 300 | RapidFuzz (many at once) 300 · 1.7× faster | **1.7× faster** |
+| Weighted ratio, sentences | **1,661** | RapidFuzz (many at once) 1,632 | RapidFuzz (many at once) 1,632 · about the same | **about the same** |
+| Weighted ratio, paragraphs | **9,037** | RapidFuzz (many at once) 8,505 | RapidFuzz (many at once) 8,505 · about the same | **about the same** |
+| Quick ratio, names | **40.0** | RapidFuzz (many at once) 54.7 | RapidFuzz (many at once) 54.7 · 1.3× faster | **1.3× faster** |
+| Quick ratio, sentences | **237** | RapidFuzz (many at once) 132 | RapidFuzz (many at once) 132 · 1.8× slower | **1.8× slower** |
+| Quick ratio, paragraphs | **1,423** | RapidFuzz (many at once) 721 | RapidFuzz (many at once) 721 · 2.0× slower | **2.0× slower** |
 
 **Pairs of names, all packages**
 
 | Package | Written in | Ratio | Partial ratio | Token sort ratio | Token set ratio | Token ratio |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **36.8** | **138** | **126** | **164** | **182** |
-| RapidFuzz (many at once) | C++, Python | 50.3 · 1.3× faster | 259 · 1.8× faster | 148 · 1.1× faster | 246 · 1.5× faster | 312 · 1.7× faster |
-| RapidFuzz (one at a time) | C++, Python | 155 · 4.2× faster | 365 · 2.6× faster | 250 · 1.9× faster | 345 · 2.1× faster | 420 · 2.3× faster |
-| rapid-fuzzy | Rust, native | 133 · 3.6× faster | 352\* · 2.5× faster | 235\* · 1.8× faster | 534\* · 3.2× faster | – |
-| string-metrics-wasm | Rust, WebAssembly | 110 · 2.9× faster | 282\* · 2.0× faster | 351 · 2.7× faster | 767\* · 4.6× faster | – |
-| rapidfuzz-js | TypeScript | 71.9 · 1.9× faster | 690 · 4.9× faster | 333 · 2.6× faster | 575 · 3.5× faster | 764 · 4.1× faster |
+| **ludishtein** | TypeScript, WebAssembly | **35.3** | **138** | **131** | **172** | **185** |
+| RapidFuzz (many at once) | C++, Python | 53.9 · 1.5× faster | 270 · 1.9× faster | 155 · 1.1× faster | 261 · 1.5× faster | 333 · 1.7× faster |
+| RapidFuzz (one at a time) | C++, Python | 165 · 4.6× faster | 371 · 2.6× faster | 263 · 2.0× faster | 362 · 2.0× faster | 437 · 2.3× faster |
+| rapid-fuzzy | Rust, native | 139 · 3.9× faster | 370\* · 2.6× faster | 242\* · 1.8× faster | 560\* · 3.2× faster | – |
+| string-metrics-wasm | Rust, WebAssembly | 111 · 3.1× faster | 299\* · 2.1× faster | 359 · 2.7× faster | 796\* · 4.6× faster | – |
+| rapidfuzz-js | TypeScript | 75.1 · 2.1× faster | 707 · 5.1× faster | 336 · 2.5× faster | 574 · 3.3× faster | 790 · 4.2× faster |
 
 | Package | Written in | Partial token sort ratio | Partial token set ratio | Partial token ratio | Weighted ratio | Quick ratio |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **228** | **183** | **178** | **176** | **39.8** |
-| RapidFuzz (many at once) | C++, Python | 336 · 1.4× faster | 246 · 1.3× faster | 248 · 1.3× faster | 279 · 1.5× faster | 50.8 · 1.2× faster |
-| RapidFuzz (one at a time) | C++, Python | 446 · 1.9× faster | 348 · 1.9× faster | 359 · 2.0× faster | 387 · 2.1× faster | 154 · 3.8× faster |
-| rapidfuzz-js | TypeScript | 885 · 3.8× faster | 771 · 4.2× faster | 822 · 4.6× faster | 731 · 4.1× faster | – |
-| rapid-fuzzy | Rust, native | – | – | – | 1,023\* · 5.7× faster | – |
+| **ludishtein** | TypeScript, WebAssembly | **222** | **178** | **192** | **168** | **40.0** |
+| RapidFuzz (many at once) | C++, Python | 350 · 1.5× faster | 259 · 1.4× faster | 266 · 1.3× faster | 300 · 1.7× faster | 54.7 · 1.3× faster |
+| RapidFuzz (one at a time) | C++, Python | 458 · 2.0× faster | 357 · 2.0× faster | 366 · 1.9× faster | 413 · 2.4× faster | 166 · 4.1× faster |
+| rapidfuzz-js | TypeScript | 915 · 4.1× faster | 798 · 4.4× faster | 829 · 4.3× faster | 776 · 4.6× faster | – |
+| rapid-fuzzy | Rust, native | – | – | – | 1,011\* · 6.0× faster | – |
 
 \* Some results were different, so it is not counted as the fastest: rapid-fuzzy in 12 of 30, string-metrics-wasm in 6 of 30.
 

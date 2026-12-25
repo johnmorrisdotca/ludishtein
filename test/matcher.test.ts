@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "vitest";
 import { matcher, closest as once } from "../src/index.js";
-import { ALPHABETS, LATIN, seeded, slowClosest } from "./slow.js";
+import { ALPHABETS, LATIN, reference, seeded, slowClosest, slowSeveral } from "./slow.js";
 
 describe("matcher: the closest word", () => {
   const commands = ["add", "commit", "push", "pull", "fetch", "merge", "rebase", "checkout", "status", "stash"];
@@ -296,5 +296,27 @@ describe("matcher: the list and its edges", () => {
     assert.equal(matcher(["alpha"])("zzz", Number.MAX_VALUE)?.distance, 5);
     assert.equal(once("zzz", ["alpha"], 1e15)?.distance, 5);
     assert.equal(once("a", [], 1e15), undefined);
+  });
+});
+
+// The start that all words of one length share is compared once for the query, not once for each word.
+describe("a list whose words all start alike", () => {
+  test.each([7, 8, 20, 30])("gives the same answers as going through it, with %i letters shared", (shared) => {
+    const { text, edit, next } = seeded(shared);
+    const start = "ORD-2026-".repeat(4).slice(0, shared);
+    const words = Array.from({ length: 300 }, (_, i) => `${start}${String(i * 7).padStart(5, "0")}`);
+    const lookup = matcher(words);
+    // Too long to be compared a bit for each letter.
+    const long = `${words[5]}${"z".repeat(40)}`;
+    assert.deepEqual(lookup.search(long, 4, 60), slowSeveral(words, long, 4, 60, reference));
+    for (let i = 0; i < 120; i++) {
+      const word = words[Math.floor(next() * words.length)];
+      const typed = i % 3 === 0 ? edit(word, 1 + (i % 4), "0123456789xy") : `${text(3, "xy0")}${word.slice(3)}`;
+      for (const limit of [2, 3, 5, Number.POSITIVE_INFINITY]) {
+        const want = slowSeveral(words, typed, 4, limit, reference);
+        assert.deepEqual(lookup(typed, limit), want[0], `${typed} within ${limit}`);
+        assert.deepEqual(lookup.search(typed, 4, limit), want, `${typed} within ${limit}`);
+      }
+    }
   });
 });

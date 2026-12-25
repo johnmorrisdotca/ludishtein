@@ -188,14 +188,14 @@ Microseconds for each lookup. Lower is better.
 
 | Task | ludishtein | Fastest of the others | RapidFuzz at its best | ludishtein is |
 | --- | ---: | ---: | ---: | ---: |
-| Japanese words in kana (23,101), within 1 edit | **0.279** | symspell-ts 2.16 | RapidFuzz (all cores) 2.98 · 10× faster | **7.7× faster** |
-| Japanese words in kana (23,101), within 2 edits | **0.744** | RapidFuzz (all cores) 3.60 | RapidFuzz (all cores) 3.60 · 4.8× faster | **4.8× faster** |
-| Japanese words as written (29,518), within 1 edit | **0.264** | symspell-ts 2.45 | RapidFuzz (all cores) 3.70 · 14× faster | **9.2× faster** |
-| Japanese words as written (29,518), within 2 edits | **0.510** | RapidFuzz (all cores) 4.44 | RapidFuzz (all cores) 4.44 · 8.7× faster | **8.7× faster** |
-| Japanese names in kanji (10,000), within 1 edit | **0.194** | symspell-ts 1.23 | RapidFuzz (all cores) 1.62 · 8.3× faster | **6.3× faster** |
-| Japanese names in kanji (10,000), within 2 edits | **0.492** | RapidFuzz (all cores) 1.90 | RapidFuzz (all cores) 1.90 · 3.8× faster | **3.8× faster** |
-| Cities of the world in Japanese (4,341), within 1 edit | **0.191** | RapidFuzz (all cores) 0.581 | RapidFuzz (all cores) 0.581 · 3.0× faster | **3.0× faster** |
-| Cities of the world in Japanese (4,341), within 2 edits | **0.440** | RapidFuzz (all cores) 0.692 | RapidFuzz (all cores) 0.692 · 1.5× faster | **1.5× faster** |
+| Japanese words in kana (23,101), within 1 edit | **0.285** | symspell-ts 2.13 | RapidFuzz (all cores) 3.18 · 11× faster | **7.4× faster** |
+| Japanese words in kana (23,101), within 2 edits | **0.777** | RapidFuzz (all cores) 3.89 | RapidFuzz (all cores) 3.89 · 5.0× faster | **5.0× faster** |
+| Japanese words as written (29,518), within 1 edit | **0.273** | symspell-ts 2.64 | RapidFuzz (all cores) 3.94 · 14× faster | **9.6× faster** |
+| Japanese words as written (29,518), within 2 edits | **0.537** | RapidFuzz (all cores) 4.77 | RapidFuzz (all cores) 4.77 · 8.8× faster | **8.8× faster** |
+| Japanese names in kanji (10,000), within 1 edit | **0.197** | mnemonist (Pass-Join) 1.30 | RapidFuzz (all cores) 1.78 · 9.0× faster | **6.5× faster** |
+| Japanese names in kanji (10,000), within 2 edits | **0.485** | RapidFuzz (all cores) 2.01 | RapidFuzz (all cores) 2.01 · 4.1× faster | **4.1× faster** |
+| Cities of the world in Japanese (4,341), within 1 edit | **0.193** | RapidFuzz (all cores) 0.612 | RapidFuzz (all cores) 0.612 · 3.1× faster | **3.1× faster** |
+| Cities of the world in Japanese (4,341), within 2 edits | **0.445** | RapidFuzz (all cores) 0.745 | RapidFuzz (all cores) 0.745 · 1.6× faster | **1.6× faster** |
 
 \* Some results were different, so it is not counted as the fastest: spellchecker-wasm in 3 of 8.
 
