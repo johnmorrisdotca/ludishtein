@@ -34,6 +34,7 @@ If it prints that line, the package works. [Getting started](getting-started.md)
 | Python | `pip install ludishtein`: see [Python](#python) |
 | Rust | `cargo add ludishtein`: see [Rust](#rust) |
 | C++ | header files from GitHub: see [C++](#c) |
+| Perl | from a copy of the repository: see [Perl](#perl) |
 
 pnpm, Yarn and Bun use the npm registry, so there is nothing else to set up. The `import` line in your code is the same for all of them.
 
@@ -94,6 +95,20 @@ It is header files only, with nothing to build. The [C++ README](https://github.
 clang++ -std=c++20 -O3 -I ludishtein/native/include my-program.cpp
 ```
 
+## Perl
+
+It is not on CPAN yet. From a copy of the repository:
+
+```sh
+cd perl
+perl Makefile.PL && make && make test && make install
+perl -MText::Ludishtein=closest -e 'print closest("comit", ["add", "commit"])->{word}, "\n"'
+```
+
+The last line prints `commit`.
+
+It needs Perl 5.16 or later and a C++20 compiler: GCC 11 or Clang 14 or later. On Windows, use Strawberry Perl 5.38 or later. It needs no modules outside the Perl core. The [Perl README](https://github.com/johnmorrisdotca/ludishtein/blob/main/perl/README.md) has the rest.
+
 ## Requirements
 
 For JavaScript and TypeScript:
@@ -123,7 +138,7 @@ The first prints nothing, because there are no dependencies and no install scrip
 
 ## From source
 
-All four versions are in one repository:
+All five versions are in one repository:
 
 ```sh
 git clone https://github.com/johnmorrisdotca/ludishtein
@@ -136,6 +151,7 @@ cd ludishtein
 | Python | `pip install ./native/python`, in a virtual environment |
 | Rust | `cargo test --manifest-path rust/Cargo.toml` runs the tests |
 | C++ | `sh native/test/run.sh` runs the tests |
+| Perl | in `perl/`: `perl Makefile.PL`, then `make test` |
 
 To use the Rust version from source in your own project, run `cargo add --path ../ludishtein/rust` there.
 

@@ -5,7 +5,7 @@ order: 15
 description: "The JavaScript, C++, Python and Rust versions: how to install each, the same program in each, what each one has, and what it counts as a character."
 ---
 
-There are four versions, and they return the same results for the same characters. Only [what counts as a character](#what-counts-as-a-character) differs, for emoji, rare characters and UTF-8 in C++. The JavaScript version is the reference: the C++ and Rust code is tested against its results, and the Python version is built on the C++ code.
+There are five versions, and they return the same results for the same characters. Only [what counts as a character](#what-counts-as-a-character) differs, for emoji, rare characters and UTF-8 in C++. The JavaScript version is the reference: the C++ and Rust code is tested against its results, and the Python and Perl versions are built on the C++ code.
 
 | Language | Published on | Install |
 |---|---|---|
@@ -13,6 +13,7 @@ There are four versions, and they return the same results for the same character
 | Python 3.10 or later | [PyPI](https://pypi.org/project/ludishtein/) | `pip install ludishtein` |
 | Rust 1.77 or later | [crates.io](https://crates.io/crates/ludishtein) | `cargo add ludishtein` |
 | C++20 | [GitHub](https://github.com/johnmorrisdotca/ludishtein/tree/main/native) | header files only: [add them with CMake](installation.md#c) |
+| Perl 5.16 or later | [GitHub](https://github.com/johnmorrisdotca/ludishtein/tree/main/perl), not on CPAN yet | [from a copy of the repository](installation.md#perl) |
 
 ## The same program in each
 
@@ -70,6 +71,17 @@ fn main() {
 }
 ```
 
+### Perl
+
+```text
+use Text::Ludishtein;
+
+my $did_you_mean = Text::Ludishtein::Matcher->new([qw(add commit push)]);
+my $found = $did_you_mean->closest('comit', 2);
+print "$found->{word} $found->{distance}\n";
+# commit 1
+```
+
 ## What each version has
 
 | | JavaScript | C++ | Python | Rust |
@@ -103,21 +115,24 @@ The C++, Python and Rust versions have no `add` and `clear`: when the list chang
 
 The names are the same in each language, in its usual style: `tokenSetRatio` is `token_set_ratio` in C++, Python and Rust. In JavaScript, `matcher` and `ranker` return a function that you call with the query. In the other languages, you call `closest` or `best` on the `Matcher` or `Ranker`.
 
+The Perl version has less than the others in this table: `Matcher` (`closest`, `search`), `closest`, `near_duplicates`, the distances, `similarity`, Jaro-Winkler, the ratios, `sort_words` and `edit_operations`, with `swaps`, `normalize` and `prepare_for`. It has no `Ranker`, score tables, edit blocks, many queries in one call, several cores or `fold`.
+
 ## What counts as a character
 
 | Version | One character is |
 |---|---|
 | JavaScript, Rust | a UTF-16 unit. An emoji is two or more |
-| Python | a code point, as `len` counts. Most emoji are one |
+| Python, Perl | a code point, as `len` and `length` count. Most emoji are one |
 | C++ | one element of the string: a byte in `std::string`, a UTF-16 unit in `std::u16string`, a code point in `std::u32string` |
 
-So JavaScript, Python and Rust return the same distances for all text without emoji or very rare characters. In C++, use `std::u16string` or `std::u32string` for text with accents or Japanese. In a `std::string` with UTF-8, `é` counts as two.
+So JavaScript, Python, Perl and Rust return the same distances for all text without emoji or very rare characters. In C++, use `std::u16string` or `std::u32string` for text with accents or Japanese. In a `std::string` with UTF-8, `é` counts as two.
 
 ## Which one to use
 
 - **A web page, Node, Bun or Deno:** the JavaScript package. Nothing is compiled when you install it.
 - **Python:** this package if finding the closest word in a long list is the slow part of your program, because its `Matcher` skips most of the list. [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) has been in use for years, returns the same ratios, and also compares lists and arrays. Time both on your own list.
 - **C++:** the header files. Any string type works.
+- **Perl:** `Text::Ludishtein`. It needs a C++20 compiler to install. Decode text that you read as bytes first.
 - **Rust:** the crate. It has no unsafe code. Without its default feature `std` it does not need the standard library, only `alloc`. It then builds the index for 3, 4 and 5 edits only with `prepare_for`.
 
 ## Benchmarks

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- A Perl version, `Text::Ludishtein`, in `perl/`, with the same results. It is not on CPAN yet.
+
 ## [1.0.1] - 2026-12-25
 
 The package has a new name, and better documentation. The code is the same as in 1.0.0.

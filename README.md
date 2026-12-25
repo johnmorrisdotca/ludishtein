@@ -171,6 +171,7 @@ npm install @johnmorrisdotca/ludishtein
 | Python 3.10+ | `pip install ludishtein` | [PyPI](https://pypi.org/project/ludishtein/) · [README](native/python/README.md) |
 | Rust 1.77+ | `cargo add ludishtein` | [crates.io](https://crates.io/crates/ludishtein) · [README](rust/README.md) |
 | C++20 | [Header files](docs/guides/installation.md#c) / [ヘッダーファイル](docs/guides/ja/installation.md#c) | [README](native/README.md) |
+| Perl 5.16+ | [From source](docs/guides/installation.md#perl) / [ソースから](docs/guides/ja/installation.md#perl) | [README](perl/README.md) |
 
 The npm package needs Node 22 or later, Bun, Deno or a current browser. [Installation](docs/guides/installation.md) covers Yarn, pnpm, a script tag and building from source, with a fix for each error.
 

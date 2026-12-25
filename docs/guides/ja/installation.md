@@ -34,6 +34,7 @@ console.log(closest("comit", ["add", "commit", "push"]));
 | Python | `pip install ludishtein`（[Python](#python) を参照） |
 | Rust | `cargo add ludishtein`（[Rust](#rust) を参照） |
 | C++ | GitHub のヘッダーファイル（[C++](#c) を参照） |
+| Perl | リポジトリのコピーから（[Perl](#perl) を参照） |
 
 pnpm、Yarn、Bun も npm と同じレジストリーを使うので、ほかの設定はいりません。コードの `import` は、どのツールでも同じです。
 
@@ -94,6 +95,20 @@ Rust 1.77 以降が必要です。依存パッケージはありません。く�
 clang++ -std=c++20 -O3 -I ludishtein/native/include my-program.cpp
 ```
 
+## Perl
+
+まだ CPAN では公開していません。リポジトリのコピーからインストールします。
+
+```sh
+cd perl
+perl Makefile.PL && make && make test && make install
+perl -MText::Ludishtein=closest -e 'print closest("comit", ["add", "commit"])->{word}, "\n"'
+```
+
+最後の行を実行すると、`commit` と表示されます。
+
+Perl 5.16 以降と、C++20 のコンパイラー（GCC 11 か Clang 14 以降）が必要です。Windows では、Strawberry Perl 5.38 以降を使ってください。Perl コア以外のモジュールはいりません。くわしくは [Perl 版の README](https://github.com/johnmorrisdotca/ludishtein/blob/main/perl/README.md) にあります。
+
 ## 必要なもの
 
 JavaScript と TypeScript で使う場合です。
@@ -123,7 +138,7 @@ npm audit signatures
 
 ## ソースからビルドする
 
-四つの版は、すべて同じリポジトリにあります。
+五つの版は、すべて同じリポジトリにあります。
 
 ```sh
 git clone https://github.com/johnmorrisdotca/ludishtein
@@ -136,6 +151,7 @@ cd ludishtein
 | Python | 仮想環境の中で `pip install ./native/python` |
 | Rust | `cargo test --manifest-path rust/Cargo.toml` でテストを実行 |
 | C++ | `sh native/test/run.sh` でテストを実行 |
+| Perl | `perl/` で `perl Makefile.PL` のあとに `make test` |
 
 Rust 版のソースを自分のプロジェクトで使うには、そのプロジェクトのフォルダーで `cargo add --path ../ludishtein/rust` を実行します。
 
