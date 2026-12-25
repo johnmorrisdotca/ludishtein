@@ -6,6 +6,7 @@
 - The guide to the measures says how `jaro` rounds.
 - The README and the overview point to the other text processing packages.
 - The READMEs have tables in the place of their pictures.
+- The figures of the guides are drawn in the page: they follow its colours, and their words can be selected.
 
 ## [1.0.0] - 2026-12-24
 

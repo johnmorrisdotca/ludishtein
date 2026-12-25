@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import type { Cost, Every, Grid, Tests, Work } from "../demo/graphs/types.ts";
@@ -149,6 +149,48 @@ test("the picture stays where there is nothing to draw, and without scripts", as
   await open(page, ["growth"], { script: "/no-such-file.js" });
   await expect(page.locator("main img")).toHaveCount(1);
 });
+
+const drawings = readdirSync("docs/images/learn").filter((file) => file.endsWith(".svg"));
+for (const colorScheme of ["light", "dark"] as const)
+  for (const language of ["en", "ja"])
+    test(`every teaching figure is drawn in the page, ${language}, ${colorScheme}`, async ({ page }) => {
+      const files = drawings.filter((file) => file.endsWith(".ja.svg") === (language === "ja"));
+      await page.emulateMedia({ colorScheme });
+      await open(
+        page,
+        files.map((file) => file.slice(0, -4)),
+        { language, folder: "/docs/images/learn/" },
+      );
+      const figures = page.locator("figure.lt");
+      await expect(figures).toHaveCount(files.length);
+      await expect(page.locator("main img")).toHaveCount(0);
+      for (const [at, file] of files.entries()) {
+        const figure = figures.nth(at);
+        await expect(figure.getByRole("img")).toHaveAccessibleName(file.slice(0, -4));
+        await expect(figure.locator("figcaption")).toHaveText(/\S/);
+        // Every word of the drawing is inside it, also where the page's font is wider than the file's.
+        const outside = await figure.locator("svg").evaluate((svg) => {
+          const edge = svg.getBoundingClientRect();
+          return [...svg.querySelectorAll("text")]
+            .filter((text) => {
+              const box = text.getBoundingClientRect();
+              return (
+                box.left < edge.left - 1 ||
+                box.right > edge.right + 1 ||
+                box.top < edge.top - 1 ||
+                box.bottom > edge.bottom + 1
+              );
+            })
+            .map((text) => text.textContent);
+        });
+        expect(outside, file).toEqual([]);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+      expect(violations.flatMap(({ id, nodes }) => nodes.map(({ target }) => ({ id, target })))).toEqual([]);
+    });
 
 test("a page beside its pictures has the graphs too", async ({ page }) => {
   await open(page, ["growth"], { folder: "images/" });

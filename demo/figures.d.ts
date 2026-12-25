@@ -34,3 +34,9 @@ declare module "*/compare/figures.mjs" {
   export const pileOf: (ratio: number) => number;
   export const counted: (counts: Partial<Record<Found["kind"], number>>, t: Say) => string;
 }
+declare module "*/scripts/figures/drawing.mjs" {
+  export const COLOURS: Record<"light" | "dark", Record<string, string>>;
+  export const colours: (set: Record<string, string>) => string;
+  export const EDGE: number;
+  export const SHAPES: string;
+}
