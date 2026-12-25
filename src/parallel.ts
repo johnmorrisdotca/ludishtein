@@ -220,7 +220,7 @@ export function stopWorkers(): void {
 }
 
 // What sharing costs, in milliseconds: to start workers where none run, to reach one that does, and to send one string.
-const COLD = 30;
+const COLD = 50;
 const WARM = 1.5;
 const SENT = 0.00003;
 // A worker makes its index with code that has not run before, and beside the others: several times what it took here.
@@ -300,6 +300,8 @@ async function run(job: Job, options: ShareOptions, place: Place): Promise<void>
 
   let from = 0;
   let spent = 0;
+  // Milliseconds for each string in the last step, which ran the warmest code.
+  let rate = 0;
   if (when === "auto") {
     // The first search of a list makes its index, which is timed by itself: each worker has to make it too.
     let building = 0;
@@ -309,17 +311,18 @@ async function run(job: Job, options: ShareOptions, place: Place): Promise<void>
       building = host.performance.now() - before;
       from = 1;
     }
-    const first = from;
     for (let step = 1; from < size && spent < PROBE; step *= 2) {
       const to = Math.min(size, from + step);
       const started = host.performance.now();
       place(from, to, part(from, to));
-      spent += host.performance.now() - started;
+      const took = host.performance.now() - started;
+      spent += took;
+      rate = took / (to - from);
       from = to;
     }
     if (from === size) return;
     const count = Math.min(most, size - from);
-    const left = (spent / (from - first)) * (size - from);
+    const left = rate * (size - from);
     // The strings that are sent: those the job is cut along once, and the others to every worker.
     const strings =
       job.kind === "table"
