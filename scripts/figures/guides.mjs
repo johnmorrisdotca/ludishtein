@@ -397,7 +397,7 @@ guideFigures["letter-units"] = (t) => {
     });
     out += text(EDGE + 84, y + 164, t(`distance ${levenshtein(a, b)}`, `距離は${levenshtein(a, b)}`), { bold: true });
   });
-  return { title: t("What looks the same may not be", "見た目が同じでも、中身は違う"), height: 480, out };
+  return { title: t("What looks the same may not be", "見た目が同じでも、中身は違う"), height: 492, out };
 };
 
 // The stretches that together cover both texts: what stays, and what each kind of edit changes.
