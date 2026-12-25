@@ -1,4 +1,5 @@
-// Turns src/long.wat and src/lanes.wat into src/long-wasm.ts and src/lanes-wasm.ts, which hold their bytes as text.
+// Turns src/long.wat, src/lanes.wat and src/rank.wat into the files that end in -wasm.ts, which hold their bytes as
+// text.
 //
 //   node scripts/wasm.mjs            write the files
 //   node scripts/wasm.mjs --check    exit with 1 when a file is not what its source gives
@@ -22,7 +23,7 @@ export async function codeFrom(source, name = "long") {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  for (const name of ["long", "lanes"]) {
+  for (const name of ["long", "lanes", "rank"]) {
     const code = await codeFrom(readFileSync(file(`${name}.wat`), "utf8"), name);
     if (process.argv.includes("--check")) {
       if (readFileSync(file(`${name}-wasm.ts`), "utf8") !== code) {
