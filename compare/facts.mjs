@@ -331,7 +331,10 @@ const MARKS = {
     ["pieces.js", "const near =", "reachable("],
     ["match.js", "function farther(", "const theirs"],
   ],
-  compared: [["match.js", "function editsTo(", "typedWord.length"]],
+  compared: [
+    ["match.js", "function editsTo(", "typedWord.length"],
+    ["match.js", "function editsAfter(", "passed !== word.length"],
+  ],
 };
 
 async function counting(session, folder, work) {
