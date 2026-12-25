@@ -120,7 +120,7 @@ perl -MText::Ludishtein=closest -e 'print closest("comit", ["add", "commit"])->{
 
 最後の行を実行すると、`commit` と表示されます。
 
-Perl 5.16 以降と、C++20 のコンパイラー（GCC 11 か Clang 14 以降）が必要です。Windows では、Strawberry Perl 5.38 以降を使ってください。Perl コア以外のモジュールはいりません。くわしくは [Perl 版の README](https://github.com/johnmorrisdotca/ludishtein/blob/main/perl/README.md) にあります。
+Perl 5.16 以降と、C++20 のコンパイラー（GCC 11 以降か Clang 14 以降）が必要です。Windows では、Strawberry Perl 5.38 以降を使ってください。Perl コア以外のモジュールはいりません。くわしくは [Perl 版の README](https://github.com/johnmorrisdotca/ludishtein/blob/main/perl/README.md) にあります。
 
 ## 必要なもの
 
@@ -164,7 +164,7 @@ cd ludishtein
 | Python | 仮想環境の中で `pip install ./native/python` |
 | Rust | `cargo test --manifest-path rust/Cargo.toml` でテストを実行 |
 | C++ | `sh native/test/run.sh` でテストを実行 |
-| Perl | `perl/` で `perl Makefile.PL` のあとに `make test` |
+| Perl | `perl/` で `perl Makefile.PL` を実行してから、`make test` でテストを実行 |
 
 Rust 版のソースを自分のプロジェクトで使うには、そのプロジェクトのフォルダーで `cargo add --path ../ludishtein/rust` を実行します。
 

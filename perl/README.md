@@ -45,7 +45,7 @@ make install
 
 It needs Perl 5.16 or later and GCC 11, Clang 14 (Apple's: Xcode 14) or a later version of either. On Windows, use Strawberry Perl 5.38 or later. To name the compiler, set `CXX`, for example `CXX=g++-13 perl Makefile.PL`.
 
-Perl 5.16 以降と、GCC 11 か Clang 14（Apple 版は Xcode 14）以降のコンパイラーが必要です。Windows では、Strawberry Perl 5.38 以降を使ってください。コンパイラーを指定するときは、`CXX=g++-13 perl Makefile.PL` のように `CXX` を設定します。
+Perl 5.16 以降と、GCC 11 以降か Clang 14（Apple 版は Xcode 14）以降のコンパイラーが必要です。Windows では、Strawberry Perl 5.38 以降を使ってください。コンパイラーを指定するときは、`CXX=g++-13 perl Makefile.PL` のように `CXX` を設定します。
 
 ## Usage / 使い方
 
@@ -131,7 +131,7 @@ Every table, with the versions and how it was measured: [compare/perl/results.md
 
 A code point, as `length` counts, as in the Python version. Decode text that you read as bytes first. A combining accent counts as a character of its own.
 
-Python 版と同じく、コードポイント一つを 1 文字と数えます。`length` と同じ数え方です。バイト列として読み込んだテキストは、先にデコードしてください。アクセント記号が別の文字になっているときは、その分も 1 文字と数えます。
+Python 版と同じく、コードポイント一つを 1 文字と数えます。`length` と同じ数え方です。バイト列として読み込んだテキストは、先にデコードしてください。結合文字のアクセント記号は、それだけで 1 文字と数えます。
 
 ## Not in this version / この版にないもの
 
