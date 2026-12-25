@@ -4,7 +4,7 @@
 #include <memory>
 #include <variant>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
 #include "arguments.hpp"
 #include "results.hpp"

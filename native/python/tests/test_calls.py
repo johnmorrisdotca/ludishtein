@@ -18,7 +18,7 @@ import warnings
 import weakref
 from collections.abc import Sequence
 
-import ludishtein_match as lm
+import ludishtein as lm
 
 try:
     import _testcapi
@@ -64,7 +64,7 @@ class Calls(unittest.TestCase):
         # On a computer without AVX2, the name of the compiled part is another one.
         for name in lm.__all__:
             self.assertEqual(getattr(lm, name).__module__.partition(".")[2].count("native"), 0, name)
-        self.assertEqual(lm.distance.__module__, "ludishtein_match")
+        self.assertEqual(lm.distance.__module__, "ludishtein")
         self.assertIs(pickle.loads(pickle.dumps(lm.distance)), lm.distance)
 
     def test_the_very_word_comes_back(self):
@@ -470,7 +470,7 @@ class Calls(unittest.TestCase):
     def test_a_daemon_thread_at_the_end(self):
         script = """
 import threading, time
-import ludishtein_match as lm
+import ludishtein as lm
 text, words = "to be or not to be " * 200, [f"word {i}" for i in range(3000)]
 def for_ever(call):
     while True:
@@ -495,11 +495,11 @@ time.sleep(0.1)
     def test_imported_again(self):
         script = """
 import sys
-import ludishtein_match as first
+import ludishtein as first
 matcher, ratio = first.Matcher(["add", "commit"]), first.ratio
-for name in [name for name in sys.modules if name.startswith("ludishtein_match")]:
+for name in [name for name in sys.modules if name.startswith("ludishtein")]:
     del sys.modules[name]
-import ludishtein_match as second
+import ludishtein as second
 assert second is not first
 assert second.Matcher is first.Matcher and matcher.closest("comit").index == 1
 assert list(second.score_pairs(ratio, ["a"], ["a"])) == list(first.score_pairs(second.ratio, ["a"], ["a"])) == [100]

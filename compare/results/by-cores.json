@@ -5,7 +5,7 @@
  "date": "2026-12-24",
  "busy": 0.2888888888888889,
  "versions": {
-  "ludishtein-match": "1.0.0",
+  "ludishtein": "1.0.0",
   "RapidFuzz": "4.0.1",
   "StringZilla": "5.3.2",
   "Python": "3.14.11"
@@ -19,11 +19,11 @@
    "size": 1000,
    "limit": 1,
    "one": {
-    "ludishtein-match": 0.14176,
+    "ludishtein": 0.14176,
     "RapidFuzz": 1.9394
    },
    "all": {
-    "ludishtein-match": 0.092868,
+    "ludishtein": 0.092868,
     "RapidFuzz": 0.14884
    }
   },
@@ -35,11 +35,11 @@
    "size": 1000,
    "limit": 2,
    "one": {
-    "ludishtein-match": 0.2605,
+    "ludishtein": 0.2605,
     "RapidFuzz": 2.46
    },
    "all": {
-    "ludishtein-match": 0.12116,
+    "ludishtein": 0.12116,
     "RapidFuzz": 0.19754
    }
   },
@@ -50,11 +50,11 @@
    ],
    "size": 1000,
    "one": {
-    "ludishtein-match": 0.37438,
+    "ludishtein": 0.37438,
     "RapidFuzz": 3.5541
    },
    "all": {
-    "ludishtein-match": 0.40502,
+    "ludishtein": 0.40502,
     "RapidFuzz": 0.69229
    }
   },
@@ -66,11 +66,11 @@
    "size": 10000,
    "limit": 1,
    "one": {
-    "ludishtein-match": 0.16769,
+    "ludishtein": 0.16769,
     "RapidFuzz": 20.048
    },
    "all": {
-    "ludishtein-match": 0.09816,
+    "ludishtein": 0.09816,
     "RapidFuzz": 1.2899
    }
   },
@@ -82,11 +82,11 @@
    "size": 10000,
    "limit": 2,
    "one": {
-    "ludishtein-match": 0.33555,
+    "ludishtein": 0.33555,
     "RapidFuzz": 25.551
    },
    "all": {
-    "ludishtein-match": 0.10926,
+    "ludishtein": 0.10926,
     "RapidFuzz": 1.6955
    }
   },
@@ -97,11 +97,11 @@
    ],
    "size": 10000,
    "one": {
-    "ludishtein-match": 1.4653,
+    "ludishtein": 1.4653,
     "RapidFuzz": 38.407
    },
    "all": {
-    "ludishtein-match": 0.60461,
+    "ludishtein": 0.60461,
     "RapidFuzz": 2.9872
    }
   },
@@ -113,11 +113,11 @@
    "size": 10000,
    "limit": 1,
    "one": {
-    "ludishtein-match": 0.14209,
+    "ludishtein": 0.14209,
     "RapidFuzz": 63.942
    },
    "all": {
-    "ludishtein-match": 0.091265,
+    "ludishtein": 0.091265,
     "RapidFuzz": 4.3275
    }
   },
@@ -129,11 +129,11 @@
    "size": 10000,
    "limit": 2,
    "one": {
-    "ludishtein-match": 0.66081,
+    "ludishtein": 0.66081,
     "RapidFuzz": 71.711
    },
    "all": {
-    "ludishtein-match": 0.12944,
+    "ludishtein": 0.12944,
     "RapidFuzz": 4.8046
    }
   },
@@ -144,11 +144,11 @@
    ],
    "size": 10000,
    "one": {
-    "ludishtein-match": 5.4563,
+    "ludishtein": 5.4563,
     "RapidFuzz": 80.9
    },
    "all": {
-    "ludishtein-match": 1.0715,
+    "ludishtein": 1.0715,
     "RapidFuzz": 5.854
    }
   },
@@ -160,11 +160,11 @@
    "size": 20377,
    "limit": 1,
    "one": {
-    "ludishtein-match": 0.14196,
+    "ludishtein": 0.14196,
     "RapidFuzz": 38.467
    },
    "all": {
-    "ludishtein-match": 0.098411,
+    "ludishtein": 0.098411,
     "RapidFuzz": 2.7335
    }
   },
@@ -176,11 +176,11 @@
    "size": 20377,
    "limit": 2,
    "one": {
-    "ludishtein-match": 0.25861,
+    "ludishtein": 0.25861,
     "RapidFuzz": 48.503
    },
    "all": {
-    "ludishtein-match": 0.10662,
+    "ludishtein": 0.10662,
     "RapidFuzz": 3.2774
    }
   },
@@ -191,11 +191,11 @@
    ],
    "size": 20377,
    "one": {
-    "ludishtein-match": 0.21209,
+    "ludishtein": 0.21209,
     "RapidFuzz": 52.852
    },
    "all": {
-    "ludishtein-match": 0.2219,
+    "ludishtein": 0.2219,
     "RapidFuzz": 4.0574
    }
   },
@@ -207,11 +207,11 @@
    "size": 46059,
    "limit": 1,
    "one": {
-    "ludishtein-match": 0.20086,
+    "ludishtein": 0.20086,
     "RapidFuzz": 85.092
    },
    "all": {
-    "ludishtein-match": 0.10591,
+    "ludishtein": 0.10591,
     "RapidFuzz": 5.4683
    }
   },
@@ -223,11 +223,11 @@
    "size": 46059,
    "limit": 2,
    "one": {
-    "ludishtein-match": 0.4656,
+    "ludishtein": 0.4656,
     "RapidFuzz": 108.83
    },
    "all": {
-    "ludishtein-match": 0.12985,
+    "ludishtein": 0.12985,
     "RapidFuzz": 7.0725
    }
   },
@@ -238,11 +238,11 @@
    ],
    "size": 46059,
    "one": {
-    "ludishtein-match": 1.8464,
+    "ludishtein": 1.8464,
     "RapidFuzz": 132.96
    },
    "all": {
-    "ludishtein-match": 1.8411,
+    "ludishtein": 1.8411,
     "RapidFuzz": 9.5906
    }
   },
@@ -254,11 +254,11 @@
    "size": 100000,
    "limit": 1,
    "one": {
-    "ludishtein-match": 0.14986,
+    "ludishtein": 0.14986,
     "RapidFuzz": 204.44
    },
    "all": {
-    "ludishtein-match": 0.096024,
+    "ludishtein": 0.096024,
     "RapidFuzz": 14.208
    }
   },
@@ -270,11 +270,11 @@
    "size": 100000,
    "limit": 2,
    "one": {
-    "ludishtein-match": 0.50365,
+    "ludishtein": 0.50365,
     "RapidFuzz": 285.94
    },
    "all": {
-    "ludishtein-match": 0.13197,
+    "ludishtein": 0.13197,
     "RapidFuzz": 18.626
    }
   },
@@ -285,11 +285,11 @@
    ],
    "size": 100000,
    "one": {
-    "ludishtein-match": 7.8674,
+    "ludishtein": 7.8674,
     "RapidFuzz": 401.15
    },
    "all": {
-    "ludishtein-match": 2.172,
+    "ludishtein": 2.172,
     "RapidFuzz": 27.672
    }
   },
@@ -301,11 +301,11 @@
    "size": 527291,
    "limit": 1,
    "one": {
-    "ludishtein-match": 0.13058,
+    "ludishtein": 0.13058,
     "RapidFuzz": 1154.7
    },
    "all": {
-    "ludishtein-match": 0.13734,
+    "ludishtein": 0.13734,
     "RapidFuzz": 76.353
    }
   },
@@ -317,11 +317,11 @@
    "size": 527291,
    "limit": 2,
    "one": {
-    "ludishtein-match": 0.51973,
+    "ludishtein": 0.51973,
     "RapidFuzz": 1572.2
    },
    "all": {
-    "ludishtein-match": 0.3113,
+    "ludishtein": 0.3113,
     "RapidFuzz": 102.36
    }
   },
@@ -332,11 +332,11 @@
    ],
    "size": 527291,
    "one": {
-    "ludishtein-match": 111.62,
+    "ludishtein": 111.62,
     "RapidFuzz": 2459.1
    },
    "all": {
-    "ludishtein-match": 12.877,
+    "ludishtein": 12.877,
     "RapidFuzz": 160.47
    }
   }
@@ -348,12 +348,12 @@
     "5文字、100 × 100"
    ],
    "one": {
-    "ludishtein-match": 1.1903,
+    "ludishtein": 1.1903,
     "RapidFuzz": 1.8282,
     "StringZilla": 11.58
    },
    "all": {
-    "ludishtein-match": 1.1895,
+    "ludishtein": 1.1895,
     "RapidFuzz": 4.6909,
     "StringZilla": 1.3906
    }
@@ -364,12 +364,12 @@
     "10文字、100 × 100"
    ],
    "one": {
-    "ludishtein-match": 2.3695,
+    "ludishtein": 2.3695,
     "RapidFuzz": 3.7816,
     "StringZilla": 20.511
    },
    "all": {
-    "ludishtein-match": 2.4356,
+    "ludishtein": 2.4356,
     "RapidFuzz": 5.1083,
     "StringZilla": 2.2905
    }
@@ -380,12 +380,12 @@
     "20文字、100 × 100"
    ],
    "one": {
-    "ludishtein-match": 6.8938,
+    "ludishtein": 6.8938,
     "RapidFuzz": 15.977,
     "StringZilla": 36.699
    },
    "all": {
-    "ludishtein-match": 5.9834,
+    "ludishtein": 5.9834,
     "RapidFuzz": 8.1526,
     "StringZilla": 3.626
    }
@@ -396,12 +396,12 @@
     "31文字、100 × 100"
    ],
    "one": {
-    "ludishtein-match": 10.339,
+    "ludishtein": 10.339,
     "RapidFuzz": 29.054,
     "StringZilla": 54.043
    },
    "all": {
-    "ludishtein-match": 7.5594,
+    "ludishtein": 7.5594,
     "RapidFuzz": 12.159,
     "StringZilla": 5.3405
    }
@@ -412,12 +412,12 @@
     "64文字、100 × 100"
    ],
    "one": {
-    "ludishtein-match": 36.543,
+    "ludishtein": 36.543,
     "RapidFuzz": 136.97,
     "StringZilla": 106.26
    },
    "all": {
-    "ludishtein-match": 11.327,
+    "ludishtein": 11.327,
     "RapidFuzz": 24.856,
     "StringZilla": 8.9972
    }
@@ -428,12 +428,12 @@
     "100文字、100 × 100"
    ],
    "one": {
-    "ludishtein-match": 142.1,
+    "ludishtein": 142.1,
     "RapidFuzz": 437.75,
     "StringZilla": 385.64
    },
    "all": {
-    "ludishtein-match": 25.269,
+    "ludishtein": 25.269,
     "RapidFuzz": 43.032,
     "StringZilla": 22.831
    }
@@ -444,12 +444,12 @@
     "256文字、100 × 100"
    ],
    "one": {
-    "ludishtein-match": 625.68,
+    "ludishtein": 625.68,
     "RapidFuzz": 1115.9,
     "StringZilla": 1092
    },
    "all": {
-    "ludishtein-match": 65.039,
+    "ludishtein": 65.039,
     "RapidFuzz": 77.257,
     "StringZilla": 78.971
    }
@@ -460,12 +460,12 @@
     "1,000文字、32 × 32"
    ],
    "one": {
-    "ludishtein-match": 9439.2,
+    "ludishtein": 9439.2,
     "RapidFuzz": 15395,
     "StringZilla": 14543
    },
    "all": {
-    "ludishtein-match": 1141.6,
+    "ludishtein": 1141.6,
     "RapidFuzz": 1139.1,
     "StringZilla": 1057.5
    }
@@ -476,12 +476,12 @@
     "1語を10,000語と比較"
    ],
    "one": {
-    "ludishtein-match": 16.662,
+    "ludishtein": 16.662,
     "RapidFuzz": 24.109,
     "StringZilla": 27.263
    },
    "all": {
-    "ludishtein-match": 12.388,
+    "ludishtein": 12.388,
     "RapidFuzz": 11.33,
     "StringZilla": 3.2428
    }
@@ -492,12 +492,12 @@
     "1語を100,000語と比較"
    ],
    "one": {
-    "ludishtein-match": 19.345,
+    "ludishtein": 19.345,
     "RapidFuzz": 25.804,
     "StringZilla": 30.011
    },
    "all": {
-    "ludishtein-match": 7.4022,
+    "ludishtein": 7.4022,
     "RapidFuzz": 7.1642,
     "StringZilla": 3.1059
    }
@@ -508,12 +508,12 @@
     "日本語の単語、100 × 100"
    ],
    "one": {
-    "ludishtein-match": 1.4543,
+    "ludishtein": 1.4543,
     "RapidFuzz": 2.0638,
     "StringZilla": 37.164
    },
    "all": {
-    "ludishtein-match": 1.3191,
+    "ludishtein": 1.3191,
     "RapidFuzz": 5.3038,
     "StringZilla": 2.0935
    }

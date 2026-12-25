@@ -12,7 +12,7 @@ import { checkTexts } from "./checks.js";
  *
  * @example
  * ```ts
- * import { commonPrefixLength } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { commonPrefixLength } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(commonPrefixLength("Saskatoon", "Saskatchewan"));
  * // 6
@@ -36,7 +36,7 @@ export function commonPrefixLength(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { commonSuffixLength } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { commonSuffixLength } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(commonSuffixLength("Kingston", "Hamilton"));
  * // 3
@@ -63,7 +63,7 @@ export function commonSuffixLength(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { lengthSimilarity } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { lengthSimilarity } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(lengthSimilarity("Yukon", "Nova Scotia").toFixed(3));
  * // 0.455

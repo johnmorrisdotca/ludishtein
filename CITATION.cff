@@ -1,15 +1,15 @@
 cff-version: 1.2.0
-message: "If you use Ludishtein Match in your work, please cite it as below."
-title: "Ludishtein Match"
+message: "If you use Ludishtein in your work, please cite it as below."
+title: "Ludishtein"
 type: software
 version: 1.0.1
 date-released: "2026-12-24"
 authors:
   - family-names: Morris
     given-names: John
-repository-code: "https://github.com/johnmorrisdotca/ludishtein-match"
-repository-artifact: "https://www.npmjs.com/package/@johnmorrisdotca/ludishtein-match"
-url: "https://johnmorrisdotca.github.io/ludishtein-match/"
+repository-code: "https://github.com/johnmorrisdotca/ludishtein"
+repository-artifact: "https://www.npmjs.com/package/@johnmorrisdotca/ludishtein"
+url: "https://johnmorrisdotca.github.io/ludishtein/"
 license: MIT
 abstract: "Finds the closest word in a list and the near-duplicates in a list, and compares two strings by Levenshtein, Damerau-Levenshtein, Jaro-Winkler and many other measures, with no dependencies."
 keywords:

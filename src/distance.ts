@@ -241,7 +241,7 @@ export function atMost(first: string, second: string, limit: number, swaps: bool
  *
  * @example
  * ```ts
- * import { distance } from "@johnmorrisdotca/ludishtein-match";
+ * import { distance } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(distance("kitten", "sitting"));
  * // 3
@@ -295,7 +295,7 @@ export function distance(first: string, second: string, limit?: number): number 
  *
  * @example
  * ```ts
- * import { distance, osaDistance } from "@johnmorrisdotca/ludishtein-match";
+ * import { distance, osaDistance } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(distance("psuh", "push"), osaDistance("psuh", "push"));
  * // 2 1
@@ -336,7 +336,7 @@ export function osaDistance(first: string, second: string, limit?: number): numb
  *
  * @example
  * ```ts
- * import { similarity } from "@johnmorrisdotca/ludishtein-match";
+ * import { similarity } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(similarity("Toronto", "Toronto"), similarity("Taranto", "Toronto"), similarity("abc", "xyz"));
  * // 1 0.7142857142857143 0

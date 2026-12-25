@@ -16,7 +16,7 @@ Most typos are of four kinds. Three of them are one edit. The fourth, two adjace
 With `swaps: true`, it is one.
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("psuh", ["pull", "push"], 1));
 // undefined
@@ -29,7 +29,7 @@ console.log(closest("psuh", ["pull", "push"], 1, { swaps: true }));
 `fold` converts a string to lower case and removes its accents. It also converts full-width letters to normal width, and half-width kana to full width.
 
 ```ts
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const city = matcher(["Montréal", "Québec"], { normalize: fold });
 
@@ -48,7 +48,7 @@ In Unicode, `ø`, `ł` and `ß` are letters of their own, not letters with an ac
 `sortWords` puts the words of a string in alphabetical order, so "Smith John" finds "John Smith". To ignore case too, call `fold` first, because capitals sort before small letters.
 
 ```ts
-import { fold, matcher, sortWords } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher, sortWords } from "@johnmorrisdotca/ludishtein";
 
 const people = matcher(["Ann Lee", "John Smith"], { normalize: (text) => sortWords(fold(text)) });
 
@@ -67,7 +67,7 @@ For phrases where words may also be missing, a [score](scores-and-ranking.md) wo
 `fold` also turns the single character ㈱ into (株), so one pattern catches both.
 
 ```ts
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const company = (name: string) => fold(name).replace(/[.,]|株式会社|\(株\)/g, "").replace(/ (inc|ltd|llc)$/, "").trim();
 const customers = matcher(["Acme Tools, Inc.", "株式会社サクラ商事"], { normalize: company });
@@ -92,11 +92,11 @@ With `normalize`, creating a matcher and each lookup take longer by the time of 
 
 <!-- bench:modes -->
 
-Microseconds for each lookup or pair. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Microseconds for each lookup or pair. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
 | Package | Written in | The 5 closest words, within 2 edits | The 5 closest words, no limit | 20,377 words, within 2 edits, a swap as one edit | Two strings, a swap as one edit | Case and accents ignored, within 2 edits |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **6.71** | **17.5** | **0.611** | **0.037** | **0.627** |
+| **ludishtein** | TypeScript, WebAssembly | **6.71** | **17.5** | **0.611** | **0.037** | **0.627** |
 | RapidFuzz (all cores) | C++, Python | 3.24 · 2.1× slower | 3.67 · 4.8× slower | 3.38 · 5.5× faster | 0.015 · 2.5× slower | 3.56 · 5.6× faster |
 | symspell-ts | TypeScript | 19.1 · 2.8× faster | – | 4.29 · 7.0× faster | – | – |
 | node-symspell | JavaScript | 22.0 · 3.2× faster | – | 4.60 · 7.5× faster | – | – |

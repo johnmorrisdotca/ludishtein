@@ -61,7 +61,7 @@ const WORDS = {
     named: "Each package has the name its authors publish it under, capitals included.",
     compared: "Kind of table",
     all: "Overall ranking",
-    others: "Without ludishtein-match",
+    others: "Without ludishtein",
     pairs: "Head to head",
     shares:
       "Each number is a percentage: the share of the tests that both packages can do in which the package of that row was faster than the package of the column. Green means more than half of them, red with a marked corner fewer than half, and a dash that they have no test in common. A grey number in brackets is from fewer than 10 tests. Select a package to see how much faster or slower it was.",
@@ -76,7 +76,7 @@ const WORDS = {
     averaged:
       "The average is the geometric mean over the tests that both packages can do, and every test counts the same.",
     among:
-      "This table leaves out ludishtein-match, so each package is compared with the fastest of the others. Only the tests that at least two of them can do are counted, so a kind of task that only one of them can do is not in the table. The packages without a rank cannot be compared with the scores of the ranked ones.",
+      "This table leaves out ludishtein, so each package is compared with the fastest of the others. Only the tests that at least two of them can do are counted, so a kind of task that only one of them can do is not in the table. The packages without a rank cannot be compared with the scores of the ranked ones.",
     searching: "At searching a list, the fastest of the others: {names}.",
   },
   ja: {
@@ -103,7 +103,7 @@ const WORDS = {
     named: "ライブラリの名前は、大文字と小文字も含めて、公開元の表記のとおりです。",
     compared: "表の種類",
     all: "総合順位",
-    others: "ludishtein-match を除く",
+    others: "ludishtein を除く",
     pairs: "一対一の比較",
     shares:
       "数字は、両方が対応しているテストのうち、行のライブラリが列のライブラリより速かったものの割合（%）です。緑は半分より多く、角に印のある赤は半分より少ないことを表します。「–」は、共通のテストがないことを表します。かっこ付きの灰色の数字は、10件未満のテストによるものです。ライブラリを選ぶと、何倍速いか、何倍遅いかを表示します。",
@@ -117,7 +117,7 @@ const WORDS = {
     same: "同じ速さ",
     averaged: "平均は、両方が対応しているテストの幾何平均で、どのテストも同じ重みにしています。",
     among:
-      "ludishtein-match を除き、残りのうち最速のライブラリを基準にした結果です。二つ以上のライブラリが対応しているテストだけを数えているため、一つのライブラリしかできない種類の処理は、表にありません。順位のないライブラリは、順位のあるライブラリのスコアと比べられません。",
+      "ludishtein を除き、残りのうち最速のライブラリを基準にした結果です。二つ以上のライブラリが対応しているテストだけを数えているため、一つのライブラリしかできない種類の処理は、表にありません。順位のないライブラリは、順位のあるライブラリのスコアと比べられません。",
     searching: "リストの検索で、残りのうち最も速いもの：{names}。",
   },
 };
@@ -133,7 +133,7 @@ const LANGUAGES: Record<string, string> = {
 
 const say = (key: Word, values: Record<string, string> = {}) =>
   WORDS[language()][key].replace(/\{(\w+)\}/g, (_, name: string) => values[name] as string);
-// The file is already rounded to these digits, up for ludishtein-match and down for the others.
+// The file is already rounded to these digits, up for ludishtein and down for the others.
 const times = (value: number | undefined) => {
   const digits = value === undefined || value >= 100 ? 0 : value < 10 ? 2 : 1;
   return value === undefined
@@ -150,7 +150,7 @@ let view: (typeof VIEWS)[number] = "pairs";
 let picked: number | undefined;
 
 function drawTable(title: string, rows: Row[], among: Row[], counted: string[]) {
-  // Without ludishtein-match, only one package may be left that can do a job, and then there is nothing to compare.
+  // Without ludishtein, only one package may be left that can do a job, and then there is nothing to compare.
   const jobs = (ranking.jobs ?? []).filter(({ id }) => view === "all" || among.some((row) => id in row.jobs));
   // Packages without a rank have no overall score. On a narrow screen their column shows their first kind of task instead.
   const unranked = rows.every((row) => row.score === undefined);
@@ -308,7 +308,7 @@ function drawPairs(title: string, { names, rows }: { names: string[]; rows: (Pai
             return cell;
           }),
         );
-        if (names[at] === "ludishtein-match") line.dataset.ours = "";
+        if (names[at] === "ludishtein") line.dataset.ours = "";
         return line;
       }),
     ),

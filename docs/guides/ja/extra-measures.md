@@ -8,7 +8,7 @@ description: "/extra にある関数の一覧。文字列を並べる方法、�
 ここで紹介する関数は、`/extra` から import します。
 
 ```ts
-import { dice } from "@johnmorrisdotca/ludishtein-match/extra";
+import { dice } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(dice("night", "nacht", { size: 2 }));
 // 0.25
@@ -42,7 +42,7 @@ console.log(dice("night", "nacht", { size: 2 }));
 **`smithWaterman`** は、両方の文字列から、いちばんよく合う部分どうしを選んでスコアにします。その前後に何があっても、スコアは減りません。
 
 ```ts
-import { smithWaterman } from "@johnmorrisdotca/ludishtein-match/extra";
+import { smithWaterman } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(smithWaterman("maple", "a maple leaf"), smithWaterman("maple", "staple"));
 // 5 4
@@ -51,7 +51,7 @@ console.log(smithWaterman("maple", "a maple leaf"), smithWaterman("maple", "stap
 **`needlemanWunsch`** は、両方の全体を比べます。
 
 ```ts
-import { needlemanWunsch } from "@johnmorrisdotca/ludishtein-match/extra";
+import { needlemanWunsch } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(needlemanWunsch("kitten", "sitting"), needlemanWunsch("a", "maple"));
 // 3 -3
@@ -60,7 +60,7 @@ console.log(needlemanWunsch("kitten", "sitting"), needlemanWunsch("a", "maple"))
 **`gotoh`** も全体を比べますが、短い空きがたくさんあるより、長い空きが一つあるほうが、減点は小さくなります。単語が加わると、長い空きになります。
 
 ```ts
-import { gotoh, needlemanWunsch } from "@johnmorrisdotca/ludishtein-match/extra";
+import { gotoh, needlemanWunsch } from "@johnmorrisdotca/ludishtein/extra";
 
 const [short, long] = ["Anne Shirley", "Anne of Green Gables Shirley"];
 
@@ -81,7 +81,7 @@ console.log(gotoh(short, long), needlemanWunsch(short, long));
 `gapOpen` を `gapExtend` より大きくすると、`gotoh` は `RangeError` を投げます。
 
 ```ts
-import { needlemanWunsch, smithWaterman } from "@johnmorrisdotca/ludishtein-match/extra";
+import { needlemanWunsch, smithWaterman } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(needlemanWunsch("GATTACA", "GCATGCU", { match: 1, mismatch: -1, gap: -1 }));
 // 0
@@ -96,7 +96,7 @@ console.log(smithWaterman("ACACACTA", "AGCACACA", { match: 2, mismatch: -1, gap:
 **`commonSubstring`** は、両方に含まれる、連続する文字の並びのうち、いちばん長いものを見つけます。本体にある `lcsLength` は、間に別の文字があっても数えます。
 
 ```ts
-import { commonSubstring } from "@johnmorrisdotca/ludishtein-match/extra";
+import { commonSubstring } from "@johnmorrisdotca/ludishtein/extra";
 
 const { length, firstStart } = commonSubstring("Newfoundland", "the lost and found");
 
@@ -107,7 +107,7 @@ console.log("Newfoundland".slice(firstStart, firstStart + length));
 **`ratcliffObershelp`** は、まずいちばん長い共通部分を取り、その左右でも同じことをくり返して、取った文字を数えます。
 
 ```ts
-import { ratcliffObershelp } from "@johnmorrisdotca/ludishtein-match/extra";
+import { ratcliffObershelp } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(ratcliffObershelp("WIKIMEDIA", "WIKIMANIA").toFixed(3));
 // 0.778
@@ -118,7 +118,7 @@ console.log(ratcliffObershelp("WIKIMEDIA", "WIKIMANIA").toFixed(3));
 ここでは、文字列を、順番のない文字の集まりとして扱います。そのため、*listen* と *silent* のスコアは 1 になります。順番も少し考えたいときは、`{ size: 2 }` を指定して 2 文字ずつ数えます。n 文字の並びを n-gram、2 文字の並びを bigram といいます。同じ並びが両方に 2 回ずつあれば、2 回と数えます。
 
 ```ts
-import { cosine, dice, jaccard, overlap } from "@johnmorrisdotca/ludishtein-match/extra";
+import { cosine, dice, jaccard, overlap } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(dice("listen", "silent"), dice("listen", "silent", { size: 2 }));
 // 1 0.2
@@ -142,7 +142,7 @@ for (const measure of [dice, jaccard, cosine, overlap]) console.log(measure.name
 **`tversky`** は、比べる向きを決めたいときに使います。3 番目の引数は、1 番目の文字列にしかない文字の重み、4 番目の引数は、2 番目にしかない文字の重みです。どちらも省略すると 1 で、結果は `jaccard` と同じになります。次の例では、2 番目にしかない文字を数えません。
 
 ```ts
-import { tversky } from "@johnmorrisdotca/ludishtein-match/extra";
+import { tversky } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(tversky("maple", "maple syrup", 1, 0), tversky("maple syrup", "maple", 1, 0).toFixed(3));
 // 1 0.455
@@ -151,7 +151,7 @@ console.log(tversky("maple", "maple syrup", 1, 0), tversky("maple syrup", "maple
 **`bagDistance`** は、文字の順番を考えません。一つ目の文字列にしかない文字と、二つ目にしかない文字を別々に数えて、多いほうの数を返します。*kitten* と *sitting* なら、2（k、e）と 3（s、i、g）です。`distance` より大きくなることはなく、長い文字列では計算がずっと少なく済みます。
 
 ```ts
-import { bagDistance } from "@johnmorrisdotca/ludishtein-match/extra";
+import { bagDistance } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(bagDistance("kitten", "sitting"), bagDistance("listen", "silent"));
 // 3 0
@@ -162,8 +162,8 @@ console.log(bagDistance("kitten", "sitting"), bagDistance("listen", "silent"));
 **`mongeElkan`** は、1 番目の文字列の単語ごとに、2 番目の文字列からいちばん似た単語を探し、その類似度を平均します。そのため、語順が違っても結果は変わりません。
 
 ```ts
-import { jaroWinkler } from "@johnmorrisdotca/ludishtein-match";
-import { mongeElkan } from "@johnmorrisdotca/ludishtein-match/extra";
+import { jaroWinkler } from "@johnmorrisdotca/ludishtein";
+import { mongeElkan } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(mongeElkan("Munro Alice", "Alice Ann Munro"));
 // 1
@@ -176,7 +176,7 @@ console.log(mongeElkan("Gordie Howe", "Howe, Gordy", { score: jaroWinkler, symme
 **`matchRating`** は、発音の近い乗客名を探すために、航空会社が 1977 年に作った方法です。英語のつづりの名前に使います。
 
 ```ts
-import { matchRating } from "@johnmorrisdotca/ludishtein-match/extra";
+import { matchRating } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(matchRating("Catherine", "Kathryn"));
 // { codes: [ 'CTHRN', 'KTHRYN' ], rating: 4, minimum: 3, match: true }
@@ -185,7 +185,7 @@ console.log(matchRating("Catherine", "Kathryn"));
 **`commonPrefixLength`**、**`commonSuffixLength`**、**`lengthSimilarity`** は、計算が軽い関数です。
 
 ```ts
-import { commonPrefixLength, commonSuffixLength, lengthSimilarity } from "@johnmorrisdotca/ludishtein-match/extra";
+import { commonPrefixLength, commonSuffixLength, lengthSimilarity } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(commonPrefixLength("Saskatoon", "Saskatchewan"), commonSuffixLength("Kingston", "Hamilton"), lengthSimilarity("Yukon", "Yellowknife").toFixed(2));
 // 6 3 0.45
@@ -194,7 +194,7 @@ console.log(commonPrefixLength("Saskatoon", "Saskatchewan"), commonSuffixLength(
 **`sift4`** は、両方の文字列を一度だけたどって、距離を見積もります。実際より大きくなることも、小さくなることもあります。正確なのは `distance` のほうです。`sift4` は、すでに使っているプログラムと結果をそろえたいときだけ使ってください。3 番目の引数 `maxOffset` は、同じ文字どうしがどれだけ離れていてもよいかを表し、省略すると 5 になります。
 
 ```ts
-import { sift4 } from "@johnmorrisdotca/ludishtein-match/extra";
+import { sift4 } from "@johnmorrisdotca/ludishtein/extra";
 
 console.log(sift4("kitten", "sitting"), sift4("Winnipeg", "Winipeg"));
 // 3 1
@@ -205,7 +205,7 @@ console.log(sift4("kitten", "sitting"), sift4("Winnipeg", "Winipeg"));
 `recordRanker` は、いくつかの項目を同時に調べて、合うデータを探します。項目ごとに重みを付けられます。
 
 ```ts
-import { recordRanker } from "@johnmorrisdotca/ludishtein-match/extra";
+import { recordRanker } from "@johnmorrisdotca/ludishtein/extra";
 
 const books = [
   { title: "The Stone Angel", author: "Margaret Laurence" },
@@ -224,7 +224,7 @@ console.log(find("blind asassin")?.record.author);
 `compare` は、本体のものも含めて、すべての計算方法を名前で呼び出せます。結果はいつも 0 から 1 です。自分のデータで、いくつか試してみるときに便利です。
 
 ```ts
-import { compare, type Measure } from "@johnmorrisdotca/ludishtein-match/extra";
+import { compare, type Measure } from "@johnmorrisdotca/ludishtein/extra";
 
 const tried: Measure[] = ["distance", "jaroWinkler", "dice", "mongeElkan"];
 
@@ -243,7 +243,7 @@ for (const name of tried) console.log(name, compare("Lake Louise", "Louise Lake"
 
 1 組にかかる時間（ナノ秒）。小さいほど速いです。
 
-| 内容 | ludishtein-match | ほかのライブラリ（かっこ内は ludishtein-match と比べた速さ） |
+| 内容 | ludishtein | ほかのライブラリ（かっこ内は ludishtein と比べた速さ） |
 | --- | ---: | --- |
 | 最長共通部分文字列、名前 | **70.3** | distance-wasm 243 (3.4 倍速い)、talisman 4,169 (59 倍速い) |
 | 最長共通部分文字列、文 | **331** | distance-wasm 4,901 (14 倍速い)、talisman 19,574 (59 倍速い) |

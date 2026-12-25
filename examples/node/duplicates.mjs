@@ -1,4 +1,4 @@
-import { fold, nearDuplicates } from "@johnmorrisdotca/ludishtein-match";
+import { fold, nearDuplicates } from "@johnmorrisdotca/ludishtein";
 
 const customers = ["Acme Tools Inc.", "Blue Door Café", "Maple Press", "ACME Tools", "Blue Door Cafe", "Maple Pres"];
 const tidy = (name) =>

@@ -3,14 +3,14 @@
 
 #include <array>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
 #include "python.hpp"
 
 namespace {
 
-namespace lm = ludishtein_match;
-namespace ld = ludishtein_match::detail;
+namespace lm = ludishtein;
+namespace ld = ludishtein::detail;
 
 // The named tuples of _types.py, and the words for the kinds of change.
 struct Names {

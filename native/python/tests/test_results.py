@@ -6,7 +6,7 @@ python -m unittest discover -s native/python/tests
 import random
 import unittest
 
-import ludishtein_match as lm
+import ludishtein as lm
 
 try:
     from rapidfuzz import distance as rd

@@ -25,7 +25,7 @@ A complete page, with nothing to install:
   <p id="hint" role="status"></p>
 
   <script type="module">
-    import { fold, matcher } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein-match@1/+esm";
+    import { fold, matcher } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein@1/+esm";
 
     const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
     const limitFor = (typed) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
@@ -59,7 +59,7 @@ The `@1` in the address means the newest version 1. For a page that you rarely u
 Install the package and import it by name. This is `main.ts` for [Vite](https://vite.dev/). webpack, Rollup, Parcel and esbuild need no special settings either. The page has the same `<input id="city">` and `<p id="hint" role="status">` as above.
 
 ```ts no-run
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
 const limitFor = (typed: string) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
@@ -87,7 +87,7 @@ city.addEventListener("input", () => {
 
 ```tsx tab="React"
 import { useRef, useState } from "react";
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
 const limitFor = (typed: string) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
@@ -121,7 +121,7 @@ export function CityField() {
 ```vue tab="Vue"
 <script setup lang="ts">
 import { computed, ref, useTemplateRef } from "vue";
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
 const limitFor = (typed: string) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
@@ -149,7 +149,7 @@ function use(word: string) {
 
 ```svelte tab="Svelte"
 <script lang="ts">
-  import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+  import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
   const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
   const limitFor = (typed: string) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
@@ -175,7 +175,7 @@ function use(word: string) {
 
 ```ts no-check tab="Angular"
 import { Component, computed, signal } from "@angular/core";
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
 const limitFor = (typed: string) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
@@ -222,7 +222,7 @@ What each package in the benchmarks adds to a page, minified and gzipped:
 
 <!-- bench:size -->
 
-Kilobytes, minified and gzipped, of what the benchmarks use of each package, with its WebAssembly or native code. "Compared with" is the size next to the `matcher` of ludishtein-match.
+Kilobytes, minified and gzipped, of what the benchmarks use of each package, with its WebAssembly or native code. "Compared with" is the size next to the `matcher` of ludishtein.
 
 | Package | Version | Written in | kB | Compared with `matcher` | Dependencies | Licence |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -240,11 +240,11 @@ Kilobytes, minified and gzipped, of what the benchmarks use of each package, wit
 | fastest-damerau-levenshtein | 2.0.3 | TypeScript | 2.96 | 0.27× | 0 | MIT |
 | symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.48× | 0 | MIT |
 | liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.50× | 0 | MIT |
-| **ludishtein-match**, `distance` only | 1.0.0 | TypeScript, WebAssembly | 6.95 | 0.64× | 0 | MIT |
-| **ludishtein-match**, `closest` only | 1.0.0 | TypeScript, WebAssembly | 8.08 | 0.75× | 0 | MIT |
-| **ludishtein-match**, `matcher` only | 1.0.0 | TypeScript, WebAssembly | 10.8 | 1.0× | 0 | MIT |
+| **ludishtein**, `distance` only | 1.0.0 | TypeScript, WebAssembly | 6.95 | 0.64× | 0 | MIT |
+| **ludishtein**, `closest` only | 1.0.0 | TypeScript, WebAssembly | 8.08 | 0.75× | 0 | MIT |
+| **ludishtein**, `matcher` only | 1.0.0 | TypeScript, WebAssembly | 10.8 | 1.0× | 0 | MIT |
 | rapidfuzz-js | 0.13.0 | TypeScript | 19.6 | 1.8× | 0 | MIT |
-| **ludishtein-match**, everything | 1.0.0 | TypeScript, WebAssembly | 22.5 | 2.1× | 0 | MIT |
+| **ludishtein**, everything | 1.0.0 | TypeScript, WebAssembly | 22.5 | 2.1× | 0 | MIT |
 | spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.8× | 0 | MIT |
 | distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.4× | 0 | MIT |
 | node-symspell | 0.1.0 | JavaScript | 55.3 | 5.1× | 13 | MIT |

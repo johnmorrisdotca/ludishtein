@@ -4,7 +4,7 @@
 #include <memory>
 #include <vector>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
 #include "arguments.hpp"
 #include "results.hpp"
@@ -12,8 +12,8 @@
 
 namespace {
 
-namespace lm = ludishtein_match;
-namespace ld = ludishtein_match::detail;
+namespace lm = ludishtein;
+namespace ld = ludishtein::detail;
 
 // What `edit_operations` and `edit_blocks` return: a sequence that makes each named tuple when it is read. Many are
 // never read, and making them all takes longer than finding them.

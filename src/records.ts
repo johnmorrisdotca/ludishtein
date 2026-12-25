@@ -10,7 +10,7 @@ import { Best } from "./search.js";
  *
  * @example
  * ```ts
- * import type { RecordKey } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import type { RecordKey } from "@johnmorrisdotca/ludishtein/extra";
  *
  * interface Book { title: string; author?: string }
  * const keys: RecordKey<Book>[] = [
@@ -32,7 +32,7 @@ export interface RecordKey<T> {
  *
  * @example
  * ```ts
- * import { type RankedRecord, recordRanker } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { type RankedRecord, recordRanker } from "@johnmorrisdotca/ludishtein/extra";
  *
  * const cities = [{ name: "Regina" }, { name: "Halifax" }];
  * const found: RankedRecord<{ name: string }> | undefined = recordRanker(cities, [{ get: ({ name }) => name }])("Halifax");
@@ -56,7 +56,7 @@ export interface RankedRecord<T> {
  *
  * @example
  * ```ts
- * import { recordRanker, type RecordRanker } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { recordRanker, type RecordRanker } from "@johnmorrisdotca/ludishtein/extra";
  *
  * const byName: RecordRanker<{ name: string }> = recordRanker([{ name: "Banff" }, { name: "Jasper" }], [{ get: ({ name }) => name }]);
  * console.log(byName("Jaspar")?.record.name, byName.search("Jaspar", 5, 50).length);
@@ -96,7 +96,7 @@ const FIRST = 16;
  *
  * @example
  * ```ts
- * import { recordRanker } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { recordRanker } from "@johnmorrisdotca/ludishtein/extra";
  *
  * const books = [
  *   { title: "The Stone Angel", author: "Margaret Laurence" },

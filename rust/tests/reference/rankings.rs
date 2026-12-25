@@ -1,6 +1,6 @@
 //! The entries of a list with the highest scores.
 
-use ludishtein_match::*;
+use ludishtein::*;
 
 use crate::random::Random;
 use crate::scores::SCORES;

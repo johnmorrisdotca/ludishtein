@@ -6,7 +6,7 @@ import { left, read, right } from "./units.js";
  *
  * @example
  * ```ts
- * import { commonSubstring, type CommonSubstring } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { commonSubstring, type CommonSubstring } from "@johnmorrisdotca/ludishtein/extra";
  *
  * const shared: CommonSubstring = commonSubstring("Vancouver Island", "Prince Edward Island");
  * console.log(shared);
@@ -135,7 +135,7 @@ function shared(
  *
  * @example
  * ```ts
- * import { commonSubstring } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { commonSubstring } from "@johnmorrisdotca/ludishtein/extra";
  *
  * const { length, firstStart } = commonSubstring("Newfoundland", "the lost and found");
  * console.log("Newfoundland".slice(firstStart, firstStart + length));
@@ -172,7 +172,7 @@ export function lettersShared(first: string, second: string): number {
  *
  * @example
  * ```ts
- * import { ratcliffObershelp } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { ratcliffObershelp } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(ratcliffObershelp("WIKIMEDIA", "WIKIMANIA").toFixed(3));
  * // 0.778

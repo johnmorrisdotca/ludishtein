@@ -95,7 +95,7 @@ Ukkonen によると、いちばんうまくいく場合の時間は、「短い
 検索には、どれも上限を指定できます。上限があるほうが速くなります。
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("sucessfull", ["successful", "successive", "stressful"], 2));
 // { word: 'successful', index: 0, distance: 2 }
@@ -106,7 +106,7 @@ console.log(closest("sucessfull", ["successive", "stressful"], 2));
 `distance` と `osaDistance` にも、上限を指定できます。上限より遠いときは、上限 + 1 が返ってきます。「上限より遠い」という意味で、本当の距離ではありません。
 
 ```ts
-import { distance } from "@johnmorrisdotca/ludishtein-match";
+import { distance } from "@johnmorrisdotca/ludishtein";
 
 console.log(distance("comit", "branch"), distance("comit", "branch", 2));
 // 6 3

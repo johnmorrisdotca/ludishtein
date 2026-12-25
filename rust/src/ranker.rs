@@ -26,7 +26,7 @@ use options::{Normalize, Own};
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{Ranked, Ranker};
+/// use ludishtein::{Ranked, Ranker};
 ///
 /// let provinces = Ranker::new(&["Ontario", "Quebec"]);
 /// assert_eq!(provinces.best("Quebec City", None), Some(Ranked { index: 1, score: 90.0 }));
@@ -60,7 +60,7 @@ enum List {
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::Ranker;
+/// use ludishtein::Ranker;
 ///
 /// let cities = ["Saint John, New Brunswick", "St. John's, Newfoundland", "Victoria, British Columbia"];
 /// let ranker = Ranker::new(&cities);
@@ -97,7 +97,7 @@ impl Ranker {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::Ranker;
+    /// use ludishtein::Ranker;
     ///
     /// let teams = Ranker::new(&["Toronto Maple Leafs", "Montreal Canadiens", "Toronto Raptors"]);
     /// assert_eq!(teams.best("leafs toronto", None).unwrap().index, 0);
@@ -117,7 +117,7 @@ impl Ranker {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::{RankOptions, Ranker, Scorer};
+    /// use ludishtein::{RankOptions, Ranker, Scorer};
     ///
     /// let options = RankOptions::new().score(Scorer::Ratio);
     /// let provinces = Ranker::with_options(&["Ontario", "Quebec"], options);
@@ -145,7 +145,7 @@ impl Ranker {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::Ranker;
+    /// use ludishtein::Ranker;
     ///
     /// assert_eq!(Ranker::new(&["Ontario", "Quebec"]).len(), 2);
     /// ```
@@ -162,7 +162,7 @@ impl Ranker {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::Ranker;
+    /// use ludishtein::Ranker;
     ///
     /// assert!(Ranker::new::<&str>(&[]).is_empty());
     /// ```
@@ -179,7 +179,7 @@ impl Ranker {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::Ranker;
+    /// use ludishtein::Ranker;
     ///
     /// let provinces = Ranker::new(&["Ontario", "Quebec", "Manitoba"]);
     /// assert_eq!(provinces.best("manitoba canada", 50.0).unwrap().index, 2);
@@ -202,7 +202,7 @@ impl Ranker {
     /// # Examples
     ///
     /// ```
-    /// use ludishtein_match::Ranker;
+    /// use ludishtein::Ranker;
     ///
     /// let teams = ["Toronto Maple Leafs", "Montreal Canadiens", "Toronto Raptors"];
     /// let ranker = Ranker::new(&teams);

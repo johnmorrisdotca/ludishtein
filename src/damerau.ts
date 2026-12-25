@@ -136,7 +136,7 @@ function manyWords(a: Uint16Array, start: number, n: number, b: Uint16Array, m: 
  *
  * @example
  * ```ts
- * import { damerauDistance, distance, osaDistance } from "@johnmorrisdotca/ludishtein-match";
+ * import { damerauDistance, distance, osaDistance } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(damerauDistance("ca", "abc"), osaDistance("ca", "abc"), distance("ca", "abc"));
  * // 2 3 3

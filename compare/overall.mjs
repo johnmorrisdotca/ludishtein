@@ -15,7 +15,7 @@ import { SEED, seeded } from "./random-texts.mjs";
 import { FILE, FOLDER, provisional, read, systemOf } from "./results.mjs";
 
 export const { jobs: JOBS } = JSON.parse(readFileSync(new URL("./weights.json", import.meta.url), "utf8"));
-const OURS = "ludishtein-match";
+const OURS = "ludishtein";
 // Only a package that can do all of these has an overall rank.
 const MAIN = ["list", "strings", "limits"];
 // How many random sets of weights the ranking is tried with.
@@ -142,7 +142,7 @@ export function headToHead(tests, names) {
           : all.filter((one) => one.has(row) && one.has(column)).map((one) => one.get(column) / one.get(row));
       if (!shared.length) return null;
       const by = mean(shared.map((times) => [times, 1]));
-      // Rounded against ludishtein-match, like the scores.
+      // Rounded against ludishtein, like the scores.
       const average = shown(Math.max(by, 1 / by), isOurs(by > 1 ? column : row));
       return [shared.filter((times) => times > 1).length, shared.length, by > 1 ? average : -average];
     }),
@@ -158,7 +158,7 @@ function sameOrder(packages, other) {
   };
 }
 
-/** The tests of some benchmarks of the npm packages. Of the ways to call ludishtein-match, the fastest right one counts. */
+/** The tests of some benchmarks of the npm packages. Of the ways to call ludishtein, the fastest right one counts. */
 const testsOf = (benchmarks, names) =>
   names.flatMap((name) =>
     (benchmarks[name]?.tasks ?? []).map((task, at) => {
@@ -175,7 +175,7 @@ const testsOf = (benchmarks, names) =>
     }),
   );
 
-// The score as it is shown everywhere: rounded up for ludishtein-match and down for the others.
+// The score as it is shown everywhere: rounded up for ludishtein and down for the others.
 const shown = (score, ours) => {
   const scale = score < 10 ? 100 : score < 100 ? 10 : 1;
   return (ours ? Math.ceil : Math.floor)(Number((score * scale).toPrecision(12))) / scale;
@@ -206,7 +206,7 @@ function language(id, head, tests, about, own) {
   const ranking = rank(tests);
   const { packages, partial, without, counted } = ranking;
   if (!packages.length) return undefined;
-  // The same ranking without ludishtein-match: each package against the fastest of the others.
+  // The same ranking without ludishtein: each package against the fastest of the others.
   const among = rank(
     Object.fromEntries(
       Object.entries(tests).map(([job, all]) => [

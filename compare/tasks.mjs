@@ -197,7 +197,7 @@ export const BENCHMARKS = {
     tasks: ({ quick }) => Promise.all((quick ? [100] : [1000, 10000]).map(recordsTask)),
   },
   extra: {
-    title: "The measures of ludishtein-match/extra, two strings, one call",
+    title: "The measures of ludishtein/extra, two strings, one call",
     unit: "nanoseconds per call",
     scale: 1e6,
     rapid: ["one", "many"],

@@ -41,8 +41,8 @@ SOFTWARE.
 
 ベンチマークには、ほかのパッケージの単語リストを使っています。[Kotoba](https://github.com/johnmorrisdotca/kotoba)、[Jisho](https://github.com/johnmorrisdotca/jisho)、[Nanori](https://github.com/johnmorrisdotca/nanori)、[Kuni](https://github.com/johnmorrisdotca/kuni) です。リストにはそれぞれのライセンスがあり、このパッケージには入っていません。どのリストがどこから来たものかは、[ベンチマーク](comparison.md#単語の出典)にあります。自分のプロジェクトで使うときは、それぞれのライセンス表記を確認してください。
 
-ベンチマークに使う大きな英語の辞書だけは、リポジトリに入っています。インストールするパッケージには入っていません。Kevin Atkinson の SCOWL から作ったもので、[ライセンス表記](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/compare/scowl/Copyright)も同じフォルダーにあります。
+ベンチマークに使う大きな英語の辞書だけは、リポジトリに入っています。インストールするパッケージには入っていません。Kevin Atkinson の SCOWL から作ったもので、[ライセンス表記](https://github.com/johnmorrisdotca/ludishtein/blob/main/compare/scowl/Copyright)も同じフォルダーにあります。
 
 ## 協力してくださる方へ
 
-送っていただいたコードや文章も、同じライセンスで公開します。くわしくは [CONTRIBUTING.md](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/CONTRIBUTING.md)（英語）をご覧ください。
+送っていただいたコードや文章も、同じライセンスで公開します。くわしくは [CONTRIBUTING.md](https://github.com/johnmorrisdotca/ludishtein/blob/main/CONTRIBUTING.md)（英語）をご覧ください。

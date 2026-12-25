@@ -1,6 +1,6 @@
 {
   "packages": {
-    "ludishtein-match": {"package":"@johnmorrisdotca/ludishtein-match","version":"1.0.0","language":"TypeScript","form":"WebAssembly","licence":"MIT","dependencies":0,"size":56820,"gzipped":22525,"parts":{"distance":{"size":16260,"gzipped":6946},"closest":{"size":19049,"gzipped":8080},"matcher":{"size":25338,"gzipped":10833},"extra":{"size":60915,"gzipped":23371}}},
+    "ludishtein": {"package":"@johnmorrisdotca/ludishtein","version":"1.0.0","language":"TypeScript","form":"WebAssembly","licence":"MIT","dependencies":0,"size":56820,"gzipped":22525,"parts":{"distance":{"size":16260,"gzipped":6946},"closest":{"size":19049,"gzipped":8080},"matcher":{"size":25338,"gzipped":10833},"extra":{"size":60915,"gzipped":23371}}},
     "fastest-levenshtein": {"package":"fastest-levenshtein","version":"1.0.16","language":"TypeScript","licence":"MIT","dependencies":0,"size":2154,"gzipped":1005},
     "js-levenshtein": {"package":"js-levenshtein","version":"1.1.6","language":"JavaScript","licence":"MIT","dependencies":0,"size":1445,"gzipped":757},
     "leven": {"package":"leven","version":"4.1.0","language":"JavaScript","licence":"MIT","dependencies":0,"size":1178,"gzipped":603},
@@ -26,7 +26,7 @@
     "RapidFuzz": {"package":"rapidfuzz","version":"4.0.1","language":"C++","form":"Python","dependencies":0,"size":4763835,"gzipped":1290801,"compiled":1227227,"whole":true}
   },
   "features": {
-    "ludishtein-match": {"measures":["levenshtein","osa","damerau","indel","lcs","hamming","jaro","jaroWinkler","similarity","ratio","partialRatio","tokenSortRatio","tokenSetRatio","tokenRatio","partialTokenSortRatio","partialTokenSetRatio","partialTokenRatio","weightedRatio","quickRatio","commonSubstring","ratcliffObershelp","smithWaterman","needlemanWunsch","gotoh","dice","dicePairs","jaccard","jaccardPairs","cosine","cosinePairs","overlap","tversky","bagDistance","mongeElkan","matchRating","commonPrefix","commonSuffix","lengthSimilarity","sift4"],"does":["closest","prepared","several","swaps","folded","duplicates","ranking","records","operations","limited","told","byName","share","types","page"]},
+    "ludishtein": {"measures":["levenshtein","osa","damerau","indel","lcs","hamming","jaro","jaroWinkler","similarity","ratio","partialRatio","tokenSortRatio","tokenSetRatio","tokenRatio","partialTokenSortRatio","partialTokenSetRatio","partialTokenRatio","weightedRatio","quickRatio","commonSubstring","ratcliffObershelp","smithWaterman","needlemanWunsch","gotoh","dice","dicePairs","jaccard","jaccardPairs","cosine","cosinePairs","overlap","tversky","bagDistance","mongeElkan","matchRating","commonPrefix","commonSuffix","lengthSimilarity","sift4"],"does":["closest","prepared","several","swaps","folded","duplicates","ranking","records","operations","limited","told","byName","share","types","page"]},
     "fastest-levenshtein": {"measures":["levenshtein"],"does":["closest","types","page"]},
     "js-levenshtein": {"measures":["levenshtein"],"does":["page"]},
     "leven": {"measures":["levenshtein"],"does":["closest","limited","types","page"]},
@@ -52,7 +52,7 @@
     "RapidFuzz": {"measures":["levenshtein","osa","damerau","indel","lcs","hamming","jaro","jaroWinkler","ratio","partialRatio","tokenSortRatio","tokenSetRatio","tokenRatio","partialTokenSortRatio","partialTokenSetRatio","partialTokenRatio","weightedRatio","quickRatio","similarity","smithWaterman","commonPrefix","commonSuffix"],"does":["closest","prepared","several","duplicates","swaps","folded","ranking","operations","limited","told","many","cores","share"]}
   },
   "tests": {
-    "ludishtein-match": {"at":"1.0.0","tests":366},
+    "ludishtein": {"at":"1.0.0","tests":366},
     "fastest-levenshtein": {"repository":"ka-weihe/fastest-levenshtein","at":"HEAD","tests":2},
     "js-levenshtein": {"repository":"gustf/js-levenshtein","at":"1.1.6","tests":1},
     "leven": {"repository":"sindresorhus/leven","at":"4.1.0","tests":3},

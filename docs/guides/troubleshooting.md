@@ -42,7 +42,7 @@ The entry at that index is `null`, a number or an object. Pass strings: `rows.ma
 Often this means that the options were passed in the place of the limit. In `closest` they are the fourth argument:
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("psuh", ["pull", "push"], Number.POSITIVE_INFINITY, { swaps: true })?.word);
 // push
@@ -58,7 +58,7 @@ The limit is negative or `NaN`. A number field that is empty often reads as `NaN
 
 ## "require() of ES Module … not supported"
 
-Your Node is older than 22.12. Update it, or use `await import("@johnmorrisdotca/ludishtein-match")`.
+Your Node is older than 22.12. Update it, or use `await import("@johnmorrisdotca/ludishtein")`.
 
 ## It is slow
 
@@ -68,4 +68,4 @@ Your Node is older than 22.12. Update it, or use `await import("@johnmorrisdotca
 
 ## Something else
 
-[Open an issue](https://github.com/johnmorrisdotca/ludishtein-match/issues) with the list, the query and the result you expected.
+[Open an issue](https://github.com/johnmorrisdotca/ludishtein/issues) with the list, the query and the result you expected.

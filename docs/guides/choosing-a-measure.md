@@ -33,7 +33,7 @@ A distance counts edits. 0 means that the strings are the same, and a higher num
 - `damerauDistance` (Damerau-Levenshtein): the same, but the swapped characters may be edited again.
 
 ```ts
-import { damerauDistance, distance, osaDistance } from "@johnmorrisdotca/ludishtein-match";
+import { damerauDistance, distance, osaDistance } from "@johnmorrisdotca/ludishtein";
 
 console.log(distance("psuh", "push"), osaDistance("psuh", "push"), damerauDistance("psuh", "push"));
 // 2 1 1
@@ -47,7 +47,7 @@ console.log(distance("ca", "abc"), osaDistance("ca", "abc"), damerauDistance("ca
 - `hammingDistance`: replace only. For codes of the same length, such as serial numbers.
 
 ```ts
-import { hammingDistance, indelDistance } from "@johnmorrisdotca/ludishtein-match";
+import { hammingDistance, indelDistance } from "@johnmorrisdotca/ludishtein";
 
 console.log(indelDistance("kitten", "sitting"), hammingDistance("AB-1024", "AB-1204"));
 // 5 2
@@ -60,7 +60,7 @@ Some indexes need a distance that keeps the [triangle rule](learn-damerau-levens
 `lcsLength` counts the most characters that both strings have in the same order, with or without others between them. A higher number means that they are more similar.
 
 ```ts
-import { lcsLength } from "@johnmorrisdotca/ludishtein-match";
+import { lcsLength } from "@johnmorrisdotca/ludishtein";
 
 console.log(lcsLength("kitten", "sitting"));
 // 4
@@ -73,7 +73,7 @@ console.log(lcsLength("kitten", "sitting"));
 - `jaroWinkler`: the same, with a higher score for a common prefix, because people seldom get the first letters wrong.
 
 ```ts
-import { jaro, jaroWinkler, similarity } from "@johnmorrisdotca/ludishtein-match";
+import { jaro, jaroWinkler, similarity } from "@johnmorrisdotca/ludishtein";
 
 for (const measure of [similarity, jaro, jaroWinkler]) console.log(measure.name, measure("Martha", "Marhta").toFixed(2));
 // similarity 0.67
@@ -99,9 +99,9 @@ Alignment, n-grams, names that sound alike and a few others are in a second impo
 
 <!-- bench:measures -->
 
-Nanoseconds for each pair. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Nanoseconds for each pair. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
-| Task | ludishtein-match | Fastest of the others | RapidFuzz at its best | ludishtein-match is |
+| Task | ludishtein | Fastest of the others | RapidFuzz at its best | ludishtein is |
 | --- | ---: | ---: | ---: | ---: |
 | Levenshtein, words | **16.5** | levenjs 18.2 | RapidFuzz (many at once) 38.5 · 2.3× faster | **1.1× faster** |
 | Levenshtein, names | **38.0** | levenjs 40.3 | RapidFuzz (many at once) 60.0 · 1.5× faster | **about the same** |
@@ -140,7 +140,7 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | Levenshtein | OSA (a swap as one edit) | Damerau-Levenshtein | Indel |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **38.0** | **43.5** | **68.1** | **36.7** |
+| **ludishtein** | TypeScript, WebAssembly | **38.0** | **43.5** | **68.1** | **36.7** |
 | levenjs | JavaScript | 40.3 · about the same | – | – | – |
 | fastest-levenshtein | TypeScript | 58.3 · 1.5× faster | – | – | – |
 | RapidFuzz (many at once) | C++, Python | 60.0 · 1.5× faster | 60.0 · 1.3× faster | 217 · 3.1× faster | 48.1 · 1.3× faster |
@@ -159,7 +159,7 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 | Package | Written in | LCSseq | Hamming | Jaro | Jaro-Winkler |
 | --- | --- | ---: | ---: | ---: | ---: |
 | RapidFuzz (many at once) | C++, Python | 48.8 · 1.3× faster | 13.0 · 2.1× slower | 69.6 · 1.1× faster | 73.1 · 1.1× faster |
-| **ludishtein-match** | TypeScript, WebAssembly | **35.5** | **27.3** | **61.9** | **63.7** |
+| **ludishtein** | TypeScript, WebAssembly | **35.5** | **27.3** | **61.9** | **63.7** |
 | RapidFuzz (one at a time) | C++, Python | 70.5 · 1.9× faster | 36.7 · 1.3× faster | 171 · 2.7× faster | 175 · 2.7× faster |
 | talisman | JavaScript | – | 25.1 · about the same | 228 · 3.6× faster | 229 · 3.5× faster |
 | rapidfuzz-js | TypeScript | 73.3 · 2.0× faster | 38.2 · 1.3× faster | 241 · 3.8× faster | 245 · 3.8× faster |

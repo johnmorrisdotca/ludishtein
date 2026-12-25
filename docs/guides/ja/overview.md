@@ -5,7 +5,7 @@ order: 1
 description: "このライブラリでできること、インストール、最初の例、速さ、次に読むページ。"
 ---
 
-Ludishtein Match（LDM）は、入力にいちばん近い単語をリストの中から探す、JavaScript と TypeScript 用のあいまい検索ライブラリです。[C++、Python、Rust 版](languages.md)もあります。たとえば `comit` と入力されたとき、リストに `commit` があれば、`commit` を見つけ、二つが何文字違うかを返します。
+Ludishtein は、入力にいちばん近い単語をリストの中から探す、JavaScript と TypeScript 用のあいまい検索ライブラリです。[C++、Python、Rust 版](languages.md)もあります。たとえば `comit` と入力されたとき、リストに `commit` があれば、`commit` を見つけ、二つが何文字違うかを返します。
 
 名前は冗談で、レーベンシュタイン距離を[「とんでもない速さ」](questions.md#名前の由来は何ですか)で計算する、という意味です。
 
@@ -30,7 +30,7 @@ Ludishtein Match（LDM）は、入力にいちばん近い単語をリストの�
 
 <!-- bench:everyday -->
 
-| 処理 | ludishtein-match | fastest-levenshtein | ludishtein-match は | 違いを感じるか |
+| 処理 | ludishtein | fastest-levenshtein | ludishtein は | 違いを感じるか |
 | --- | ---: | ---: | ---: | ---: |
 | 二つの単語を比べる | **0.01 ミリ秒未満** | 0.01 ミリ秒未満 | 1.6 倍速い | いいえ。どちらも一瞬です |
 | 英単語 20,377 語から、いちばん近い単語を探す | **0.01 ミリ秒未満** | 0.502 ミリ秒 | 682 倍速い | いいえ。どちらも一瞬です |
@@ -49,7 +49,7 @@ Ludishtein Match（LDM）は、入力にいちばん近い単語をリストの�
 ## インストール
 
 ```sh
-npm install @johnmorrisdotca/ludishtein-match
+npm install @johnmorrisdotca/ludishtein
 ```
 
 ほかの言語のコマンドと、ビルドしないウェブページでの使い方は、[インストール](installation.md)にあります。
@@ -57,7 +57,7 @@ npm install @johnmorrisdotca/ludishtein-match
 ## 使い方
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["add", "commit", "push", "pull"]);
 
@@ -79,9 +79,9 @@ console.log(didYouMean("xyzzy", 2));
 
 英単語 20,377 語から、入力にいちばん近い単語を、2 文字違いまでの範囲で探します。時間は入力 1 語あたりです。
 
-| ライブラリ | 言語 | 時間 | ludishtein-match は |
+| ライブラリ | 言語 | 時間 | ludishtein は |
 | --- | --- | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | 0.514 µs |  |
+| **ludishtein** | TypeScript, WebAssembly | 0.514 µs |  |
 | RapidFuzz（全コア） | C++, Python | 3.24 µs | **6.3 倍速い** |
 | symspell-ts | TypeScript | 20.0 µs | **39 倍速い** |
 | node-symspell | JavaScript | 22.6 µs | **43 倍速い** |
@@ -104,7 +104,7 @@ console.log(didYouMean("xyzzy", 2));
 | string-metrics-wasm | Rust, WebAssembly | 1,139 µs | **2,217 倍速い** |
 | rapid-fuzzy | Rust, native | 1,359 µs | **2,644 倍速い** |
 
-かなで書いた日本語 23,101 語では、ここでも ludishtein-match が最速で、次の RapidFuzz（全コア）の 4.8 倍の速さです。
+かなで書いた日本語 23,101 語では、ここでも ludishtein が最速で、次の RapidFuzz（全コア）の 4.8 倍の速さです。
 
 単語の出典：英単語：SCOWL（独自のライセンス）、`@johnmorrisdotca/kotoba` 1.15.1。日本語の単語（かな）：JMdict（CC BY-SA 4.0）、`@johnmorrisdotca/jisho` 2.13.0。
 

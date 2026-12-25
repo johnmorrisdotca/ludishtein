@@ -8,7 +8,7 @@ import { Best, type Part, partOf, search } from "./search.js";
  *
  * @example
  * ```ts
- * import { ranker, type Ranked } from "@johnmorrisdotca/ludishtein-match";
+ * import { ranker, type Ranked } from "@johnmorrisdotca/ludishtein";
  *
  * const found: Ranked | undefined = ranker(["Ontario", "Quebec"])("Quebec City");
  * console.log(found);
@@ -28,7 +28,7 @@ export interface Ranked {
  *
  * @example
  * ```ts
- * import { fold, ranker, tokenSortRatio, type RankOptions } from "@johnmorrisdotca/ludishtein-match";
+ * import { fold, ranker, tokenSortRatio, type RankOptions } from "@johnmorrisdotca/ludishtein";
  *
  * const names: RankOptions = { score: tokenSortRatio, normalize: fold };
  * console.log(ranker(["Gabrielle Roy", "Réjean Ducharme"], names)("DUCHARME REJEAN"));
@@ -52,7 +52,7 @@ export interface RankOptions {
  *
  * @example
  * ```ts
- * import { ranker, type Ranker } from "@johnmorrisdotca/ludishtein-match";
+ * import { ranker, type Ranker } from "@johnmorrisdotca/ludishtein";
  *
  * const teams: Ranker = ranker(["Toronto Maple Leafs", "Montreal Canadiens", "Toronto Raptors"]);
  * console.log(teams("maple leafs toronto")?.word);
@@ -97,7 +97,7 @@ export interface Ranker {
  *
  * @example
  * ```ts
- * import { ranker } from "@johnmorrisdotca/ludishtein-match";
+ * import { ranker } from "@johnmorrisdotca/ludishtein";
  *
  * const cities = ranker(["Saint John, New Brunswick", "St. John's, Newfoundland", "Victoria, British Columbia"]);
  * console.log(cities("st johns newfoundland"));

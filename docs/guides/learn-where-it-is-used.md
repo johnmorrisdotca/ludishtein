@@ -81,7 +81,7 @@ Typing leaves its own traces too. A study of keystrokes found that swapping whol
 **Emoji.** 🍣 looks like one character. JavaScript stores it as two units. A family of three, 👩‍👩‍👧, is 8 units. This library counts units, as JavaScript's own `length` does, so replacing one emoji with another can count as 1 edit or as more. [Notes and limitations](notes-and-limits.md#what-counts-as-a-character) says what that means.
 
 ```ts
-import { distance, fold, osaDistance } from "@johnmorrisdotca/ludishtein-match";
+import { distance, fold, osaDistance } from "@johnmorrisdotca/ludishtein";
 
 console.log(distance("résumé", "resume"), distance(fold("résumé"), fold("resume")));
 // 2 0

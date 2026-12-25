@@ -4,7 +4,7 @@
 
 The parts are lookup, several, duplicates, pairs, tables and ranking. Without any it runs them all, each in a process of
 its own, and writes one JSON file for each. RapidFuzz and NumPy have to be installed. `--package` is a folder with a
-built `ludishtein_match` in it, for when that is not installed. `--lists` is a folder with english.txt and japanese.txt,
+built `ludishtein` in it, for when that is not installed. `--lists` is a folder with english.txt and japanese.txt,
 `site` of this repository if it is left out. `run.sh` in this folder sets up all of it.
 
 RapidFuzz is measured in every way that it documents for a job, and the fastest one counts. The packages take turns, and
@@ -567,7 +567,7 @@ def main():
         return
     if given.package:
         sys.path.insert(0, given.package)
-    import ludishtein_match as lm
+    import ludishtein as lm
     import rapidfuzz
     from rapidfuzz import process
     from rapidfuzz.distance import Levenshtein
@@ -576,7 +576,7 @@ def main():
     benchmark = Benchmark(part, given.only)
     before = load()
     print(
-        f"{part}: ludishtein-match, the fastest call of RapidFuzz {rapidfuzz.__version__}, and how many times as long "
+        f"{part}: ludishtein, the fastest call of RapidFuzz {rapidfuzz.__version__}, and how many times as long "
         f"that takes. Load {before} on {os.cpu_count()} cores."
     )
     PARTS[part](benchmark, lm, process, Levenshtein.distance)

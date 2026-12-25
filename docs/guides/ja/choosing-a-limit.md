@@ -16,7 +16,7 @@ description: "単語の長さに合わせて何文字違いまで許すか、候
 | 6 以上 | 2 | 2 文字違っていても、元の単語がわかる。 |
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const limitFor = (typed: string) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
 const didYouMean = matcher(["cp", "ls", "mkdir", "touch"], { swaps: true });
@@ -77,7 +77,7 @@ Elasticsearch も、fuzziness を `AUTO` にすると[同じ区切り](https://w
 同じ近さの単語がいくつかあるときは、リストで先にあるものが返ります。よく使う単語を、リストの前のほうに置いてください。同じ近さの単語をすべて出すには、次のようにします。
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["cat", "cot", "cut", "dog"]);
 const best = didYouMean("cit", 1);
@@ -91,7 +91,7 @@ if (best) console.log(didYouMean.search("cit", Number.POSITIVE_INFINITY, best.di
 `similarity` は、類似度を 0 から 1 の数で返します。単語の長さに対する割合で考えたいときに使います。文どうしを比べるときや、長い文の中の一部と比べるときは、上限ではなく[スコア](scores-and-ranking.md)を使ってください。
 
 ```ts
-import { similarity } from "@johnmorrisdotca/ludishtein-match";
+import { similarity } from "@johnmorrisdotca/ludishtein";
 
 console.log(similarity("commt", "commit").toFixed(2));
 // 0.83

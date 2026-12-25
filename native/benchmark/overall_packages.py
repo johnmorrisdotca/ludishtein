@@ -42,8 +42,8 @@ def cut(call, first, second):
     return lambda n: [call(a, b) for a, b in zip(first[:n], second[:n])]
 
 
-def ludishtein_match(kind, limit, hint, first, second):
-    import ludishtein_match as lm
+def ludishtein(kind, limit, hint, first, second):
+    import ludishtein as lm
 
     if kind in ("closest", "closest_osa"):
         matcher = lm.Matcher(second, swaps=kind == "closest_osa")
@@ -548,7 +548,7 @@ def stringzilla(kind, limit, hint, first, second):
 
 
 PYTHON = {
-    "ludishtein-match": ludishtein_match,
+    "ludishtein": ludishtein,
     "RapidFuzz": rapidfuzz,
     "Levenshtein": levenshtein,
     "jellyfish": jellyfish,
@@ -567,7 +567,7 @@ PYTHON = {
     "rustfuzz": rustfuzz,
 }
 CPP = (
-    "ludishtein-match",
+    "ludishtein",
     "rapidfuzz-cpp",
     "edlib",
     "StringZilla",
@@ -579,7 +579,7 @@ CPP = (
 )
 # The language that does the work, as each package's own page says.
 WRITTEN = {
-    "ludishtein-match": "C++",
+    "ludishtein": "C++",
     "RapidFuzz": "C++",
     "Levenshtein": "C++",
     "jellyfish": "Rust",

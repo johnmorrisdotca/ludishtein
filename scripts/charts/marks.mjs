@@ -72,7 +72,7 @@ export function scaleLabels({ at, ticks }, y, symbol) {
 
 export function legend(names, t, extra = []) {
   const parts = [];
-  if (names.some(isOurs)) parts.push([dot(0, 0, "ludishtein-match"), OURS]);
+  if (names.some(isOurs)) parts.push([dot(0, 0, "ludishtein"), OURS]);
   for (const [name, label] of [
     [RAPID, t("RapidFuzz (many at once)", "RapidFuzz（まとめて計算）")],
     [RAPID_ONE, t("RapidFuzz (one at a time)", "RapidFuzz（1組ずつ）")],

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 import { computed, ref, useTemplateRef } from "vue";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });

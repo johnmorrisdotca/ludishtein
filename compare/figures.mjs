@@ -1,5 +1,5 @@
 // What the graphs, the tables and the pages call a package, and how they write a number. Nothing here reads a file, so the site uses it too.
-export const OURS = "ludishtein-match";
+export const OURS = "ludishtein";
 export const RAPID = "RapidFuzz, many at once";
 export const RAPID_ONE = "RapidFuzz, one at a time";
 export const RAPID_ALL = "RapidFuzz, all cores";

@@ -1,6 +1,6 @@
 //! The closest words of a list, and its near-duplicates.
 
-use ludishtein_match::*;
+use ludishtein::*;
 
 use crate::plain;
 use crate::random::{Random, ALPHABETS};

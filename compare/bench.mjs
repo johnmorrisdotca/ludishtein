@@ -1,11 +1,11 @@
-// Measures ludishtein-match and other packages that do the same work. The rules are in README.md, beside this file.
+// Measures ludishtein and other packages that do the same work. The rules are in README.md, beside this file.
 //
 //   node compare/bench.mjs                              every benchmark
 //   node compare/bench.mjs real-lists modes             some of them: the names are in tasks.mjs and theirs.mjs
 //   node compare/bench.mjs --python <python with rapidfuzz and numpy>
 //   node compare/bench.mjs --words <a file of words>    a list of your own in place of the large dictionary, one word on each line
 //   node compare/bench.mjs --machine "Apple M5 Max"     what to call this computer, where the system does not know
-//   node compare/bench.mjs --only ludishtein-match,leven
+//   node compare/bench.mjs --only ludishtein,leven
 //   node compare/bench.mjs --packages <your.mjs>      add packages of your own, written as in packages.mjs
 //   node compare/bench.mjs --save results.json          keep the results; benchmarks already in the file are kept unless run again
 //   node compare/bench.mjs --resume --save <file>       go on where a run was stopped

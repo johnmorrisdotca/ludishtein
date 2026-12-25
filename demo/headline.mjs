@@ -9,9 +9,9 @@ const LANGUAGES = { "string-metrics-wasm (Rust)": "Rust (WebAssembly)", "rapidfu
 const { machine, browser, date, outcomes } = JSON.parse(
   readFileSync(new URL("recorded.json", import.meta.url), "utf8"),
 );
-const ours = outcomes[TEST].results.find(({ name }) => name === "ludishtein-match").perSecond;
+const ours = outcomes[TEST].results.find(({ name }) => name === "ludishtein").perSecond;
 const others = outcomes[TEST].results
-  .filter(({ name, wrong }) => name !== "ludishtein-match" && !wrong)
+  .filter(({ name, wrong }) => name !== "ludishtein" && !wrong)
   .map(({ name, perSecond }) => {
     const times = ours / perSecond;
     const scale = times < 10 ? 10 : 1;

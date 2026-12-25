@@ -12,7 +12,7 @@ The Levenshtein distance: the fewest characters to add, remove or replace to tur
 
 With `max_distance` it can stop early. When the distance is more than that, it returns `max_distance + 1`.
 
->>> from ludishtein_match import distance
+>>> from ludishtein import distance
 >>> distance("kitten", "sitting")
 3
 >>> distance("Vancouver", "Saskatoon", 2)
@@ -25,7 +25,7 @@ The Levenshtein distance with a swap of two adjacent characters as one edit (opt
 
 With `max_distance` it can stop early. When the distance is more than that, it returns `max_distance + 1`.
 
->>> from ludishtein_match import distance, osa_distance
+>>> from ludishtein import distance, osa_distance
 >>> osa_distance("psuh", "push"), distance("psuh", "push")
 (1, 2)
 )",
@@ -36,7 +36,7 @@ The full Damerau-Levenshtein distance: the fewest characters to add, remove or r
 
 Unlike in `osa_distance`, characters can be added or removed between two that were swapped.
 
->>> from ludishtein_match import damerau_distance, distance, osa_distance
+>>> from ludishtein import damerau_distance, distance, osa_distance
 >>> damerau_distance("ca", "abc"), osa_distance("ca", "abc"), distance("ca", "abc")
 (2, 3, 3)
 )",
@@ -45,7 +45,7 @@ Unlike in `osa_distance`, characters can be added or removed between two that we
 
 The fewest characters to add or remove to turn one string into the other. Replacing a character counts as two edits.
 
->>> from ludishtein_match import indel_distance
+>>> from ludishtein import indel_distance
 >>> indel_distance("kitten", "sitting")
 5
 )",
@@ -55,7 +55,7 @@ The fewest characters to add or remove to turn one string into the other. Replac
 The length of the longest common subsequence: the most characters that both strings have in the same order, with or
 without others between them.
 
->>> from ludishtein_match import lcs_length
+>>> from ludishtein import lcs_length
 >>> lcs_length("Saskatoon", "Saskatchewan")
 7
 )",
@@ -64,7 +64,7 @@ without others between them.
 
 The number of positions with a different character. If one string is longer, each of its extra characters counts as one.
 
->>> from ludishtein_match import hamming_distance
+>>> from ludishtein import hamming_distance
 >>> hamming_distance("V8W 1P6", "V8V 1P5"), hamming_distance("commit", "commits")
 (2, 1)
 )",
@@ -73,7 +73,7 @@ The number of positions with a different character. If one string is longer, eac
 
 The similarity of two strings, 0 to 1: 1 minus the Levenshtein distance divided by the longer length.
 
->>> from ludishtein_match import similarity
+>>> from ludishtein import similarity
 >>> similarity("Toronto", "Toronto"), round(similarity("Taranto", "Toronto"), 3), similarity("abc", "xyz")
 (1.0, 0.714, 0.0)
 )",
@@ -84,7 +84,7 @@ The Jaro similarity, 0 to 1, made for matching the names of people.
 
 It counts the characters that both have at about the same position, and lowers the score for those in another order.
 
->>> from ludishtein_match import jaro
+>>> from ludishtein import jaro
 >>> round(jaro("Martha", "Marhta"), 3), round(jaro("Dwayne", "Duane"), 3)
 (0.944, 0.822)
 )",
@@ -96,7 +96,7 @@ The Jaro similarity, raised for strings with a common prefix of up to four chara
 Names seldom have a typo at the start. Pairs with a Jaro similarity of 0.7 or less are not raised. `prefix_weight` is
 how much each character of the prefix counts, 0 to 1. The result is never above 1.
 
->>> from ludishtein_match import jaro, jaro_winkler
+>>> from ludishtein import jaro, jaro_winkler
 >>> round(jaro("Tremblay", "Trembley"), 3), round(jaro_winkler("Tremblay", "Trembley"), 3)
 (0.917, 0.95)
 )",
@@ -106,7 +106,7 @@ how much each character of the prefix counts, 0 to 1. The result is never above 
 The similarity of two strings, 0 to 100: twice the length of their longest common subsequence, divided by the length of
 both strings together.
 
->>> from ludishtein_match import ratio
+>>> from ludishtein import ratio
 >>> round(ratio("this is a test", "this is a test!"), 1)
 96.6
 )",
@@ -115,7 +115,7 @@ both strings together.
 
 The same as `ratio`, but 0 if either string is empty, even if both are.
 
->>> from ludishtein_match import quick_ratio, ratio
+>>> from ludishtein import quick_ratio, ratio
 >>> ratio("", ""), quick_ratio("", ""), quick_ratio("abcd", "abxd")
 (100.0, 0.0, 75.0)
 )",
@@ -124,7 +124,7 @@ The same as `ratio`, but 0 if either string is empty, even if both are.
 
 The `ratio` of the shorter string and the most similar part of the longer one.
 
->>> from ludishtein_match import partial_ratio, ratio
+>>> from ludishtein import partial_ratio, ratio
 >>> partial_ratio("Blue Jays", "Toronto Blue Jays"), round(ratio("Blue Jays", "Toronto Blue Jays"), 1)
 (100.0, 69.2)
 )",
@@ -133,7 +133,7 @@ The `ratio` of the shorter string and the most similar part of the longer one.
 
 The `ratio` of two strings with the words of each sorted first, so that the order of the words does not matter.
 
->>> from ludishtein_match import ratio, token_sort_ratio
+>>> from ludishtein import ratio, token_sort_ratio
 >>> token_sort_ratio("Margaret Atwood", "Atwood Margaret"), round(ratio("Margaret Atwood", "Atwood Margaret"), 1)
 (100.0, 53.3)
 )",
@@ -144,7 +144,7 @@ A score for the words that two strings have in common, 0 to 100, in any order.
 
 It is 100 when every word of one string is in the other. A repeated word counts once.
 
->>> from ludishtein_match import token_set_ratio
+>>> from ludishtein import token_set_ratio
 >>> token_set_ratio("Montreal Canadiens", "Canadiens de Montreal")
 100.0
 )",
@@ -153,7 +153,7 @@ It is 100 when every word of one string is in the other. A repeated word counts 
 
 The higher of `token_sort_ratio` and `token_set_ratio`, faster than calling both.
 
->>> from ludishtein_match import token_ratio
+>>> from ludishtein import token_ratio
 >>> token_ratio("Banff National Park", "National Park Banff Alberta")
 100.0
 )",
@@ -162,7 +162,7 @@ The higher of `token_sort_ratio` and `token_set_ratio`, faster than calling both
 
 The `partial_ratio` of two strings with the words of each sorted first.
 
->>> from ludishtein_match import partial_token_sort_ratio
+>>> from ludishtein import partial_token_sort_ratio
 >>> partial_token_sort_ratio("Erie Lake", "Lake Erie Shore")
 100.0
 )",
@@ -171,7 +171,7 @@ The `partial_ratio` of two strings with the words of each sorted first.
 
 100 when two strings have a word in common, otherwise the `partial_ratio` of their sorted words, without repeats.
 
->>> from ludishtein_match import partial_token_set_ratio
+>>> from ludishtein import partial_token_set_ratio
 >>> partial_token_set_ratio("Port Moody", "Moody Blues"), round(partial_token_set_ratio("Regina", "Virginia Woolf"), 1)
 (100.0, 66.7)
 )",
@@ -180,7 +180,7 @@ The `partial_ratio` of two strings with the words of each sorted first.
 
 The higher of `partial_token_sort_ratio` and `partial_token_set_ratio`, faster than calling both.
 
->>> from ludishtein_match import partial_token_ratio
+>>> from ludishtein import partial_token_ratio
 >>> partial_token_ratio("Port Moody", "Moody Blues")
 100.0
 )",
@@ -192,7 +192,7 @@ A good general-purpose score for two strings, 0 to 100.
 It is the highest of `ratio`, `token_ratio` and, when one string is at least 1.5 times as long as the other,
 `partial_ratio` and `partial_token_ratio`. The less strict ones are multiplied by a weight below 1.
 
->>> from ludishtein_match import weighted_ratio
+>>> from ludishtein import weighted_ratio
 >>> weighted_ratio("Atwood Margaret", "Margaret Atwood"), weighted_ratio("Blue Jays", "Toronto Blue Jays")
 (95.0, 90.0)
 )",
@@ -205,7 +205,7 @@ The part of the longer string that is most similar to the shorter one, and its s
 it returns the first. `within` says which string has the part, "first" or "second": it can be either if they are equally
 long.
 
->>> from ludishtein_match import partial_match
+>>> from ludishtein import partial_match
 >>> title = "The Hockey Sweater, by Roch Carrier"
 >>> score, within, start, end = partial_match("Hockey Sweeter", title)
 >>> round(score, 1), within, title[start:end]
@@ -225,7 +225,7 @@ It is a sequence that makes each `EditOperation` when you read it. `list` turns 
 
 Every index is a position in the original strings.
 
->>> from ludishtein_match import edit_operations
+>>> from ludishtein import edit_operations
 >>> for edit in edit_operations("kitten", "sitting"):
 ...     print(edit)
 EditOperation(kind='replace', source_index=0, target_index=0)
@@ -241,7 +241,7 @@ deleted. Useful for showing a diff.
 
 It is a sequence that makes each `EditBlock` when you read it. `list` turns it into an ordinary list.
 
->>> from ludishtein_match import edit_blocks
+>>> from ludishtein import edit_blocks
 >>> source, target = "Winnepeg MB", "Winnipeg"
 >>> for kind, start, end, new_start, new_end in edit_blocks(source, target):
 ...     print(kind, repr(source[start:end]), repr(target[new_start:new_end]))
@@ -259,7 +259,7 @@ on.
 
 Returns a memoryview, which works with `list` and, without a copy, with `numpy.asarray`. `threads=None` uses all cores.
 
->>> from ludishtein_match import distance, score_pairs
+>>> from ludishtein import distance, score_pairs
 >>> list(score_pairs(distance, ["kitten", "Regina"], ["sitting", "Regina"]))
 [3, 0]
 )";
@@ -272,7 +272,7 @@ Applies one of the measures of this package to every string of one list with eve
 Returns a memoryview with two dimensions, which has `tolist` and works without a copy with `numpy.asarray`.
 `threads=None` uses all cores.
 
->>> from ludishtein_match import distance, score_table
+>>> from ludishtein import distance, score_table
 >>> table = score_table(distance, ["push", "pull"], ["push", "pushed", "pulley"])
 >>> table.tolist()
 [[0, 2, 4], [2, 4, 2]]
@@ -285,7 +285,7 @@ inline constexpr const char* closest = R"(closest(query, words, max_distance=Non
 
 The closest word in a list, for a single lookup without an index. For more lookups in the same list, use `Matcher`.
 
->>> from ludishtein_match import closest
+>>> from ludishtein import closest
 >>> closest("Ludishtein", ["Einstein", "Levenshtein", "Rubinstein"])
 Match(word='Levenshtein', index=1, distance=4)
 )";
@@ -296,7 +296,7 @@ inline constexpr const char* near_duplicates =
 
 Every pair of entries within `max_distance` edits of each other, in list order. `threads=None` uses all cores.
 
->>> from ludishtein_match import near_duplicates
+>>> from ludishtein import near_duplicates
 >>> near_duplicates(["Jon Smith", "Mary Jones", "John Smith"], 1)
 [Pair(first=0, second=2, distance=1)]
 )";
@@ -316,7 +316,7 @@ have needed them, and until then the whole list is searched. For 100,000 words, 
 make and 25 to 75 bytes a word. `prepare_for` makes the indexes for up to that many edits at once, so that no lookup has
 to wait for one. None, or more than there are indexes for, makes all of them.
 
->>> from ludishtein_match import Matcher
+>>> from ludishtein import Matcher
 >>> git = Matcher(["add", "commit", "comment", "push"], swaps=True)
 >>> git.closest("psuh")
 Match(word='push', index=3, distance=1)
@@ -330,7 +330,7 @@ inline constexpr const char* matcher_closest = R"(closest($self, /, query, max_d
 The closest word within `max_distance` edits, or at any distance without it. If two words are equally close, it returns
 the first in the list. Returns None when there is no close match.
 
->>> from ludishtein_match import Matcher
+>>> from ludishtein import Matcher
 >>> git = Matcher(["add", "commit", "comment", "push"])
 >>> git.closest("comit", 2)
 Match(word='commit', index=1, distance=1)
@@ -344,7 +344,7 @@ inline constexpr const char* matcher_search = R"(search($self, /, query, count, 
 The closest `count` words, closest first and then in list order. With None as the count, it returns every word within
 `max_distance`.
 
->>> from ludishtein_match import Matcher
+>>> from ludishtein import Matcher
 >>> git = Matcher(["add", "commit", "comment", "push"])
 >>> [match.word for match in git.search("commt", 2)]
 ['commit', 'comment']
@@ -355,7 +355,7 @@ inline constexpr const char* matcher_closest_many = R"(closest_many($self, /, qu
 
 `closest` for many queries in one call, which is faster. `threads=None` uses all cores.
 
->>> from ludishtein_match import Matcher
+>>> from ludishtein import Matcher
 >>> git = Matcher(["add", "commit", "comment", "push"])
 >>> [match.word for match in git.closest_many(["comit", "psh"])]
 ['commit', 'push']
@@ -374,7 +374,7 @@ for names, titles and phrases, where words can be missing, added or in another o
 two strings and returns a number, higher for more similar strings. A distance is lower for those, so it is refused.
 `normalize` is the same as in `Matcher`.
 
->>> from ludishtein_match import Ranker, fold
+>>> from ludishtein import Ranker, fold
 >>> cities = ["Saint John, New Brunswick", "St. John's, Newfoundland", "Victoria, British Columbia"]
 >>> Ranker(cities, normalize=fold).best("newfoundland st johns").word
 "St. John's, Newfoundland"
@@ -386,7 +386,7 @@ inline constexpr const char* ranker_best = R"(best($self, /, query, minimum=None
 The word with the highest score, if that is at least `minimum`. If two words have the same score, it returns the first
 in the list. Returns None when no word reaches `minimum`.
 
->>> from ludishtein_match import Ranker
+>>> from ludishtein import Ranker
 >>> provinces = Ranker(["Ontario", "Quebec"])
 >>> provinces.best("Quebec City")
 Ranked(word='Quebec', index=1, score=90.0)
@@ -400,7 +400,7 @@ inline constexpr const char* ranker_search = R"(search($self, /, query, count, m
 The `count` words with the highest scores, highest first and then in list order. With None as the count, it returns
 every word that reaches `minimum`.
 
->>> from ludishtein_match import Ranker, token_sort_ratio
+>>> from ludishtein import Ranker, token_sort_ratio
 >>> writers = Ranker(["Margaret Atwood", "Alice Munro", "Margaret Laurence"], token_sort_ratio)
 >>> [found.word for found in writers.search("Atwood Margaret", 2)]
 ['Margaret Atwood', 'Margaret Laurence']
@@ -411,7 +411,7 @@ inline constexpr const char* ranker_best_many = R"(best_many($self, /, queries, 
 
 `best` for many queries in one call, which is faster. `threads=None` uses all cores, except with a scorer of your own.
 
->>> from ludishtein_match import Ranker
+>>> from ludishtein import Ranker
 >>> provinces = Ranker(["Ontario", "Quebec"])
 >>> [found.word for found in provinces.best_many(["Quebec City", "Ontari"])]
 ['Quebec', 'Ontario']

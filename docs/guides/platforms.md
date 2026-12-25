@@ -33,15 +33,15 @@ All of them give the same answers, with one exception. Most emoji take up two un
 | React Native | The package needs nothing outside the JavaScript language. |
 | Older browsers | The code is ES2022. Your bundler can compile it for the browsers you support. |
 
-If it does not work on one of them, please [open an issue](https://github.com/johnmorrisdotca/ludishtein-match/issues).
+If it does not work on one of them, please [open an issue](https://github.com/johnmorrisdotca/ludishtein/issues).
 
 ## Speed on each platform
 
 <!-- bench:platforms -->
 
-10,000 words, within 2 edits, in µs, and the distance of two strings of 8 characters, in ns. ludishtein-match against fastest-levenshtein.
+10,000 words, within 2 edits, in µs, and the distance of two strings of 8 characters, in ns. ludishtein against fastest-levenshtein.
 
-| Platform | Engine | Lookup | fastest-levenshtein | ludishtein-match is | Two strings | fastest-levenshtein | ludishtein-match is |
+| Platform | Engine | Lookup | fastest-levenshtein | ludishtein is | Two strings | fastest-levenshtein | ludishtein is |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Node 22.22.0 | V8 12.4.254.21 | **0.476** | 186 | 392× faster | **13.6** | 38.9 | 2.8× faster |
 | Node 24.24.0 | V8 13.6.233.17 | **0.474** | 189 | 398× faster | **14.2** | 38.6 | 2.7× faster |
@@ -65,29 +65,29 @@ Apple M5 Max, 24 December 2026.
 [Installation](installation.md) has the command for each package manager. The import is the same everywhere:
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("ndoe", ["bun", "deno", "node"], 1, { swaps: true })?.word);
 // node
 ```
 
-In Deno you can also import from `npm:@johnmorrisdotca/ludishtein-match`, without installing it first.
+In Deno you can also import from `npm:@johnmorrisdotca/ludishtein`, without installing it first.
 
 ## ES modules and CommonJS
 
 The package is ES modules only. From Node 22.12, `require` loads it as well:
 
 ```js no-check
-const { closest } = require("@johnmorrisdotca/ludishtein-match");
+const { closest } = require("@johnmorrisdotca/ludishtein");
 ```
 
-In an older Node 22, use `await import("@johnmorrisdotca/ludishtein-match")` inside an `async` function.
+In an older Node 22, use `await import("@johnmorrisdotca/ludishtein")` inside an `async` function.
 
 ## From a CDN
 
 ```html
 <script type="module">
-  import { closest } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein-match@1/+esm";
+  import { closest } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein@1/+esm";
 
   console.log(closest("Otawa", ["Halifax", "Ottawa", "Toronto"]).word);
 </script>
@@ -100,7 +100,7 @@ There is no build that adds a global variable for a `<script>` without `type="mo
 Create the matcher for a very long list in a worker, so that the page does not freeze while the index is built. This is `worker.js`:
 
 ```js no-check
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 let didYouMean;
 

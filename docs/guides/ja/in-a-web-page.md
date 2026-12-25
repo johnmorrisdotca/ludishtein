@@ -25,7 +25,7 @@ description: "入力欄の下に「もしかして」を出す例。script タ�
   <p id="hint" role="status"></p>
 
   <script type="module">
-    import { fold, matcher } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein-match@1/+esm";
+    import { fold, matcher } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein@1/+esm";
 
     const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
     const limitFor = (typed) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
@@ -59,7 +59,7 @@ URL の `@1` は、バージョン 1 の中でいちばん新しいものを指�
 パッケージをインストールし、名前で import します。次は [Vite](https://vite.dev/) 用の `main.ts` です。webpack、Rollup、Parcel、esbuild でも、特別な設定はいりません。HTML には、上の例と同じ `<input id="city">` と `<p id="hint" role="status">` を置きます。
 
 ```ts no-run
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
 const limitFor = (typed: string) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
@@ -87,7 +87,7 @@ city.addEventListener("input", () => {
 
 ```tsx tab="React"
 import { useRef, useState } from "react";
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
 const limitFor = (typed: string) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
@@ -121,7 +121,7 @@ export function CityField() {
 ```vue tab="Vue"
 <script setup lang="ts">
 import { computed, ref, useTemplateRef } from "vue";
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
 const limitFor = (typed: string) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
@@ -149,7 +149,7 @@ function use(word: string) {
 
 ```svelte tab="Svelte"
 <script lang="ts">
-  import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+  import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
   const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
   const limitFor = (typed: string) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
@@ -175,7 +175,7 @@ function use(word: string) {
 
 ```ts no-check tab="Angular"
 import { Component, computed, signal } from "@angular/core";
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
 const limitFor = (typed: string) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);
@@ -240,11 +240,11 @@ export class CityFieldComponent {
 | fastest-damerau-levenshtein | 2.0.3 | TypeScript | 2.96 | 0.27× | 0 | MIT |
 | symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.48× | 0 | MIT |
 | liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.50× | 0 | MIT |
-| **ludishtein-match**（`distance` だけ） | 1.0.0 | TypeScript, WebAssembly | 6.95 | 0.64× | 0 | MIT |
-| **ludishtein-match**（`closest` だけ） | 1.0.0 | TypeScript, WebAssembly | 8.08 | 0.75× | 0 | MIT |
-| **ludishtein-match**（`matcher` だけ） | 1.0.0 | TypeScript, WebAssembly | 10.8 | 1.0× | 0 | MIT |
+| **ludishtein**（`distance` だけ） | 1.0.0 | TypeScript, WebAssembly | 6.95 | 0.64× | 0 | MIT |
+| **ludishtein**（`closest` だけ） | 1.0.0 | TypeScript, WebAssembly | 8.08 | 0.75× | 0 | MIT |
+| **ludishtein**（`matcher` だけ） | 1.0.0 | TypeScript, WebAssembly | 10.8 | 1.0× | 0 | MIT |
 | rapidfuzz-js | 0.13.0 | TypeScript | 19.6 | 1.8× | 0 | MIT |
-| **ludishtein-match**（全部） | 1.0.0 | TypeScript, WebAssembly | 22.5 | 2.1× | 0 | MIT |
+| **ludishtein**（全部） | 1.0.0 | TypeScript, WebAssembly | 22.5 | 2.1× | 0 | MIT |
 | spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.8× | 0 | MIT |
 | distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.4× | 0 | MIT |
 | node-symspell | 0.1.0 | JavaScript | 55.3 | 5.1× | 13 | MIT |

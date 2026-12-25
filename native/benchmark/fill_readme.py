@@ -41,7 +41,7 @@ def main():
     machine = {"Darwin": "macOS"}.get(one["machine"].split()[0], one["machine"].split()[0])
     about = (
         f"Measured on {one['made']} on one computer ({machine}, {one['machine'].split()[1]}, {one['cores']} cores) with Python {one['python']}, against RapidFuzz {one['rapidfuzz']} "
-        f"and StringZilla {zilla['stringzilla']}, each used in the fastest way that its documentation gives. All results of every test were compared, not only a sample. The factor is how many times as long the fastest other package takes. Below 1, ludishtein-match is slower.\n\n"
+        f"and StringZilla {zilla['stringzilla']}, each used in the fastest way that its documentation gives. All results of every test were compared, not only a sample. The factor is how many times as long the fastest other package takes. Below 1, ludishtein is slower.\n\n"
         f"{one['made']} に、1 台のパソコン（{machine}、{one['machine'].split()[1]}、{one['cores']} コア）で Python {one['python']} を使って測りました。比較相手は RapidFuzz {one['rapidfuzz']} と StringZilla {zilla['stringzilla']} で、"
         "どちらもドキュメントにある中でいちばん速い方法で使いました。どのテストでも、一部だけではなく、すべての結果を照らし合わせて確かめました。倍率は、比較相手のうち速いほうにかかった時間が、このライブラリの何倍かを示します。1 より小さければ、このライブラリのほうが遅いという意味です。"
     )
@@ -50,7 +50,7 @@ def main():
         "|---|---|---|---|---|---|---|",
     ]
     slower = [
-        "| Test / 測定 | Cores / コア数 | ludishtein-match | Fastest other package / ほかで最速 | Factor / 倍率 |",
+        "| Test / 測定 | Cores / コア数 | ludishtein | Fastest other package / ほかで最速 | Factor / 倍率 |",
         "|---|---|---|---|---|",
     ]
     for part, title in PARTS.items():

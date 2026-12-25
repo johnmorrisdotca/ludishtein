@@ -9,7 +9,7 @@ import { LISTS } from "../../compare/words.mjs";
 const PINNED = JSON.parse(readFileSync(new URL("../../compare/package.json", import.meta.url), "utf8")).dependencies;
 
 export const thousands = (value) => value.toLocaleString("en");
-export const SLOWER = "https://github.com/johnmorrisdotca/ludishtein-match/blob/main/compare/results/slower.json";
+export const SLOWER = "https://github.com/johnmorrisdotca/ludishtein/blob/main/compare/results/slower.json";
 export const NOT_YET = (t) => t("Not measured yet.", "まだ測定していません。");
 
 // ---- Tables ----

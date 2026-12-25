@@ -32,7 +32,7 @@ jobs:
         shell: bash
         working-directory: rust
     env:
-      CRATE: ludishtein-match
+      CRATE: ludishtein
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7

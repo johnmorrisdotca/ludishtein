@@ -76,7 +76,7 @@ description: "すべての関数とほかのライブラリの、時間計算量
 
 | 長さが 2 倍になると | 似ていない 8〜32 文字 | 似ていない 2,048〜16,384 文字 | 8 文字違いの 2,048〜16,384 文字 | 似ていない 2,048〜16,384 文字、上限 3 | 保持するメモリー（kB） | 呼び出しごとのガベージ（バイト） |
 |---|---|---|---|---|---|---|
-| ludishtein-match | 1.9 倍 | 3.8 倍 | 1.2 倍 | 1.1 倍 | 2,447 | 84 |
+| ludishtein | 1.9 倍 | 3.8 倍 | 1.2 倍 | 1.1 倍 | 2,447 | 84 |
 | fastest-levenshtein | 1.8 倍 | 4.0 倍 | 4.0 倍 | – | 262 | 1,092 |
 | js-levenshtein | 3.3 倍 | 4.0 倍 | 2.3 倍 | – | 0 | 69,922 |
 | leven | 2.9 倍 | 4.0 倍 | 2.4 倍 | 2.0 倍 | 0 | 4 |
@@ -96,11 +96,11 @@ description: "すべての関数とほかのライブラリの、時間計算量
 
 | 単語の数が 2 倍になると | 索引の作成 | 1 回の検索 | 1 語あたりのバイト数（10,000 語） | 1 語あたりのバイト数（100,000 語） |
 |---|---|---|---|---|
-| ludishtein-match の `matcher` | 2.1 倍 | 1.1 倍 | 83 | 79 |
+| ludishtein の `matcher` | 2.1 倍 | 1.1 倍 | 83 | 79 |
 | rapidfuzz-js の `createMatcher` | 2.1 倍 | 2.3 倍 | 17 | 16 |
 | mnemonist（SymSpell） | 2.2 倍 | 1.2 倍 | 4,226 | 3,987 |
 | mnemonist（Pass-Join） | 2.0 倍 | 1.9 倍 | 278 | 152 |
-| ludishtein-match の `closest` | – | 2.1 倍 | – | – |
+| ludishtein の `closest` | – | 2.1 倍 | – | – |
 | fastest-levenshtein の `closest` | – | 2.0 倍 | – | – |
 | leven の `closestMatch` | – | 2.1 倍 | – | – |
 
@@ -247,7 +247,7 @@ V8 は、Node、Deno、Chrome で JavaScript を動かすエンジンです。�
 | メモリーをあまり使えないページ | 読み込むときの表が、上のどのライブラリの表よりも大きいためです | 使う関数だけを import し、バンドラーを使います。 |
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const orders = ["INV-2026-00017", "INV-2026-00042", "INV-2026-00108"];
 const find = matcher(orders, { normalize: (order) => order.replace("INV-2026-", "") });

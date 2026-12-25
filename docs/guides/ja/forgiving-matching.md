@@ -16,7 +16,7 @@ description: "文字の入れ替え、大文字と小文字、アクセント、
 `swaps: true` を付けると、入れ替えも 1 文字違いになります。
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("psuh", ["pull", "push"], 1));
 // undefined
@@ -29,7 +29,7 @@ console.log(closest("psuh", ["pull", "push"], 1, { swaps: true }));
 `fold` は、大文字を小文字にし、アクセントを取ります。全角の英数字は半角に、半角カナは全角になります。
 
 ```ts
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const city = matcher(["Montréal", "Québec"], { normalize: fold });
 
@@ -48,7 +48,7 @@ console.log(fold("ＴＯＫＹＯ"), fold("ﾄｳｷｮｳ"));
 `sortWords` は、文の中の単語をアルファベット順に並べ替えます。そのため、"Smith John" で "John Smith" が見つかります。大文字は小文字より前に並ぶので、大文字も無視したいときは、先に `fold` をかけます。
 
 ```ts
-import { fold, matcher, sortWords } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher, sortWords } from "@johnmorrisdotca/ludishtein";
 
 const people = matcher(["Ann Lee", "John Smith"], { normalize: (text) => sortWords(fold(text)) });
 
@@ -67,7 +67,7 @@ console.log(people("smith jon", 1)?.word);
 `fold` は、1 文字の ㈱ も (株) に変えます。そのため、パターンは一つで足ります。
 
 ```ts
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const company = (name: string) => fold(name).replace(/[.,]|株式会社|\(株\)/g, "").replace(/ (inc|ltd|llc)$/, "").trim();
 const customers = matcher(["Acme Tools, Inc.", "株式会社サクラ商事"], { normalize: company });
@@ -92,11 +92,11 @@ console.log(customers("サクラ商事㈱"));
 
 <!-- bench:modes -->
 
-入力した単語一つ、または 1 組にかかる時間（マイクロ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein-match が何倍速いか、何倍遅いかです。
+入力した単語一つ、または 1 組にかかる時間（マイクロ秒）。小さいほど速いです。「·」のあとは、その行のライブラリと比べて ludishtein が何倍速いか、何倍遅いかです。
 
 | ライブラリ | 言語 | 近い順に 5 語、2 文字違いまで | 近い順に 5 語、上限なし | 20,377 語、2 文字違いまで、入れ替えは 1 文字違い | 文字列どうし、入れ替えは 1 文字違い | 大文字小文字とアクセント記号を区別しない、2 文字違いまで |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **6.71** | **17.5** | **0.611** | **0.037** | **0.627** |
+| **ludishtein** | TypeScript, WebAssembly | **6.71** | **17.5** | **0.611** | **0.037** | **0.627** |
 | RapidFuzz（全コア） | C++, Python | 3.24 · 2.1 倍遅い | 3.67 · 4.8 倍遅い | 3.38 · 5.5 倍速い | 0.015 · 2.5 倍遅い | 3.56 · 5.6 倍速い |
 | symspell-ts | TypeScript | 19.1 · 2.8 倍速い | – | 4.29 · 7.0 倍速い | – | – |
 | node-symspell | JavaScript | 22.0 · 3.2 倍速い | – | 4.60 · 7.5 倍速い | – | – |

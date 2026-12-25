@@ -16,7 +16,7 @@ import { ANY, begin, editsTo, end, limitFrom, longestOf, type Match, type MatchO
  *
  * @example
  * ```ts
- * import { closest } from "@johnmorrisdotca/ludishtein-match";
+ * import { closest } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(closest("Quebeck", ["Ontario", "Quebec", "Manitoba"]));
  * // { word: 'Quebec', index: 1, distance: 1 }

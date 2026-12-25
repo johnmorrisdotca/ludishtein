@@ -102,7 +102,7 @@ description: "二つの単語が「ほとんど同じ」とはどういうこと
 `distance` は距離を、`editOperations` は表をさかのぼって見つけた編集を返します。
 
 ```ts
-import { distance, editOperations } from "@johnmorrisdotca/ludishtein-match";
+import { distance, editOperations } from "@johnmorrisdotca/ludishtein";
 
 console.log(distance("kitten", "sitting"));
 // 3

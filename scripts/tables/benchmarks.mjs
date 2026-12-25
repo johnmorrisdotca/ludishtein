@@ -176,7 +176,7 @@ export const benchmarkBlocks = {
     ]);
     return join2(
       t(
-        'Megabytes that an index takes, for lookups within 2 edits, not counting the words themselves. Lower is better. "×" is compared with ludishtein-match.',
+        'Megabytes that an index takes, for lookups within 2 edits, not counting the words themselves. Lower is better. "×" is compared with ludishtein.',
         `2文字違いまでの検索に使う索引のメモリー（メガバイト）。単語そのものは含みません。小さいほどよく、「倍」は ${OURS} との比較です。`,
       ),
       table([t("Package", "ライブラリ"), ...ats.map((at) => testName(benchmark.tasks[at], t))], lines),

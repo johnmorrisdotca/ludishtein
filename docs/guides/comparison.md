@@ -26,13 +26,13 @@ In how many timed tests this package was the fastest: first against the other np
 
 <!-- /bench:summary -->
 
-![Graph: every test as a dot, by how many times faster or slower ludishtein-match was than the fastest of the other packages.](../images/every-test.svg)
+![Graph: every test as a dot, by how many times faster or slower ludishtein was than the fastest of the other packages.](../images/every-test.svg)
 
 "Fastest" means the fastest of the packages measured, on this computer:
 
 <!-- bench:machine -->
 
-Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 24 December 2026. ludishtein-match 1.0.0, RapidFuzz 4.0.1 on Python 3.15.3, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0, talisman 1.1.6, rapidfuzz-js 0.13.0, rapid-fuzzy 2.3.2, @3leaps/string-metrics-wasm 0.3.11, @nlptools/distance-wasm 0.0.8, didyoumean2 7.0.4, symspell-ts 0.0.2, node-symspell 0.1.0, mnemonist 0.40.8, spellchecker-wasm 0.4.0, liblevenshtein 2.0.4, fastest-damerau-levenshtein 2.0.3, damerau-levenshtein 1.0.8, fast-levenshtein 3.0.0, levenshtein-edit-distance 3.0.1.
+Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 24 December 2026. ludishtein 1.0.0, RapidFuzz 4.0.1 on Python 3.15.3, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0, talisman 1.1.6, rapidfuzz-js 0.13.0, rapid-fuzzy 2.3.2, @3leaps/string-metrics-wasm 0.3.11, @nlptools/distance-wasm 0.0.8, didyoumean2 7.0.4, symspell-ts 0.0.2, node-symspell 0.1.0, mnemonist 0.40.8, spellchecker-wasm 0.4.0, liblevenshtein 2.0.4, fastest-damerau-levenshtein 2.0.3, damerau-levenshtein 1.0.8, fast-levenshtein 3.0.0, levenshtein-edit-distance 3.0.1.
 
 <!-- /bench:machine -->
 
@@ -40,7 +40,7 @@ Each table says what a package is written in. RapidFuzz is called from Python an
 
 ## How it was measured
 
-- **One at a time.** Each package runs in a process of its own, one after another, and each benchmark starts with a different one. For each kind of score it gets a new process, so that a package with many functions is not slowed by the tests before. ludishtein-match runs first and again at the end, and the slower of the two counts.
+- **One at a time.** Each package runs in a process of its own, one after another, and each benchmark starts with a different one. For each kind of score it gets a new process, so that a package with many functions is not slowed by the tests before. ludishtein runs first and again at the end, and the slower of the two counts.
 - **The fastest way to use it.** Each package is used as its documentation says. Where there are several ways, all are tried and the fastest counts. A package that has no function for lists gets a carefully written loop, which skips words of the wrong length and lowers the limit after every match.
 - **Rounds.** After a warm-up of about 0.04 seconds, there are five rounds of at least 0.025 seconds each, and the median counts. Tests in which one run is long get three rounds, or only one.
 - **Queries and pairs.** Tests of two strings use 1,000 different pairs. In a list, the fast packages are timed on 20,000 different queries. A slower package gets as many as it can do in the time, sometimes only a few hundred, always from the start of the same series. Each query is used once, because a processor quickly learns a few that repeat.
@@ -48,7 +48,7 @@ Each table says what a package is written in. RapidFuzz is called from Python an
 - **The same strings every time.** They are generated from a fixed seed, so every run compares the same words.
 - **RapidFuzz** is called from Python in three ways: one query at a time, all in one call on one core, and all in one call on every core. The time of the call from Python is included.
 - **Results are checked** against a simple reference implementation that shares no code with any package. In the tests of two strings, all pairs are checked, or the first 100 where they are paragraphs. In the tests of lists, the first 100 queries are checked, and fewer (20 to 30) where the reference is slow. A star marks a package with different results, and it does not count as the fastest there.
-- **Rounding** is against ludishtein-match: how much faster is rounded down, how much slower is rounded up. "4.4× faster" means that the other package takes 4.4 times as long.
+- **Rounding** is against ludishtein: how much faster is rounded down, how much slower is rounded up. "4.4× faster" means that the other package takes 4.4 times as long.
 
 Different does not always mean wrong. Some packages define a measure in another way, for example Jaro-Winkler with a bonus for every pair, or count bytes instead of characters. Their times are then for other work, and are not compared.
 
@@ -58,7 +58,7 @@ Different does not always mean wrong. Some packages define a measure in another 
 
 <!-- bench:exact -->
 
-No time here is exact. Between the fastest and the slowest round of a test, the difference is typically 4% of the median, and in one test of ten it is more than 16%. Each test measured ludishtein-match twice, at the start and at the end. The two times typically differ by 1%, but in one test of eight by more than 5%, and in one of 29 by more than 10%. So a difference of less than 10% is called "about the same": it does not show which package is faster. The result files have the median, the fastest and the slowest round of every time.
+No time here is exact. Between the fastest and the slowest round of a test, the difference is typically 4% of the median, and in one test of ten it is more than 16%. Each test measured ludishtein twice, at the start and at the end. The two times typically differ by 1%, but in one test of eight by more than 5%, and in one of 29 by more than 10%. So a difference of less than 10% is called "about the same": it does not show which package is faster. The result files have the median, the fastest and the slowest round of every time.
 
 <!-- /bench:exact -->
 
@@ -68,7 +68,7 @@ This table is generated from the results of every benchmark.
 
 <!-- bench:slower -->
 
-The number of timed tests in which ludishtein-match was fastest. The first column compares like with like: JavaScript packages, each on 1 core, as ludishtein-match is. The other two compare the JavaScript version of ludishtein-match with C++. Its C++ and Rust versions are compared with C++ and Rust packages: see [Languages](languages.md).
+The number of timed tests in which ludishtein was fastest. The first column compares like with like: JavaScript packages, each on 1 core, as ludishtein is. The other two compare the JavaScript version of ludishtein with C++. Its C++ and Rust versions are compared with C++ and Rust packages: see [Languages](languages.md).
 
 | Where | The other npm packages | And RapidFuzz on 1 core | And RapidFuzz on all cores |
 | --- | ---: | ---: | ---: |
@@ -77,9 +77,9 @@ The number of timed tests in which ludishtein-match was fastest. The first colum
 | Apple M2 (macOS 27.2) | 411 of 429 | 297 of 429 | 284 of 429 |
 | the runtimes and browsers | 16 of 16 | 16 of 16 | 16 of 16 |
 
-In 4 of the 429 tests on the Apple M5 Max (macOS 27.0), no other npm package returns only correct results, and ludishtein-match counts as the fastest.
+In 4 of the 429 tests on the Apple M5 Max (macOS 27.0), no other npm package returns only correct results, and ludishtein counts as the fastest.
 
-Counted separately, each against packages of its own language on the same number of cores: the C++ version was fastest in 45 of 45 tests, and the Rust version was fastest in 19 of 19 tests. The C++ version is called from Python, as RapidFuzz is. [The Python README](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/native/python/README.md#benchmarks--ベンチマーク) covers many more tests, and lists every one in which another package is faster.
+Counted separately, each against packages of its own language on the same number of cores: the C++ version was fastest in 45 of 45 tests, and the Rust version was fastest in 19 of 19 tests. The C++ version is called from Python, as RapidFuzz is. [The Python README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/python/README.md#benchmarks--ベンチマーク) covers many more tests, and lists every one in which another package is faster.
 
 One row for each benchmark with a test in which another package was faster, showing the widest gap. "Slower in" counts all such tests, on every computer.
 
@@ -111,7 +111,7 @@ One row for each benchmark with a test in which another package was faster, show
 | js-levenshtein's own benchmark | 3 of 9 | 100 sentences | RapidFuzz (many at once) | C++, Python | Apple M2 (macOS 27.2) | 1 | **1.1×** |
 | rapidfuzz-js's own benchmark | 3 of 12 | 8 characters | js-levenshtein | JavaScript | Apple M2 (macOS 27.2) | 1 | **tied** |
 
-Each test counts once for each of the 4 set-ups, so these are 410 results. In 81 of them, the fastest was RapidFuzz on all cores. It takes many lookups at once and shares them among the cores; ludishtein-match does them one after another, on one core.
+Each test counts once for each of the 4 set-ups, so these are 410 results. In 81 of them, the fastest was RapidFuzz on all cores. It takes many lookups at once and shares them among the cores; ludishtein does them one after another, on one core.
 
 In 41 of the 410, the difference was under 5%. They are still counted as slower.
 
@@ -119,7 +119,7 @@ Faster, but with some different results, and so not counted: string-metrics-wasm
 
 Memory is not in these counts. An index takes the least memory with rapidfuzz-js at every size.
 
-Every one of them, test by test: [slower.json](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/compare/results/slower.json).
+Every one of them, test by test: [slower.json](https://github.com/johnmorrisdotca/ludishtein/blob/main/compare/results/slower.json).
 
 Provisional: the Apple M2 was busy with other work during the tests.
 
@@ -135,9 +135,9 @@ The closest word in a list of about 20,000 English words, within 2 edits:
 
 The closest of 20,377 English words to a misspelled one, within 2 edits. The time is for one lookup.
 
-| Package | Written in | Time | ludishtein-match is |
+| Package | Written in | Time | ludishtein is |
 | --- | --- | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | 0.514 µs |  |
+| **ludishtein** | TypeScript, WebAssembly | 0.514 µs |  |
 | RapidFuzz (all cores) | C++, Python | 3.24 µs | **6.3× faster** |
 | symspell-ts | TypeScript | 20.0 µs | **39× faster** |
 | node-symspell | JavaScript | 22.6 µs | **43× faster** |
@@ -160,7 +160,7 @@ The closest of 20,377 English words to a misspelled one, within 2 edits. The tim
 | string-metrics-wasm | Rust, WebAssembly | 1,139 µs | **2,217× faster** |
 | rapid-fuzzy | Rust, native | 1,359 µs | **2,644× faster** |
 
-On 23,101 Japanese words in kana, ludishtein-match is again the fastest, 4.8× faster than RapidFuzz (all cores).
+On 23,101 Japanese words in kana, ludishtein is again the fastest, 4.8× faster than RapidFuzz (all cores).
 
 Words: English words: SCOWL (its own licence), from `@johnmorrisdotca/kotoba` 1.15.1; Japanese words in kana: JMdict (CC BY-SA 4.0), from `@johnmorrisdotca/jisho` 2.13.0.
 
@@ -172,9 +172,9 @@ Real words and names. Each query has one or two typos.
 
 <!-- bench:real-lists -->
 
-Microseconds for each lookup. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Microseconds for each lookup. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
-| Task | ludishtein-match | Fastest of the others | RapidFuzz at its best | ludishtein-match is |
+| Task | ludishtein | Fastest of the others | RapidFuzz at its best | ludishtein is |
 | --- | ---: | ---: | ---: | ---: |
 | English words (20,377), within 2 edits | **0.514** | RapidFuzz (all cores) 3.24 | RapidFuzz (all cores) 3.24 · 6.3× faster | **6.3× faster** |
 | French words (14,993), within 2 edits | **0.454** | RapidFuzz (all cores) 2.44 | RapidFuzz (all cores) 2.44 · 5.3× faster | **5.3× faster** |
@@ -191,7 +191,7 @@ Microseconds for each lookup. Lower is better. After the dot: how much faster or
 
 | Package | Written in | English words (20,377) | French words (14,993) | German words (17,616) | Japanese names in Latin letters (10,000) | Cities of the world (4,788) | A large English dictionary (527,291) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.514** | **0.454** | **0.461** | **0.576** | **0.478** | **5.29** |
+| **ludishtein** | TypeScript, WebAssembly | **0.514** | **0.454** | **0.461** | **0.576** | **0.478** | **5.29** |
 | RapidFuzz (all cores) | C++, Python | 3.24 · 6.3× faster | 2.44 · 5.3× faster | 2.80 · 6.0× faster | 2.71 · 4.6× faster | 0.787 · 1.6× faster | 93.0 · 17× faster |
 | symspell-ts | TypeScript | 20.0 · 39× faster | 19.2 · 42× faster | 17.8 · 38× faster | 10.6 · 18× faster | 6.33 · 13× faster | 50.3 · 9.5× faster |
 | node-symspell | JavaScript | 22.6 · 43× faster | 22.3 · 49× faster | 19.8 · 42× faster | 10.9 · 18× faster | 6.54 · 13× faster | 50.7 · 9.5× faster |
@@ -218,7 +218,7 @@ Microseconds for each lookup. Lower is better. After the dot: how much faster or
 
 | Package | Written in | Japanese words in kana (23,101) | Japanese words as written (29,518) | Japanese names in kanji (10,000) | Cities of the world in Japanese (4,341) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.744** | **0.510** | **0.492** | **0.440** |
+| **ludishtein** | TypeScript, WebAssembly | **0.744** | **0.510** | **0.492** | **0.440** |
 | RapidFuzz (all cores) | C++, Python | 3.60 · 4.8× faster | 4.44 · 8.7× faster | 1.90 · 3.8× faster | 0.692 · 1.5× faster |
 | symspell-ts | TypeScript | 28.9 · 38× faster | 195 · 382× faster | 6.83 · 13× faster | 7.52 · 17× faster |
 | node-symspell | JavaScript | 35.0 · 47× faster | 190 · 371× faster | 8.92 · 18× faster | 9.94 · 22× faster |
@@ -245,7 +245,7 @@ Microseconds for each lookup. Lower is better. After the dot: how much faster or
 
 | Package | Written in | English words (20,377) | French words (14,993) | German words (17,616) | Japanese names in Latin letters (10,000) | Cities of the world (4,788) | A large English dictionary (527,291) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.326** | **0.233** | **0.212** | **0.318** | **0.198** | **0.800** |
+| **ludishtein** | TypeScript, WebAssembly | **0.326** | **0.233** | **0.212** | **0.318** | **0.198** | **0.800** |
 | symspell-ts | TypeScript | 1.63 · 5.0× faster | 1.50 · 6.4× faster | 1.67 · 7.8× faster | 1.90 · 5.9× faster | 1.28 · 6.5× faster | 4.47 · 5.5× faster |
 | node-symspell | JavaScript | 1.54 · 4.7× faster | 1.53 · 6.5× faster | 1.56 · 7.3× faster | 1.96 · 6.1× faster | 1.44 · 7.2× faster | 4.46 · 5.5× faster |
 | mnemonist (Pass-Join) | JavaScript | 2.52 · 7.7× faster | 2.42 · 10× faster | 2.41 · 11× faster | 1.23 · 3.8× faster | 0.971 · 4.9× faster | 7.83 · 9.7× faster |
@@ -272,7 +272,7 @@ Microseconds for each lookup. Lower is better. After the dot: how much faster or
 
 | Package | Written in | Japanese words in kana (23,101) | Japanese words as written (29,518) | Japanese names in kanji (10,000) | Cities of the world in Japanese (4,341) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.279** | **0.264** | **0.194** | **0.191** |
+| **ludishtein** | TypeScript, WebAssembly | **0.279** | **0.264** | **0.194** | **0.191** |
 | symspell-ts | TypeScript | 2.16 · 7.7× faster | 2.45 · 9.2× faster | 1.23 · 6.3× faster | 1.41 · 7.3× faster |
 | RapidFuzz (all cores) | C++, Python | 2.98 · 10× faster | 3.70 · 14× faster | 1.62 · 8.3× faster | 0.581 · 3.0× faster |
 | node-symspell | JavaScript | 2.17 · 7.7× faster | 2.80 · 10× faster | 1.48 · 7.6× faster | 1.60 · 8.3× faster |
@@ -317,7 +317,7 @@ The other packages compare every word, or use an index that needs more steps for
 | Japanese names, in Latin letters and in kanji | [Nanori](https://github.com/johnmorrisdotca/nanori) | Wikidata, CC0 1.0 |
 | Cities of the world, in English and Japanese | [Kuni](https://github.com/johnmorrisdotca/kuni) | Wikidata, CC0 1.0 |
 | Japanese words, in kana and as written | [Jisho](https://github.com/johnmorrisdotca/jisho) | JMdict, CC BY-SA 4.0 |
-| A large English dictionary | [this repository](https://github.com/johnmorrisdotca/ludishtein-match/tree/main/compare/scowl) | SCOWL, under its own licence, in the same folder |
+| A large English dictionary | [this repository](https://github.com/johnmorrisdotca/ludishtein/tree/main/compare/scowl) | SCOWL, under its own licence, in the same folder |
 
 Kotoba, Nanori, Kuni and Jisho are sister packages of this one, and the benchmarks read them from npm. The large dictionary is in this repository, so that it is the same on every computer. None of the lists are in the package you install.
 
@@ -329,13 +329,13 @@ This benchmark needs lists of exactly 100, 1,000, 10,000 and 100,000 words, so t
 
 <!-- bench:list -->
 
-Microseconds for each lookup. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Microseconds for each lookup. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
 **Within 1 edit**
 
 | Package | Written in | 100 words | 1,000 words | 10,000 words | 100,000 words |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.137** | **0.241** | **0.212** | **0.341** |
+| **ludishtein** | TypeScript, WebAssembly | **0.137** | **0.241** | **0.212** | **0.341** |
 | RapidFuzz (all cores) | C++, Python | 0.058 · 2.4× slower | 0.161 · 1.5× slower | 1.31 · 6.1× faster | 13.4 · 39× faster |
 | mnemonist (Pass-Join) | JavaScript | 0.574 · 4.1× faster | 0.680 · 2.8× faster | 1.07 · 5.0× faster | 3.42 · 10× faster |
 | symspell-ts | TypeScript | 0.908 · 6.6× faster | 0.938 · 3.8× faster | 1.51 · 7.1× faster | 2.63 · 7.6× faster |
@@ -362,7 +362,7 @@ Microseconds for each lookup. Lower is better. After the dot: how much faster or
 
 | Package | Written in | 100 words | 1,000 words | 10,000 words | 100,000 words |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.199** | **0.401** | **0.520** | **1.14** |
+| **ludishtein** | TypeScript, WebAssembly | **0.199** | **0.401** | **0.520** | **1.14** |
 | RapidFuzz (all cores) | C++, Python | 0.068 · 3.0× slower | 0.205 · 2.0× slower | 1.65 · 3.1× faster | 17.3 · 15× faster |
 | mnemonist (Pass-Join) | JavaScript | 1.49 · 7.5× faster | 2.57 · 6.4× faster | 10.3 · 19× faster | 67.6 · 59× faster |
 | symspell-ts | TypeScript | 3.28 · 16× faster | 4.38 · 10× faster | 8.00 · 15× faster | 26.5 · 23× faster |
@@ -389,7 +389,7 @@ Microseconds for each lookup. Lower is better. After the dot: how much faster or
 
 | Package | Written in | 100 words | 1,000 words | 10,000 words | 100,000 words |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.171** | **0.395** | **0.506** | **1.16** |
+| **ludishtein** | TypeScript, WebAssembly | **0.171** | **0.395** | **0.506** | **1.16** |
 | RapidFuzz (all cores) | C++, Python | 0.092 · 1.9× slower | 0.299 · 1.4× slower | 2.03 · 4.0× faster | 20.8 · 17× faster |
 | RapidFuzz (many at once) | C++, Python | 0.446 · 2.6× faster | 3.09 · 7.8× faster | 27.9 · 55× faster | 287 · 247× faster |
 | RapidFuzz (one at a time) | C++, Python | 2.38 · 13× faster | 14.4 · 36× faster | 146 · 287× faster | 1,572 · 1,356× faster |
@@ -415,13 +415,13 @@ An index saves less when many words share their pieces. So here is a list of ord
 
 <!-- bench:unlucky -->
 
-Microseconds for each lookup. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Microseconds for each lookup. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
 **With a close match**
 
 | Package | Written in | 10,000 English words, Within 2 edits | 10,000 English words, No limit | 10,000 order numbers, Within 2 edits | 10,000 order numbers, No limit |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.608** | **0.395** | **5.21** | **5.61** |
+| **ludishtein** | TypeScript, WebAssembly | **0.608** | **0.395** | **5.21** | **5.61** |
 | RapidFuzz (all cores) | C++, Python | 1.74 · 2.8× faster | 1.87 · 4.7× faster | 6.28 · 1.2× faster | 6.57 · 1.1× faster |
 | RapidFuzz (many at once) | C++, Python | 21.2 · 34× faster | 23.5 · 59× faster | 86.7 · 16× faster | 90.9 · 16× faster |
 | mnemonist (SymSpell) | JavaScript | 30.4 · 50× faster | – | 124 · 23× faster | – |
@@ -448,7 +448,7 @@ Microseconds for each lookup. Lower is better. After the dot: how much faster or
 
 | Package | Written in | 10,000 English words, Within 2 edits | 10,000 English words, No limit | 10,000 order numbers, Within 2 edits | 10,000 order numbers, No limit |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.404** | **4.94** | **0.054** | **324** |
+| **ludishtein** | TypeScript, WebAssembly | **0.404** | **4.94** | **0.054** | **324** |
 | RapidFuzz (all cores) | C++, Python | 1.64 · 4.0× faster | 1.88 · 2.7× slower | 4.89 · 90× faster | 7.11 · 46× slower |
 | mnemonist (Pass-Join) | JavaScript | 2.43 · 6.0× faster | – | 0.502 · 9.3× faster | – |
 | RapidFuzz (many at once) | C++, Python | 20.7 · 51× faster | 24.1 · 4.8× faster | 67.6 · 1,254× faster | 88.2 · 3.7× slower |
@@ -475,7 +475,7 @@ Microseconds for each lookup. Lower is better. After the dot: how much faster or
 
 | Package | Written in | 10,000 English words, Within 2 edits | 10,000 English words, Within 3 edits | 10,000 English words, No limit | 10,000 order numbers, Within 2 edits | 10,000 order numbers, Within 3 edits | 10,000 order numbers, No limit |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.774** | **2.61** | **2.53** | **0.223** | **5.21** | **5.28** |
+| **ludishtein** | TypeScript, WebAssembly | **0.774** | **2.61** | **2.53** | **0.223** | **5.21** | **5.28** |
 | RapidFuzz (all cores) | C++, Python | 1.54 · 1.9× faster | 1.79 · 1.5× slower | 2.96 · 1.1× faster | 4.98 · 22× faster | 5.03 · about the same | 5.23 · about the same |
 | mnemonist (BK-tree) | JavaScript | 102 · 132× faster | 260 · 99× faster | – | 0.230 · about the same | 15.3 · 2.9× faster | – |
 | RapidFuzz (many at once) | C++, Python | 17.0 · 21× faster | 19.8 · 7.5× faster | 24.6 · 9.7× faster | 67.3 · 301× faster | 67.5 · 12× faster | 69.2 · 13× faster |
@@ -510,7 +510,7 @@ The English words are taken at even steps from the list named above. The order n
 
 Microseconds for each lookup. Lower is better.
 
-| Task | ludishtein-match | Fastest of the others | RapidFuzz at its best | ludishtein-match is |
+| Task | ludishtein | Fastest of the others | RapidFuzz at its best | ludishtein is |
 | --- | ---: | ---: | ---: | ---: |
 | Japanese words in kana (23,101), within 1 edit | **0.279** | symspell-ts 2.16 | RapidFuzz (all cores) 2.98 · 10× faster | **7.7× faster** |
 | Japanese words in kana (23,101), within 2 edits | **0.744** | RapidFuzz (all cores) 3.60 | RapidFuzz (all cores) 3.60 · 4.8× faster | **4.8× faster** |
@@ -539,11 +539,11 @@ Every pair of names within two edits of each other, in one list.
 
 <!-- bench:duplicates -->
 
-Milliseconds for the whole list. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Milliseconds for the whole list. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
 | Package | Written in | 1,000 Japanese names, every pair within 2 edits | 10,000 Japanese names, every pair within 2 edits | 100,000 made-up names, every pair within 2 edits |
 | --- | --- | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.259** | **7.15** | **70.2** |
+| **ludishtein** | TypeScript, WebAssembly | **0.259** | **7.15** | **70.2** |
 | RapidFuzz (all cores) | C++, Python | 0.230 · 1.2× slower | 10.8 · 1.5× faster | 1,001 · 14× faster |
 | mnemonist (Pass-Join) | JavaScript | 2.68 · 10× faster | 103 · 14× faster | 1,342 · 19× faster |
 | RapidFuzz (many at once) | C++, Python | 1.53 · 5.9× faster | 138 · 19× faster | 12,986 · 184× faster |
@@ -579,13 +579,13 @@ One call, two words. Up to 32 characters, this package uses the method of [Myers
 
 <!-- bench:short -->
 
-Nanoseconds for each pair. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Nanoseconds for each pair. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
 **Unrelated strings**
 
 | Package | Written in | 4 characters | 8 characters | 16 characters | 31 characters |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **15.2** | **28.8** | **50.3** | **101** |
+| **ludishtein** | TypeScript, WebAssembly | **15.2** | **28.8** | **50.3** | **101** |
 | fastest-levenshtein | TypeScript | 16.0 · about the same | 37.6 · 1.3× faster | 76.8 · 1.5× faster | 135 · 1.3× faster |
 | levenjs | JavaScript | 21.0 · 1.3× faster | 41.5 · 1.4× faster | 83.9 · 1.6× faster | 166 · 1.6× faster |
 | distance-wasm | Rust, WebAssembly | 36.7 · 2.4× faster | 53.1 · 1.8× faster | 87.8 · 1.7× faster | 147 · 1.4× faster |
@@ -604,7 +604,7 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 | Package | Written in | 4 characters | 8 characters | 16 characters | 31 characters |
 | --- | --- | ---: | ---: | ---: | ---: |
 | js-levenshtein | JavaScript | 10.1 · about the same | 16.0 · about the same | 28.5 · about the same | 52.4 · about the same |
-| **ludishtein-match** | TypeScript, WebAssembly | **10.8** | **16.5** | **29.8** | **52.8** |
+| **ludishtein** | TypeScript, WebAssembly | **10.8** | **16.5** | **29.8** | **52.8** |
 | levenjs | JavaScript | 11.6 · about the same | 17.0 · about the same | 29.2 · about the same | 55.0 · about the same |
 | talisman | JavaScript | 12.5 · 1.1× faster | 18.9 · 1.1× faster | 33.6 · 1.1× faster | 56.3 · about the same |
 | RapidFuzz (many at once) | C++, Python | 27.7 · 2.5× faster | 30.1 · 1.8× faster | 32.4 · about the same | 33.1 · 1.6× slower |
@@ -625,13 +625,13 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 <!-- bench:long -->
 
-Microseconds for each pair. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Microseconds for each pair. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
 **Unrelated strings**
 
 | Package | Written in | 64 characters | 256 characters | 1,024 characters |
 | --- | --- | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.262** | **2.14** | **18.9** |
+| **ludishtein** | TypeScript, WebAssembly | **0.262** | **2.14** | **18.9** |
 | RapidFuzz (many at once) | C++, Python | 0.225 · 1.2× slower | 2.10 · about the same | 24.6 · 1.3× faster |
 | RapidFuzz (one at a time) | C++, Python | 0.245 · about the same | 2.16 · about the same | 24.6 · 1.3× faster |
 | rapid-fuzzy | Rust, native | 0.327 · 1.2× faster | 2.90 · 1.3× faster | 30.7 · 1.6× faster |
@@ -649,7 +649,7 @@ Microseconds for each pair. Lower is better. After the dot: how much faster or s
 
 | Package | Written in | 64 characters | 256 characters | 1,024 characters |
 | --- | --- | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.215** | **1.62** | **9.41** |
+| **ludishtein** | TypeScript, WebAssembly | **0.215** | **1.62** | **9.41** |
 | RapidFuzz (many at once) | C++, Python | 0.160 · 1.4× slower | 1.85 · 1.1× faster | 23.7 · 2.5× faster |
 | RapidFuzz (one at a time) | C++, Python | 0.188 · 1.2× slower | 1.89 · 1.1× faster | 23.7 · 2.5× faster |
 | ukkonen | JavaScript | 0.328 · 1.5× faster | 2.38 · 1.4× faster | 23.3 · 2.4× faster |
@@ -677,7 +677,7 @@ Often it only matters whether the distance is small enough. A package that accep
 
 Nanoseconds for each pair. Lower is better.
 
-| Task | ludishtein-match | Fastest of the others | RapidFuzz at its best | ludishtein-match is |
+| Task | ludishtein | Fastest of the others | RapidFuzz at its best | ludishtein is |
 | --- | ---: | ---: | ---: | ---: |
 | 8 characters, a few typos, limit 1 | **15.9** | js-levenshtein 13.2 | RapidFuzz (many at once) 16.4 · about the same | **1.3× slower** |
 | 8 characters, a different string, limit 1 | **10.5** | RapidFuzz (many at once) 16.1 | RapidFuzz (many at once) 16.1 · 1.5× faster | **1.5× faster** |
@@ -722,13 +722,13 @@ RapidFuzz and rapid-fuzzy can compare a whole list in one call. The JavaScript v
 
 <!-- bench:batches -->
 
-Nanoseconds for each distance. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Nanoseconds for each distance. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
 | Package | Written in | A batch of 1,000 pairs of names | One word against 20,377 |
 | --- | --- | ---: | ---: |
 | RapidFuzz (all cores) | C++, Python | 72.3 · 1.7× faster | 0.115 · 193× slower |
 | RapidFuzz (many at once) | C++, Python | 64.2 · 1.5× faster | 1.37 · 17× slower |
-| **ludishtein-match** | TypeScript, WebAssembly | **41.2** | **22.2** |
+| **ludishtein** | TypeScript, WebAssembly | **41.2** | **22.2** |
 | fastest-levenshtein | TypeScript | 54.1 · 1.3× faster | 24.7 · 1.1× faster |
 | levenjs | JavaScript | 47.5 · 1.1× faster | 30.9 · 1.3× faster |
 | distance-wasm | Rust, WebAssembly | 88.1 · 2.1× faster | 39.3 · 1.7× faster |
@@ -757,22 +757,22 @@ Microseconds for each lookup. Lower is better.
 
 | Package | Version | 20,377 English words, within 2 edits, 1 core | 46,059 Japanese words, within 2 edits, 1 core | 527,291 words from SCOWL, within 2 edits, 1 core | 1,000 made-up words, within 2 edits, 1 core | 10,000 made-up words, within 2 edits, 1 core |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **0.249** | **0.427** | **0.491** | **0.260** | **0.320** |
+| **ludishtein** | 1.0.0 | **0.249** | **0.427** | **0.491** | **0.260** | **0.320** |
 | RapidFuzz (many at once) | 4.0.1 | 44.4 · 177× faster | 100 · 234× faster | 1,425 · 2,902× faster | 2.36 · 9.0× faster | 24.5 · 76× faster |
 
 | Package | Version | 100,000 made-up words, within 2 edits, 1 core | 10,000 order numbers, within 2 edits, 1 core |
 | --- | --- | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **0.479** | **0.628** |
+| **ludishtein** | 1.0.0 | **0.479** | **0.628** |
 | RapidFuzz (many at once) | 4.0.1 | 263 · 548× faster | 67.2 · 106× faster |
 
 | Package | Version | 20,377 English words, within 2 edits, all cores | 46,059 Japanese words, within 2 edits, all cores | 527,291 words from SCOWL, within 2 edits, all cores | 1,000 made-up words, within 2 edits, all cores | 10,000 made-up words, within 2 edits, all cores |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **0.094** | **0.110** | **0.097** | **0.098** | **0.102** |
+| **ludishtein** | 1.0.0 | **0.094** | **0.110** | **0.097** | **0.098** | **0.102** |
 | RapidFuzz (all cores) | 4.0.1 | 3.27 · 34× faster | 7.23 · 65× faster | 101 · 1,044× faster | 0.190 · 1.9× faster | 1.71 · 16× faster |
 
 | Package | Version | 100,000 made-up words, within 2 edits, all cores | 10,000 order numbers, within 2 edits, all cores |
 | --- | --- | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **0.087** | **0.120** |
+| **ludishtein** | 1.0.0 | **0.087** | **0.120** |
 | RapidFuzz (all cores) | 4.0.1 | 18.8 · 215× faster | 4.76 · 39× faster |
 
 **C++, called from Python: Two strings**
@@ -781,17 +781,17 @@ Nanoseconds for each pair. Lower is better.
 
 | Package | Version | 5 characters, unrelated strings | 10 characters, unrelated strings | 10 characters, a few typos | 31 characters, unrelated strings | 31 characters, a few typos |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **17.4** | **29.4** | **9.05** | **73.8** | **10.4** |
+| **ludishtein** | 1.0.0 | **17.4** | **29.4** | **9.05** | **73.8** | **10.4** |
 | RapidFuzz (many at once) | 4.0.1 | 55.5 · 3.1× faster | 71.5 · 2.4× faster | 30.7 · 3.3× faster | 133 · 1.7× faster | 33.9 · 3.2× faster |
 
 | Package | Version | 64 characters, unrelated strings | 64 characters, a few typos | 100 characters, unrelated strings | 100 characters, a few typos | 256 characters, unrelated strings |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **143** | **104** | **394** | **109** | **1,146** |
+| **ludishtein** | 1.0.0 | **143** | **104** | **394** | **109** | **1,146** |
 | RapidFuzz (many at once) | 4.0.1 | 225 · 1.5× faster | 163 · 1.5× faster | 627 · 1.5× faster | 443 · 4.0× faster | 2,194 · 1.9× faster |
 
 | Package | Version | 256 characters, a few typos | 1,000 characters, unrelated strings | 1,000 characters, a few typos | 4,000 characters, unrelated strings | 4,000 characters, a few typos |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **343** | **12,712** | **3,025** | **149,660** | **29,272** |
+| **ludishtein** | 1.0.0 | **343** | **12,712** | **3,025** | **149,660** | **29,272** |
 | RapidFuzz (many at once) | 4.0.1 | 1,475 · 4.3× faster | 24,564 · 1.9× faster | 6,523 · 2.1× faster | 368,620 · 2.4× faster | 37,421 · 1.2× faster |
 
 **C++, called from Python: Batch distances, StringZilla too**
@@ -800,25 +800,25 @@ Nanoseconds for each distance. Lower is better.
 
 | Package | Version | 5 characters, 1 core | 10 characters, 1 core | 20 characters, 1 core | 31 characters, 1 core | 64 characters, 1 core |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **1.09** | **2.23** | **6.53** | **9.77** | **34.6** |
+| **ludishtein** | 1.0.0 | **1.09** | **2.23** | **6.53** | **9.77** | **34.6** |
 | RapidFuzz (many at once) | 4.0.1 | 1.68 · 1.5× faster | 3.54 · 1.5× faster | 14.5 · 2.2× faster | 26.5 · 2.7× faster | 124 · 3.5× faster |
 | StringZilla | 5.3.2 | 11.0 · 10× faster | 18.8 · 8.4× faster | 34.3 · 5.2× faster | 49.8 · 5.1× faster | 96.9 · 2.8× faster |
 
 | Package | Version | 100 characters, 1 core | 256 characters, 1 core | 1,000 characters, 1 core |
 | --- | --- | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **135** | **593** | **8,975** |
+| **ludishtein** | 1.0.0 | **135** | **593** | **8,975** |
 | StringZilla | 5.3.2 | 352 · 2.6× faster | 1,031 · 1.7× faster | 14,004 · 1.5× faster |
 | RapidFuzz (many at once) | 4.0.1 | 393 · 2.9× faster | 1,050 · 1.7× faster | 14,554 · 1.6× faster |
 
 | Package | Version | 5 characters, all cores | 10 characters, all cores | 20 characters, all cores | 31 characters, all cores | 64 characters, all cores |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **1.13** | **1.19** | **1.82** | **2.09** | **4.32** |
+| **ludishtein** | 1.0.0 | **1.13** | **1.19** | **1.82** | **2.09** | **4.32** |
 | StringZilla | 5.3.2 | 1.50 · 1.3× faster | 2.52 · 2.1× faster | 3.93 · 2.1× faster | 6.68 · 3.2× faster | 9.53 · 2.2× faster |
 | RapidFuzz (all cores) | 4.0.1 | 4.12 · 3.6× faster | 4.47 · 3.7× faster | 7.67 · 4.2× faster | 11.4 · 5.4× faster | 27.1 · 6.2× faster |
 
 | Package | Version | 100 characters, all cores | 256 characters, all cores | 1,000 characters, all cores |
 | --- | --- | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **14.1** | **57.1** | **809** |
+| **ludishtein** | 1.0.0 | **14.1** | **57.1** | **809** |
 | StringZilla | 5.3.2 | 25.3 · 1.7× faster | 82.0 · 1.4× faster | 1,067 · 1.3× faster |
 | RapidFuzz (all cores) | 4.0.1 | 42.7 · 3.0× faster | 77.8 · 1.3× faster | 1,115 · 1.3× faster |
 
@@ -828,8 +828,8 @@ Microseconds for each lookup. Lower is better.
 
 | Package | Version | 1,000 made-up words, within 2 edits | 10,000 made-up words, within 2 edits | 100,000 made-up words, within 2 edits | 20,377 English words, within 2 edits | 46,056 Japanese words, within 2 edits |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **0.215** | **0.287** | **0.531** | **0.187** | **0.348** |
-| **ludishtein-match closest** | 1.0.0 | **2.26** | **26.9** | **320** | **26.8** | **94.1** |
+| **ludishtein** | 1.0.0 | **0.215** | **0.287** | **0.531** | **0.187** | **0.348** |
+| **ludishtein closest** | 1.0.0 | **2.26** | **26.9** | **320** | **26.8** | **94.1** |
 | rapidfuzz | 0.5.0 | 5.64 · 26× faster | 64.3 · 224× faster | 629 · 1,184× faster | 61.2 · 326× faster | 140 · 401× faster |
 | distance-wasm | 0.0.8 | 5.01 · 23× faster | 68.7 · 239× faster | 818 · 1,541× faster | 150 · 802× faster | – |
 | levenshtein_automata | 0.2.1 | 21.8 · 101× faster | 58.4 · 203× faster | 120 · 225× faster | 92.5 · 493× faster | 1,108 · 3,186× faster |
@@ -852,7 +852,7 @@ Nanoseconds for each pair. Lower is better.
 
 | Package | Version | 4 characters, unrelated strings | 8 characters, unrelated strings | 16 characters, unrelated strings | 31 characters, unrelated strings | 64 characters, unrelated strings |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **6.10** | **12.1** | **27.1** | **69.5** | **107** |
+| **ludishtein** | 1.0.0 | **6.10** | **12.1** | **27.1** | **69.5** | **107** |
 | verbora-distance | 0.2.0 | 7.70 · 1.2× faster | 35.7 · 2.9× faster | 58.3 · 2.1× faster | 99.5 · 1.4× faster | 188 · 1.7× faster |
 | distance-wasm | 0.0.8 | 8.70 · 1.4× faster | 16.7 · 1.3× faster | 37.5 · 1.3× faster | 82.9 · 1.1× faster | 676 · 6.2× faster |
 | rust-edlib | 0.13.1 | 28.5 · 4.6× faster | 37.6 · 3.1× faster | 60.5 · 2.2× faster | 87.2 · 1.2× faster | 144 · 1.3× faster |
@@ -874,7 +874,7 @@ Nanoseconds for each pair. Lower is better.
 
 | Package | Version | 256 characters, unrelated strings | 1,024 characters, unrelated strings | 4 characters, a few typos | 8 characters, a few typos | 16 characters, a few typos |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **1,483** | **15,011** | **6.60** | **4.70** | **12.4** |
+| **ludishtein** | 1.0.0 | **1,483** | **15,011** | **6.60** | **4.70** | **12.4** |
 | rust-edlib | 0.13.1 | 2,902 · 1.9× faster | 16,393 · about the same | 7.60 · 1.1× faster | 9.70 · 2.0× faster | 13.9 · 1.1× faster |
 | verbora-distance | 0.2.0 | 1,609 · about the same | 37,179 · 2.4× faster | 10.7 · 1.6× faster | 11.0 · 2.3× faster | 13.9 · 1.1× faster |
 | rapidfuzz | 0.5.0 | 2,318 · 1.5× faster | 28,872 · 1.9× faster | 18.2 · 2.7× faster | 19.4 · 4.1× faster | 21.2 · 1.7× faster |
@@ -896,7 +896,7 @@ Nanoseconds for each pair. Lower is better.
 
 | Package | Version | 31 characters, a few typos | 64 characters, a few typos | 256 characters, a few typos | 1,024 characters, a few typos |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **14.4** | **93.2** | **541** | **4,753** |
+| **ludishtein** | 1.0.0 | **14.4** | **93.2** | **541** | **4,753** |
 | rust-edlib | 0.13.1 | 20.0 · 1.3× faster | 97.5 · about the same | 1,432 · 2.6× faster | 8,035 · 1.6× faster |
 | editdistancek | 1.0.2 | 59.5 · 4.1× faster | 147 · 1.5× faster | 982 · 1.8× faster | 9,558 · 2.0× faster |
 | rapidfuzz, with a hint | 0.5.0 | 28.2 · 1.9× faster | 185 · 1.9× faster | 1,743 · 3.2× faster | 9,654 · 2.0× faster |
@@ -934,9 +934,9 @@ The time of each [measure](choosing-a-measure.md) on the same pairs of strings:
 
 <!-- bench:measures -->
 
-Nanoseconds for each pair. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Nanoseconds for each pair. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
-| Task | ludishtein-match | Fastest of the others | RapidFuzz at its best | ludishtein-match is |
+| Task | ludishtein | Fastest of the others | RapidFuzz at its best | ludishtein is |
 | --- | ---: | ---: | ---: | ---: |
 | Levenshtein, words | **16.5** | levenjs 18.2 | RapidFuzz (many at once) 38.5 · 2.3× faster | **1.1× faster** |
 | Levenshtein, names | **38.0** | levenjs 40.3 | RapidFuzz (many at once) 60.0 · 1.5× faster | **about the same** |
@@ -975,7 +975,7 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | Levenshtein | OSA (a swap as one edit) | Damerau-Levenshtein | Indel |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **38.0** | **43.5** | **68.1** | **36.7** |
+| **ludishtein** | TypeScript, WebAssembly | **38.0** | **43.5** | **68.1** | **36.7** |
 | levenjs | JavaScript | 40.3 · about the same | – | – | – |
 | fastest-levenshtein | TypeScript | 58.3 · 1.5× faster | – | – | – |
 | RapidFuzz (many at once) | C++, Python | 60.0 · 1.5× faster | 60.0 · 1.3× faster | 217 · 3.1× faster | 48.1 · 1.3× faster |
@@ -994,7 +994,7 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 | Package | Written in | LCSseq | Hamming | Jaro | Jaro-Winkler |
 | --- | --- | ---: | ---: | ---: | ---: |
 | RapidFuzz (many at once) | C++, Python | 48.8 · 1.3× faster | 13.0 · 2.1× slower | 69.6 · 1.1× faster | 73.1 · 1.1× faster |
-| **ludishtein-match** | TypeScript, WebAssembly | **35.5** | **27.3** | **61.9** | **63.7** |
+| **ludishtein** | TypeScript, WebAssembly | **35.5** | **27.3** | **61.9** | **63.7** |
 | RapidFuzz (one at a time) | C++, Python | 70.5 · 1.9× faster | 36.7 · 1.3× faster | 171 · 2.7× faster | 175 · 2.7× faster |
 | talisman | JavaScript | – | 25.1 · about the same | 228 · 3.6× faster | 229 · 3.5× faster |
 | rapidfuzz-js | TypeScript | 73.3 · 2.0× faster | 38.2 · 1.3× faster | 241 · 3.8× faster | 245 · 3.8× faster |
@@ -1014,9 +1014,9 @@ The [ratios](scores-and-ranking.md), on pairs of phrases:
 
 <!-- bench:ratios -->
 
-Nanoseconds for each pair. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row.
+Nanoseconds for each pair. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row.
 
-| Task | ludishtein-match | Fastest of the others | RapidFuzz at its best | ludishtein-match is |
+| Task | ludishtein | Fastest of the others | RapidFuzz at its best | ludishtein is |
 | --- | ---: | ---: | ---: | ---: |
 | Ratio, names | **36.8** | RapidFuzz (many at once) 50.3 | RapidFuzz (many at once) 50.3 · 1.3× faster | **1.3× faster** |
 | Ratio, sentences | **224** | RapidFuzz (many at once) 125 | RapidFuzz (many at once) 125 · 1.8× slower | **1.8× slower** |
@@ -1053,7 +1053,7 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | Ratio | Partial ratio | Token sort ratio | Token set ratio | Token ratio |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **36.8** | **138** | **126** | **164** | **182** |
+| **ludishtein** | TypeScript, WebAssembly | **36.8** | **138** | **126** | **164** | **182** |
 | RapidFuzz (many at once) | C++, Python | 50.3 · 1.3× faster | 259 · 1.8× faster | 148 · 1.1× faster | 246 · 1.5× faster | 312 · 1.7× faster |
 | RapidFuzz (one at a time) | C++, Python | 155 · 4.2× faster | 365 · 2.6× faster | 250 · 1.9× faster | 345 · 2.1× faster | 420 · 2.3× faster |
 | rapid-fuzzy | Rust, native | 133 · 3.6× faster | 352\* · 2.5× faster | 235\* · 1.8× faster | 534\* · 3.2× faster | – |
@@ -1062,7 +1062,7 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | Partial token sort ratio | Partial token set ratio | Partial token ratio | Weighted ratio | Quick ratio |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **228** | **183** | **178** | **176** | **39.8** |
+| **ludishtein** | TypeScript, WebAssembly | **228** | **183** | **178** | **176** | **39.8** |
 | RapidFuzz (many at once) | C++, Python | 336 · 1.4× faster | 246 · 1.3× faster | 248 · 1.3× faster | 279 · 1.5× faster | 50.8 · 1.2× faster |
 | RapidFuzz (one at a time) | C++, Python | 446 · 1.9× faster | 348 · 1.9× faster | 359 · 2.0× faster | 387 · 2.1× faster | 154 · 3.8× faster |
 | rapidfuzz-js | TypeScript | 885 · 3.8× faster | 771 · 4.2× faster | 822 · 4.6× faster | 731 · 4.1× faster | – |
@@ -1082,7 +1082,7 @@ The functions of the [`/extra` import](extra-measures.md):
 
 Nanoseconds for each pair. Lower is better.
 
-| Task | ludishtein-match | The others, and how ludishtein-match compares |
+| Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
 | Longest common substring, names | **70.3** | distance-wasm 243 (3.4× faster), talisman 4,169 (59× faster) |
 | Longest common substring, sentences | **331** | distance-wasm 4,901 (14× faster), talisman 19,574 (59× faster) |
@@ -1137,7 +1137,7 @@ Nanoseconds for each pair. Lower is better.
 
 Microseconds for each name looked up. Lower is better.
 
-| Task | ludishtein-match | The others, and how ludishtein-match compares |
+| Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
 | The best of 1,000, Weighted ratio | **6.05** | RapidFuzz (all cores) 18.1 (2.9× faster), rapidfuzz-js 173 (28× faster), RapidFuzz (many at once) 251 (41× faster), RapidFuzz (one at a time) 257 (42× faster), rapid-fuzzy 675\* (111× faster) |
 | The 5 best of 1,000, Weighted ratio | **61.3** | RapidFuzz (all cores) 22.8 (2.7× slower), rapidfuzz-js 253 (4.1× faster), RapidFuzz (many at once) 306 (4.9× faster), RapidFuzz (one at a time) 312 (5.0× faster), rapid-fuzzy 680\* (11× faster) |
@@ -1158,7 +1158,7 @@ Microseconds for each name looked up. Lower is better.
 
 Microseconds for each name looked up. Lower is better.
 
-| Task | ludishtein-match | The others, and how ludishtein-match compares |
+| Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
 | The best of 1,000 names in two fields | **17.0** | RapidFuzz (all cores) 1.67 (11× slower), RapidFuzz (many at once) 6.20 (2.8× slower), RapidFuzz (one at a time) 45.7 (2.6× faster), distance-wasm 91.3 (5.3× faster), rapidfuzz-js 162 (9.5× faster), string-metrics-wasm 218 (12× faster), rapid-fuzzy 277 (16× faster) |
 | The best of 10,000 names in two fields | **185** | RapidFuzz (all cores) 16.4 (12× slower), RapidFuzz (many at once) 63.6 (3.0× slower), RapidFuzz (one at a time) 441 (2.3× faster), distance-wasm 924 (4.9× faster), rapidfuzz-js 1,614 (8.7× faster), string-metrics-wasm 2,315 (12× faster), rapid-fuzzy 2,894 (15× faster) |
@@ -1177,7 +1177,7 @@ The records are names in two fields, a family name and a given name. [`recordRan
 
 Nanoseconds for each pair. Lower is better.
 
-| Task | ludishtein-match | The others, and how ludishtein-match compares |
+| Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
 | One by one, words | **69.2** | RapidFuzz (one at a time) 117 (1.6× faster), rapidfuzz-js 159 (2.3× faster) |
 | One by one, names | **134** | RapidFuzz (one at a time) 161 (1.2× faster), rapidfuzz-js 267 (1.9× faster) |
@@ -1196,14 +1196,14 @@ An index takes time and memory before the first lookup. For a single lookup, use
 
 <!-- bench:prepare -->
 
-Milliseconds to prepare the list for lookups within 2 edits. Lower is better. After the dot: how much faster or slower ludishtein-match is than the package of that row. RapidFuzz prepares the words, and each lookup still compares all of them. The other packages build an index. Packages that prepare nothing are not shown.
+Milliseconds to prepare the list for lookups within 2 edits. Lower is better. After the dot: how much faster or slower ludishtein is than the package of that row. RapidFuzz prepares the words, and each lookup still compares all of them. The other packages build an index. Packages that prepare nothing are not shown.
 
 | Package | Written in | 100 words | 1,000 words | 10,000 words | 100,000 words |
 | --- | --- | ---: | ---: | ---: | ---: |
 | RapidFuzz (many at once) | C++, Python | 0.00064 · 10× slower | 0.0038 · 51× slower | 0.045 · 39× slower | 0.490 · 18× slower |
 | RapidFuzz (one at a time) | C++, Python | 0.00062 · 11× slower | 0.0038 · 52× slower | 0.047 · 38× slower | 0.501 · 18× slower |
 | RapidFuzz (all cores) | C++, Python | 0.00063 · 11× slower | 0.0039 · 50× slower | 0.046 · 39× slower | 0.518 · 18× slower |
-| **ludishtein-match** | TypeScript, WebAssembly | **0.0063** | **0.195** | **1.76** | **8.82** |
+| **ludishtein** | TypeScript, WebAssembly | **0.0063** | **0.195** | **1.76** | **8.82** |
 | mnemonist (Pass-Join) | JavaScript | 0.033 · 5.1× faster | 0.287 · 1.4× faster | 1.96 · 1.1× faster | 23.2 · 2.6× faster |
 | mnemonist (BK-tree) | JavaScript | 0.016 · 2.5× faster | 0.254 · 1.3× faster | 3.66 · 2.0× faster | 58.9 · 6.6× faster |
 | liblevenshtein | CoffeeScript | 0.136 · 21× faster | 0.877 · 4.5× faster | 9.71 · 5.5× faster | 89.0 · 10× faster |
@@ -1218,13 +1218,13 @@ The memory that an index holds:
 
 <!-- bench:memory -->
 
-Megabytes that an index takes, for lookups within 2 edits, not counting the words themselves. Lower is better. "×" is compared with ludishtein-match.
+Megabytes that an index takes, for lookups within 2 edits, not counting the words themselves. Lower is better. "×" is compared with ludishtein.
 
 | Package | 1,000 words | 10,000 words | 100,000 words |
 | --- | ---: | ---: | ---: |
 | rapidfuzz-js | 0.019 · 0.23× | 0.161 · 0.21× | 1.61 · 0.21× |
 | RapidFuzz (many at once) | 0.058 · 0.73× | 0.574 · 0.74× | 5.60 · 0.72× |
-| **ludishtein-match** | **0.079** | **0.772** | **7.78** |
+| **ludishtein** | **0.079** | **0.772** | **7.78** |
 | mnemonist (Pass-Join) | 0.276 · 3.5× | 1.82 · 2.4× | 10.3 · 1.3× |
 | mnemonist (BK-tree) | 0.198 · 2.5× | 1.97 · 2.5× | 19.9 · 2.6× |
 | liblevenshtein | 0.395 · 5.0× | 2.49 · 3.2× | 12.5 · 1.6× |
@@ -1241,7 +1241,7 @@ What each package adds to a web page, minified and gzipped:
 
 <!-- bench:size -->
 
-Kilobytes, minified and gzipped, of what the benchmarks use of each package, with its WebAssembly or native code. "Compared with" is the size next to the `matcher` of ludishtein-match.
+Kilobytes, minified and gzipped, of what the benchmarks use of each package, with its WebAssembly or native code. "Compared with" is the size next to the `matcher` of ludishtein.
 
 | Package | Version | Written in | kB | Compared with `matcher` | Dependencies | Licence |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -1259,11 +1259,11 @@ Kilobytes, minified and gzipped, of what the benchmarks use of each package, wit
 | fastest-damerau-levenshtein | 2.0.3 | TypeScript | 2.96 | 0.27× | 0 | MIT |
 | symspell-ts | 0.0.2 | TypeScript | 5.22 | 0.48× | 0 | MIT |
 | liblevenshtein | 2.0.4 | CoffeeScript | 5.43 | 0.50× | 0 | MIT |
-| **ludishtein-match**, `distance` only | 1.0.0 | TypeScript, WebAssembly | 6.95 | 0.64× | 0 | MIT |
-| **ludishtein-match**, `closest` only | 1.0.0 | TypeScript, WebAssembly | 8.08 | 0.75× | 0 | MIT |
-| **ludishtein-match**, `matcher` only | 1.0.0 | TypeScript, WebAssembly | 10.8 | 1.0× | 0 | MIT |
+| **ludishtein**, `distance` only | 1.0.0 | TypeScript, WebAssembly | 6.95 | 0.64× | 0 | MIT |
+| **ludishtein**, `closest` only | 1.0.0 | TypeScript, WebAssembly | 8.08 | 0.75× | 0 | MIT |
+| **ludishtein**, `matcher` only | 1.0.0 | TypeScript, WebAssembly | 10.8 | 1.0× | 0 | MIT |
 | rapidfuzz-js | 0.13.0 | TypeScript | 19.6 | 1.8× | 0 | MIT |
-| **ludishtein-match**, everything | 1.0.0 | TypeScript, WebAssembly | 22.5 | 2.1× | 0 | MIT |
+| **ludishtein**, everything | 1.0.0 | TypeScript, WebAssembly | 22.5 | 2.1× | 0 | MIT |
 | spellchecker-wasm | 0.4.0 | Rust, WebAssembly | 40.9 | 3.8× | 0 | MIT |
 | distance-wasm | 0.0.8 | Rust, WebAssembly | 47.8 | 4.4× | 0 | MIT |
 | node-symspell | 0.1.0 | JavaScript | 55.3 | 5.1× | 13 | MIT |
@@ -1281,7 +1281,7 @@ RapidFuzz is the whole package for one system. Counted on 24 December 2026.
 
 **Measures of two strings**
 
-| Measure | **ludishtein-match** | distance-wasm | rapidfuzz-js | RapidFuzz | talisman | rapid-fuzzy | string-metrics-wasm |
+| Measure | **ludishtein** | distance-wasm | rapidfuzz-js | RapidFuzz | talisman | rapid-fuzzy | string-metrics-wasm |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Levenshtein | ● | ● | ● | ● | ● | ● | ● |
 | OSA (a swap as one edit) | ● |  | ● | ● | ● |  | ● |
@@ -1331,7 +1331,7 @@ With one or two measures: fastest-levenshtein (Levenshtein), js-levenshtein (Lev
 
 | Package | Version | Written in | Closest word in a list | Builds an index of the list | Several words, closest first | Looks up with a swap as one edit | Ignores case and accents | All near-duplicates in one call | Best of a list by a score | Records of several fields | The edits themselves | Takes a limit | Tells "over the limit" from "at the limit" | Many distances in one call | Uses all cores | Any measure by its name | From 0 to 1 as well | Types for TypeScript | Runs in a web page |
 | --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **ludishtein-match** | 1.0.0 | TypeScript, WebAssembly | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |  |  | ● | ● | ● | ● |
+| **ludishtein** | 1.0.0 | TypeScript, WebAssembly | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |  |  | ● | ● | ● | ● |
 | fastest-levenshtein | 1.0.16 | TypeScript | ● |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ● | ● |
 | js-levenshtein | 1.1.6 | JavaScript |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ● |
 | leven | 4.1.0 | JavaScript | ● |  |  |  |  |  |  |  |  | ● |  |  |  |  |  | ● | ● |
@@ -1375,7 +1375,7 @@ How many tests each package has:
 | [rapidfuzz-js](https://github.com/sarunast/rapidfuzz-js) | 1,095 | 0.13.0 |
 | [rapid-fuzzy](https://github.com/derodero24/rapid-fuzzy) | 921 | 2.3.2 |
 | [mnemonist](https://github.com/yomguithereal/mnemonist) | 467 | 0.40.8 |
-| **ludishtein-match** | 366 | 1.0.0 |
+| **ludishtein** | 366 | 1.0.0 |
 | [rapidfuzz](https://github.com/rapidfuzz/RapidFuzz) | 338 | 4.0.1 |
 | [talisman](https://github.com/yomguithereal/talisman) | 237 | the newest source |
 | [symspell-ts](https://github.com/pjlsergeant/symspell-ts) | 53 | the newest source |
@@ -1405,7 +1405,7 @@ The graphs on this page are from one computer. Here are some of the same benchma
 
 <!-- bench:machines -->
 
-The same tests on each of them. In a cell: ludishtein-match, the fastest of the others there, and how ludishtein-match compares.
+The same tests on each of them. In a cell: ludishtein, the fastest of the others there, and how ludishtein compares.
 
 | Task | Apple M5 Max, macOS 27.0.1 | Apple M5 Max, Ubuntu 24.04.5 LTS in a virtual machine | Apple M2, macOS 27.2 |
 | --- | ---: | ---: | ---: |
@@ -1422,13 +1422,13 @@ Apple M5 Max, macOS 27.0.1, Node 26.15.1, 24 December 2026, 18 cores; Apple M5 M
 
 <!-- /bench:machines -->
 
-![Graph: the same lookups on several computers, with ludishtein-match and the fastest of the others on each.](../images/machines.svg)
+![Graph: the same lookups on several computers, with ludishtein and the fastest of the others on each.](../images/machines.svg)
 
 ## Run it yourself
 
 ```sh
-git clone https://github.com/johnmorrisdotca/ludishtein-match
-cd ludishtein-match
+git clone https://github.com/johnmorrisdotca/ludishtein
+cd ludishtein
 pnpm install
 npm ci --prefix compare --ignore-scripts
 pnpm bench
@@ -1436,7 +1436,7 @@ pnpm bench
 
 `pnpm bench list` runs one benchmark. To include RapidFuzz, install it with `pip install RapidFuzz==4.0.1 numpy==2.5.5` and add `--python python3`. These are the versions that were measured. To use your own words instead of the large dictionary, add `--words my-words.txt`, with one word to a line. A benchmark on your own words tells you more than any on this page.
 
-You can also run benchmarks in your browser. The [demo](https://johnmorrisdotca.github.io/ludishtein-match/) has a tab called Benchmarks, with more than 70 tests against the JavaScript packages.
+You can also run benchmarks in your browser. The [demo](https://johnmorrisdotca.github.io/ludishtein/) has a tab called Benchmarks, with more than 70 tests against the JavaScript packages.
 
 ## What the benchmarks do not show
 
@@ -1447,7 +1447,7 @@ You can also run benchmarks in your browser. The [demo](https://johnmorrisdotca.
 - **The choice of tests.** The counts depend on how many rows each benchmark has: about one test in five comes from RapidFuzz's own benchmark of its ratios. And finding a word in a long list with a low limit is what this package was made for, so the largest differences are there.
 - **Different languages.** A time includes the language and the way a package is called: JavaScript that is compiled while it runs, WebAssembly, or C++ called from Python. A difference in time is not only a difference in method.
 - **Different designs.** RapidFuzz's `Matcher` works with any of its scores and compares every choice, on as many cores as you like. `matcher` in this package is an index for one distance. That is why it can skip most of the list, and why it is faster at that task.
-- **Bias.** These benchmarks were written together with this package, by people who know it better than the others, and this package was improved with their help. The others were not. If yours could be used better, please [open an issue](https://github.com/johnmorrisdotca/ludishtein-match/issues), and it will be measured again.
+- **Bias.** These benchmarks were written together with this package, by people who know it better than the others, and this package was improved with their help. The others were not. If yours could be used better, please [open an issue](https://github.com/johnmorrisdotca/ludishtein/issues), and it will be measured again.
 
 ## When to use another package
 

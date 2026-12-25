@@ -1,6 +1,6 @@
 // Every benchmark test: what is asked, and which packages can answer it.
 
-export const OURS = "ludishtein-match";
+export const OURS = "ludishtein";
 const FASTEST = "fastest-levenshtein";
 const JS = "js-levenshtein";
 const LEVEN = "leven";

@@ -45,7 +45,7 @@ headers = [
 
 def native(name):
     return Extension(
-        f"ludishtein_match.{name}",
+        f"ludishtein.{name}",
         sources=["src/native.cpp"],
         include_dirs=[str(include)],
         depends=[*headers, *(str(path.relative_to(here)) for path in sorted(here.glob("src/native/*.hpp")))],
@@ -57,5 +57,5 @@ def native(name):
 extensions = [native("_native")]
 if x86:
     # The second is for processors with AVX2. `_cpu` tells which of the two to load.
-    extensions += [native("_native_avx2"), Extension("ludishtein_match._cpu", sources=["src/cpu.cpp"], language="c++")]
+    extensions += [native("_native_avx2"), Extension("ludishtein._cpu", sources=["src/cpu.cpp"], language="c++")]
 setup(ext_modules=extensions, cmdclass={"build_ext": BuildExt, "sdist": Sdist})

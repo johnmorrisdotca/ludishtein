@@ -7,9 +7,9 @@
 #include <string>
 #include <vector>
 
-#include <ludishtein_match.hpp>
+#include <ludishtein.hpp>
 
-namespace lm = ludishtein_match;
+namespace lm = ludishtein;
 
 inline std::size_t checks = 0, failures = 0;
 

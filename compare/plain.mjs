@@ -223,7 +223,7 @@ export function weightedRatio(first, second) {
 export const similarity = (first, second) =>
   1 - levenshtein(first, second) / (Math.max(first.length, second.length) || 1);
 
-// ---- The measures of @johnmorrisdotca/ludishtein-match/extra ----
+// ---- The measures of @johnmorrisdotca/ludishtein/extra ----
 
 const tally = (text, size = 1) => {
   const counts = new Map();

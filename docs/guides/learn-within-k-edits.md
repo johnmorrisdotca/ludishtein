@@ -95,7 +95,7 @@ In the best case, according to Ukkonen, the time grows with the length of the sh
 Every search takes the limit as an argument, and the lower it is, the faster the search.
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("sucessfull", ["successful", "successive", "stressful"], 2));
 // { word: 'successful', index: 0, distance: 2 }
@@ -106,7 +106,7 @@ console.log(closest("sucessfull", ["successive", "stressful"], 2));
 `distance` and `osaDistance` take one too. When the words are further apart than that, the result is the limit + 1, which only means "more than the limit":
 
 ```ts
-import { distance } from "@johnmorrisdotca/ludishtein-match";
+import { distance } from "@johnmorrisdotca/ludishtein";
 
 console.log(distance("comit", "branch"), distance("comit", "branch", 2));
 // 6 3

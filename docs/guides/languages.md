@@ -9,10 +9,10 @@ There are four versions, and they return the same results for the same character
 
 | Language | Published on | Install |
 |---|---|---|
-| JavaScript, TypeScript | [npm](https://www.npmjs.com/package/@johnmorrisdotca/ludishtein-match) | `npm install @johnmorrisdotca/ludishtein-match` |
-| Python 3.10 or later | [PyPI](https://pypi.org/project/ludishtein-match/) | `pip install ludishtein-match` |
-| Rust 1.77 or later | [crates.io](https://crates.io/crates/ludishtein-match) | `cargo add ludishtein-match` |
-| C++20 | [GitHub](https://github.com/johnmorrisdotca/ludishtein-match/tree/main/native) | header files only: [add them with CMake](installation.md#c) |
+| JavaScript, TypeScript | [npm](https://www.npmjs.com/package/@johnmorrisdotca/ludishtein) | `npm install @johnmorrisdotca/ludishtein` |
+| Python 3.10 or later | [PyPI](https://pypi.org/project/ludishtein/) | `pip install ludishtein` |
+| Rust 1.77 or later | [crates.io](https://crates.io/crates/ludishtein) | `cargo add ludishtein` |
+| C++20 | [GitHub](https://github.com/johnmorrisdotca/ludishtein/tree/main/native) | header files only: [add them with CMake](installation.md#c) |
 
 ## The same program in each
 
@@ -21,7 +21,7 @@ A list of three commands, a query with one typo, and a limit of 2 edits.
 ### JavaScript and TypeScript
 
 ```ts
-import { matcher } from "@johnmorrisdotca/ludishtein-match";
+import { matcher } from "@johnmorrisdotca/ludishtein";
 
 const didYouMean = matcher(["add", "commit", "push"]);
 
@@ -32,7 +32,7 @@ console.log(didYouMean("comit", 2));
 ### Python
 
 ```text
-from ludishtein_match import Matcher
+from ludishtein import Matcher
 
 did_you_mean = Matcher(["add", "commit", "push"])
 print(did_you_mean.closest("comit", 2))
@@ -45,11 +45,11 @@ print(did_you_mean.closest("comit", 2))
 #include <iostream>
 #include <string_view>
 #include <vector>
-#include "ludishtein_match.hpp"
+#include "ludishtein.hpp"
 
 int main() {
     const std::vector<std::string_view> words{"add", "commit", "push"};
-    const ludishtein_match::Matcher did_you_mean(words);
+    const ludishtein::Matcher did_you_mean(words);
     if (const auto found = did_you_mean.closest("comit", 2)) std::cout << found->word << ' ' << found->distance << '\n';
     // commit 1
 }
@@ -58,7 +58,7 @@ int main() {
 ### Rust
 
 ```text
-use ludishtein_match::Matcher;
+use ludishtein::Matcher;
 
 fn main() {
     let words = ["add", "commit", "push"];
@@ -132,22 +132,22 @@ Microseconds for each lookup. Lower is better.
 
 | Package | Version | 20,377 English words, within 2 edits, 1 core | 46,059 Japanese words, within 2 edits, 1 core | 527,291 words from SCOWL, within 2 edits, 1 core | 1,000 made-up words, within 2 edits, 1 core | 10,000 made-up words, within 2 edits, 1 core |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **0.249** | **0.427** | **0.491** | **0.260** | **0.320** |
+| **ludishtein** | 1.0.0 | **0.249** | **0.427** | **0.491** | **0.260** | **0.320** |
 | RapidFuzz (many at once) | 4.0.1 | 44.4 · 177× faster | 100 · 234× faster | 1,425 · 2,902× faster | 2.36 · 9.0× faster | 24.5 · 76× faster |
 
 | Package | Version | 100,000 made-up words, within 2 edits, 1 core | 10,000 order numbers, within 2 edits, 1 core |
 | --- | --- | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **0.479** | **0.628** |
+| **ludishtein** | 1.0.0 | **0.479** | **0.628** |
 | RapidFuzz (many at once) | 4.0.1 | 263 · 548× faster | 67.2 · 106× faster |
 
 | Package | Version | 20,377 English words, within 2 edits, all cores | 46,059 Japanese words, within 2 edits, all cores | 527,291 words from SCOWL, within 2 edits, all cores | 1,000 made-up words, within 2 edits, all cores | 10,000 made-up words, within 2 edits, all cores |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **0.094** | **0.110** | **0.097** | **0.098** | **0.102** |
+| **ludishtein** | 1.0.0 | **0.094** | **0.110** | **0.097** | **0.098** | **0.102** |
 | RapidFuzz (all cores) | 4.0.1 | 3.27 · 34× faster | 7.23 · 65× faster | 101 · 1,044× faster | 0.190 · 1.9× faster | 1.71 · 16× faster |
 
 | Package | Version | 100,000 made-up words, within 2 edits, all cores | 10,000 order numbers, within 2 edits, all cores |
 | --- | --- | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **0.087** | **0.120** |
+| **ludishtein** | 1.0.0 | **0.087** | **0.120** |
 | RapidFuzz (all cores) | 4.0.1 | 18.8 · 215× faster | 4.76 · 39× faster |
 
 **C++, called from Python: Two strings**
@@ -156,17 +156,17 @@ Nanoseconds for each pair. Lower is better.
 
 | Package | Version | 5 characters, unrelated strings | 10 characters, unrelated strings | 10 characters, a few typos | 31 characters, unrelated strings | 31 characters, a few typos |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **17.4** | **29.4** | **9.05** | **73.8** | **10.4** |
+| **ludishtein** | 1.0.0 | **17.4** | **29.4** | **9.05** | **73.8** | **10.4** |
 | RapidFuzz (many at once) | 4.0.1 | 55.5 · 3.1× faster | 71.5 · 2.4× faster | 30.7 · 3.3× faster | 133 · 1.7× faster | 33.9 · 3.2× faster |
 
 | Package | Version | 64 characters, unrelated strings | 64 characters, a few typos | 100 characters, unrelated strings | 100 characters, a few typos | 256 characters, unrelated strings |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **143** | **104** | **394** | **109** | **1,146** |
+| **ludishtein** | 1.0.0 | **143** | **104** | **394** | **109** | **1,146** |
 | RapidFuzz (many at once) | 4.0.1 | 225 · 1.5× faster | 163 · 1.5× faster | 627 · 1.5× faster | 443 · 4.0× faster | 2,194 · 1.9× faster |
 
 | Package | Version | 256 characters, a few typos | 1,000 characters, unrelated strings | 1,000 characters, a few typos | 4,000 characters, unrelated strings | 4,000 characters, a few typos |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **343** | **12,712** | **3,025** | **149,660** | **29,272** |
+| **ludishtein** | 1.0.0 | **343** | **12,712** | **3,025** | **149,660** | **29,272** |
 | RapidFuzz (many at once) | 4.0.1 | 1,475 · 4.3× faster | 24,564 · 1.9× faster | 6,523 · 2.1× faster | 368,620 · 2.4× faster | 37,421 · 1.2× faster |
 
 **C++, called from Python: Batch distances, StringZilla too**
@@ -175,25 +175,25 @@ Nanoseconds for each distance. Lower is better.
 
 | Package | Version | 5 characters, 1 core | 10 characters, 1 core | 20 characters, 1 core | 31 characters, 1 core | 64 characters, 1 core |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **1.09** | **2.23** | **6.53** | **9.77** | **34.6** |
+| **ludishtein** | 1.0.0 | **1.09** | **2.23** | **6.53** | **9.77** | **34.6** |
 | RapidFuzz (many at once) | 4.0.1 | 1.68 · 1.5× faster | 3.54 · 1.5× faster | 14.5 · 2.2× faster | 26.5 · 2.7× faster | 124 · 3.5× faster |
 | StringZilla | 5.3.2 | 11.0 · 10× faster | 18.8 · 8.4× faster | 34.3 · 5.2× faster | 49.8 · 5.1× faster | 96.9 · 2.8× faster |
 
 | Package | Version | 100 characters, 1 core | 256 characters, 1 core | 1,000 characters, 1 core |
 | --- | --- | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **135** | **593** | **8,975** |
+| **ludishtein** | 1.0.0 | **135** | **593** | **8,975** |
 | StringZilla | 5.3.2 | 352 · 2.6× faster | 1,031 · 1.7× faster | 14,004 · 1.5× faster |
 | RapidFuzz (many at once) | 4.0.1 | 393 · 2.9× faster | 1,050 · 1.7× faster | 14,554 · 1.6× faster |
 
 | Package | Version | 5 characters, all cores | 10 characters, all cores | 20 characters, all cores | 31 characters, all cores | 64 characters, all cores |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **1.13** | **1.19** | **1.82** | **2.09** | **4.32** |
+| **ludishtein** | 1.0.0 | **1.13** | **1.19** | **1.82** | **2.09** | **4.32** |
 | StringZilla | 5.3.2 | 1.50 · 1.3× faster | 2.52 · 2.1× faster | 3.93 · 2.1× faster | 6.68 · 3.2× faster | 9.53 · 2.2× faster |
 | RapidFuzz (all cores) | 4.0.1 | 4.12 · 3.6× faster | 4.47 · 3.7× faster | 7.67 · 4.2× faster | 11.4 · 5.4× faster | 27.1 · 6.2× faster |
 
 | Package | Version | 100 characters, all cores | 256 characters, all cores | 1,000 characters, all cores |
 | --- | --- | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **14.1** | **57.1** | **809** |
+| **ludishtein** | 1.0.0 | **14.1** | **57.1** | **809** |
 | StringZilla | 5.3.2 | 25.3 · 1.7× faster | 82.0 · 1.4× faster | 1,067 · 1.3× faster |
 | RapidFuzz (all cores) | 4.0.1 | 42.7 · 3.0× faster | 77.8 · 1.3× faster | 1,115 · 1.3× faster |
 
@@ -203,8 +203,8 @@ Microseconds for each lookup. Lower is better.
 
 | Package | Version | 1,000 made-up words, within 2 edits | 10,000 made-up words, within 2 edits | 100,000 made-up words, within 2 edits | 20,377 English words, within 2 edits | 46,056 Japanese words, within 2 edits |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **0.215** | **0.287** | **0.531** | **0.187** | **0.348** |
-| **ludishtein-match closest** | 1.0.0 | **2.26** | **26.9** | **320** | **26.8** | **94.1** |
+| **ludishtein** | 1.0.0 | **0.215** | **0.287** | **0.531** | **0.187** | **0.348** |
+| **ludishtein closest** | 1.0.0 | **2.26** | **26.9** | **320** | **26.8** | **94.1** |
 | rapidfuzz | 0.5.0 | 5.64 · 26× faster | 64.3 · 224× faster | 629 · 1,184× faster | 61.2 · 326× faster | 140 · 401× faster |
 | distance-wasm | 0.0.8 | 5.01 · 23× faster | 68.7 · 239× faster | 818 · 1,541× faster | 150 · 802× faster | – |
 | levenshtein_automata | 0.2.1 | 21.8 · 101× faster | 58.4 · 203× faster | 120 · 225× faster | 92.5 · 493× faster | 1,108 · 3,186× faster |
@@ -227,7 +227,7 @@ Nanoseconds for each pair. Lower is better.
 
 | Package | Version | 4 characters, unrelated strings | 8 characters, unrelated strings | 16 characters, unrelated strings | 31 characters, unrelated strings | 64 characters, unrelated strings |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **6.10** | **12.1** | **27.1** | **69.5** | **107** |
+| **ludishtein** | 1.0.0 | **6.10** | **12.1** | **27.1** | **69.5** | **107** |
 | verbora-distance | 0.2.0 | 7.70 · 1.2× faster | 35.7 · 2.9× faster | 58.3 · 2.1× faster | 99.5 · 1.4× faster | 188 · 1.7× faster |
 | distance-wasm | 0.0.8 | 8.70 · 1.4× faster | 16.7 · 1.3× faster | 37.5 · 1.3× faster | 82.9 · 1.1× faster | 676 · 6.2× faster |
 | rust-edlib | 0.13.1 | 28.5 · 4.6× faster | 37.6 · 3.1× faster | 60.5 · 2.2× faster | 87.2 · 1.2× faster | 144 · 1.3× faster |
@@ -249,7 +249,7 @@ Nanoseconds for each pair. Lower is better.
 
 | Package | Version | 256 characters, unrelated strings | 1,024 characters, unrelated strings | 4 characters, a few typos | 8 characters, a few typos | 16 characters, a few typos |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **1,483** | **15,011** | **6.60** | **4.70** | **12.4** |
+| **ludishtein** | 1.0.0 | **1,483** | **15,011** | **6.60** | **4.70** | **12.4** |
 | rust-edlib | 0.13.1 | 2,902 · 1.9× faster | 16,393 · about the same | 7.60 · 1.1× faster | 9.70 · 2.0× faster | 13.9 · 1.1× faster |
 | verbora-distance | 0.2.0 | 1,609 · about the same | 37,179 · 2.4× faster | 10.7 · 1.6× faster | 11.0 · 2.3× faster | 13.9 · 1.1× faster |
 | rapidfuzz | 0.5.0 | 2,318 · 1.5× faster | 28,872 · 1.9× faster | 18.2 · 2.7× faster | 19.4 · 4.1× faster | 21.2 · 1.7× faster |
@@ -271,7 +271,7 @@ Nanoseconds for each pair. Lower is better.
 
 | Package | Version | 31 characters, a few typos | 64 characters, a few typos | 256 characters, a few typos | 1,024 characters, a few typos |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | 1.0.0 | **14.4** | **93.2** | **541** | **4,753** |
+| **ludishtein** | 1.0.0 | **14.4** | **93.2** | **541** | **4,753** |
 | rust-edlib | 0.13.1 | 20.0 · 1.3× faster | 97.5 · about the same | 1,432 · 2.6× faster | 8,035 · 1.6× faster |
 | editdistancek | 1.0.2 | 59.5 · 4.1× faster | 147 · 1.5× faster | 982 · 1.8× faster | 9,558 · 2.0× faster |
 | rapidfuzz, with a hint | 0.5.0 | 28.2 · 1.9× faster | 185 · 1.9× faster | 1,743 · 3.2× faster | 9,654 · 2.0× faster |
@@ -303,5 +303,5 @@ Apple M5 Max, 24 December 2026.
 
 The Python and C++ versions can look up many words on several cores at once. In most lists, the index still saves more time than extra cores do:
 
-![Graph: the time for one word in seven lists, for the Python versions of ludishtein-match and RapidFuzz, each on one core and on all cores.](../images/cores.svg)
+![Graph: the time for one word in seven lists, for the Python versions of ludishtein and RapidFuzz, each on one core and on all cores.](../images/cores.svg)
 

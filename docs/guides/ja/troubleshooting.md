@@ -42,7 +42,7 @@ description: "候補がおかしい、候補が出ない、エラーが出る、
 上限を渡す位置に、オプションを渡していることがよくあります。`closest` では、オプションは 4 番目です。
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("psuh", ["pull", "push"], Number.POSITIVE_INFINITY, { swaps: true })?.word);
 // push
@@ -58,7 +58,7 @@ console.log(closest("psuh", ["pull", "push"], Number.POSITIVE_INFINITY, { swaps:
 
 ## "require() of ES Module … not supported"
 
-Node が 22.12 より古いためです。更新するか、`await import("@johnmorrisdotca/ludishtein-match")` を使ってください。
+Node が 22.12 より古いためです。更新するか、`await import("@johnmorrisdotca/ludishtein")` を使ってください。
 
 ## 遅い
 
@@ -68,4 +68,4 @@ Node が 22.12 より古いためです。更新するか、`await import("@john
 
 ## そのほか
 
-[Issues](https://github.com/johnmorrisdotca/ludishtein-match/issues) で知らせてください。リスト、入力、期待した答えを書いてもらえると助かります。
+[Issues](https://github.com/johnmorrisdotca/ludishtein/issues) で知らせてください。リスト、入力、期待した答えを書いてもらえると助かります。

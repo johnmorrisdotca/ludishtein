@@ -1,12 +1,12 @@
 [package]
-name = "ludishtein-match-benchmark"
+name = "ludishtein-benchmark"
 version = "0.0.0"
 edition = "2021"
 publish = false
-description = "Benchmarks of ludishtein-match and the other crates that do the same jobs."
+description = "Benchmarks of ludishtein and the other crates that do the same jobs."
 
 [dependencies]
-ludishtein-match = { path = ".." }
+ludishtein = { path = ".." }
 
 bk-tree = "0.5.0"
 distance = "0.4.0"

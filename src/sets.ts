@@ -5,7 +5,7 @@ import { count, firstSquare, firstTotal, product, secondSquare, secondTotal, sha
  *
  * @example
  * ```ts
- * import { dice, type GramOptions } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { dice, type GramOptions } from "@johnmorrisdotca/ludishtein/extra";
  *
  * const pairs: GramOptions = { size: 2 };
  * console.log(dice("night", "nacht"), dice("night", "nacht", pairs));
@@ -49,7 +49,7 @@ function counted(
  *
  * @example
  * ```ts
- * import { dice } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { dice } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(dice("night", "nacht", { size: 2 }), dice("listen", "silent"));
  * // 0.25 1
@@ -72,7 +72,7 @@ export function dice(first: string, second: string, options?: GramOptions): numb
  *
  * @example
  * ```ts
- * import { jaccard } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { jaccard } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(jaccard("maple", "ample"), jaccard("maple", "apple", { size: 2 }).toFixed(3));
  * // 1 0.600
@@ -97,7 +97,7 @@ export function jaccard(first: string, second: string, options?: GramOptions): n
  *
  * @example
  * ```ts
- * import { cosine } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { cosine } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(cosine("hello", "hallo").toFixed(3), cosine("ha", "haha"));
  * // 0.857 1
@@ -121,7 +121,7 @@ export function cosine(first: string, second: string, options?: GramOptions): nu
  *
  * @example
  * ```ts
- * import { overlap } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { overlap } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(overlap("Banff", "Banff National Park", { size: 3 }));
  * // 1
@@ -147,7 +147,7 @@ export function overlap(first: string, second: string, options?: GramOptions): n
  *
  * @example
  * ```ts
- * import { tversky } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { tversky } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(tversky("maple", "maple syrup", 1, 0), tversky("maple syrup", "maple", 1, 0).toFixed(3));
  * // 1 0.455
@@ -176,7 +176,7 @@ export function tversky(first: string, second: string, alpha = 1, beta = 1, opti
  *
  * @example
  * ```ts
- * import { bagDistance } from "@johnmorrisdotca/ludishtein-match/extra";
+ * import { bagDistance } from "@johnmorrisdotca/ludishtein/extra";
  *
  * console.log(bagDistance("kitten", "sitting"), bagDistance("listen", "silent"));
  * // 3 0

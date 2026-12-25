@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ludishtein Match: Did you mean?</title>
+  <title>Ludishtein: Did you mean?</title>
   <meta name="description" content="Fast fuzzy matching: the closest word in a long list in microseconds. Near-duplicates, similarity scores and differences too. No dependencies.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Cpath d='M36 36c2-16 30-16 30 2 0 12-16 11-16 24' fill='none' stroke='white' stroke-width='11' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='80' r='7' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="family.css">
@@ -12,7 +12,7 @@
 <body>
 <main>
   <header class="top">
-    <kazoku-page-header name="Ludishtein Match" what="Did you mean?" meta></kazoku-page-header>
+    <kazoku-page-header name="Ludishtein" what="Did you mean?" meta></kazoku-page-header>
     <nav id="site" aria-label="Site">
       <div class="pages">
         <a href="#compare" data-say="compare">Compare</a>
@@ -20,10 +20,10 @@
         <a href="#benchmarks" data-say="benchmarks">Benchmarks</a>
         <a data-guide="learn-edit-distance" href="docs/guides/learn-edit-distance.html" data-say="learn">Learn</a>
       </div>
-      <kazoku-language-picker languages="en ja" address storage="ludishtein-match.lang"></kazoku-language-picker>
+      <kazoku-language-picker languages="en ja" address storage="ludishtein.lang"></kazoku-language-picker>
       <kazoku-menu which="menu" class="fam-menu">
         <div class="fam-menu-row"><span class="fam-menu-label" data-say="theme">Theme</span><kazoku-theme-switch address storage="johnmorrisdotca.theme"></kazoku-theme-switch></div>
-        <div class="fam-menu-row fam-menu-links"><a href="https://github.com/johnmorrisdotca/ludishtein-match">GitHub</a><a href="https://www.npmjs.com/package/@johnmorrisdotca/ludishtein-match">npm</a></div>
+        <div class="fam-menu-row fam-menu-links"><a href="https://github.com/johnmorrisdotca/ludishtein">GitHub</a><a href="https://www.npmjs.com/package/@johnmorrisdotca/ludishtein">npm</a></div>
       </kazoku-menu>
     </nav>
   </header>
@@ -55,17 +55,17 @@
           <fieldset class="fam-actions typos" id="typos" data-say-label="typos" aria-label="Words with typos to try"></fieldset>
         </div>
         <div class="speed">
-          <h2 data-say="faster">ludishtein-match is this many times faster than</h2>
+          <h2 data-say="faster">ludishtein is this many times faster than</h2>
           <p class="task" id="task"></p>
           <p class="task" data-say="longer">A longer bar means a slower package.</p>
           <ul id="headline" class="headline"></ul>
           <p class="fam-fine" id="measured"></p>
           <p class="more-links"><a href="#benchmarks" data-say="allResults">All results</a> <a href="#compare" data-say="allRankings">How all packages compare</a> <a data-guide="comparison" data-anchor="where-other-packages-are-faster" data-anchor-ja="ほかのライブラリのほうが速いテスト" href="docs/guides/comparison.html#where-other-packages-are-faster" data-say="othersFaster">Where others are faster</a></p>
           <div class="install">
-            <code>npm install @johnmorrisdotca/ludishtein-match</code>
-            <button type="button" class="fam-button" data-primary="true" data-copy="npm install @johnmorrisdotca/ludishtein-match" data-say="copy">Copy</button>
+            <code>npm install @johnmorrisdotca/ludishtein</code>
+            <button type="button" class="fam-button" data-primary="true" data-copy="npm install @johnmorrisdotca/ludishtein" data-say="copy">Copy</button>
           </div>
-          <p class="fam-fine also"><span data-say="also">For JavaScript, Python, Rust and C++:</span> <a href="https://www.npmjs.com/package/@johnmorrisdotca/ludishtein-match">npm</a> <a href="https://pypi.org/project/ludishtein-match/">PyPI</a> <a href="https://crates.io/crates/ludishtein-match">crates.io</a> <a href="https://github.com/johnmorrisdotca/ludishtein-match">GitHub</a></p>
+          <p class="fam-fine also"><span data-say="also">For JavaScript, Python, Rust and C++:</span> <a href="https://www.npmjs.com/package/@johnmorrisdotca/ludishtein">npm</a> <a href="https://pypi.org/project/ludishtein/">PyPI</a> <a href="https://crates.io/crates/ludishtein">crates.io</a> <a href="https://github.com/johnmorrisdotca/ludishtein">GitHub</a></p>
         </div>
         <div class="more">
           <div class="quiet">
@@ -151,7 +151,7 @@ Peter Brown</textarea>
     <fieldset class="fam-seg" id="compared" aria-label="Packages compared" hidden>
       <button type="button" data-compared="pairs" aria-pressed="true">Head to head</button>
       <button type="button" data-compared="all" aria-pressed="false">Overall ranking</button>
-      <button type="button" data-compared="others" aria-pressed="false">Without ludishtein-match</button>
+      <button type="button" data-compared="others" aria-pressed="false">Without ludishtein</button>
     </fieldset>
     <div id="ranking"></div>
     <p class="fam-fine" id="scored"><span id="scored-text"></span> <a id="scored-how" data-guide="how-the-packages-compare" data-anchor="how-it-is-scored" data-anchor-ja="採点方法" href="docs/guides/how-the-packages-compare.html#how-it-is-scored">How it is scored</a></p>
@@ -221,8 +221,8 @@ Peter Brown</textarea>
     <div class="columns">
       <div>
         <div class="command">
-          <pre><code id="command">npm install @johnmorrisdotca/ludishtein-match</code></pre>
-          <button type="button" class="fam-button" id="copy-command" data-copy="npm install @johnmorrisdotca/ludishtein-match" data-say="copy">Copy</button>
+          <pre><code id="command">npm install @johnmorrisdotca/ludishtein</code></pre>
+          <button type="button" class="fam-button" id="copy-command" data-copy="npm install @johnmorrisdotca/ludishtein" data-say="copy">Copy</button>
         </div>
         <p id="way-note"></p>
         <p><a class="onward" data-guide="languages" href="docs/guides/languages.html" data-front="languages">The same program in each language</a></p>

@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ludishtein-match"
+name = "ludishtein"
 version = "1.0.0"
 description = "Did you mean? Fast fuzzy string matching: the closest word in a list, near-duplicates, and the similarity of two strings. No dependencies."
 readme = "README.md"
@@ -38,18 +38,18 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://johnmorrisdotca.github.io/ludishtein-match/"
-Documentation = "https://github.com/johnmorrisdotca/ludishtein-match/tree/main/native/python#readme"
-Source = "https://github.com/johnmorrisdotca/ludishtein-match"
-Changelog = "https://github.com/johnmorrisdotca/ludishtein-match/blob/main/native/python/CHANGELOG.md"
-Issues = "https://github.com/johnmorrisdotca/ludishtein-match/issues"
+Homepage = "https://johnmorrisdotca.github.io/ludishtein/"
+Documentation = "https://github.com/johnmorrisdotca/ludishtein/tree/main/native/python#readme"
+Source = "https://github.com/johnmorrisdotca/ludishtein"
+Changelog = "https://github.com/johnmorrisdotca/ludishtein/blob/main/native/python/CHANGELOG.md"
+Issues = "https://github.com/johnmorrisdotca/ludishtein/issues"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
-packages = ["ludishtein_match"]
+packages = ["ludishtein"]
 
 [tool.setuptools.package-data]
-ludishtein_match = ["py.typed", "*.pyi"]
+ludishtein = ["py.typed", "*.pyi"]
 
 [tool.ruff]
 line-length = 120

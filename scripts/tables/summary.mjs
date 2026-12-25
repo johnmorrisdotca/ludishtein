@@ -106,7 +106,7 @@ export const summaryBlocks = {
           t("Job", "処理"),
           OURS,
           beside,
-          t("ludishtein-match is", "ludishtein-match は"),
+          t("ludishtein is", "ludishtein は"),
           t("Would you notice?", "違いを感じるか"),
         ],
         rows,
@@ -155,7 +155,7 @@ export const summaryBlocks = {
     );
   },
 
-  // How far apart the rounds of a measurement are, and the two runs of ludishtein-match.
+  // How far apart the rounds of a measurement are, and the two runs of ludishtein.
   exact(results, t) {
     const spread = [];
     const runs = [];
@@ -313,8 +313,8 @@ export const summaryBlocks = {
         : [],
       versions.length
         ? t(
-            `Counted separately, each against packages of its own language on the same number of cores: ${versions.map((here) => `the ${here[0].version} version was fastest in ${thousands(fastestCounts(here)[2])} of ${thousands(here.length)} tests`).join(", and ")}. The C++ version is called from Python, as RapidFuzz is. [The Python README](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/native/python/README.md#benchmarks--ベンチマーク) covers many more tests, and lists every one in which another package is faster.`,
-            `ほかの言語の版は、別に数えています。同じ言語のライブラリと、同じコア数で比べた結果、最速だったのは、${versions.map((here) => `${here[0].version} 版が${thousands(here.length)}件中${thousands(fastestCounts(here)[2])}件`).join("、")}です。C++ 版は、RapidFuzz と同じく Python から呼び出しています。[Python 版の README](https://github.com/johnmorrisdotca/ludishtein-match/blob/main/native/python/README.md#benchmarks--ベンチマーク)には、さらに多くのテストの結果と、ほかのライブラリのほうが速かったすべてのテストが載っています。`,
+            `Counted separately, each against packages of its own language on the same number of cores: ${versions.map((here) => `the ${here[0].version} version was fastest in ${thousands(fastestCounts(here)[2])} of ${thousands(here.length)} tests`).join(", and ")}. The C++ version is called from Python, as RapidFuzz is. [The Python README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/python/README.md#benchmarks--ベンチマーク) covers many more tests, and lists every one in which another package is faster.`,
+            `ほかの言語の版は、別に数えています。同じ言語のライブラリと、同じコア数で比べた結果、最速だったのは、${versions.map((here) => `${here[0].version} 版が${thousands(here.length)}件中${thousands(fastestCounts(here)[2])}件`).join("、")}です。C++ 版は、RapidFuzz と同じく Python から呼び出しています。[Python 版の README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/python/README.md#benchmarks--ベンチマーク)には、さらに多くのテストの結果と、ほかのライブラリのほうが速かったすべてのテストが載っています。`,
           )
         : [],
       slowerTests.length
@@ -406,9 +406,9 @@ export const summaryBlocks = {
       ),
       ...versions,
     }).filter(([name]) => !["rapidfuzz", "python"].includes(name) && !name.startsWith("@johnmorrisdotca/"));
-    const own = results.facts?.packages["ludishtein-match"].version;
+    const own = results.facts?.packages["ludishtein"].version;
     const all = [
-      own && `ludishtein-match ${own}`,
+      own && `ludishtein ${own}`,
       versions.rapidfuzz &&
         t(
           `RapidFuzz ${versions.rapidfuzz} on Python ${versions.python}`,

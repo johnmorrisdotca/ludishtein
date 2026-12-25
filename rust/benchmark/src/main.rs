@@ -1,4 +1,4 @@
-//! Benchmarks of ludishtein-match and the other crates that do the same jobs. Everything runs on one thread.
+//! Benchmarks of ludishtein and the other crates that do the same jobs. Everything runs on one thread.
 //!
 //!   cargo run --release --manifest-path rust/benchmark/Cargo.toml -- pairs limits list duplicates scores ranking edits
 //!
@@ -72,7 +72,7 @@ impl Asked {
     /// What comes after a comma in the name of a package says how it is used.
     fn package(&self, name: &str) -> bool {
         let name = name.split(',').next().unwrap_or(name);
-        name == "ludishtein-match" || self.value("--only").is_none_or(|only| only.split(',').any(|one| one == name))
+        name == "ludishtein" || self.value("--only").is_none_or(|only| only.split(',').any(|one| one == name))
     }
 
     fn test(&self, name: &str) -> bool {

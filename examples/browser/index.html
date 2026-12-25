@@ -11,7 +11,7 @@
   <p id="hint" role="status"></p>
 
   <script type="module">
-    import { fold, matcher } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein-match@1/+esm";
+    import { fold, matcher } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein@1/+esm";
 
     const didYouMean = matcher(["Halifax", "Montréal", "Ottawa", "Québec", "Toronto"], { swaps: true, normalize: fold });
     const limitFor = (typed) => (typed.length < 3 ? 0 : typed.length < 6 ? 1 : 2);

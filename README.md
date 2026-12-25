@@ -1,32 +1,32 @@
-<h1 align="center">Ludishtein Match <sub>ルーディシュタイン・マッチ</sub></h1>
+<h1 align="center">Ludishtein <sub>ルーディシュタイン</sub></h1>
 
 <p align="center">
-  <a href="https://github.com/johnmorrisdotca/ludishtein-match/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/ludishtein-match/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://www.npmjs.com/package/@johnmorrisdotca/ludishtein-match"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/ludishtein-match?color=2f5d4a"></a>
+  <a href="https://github.com/johnmorrisdotca/ludishtein/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/ludishtein/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://www.npmjs.com/package/@johnmorrisdotca/ludishtein"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/ludishtein?color=2f5d4a"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
 </p>
 
-<p align="center"><a href="https://johnmorrisdotca.github.io/ludishtein-match/">Try it / 試す</a> · <a href="https://johnmorrisdotca.github.io/ludishtein-match/docs/">Documentation / ドキュメント</a> · <a href="docs/guides/how-the-packages-compare.md">How the packages compare / ライブラリの比較</a> · <a href="docs/guides/comparison.md">Benchmarks / ベンチマーク</a> · <a href="CHANGELOG.md">Changelog / 変更履歴</a></p>
+<p align="center"><a href="https://johnmorrisdotca.github.io/ludishtein/">Try it / 試す</a> · <a href="https://johnmorrisdotca.github.io/ludishtein/docs/">Documentation / ドキュメント</a> · <a href="docs/guides/how-the-packages-compare.md">How the packages compare / ライブラリの比較</a> · <a href="docs/guides/comparison.md">Benchmarks / ベンチマーク</a> · <a href="CHANGELOG.md">Changelog / 変更履歴</a></p>
 
-Ludishtein Match (LDM) is a fuzzy string matching library for JavaScript, TypeScript, Python, C++ and Rust that finds the closest word in a list: the "Did you mean?" of a search box or a command line.
+Ludishtein is a fuzzy string matching library for JavaScript, TypeScript, Python, C++ and Rust that finds the closest word in a list: the "Did you mean?" of a search box or a command line.
 
-Ludishtein Match（LDM）は、入力にいちばん近い単語をリストの中から探す、JavaScript、TypeScript、Python、C++、Rust 用のあいまい検索ライブラリです。検索欄やコマンドラインの「もしかして」機能に使えます。
+Ludishtein は、入力にいちばん近い単語をリストの中から探す、JavaScript、TypeScript、Python、C++、Rust 用のあいまい検索ライブラリです。検索欄やコマンドラインの「もしかして」機能に使えます。
 
 <!-- bench:at-a-glance -->
 
-| Package / ライブラリ | Cores / コア数 | One lookup / 1 回の検索時間 | ludishtein-match is faster by / ludishtein-match は何倍速いか |
+| Package / ライブラリ | Cores / コア数 | One lookup / 1 回の検索時間 | ludishtein is faster by / ludishtein は何倍速いか |
 | --- | ---: | ---: | ---: |
-| **ludishtein-match** | 1 | 0.514 µs |  |
+| **ludishtein** | 1 | 0.514 µs |  |
 | RapidFuzz (C++) | 18 | 3.24 µs | **6.3×** |
 | symspell-ts | 1 | 20.0 µs | **39×** |
 | fastest-levenshtein | 1 | 310 µs | **603×** |
 | leven | 1 | 567 µs | **1,104×** |
 
-Finding the closest of 20,377 English words, within 2 edits. RapidFuzz, fastest-levenshtein and leven have no index, so each lookup goes through the whole list; ludishtein-match and SymSpell make an index once and skip most of it. [Every package in this test](#benchmarks--ベンチマーク), and [the tests where another package is faster](docs/guides/comparison.md#where-other-packages-are-faster).
+Finding the closest of 20,377 English words, within 2 edits. RapidFuzz, fastest-levenshtein and leven have no index, so each lookup goes through the whole list; ludishtein and SymSpell make an index once and skip most of it. [Every package in this test](#benchmarks--ベンチマーク), and [the tests where another package is faster](docs/guides/comparison.md#where-other-packages-are-faster).
 
-英単語 20,377 語から、2 文字違いまでの範囲でいちばん近い単語を探す時間です。RapidFuzz、fastest-levenshtein、leven には索引がないので、毎回リスト全体を調べます。ludishtein-match と SymSpell は、最初に一度だけ索引を作り、リストの大部分を省きます。[このテストのすべてのライブラリ](#benchmarks--ベンチマーク)と、[ほかのライブラリのほうが速いテスト](docs/guides/ja/comparison.md#ほかのライブラリのほうが速いテスト)もご覧ください。
+英単語 20,377 語から、2 文字違いまでの範囲でいちばん近い単語を探す時間です。RapidFuzz、fastest-levenshtein、leven には索引がないので、毎回リスト全体を調べます。ludishtein と SymSpell は、最初に一度だけ索引を作り、リストの大部分を省きます。[このテストのすべてのライブラリ](#benchmarks--ベンチマーク)と、[ほかのライブラリのほうが速いテスト](docs/guides/ja/comparison.md#ほかのライブラリのほうが速いテスト)もご覧ください。
 
 <!-- /bench:at-a-glance -->
 
@@ -50,7 +50,7 @@ Finding the closest of 20,377 English words, within 2 edits. RapidFuzz, fastest-
 
 ## How the packages compare / ライブラリの比較
 
-Every test, against the fastest of all the other packages, RapidFuzz in C++ included. [How the packages compare](docs/guides/how-the-packages-compare.md) has every package against every other, the overall ranking, and the tables for C++, Rust and Python. The same tests are also there [as a chart](https://johnmorrisdotca.github.io/ludishtein-match/docs/guides/how-the-packages-compare.html#every-test).
+Every test, against the fastest of all the other packages, RapidFuzz in C++ included. [How the packages compare](docs/guides/how-the-packages-compare.md) has every package against every other, the overall ranking, and the tables for C++, Rust and Python. The same tests are also there [as a chart](https://johnmorrisdotca.github.io/ludishtein/docs/guides/how-the-packages-compare.html#every-test).
 
 <!-- bench:every-test -->
 
@@ -70,7 +70,7 @@ Against the npm packages: faster in 401 of 425 tests, about the same in 19 and s
 
 <!-- /bench:every-test -->
 
-すべてのテストで、ほかのライブラリのうち最も速いものと比べました。C++ で書かれた RapidFuzz も入れています。すべてのライブラリを一対一で比べた表と総合順位、C++、Rust、Python の表は、[ライブラリの比較](docs/guides/ja/how-the-packages-compare.md)にあります。[グラフ](https://johnmorrisdotca.github.io/ludishtein-match/docs/ja/guides/how-the-packages-compare.html#全テストの結果)でも見られます。
+すべてのテストで、ほかのライブラリのうち最も速いものと比べました。C++ で書かれた RapidFuzz も入れています。すべてのライブラリを一対一で比べた表と総合順位、C++、Rust、Python の表は、[ライブラリの比較](docs/guides/ja/how-the-packages-compare.md)にあります。[グラフ](https://johnmorrisdotca.github.io/ludishtein/docs/ja/guides/how-the-packages-compare.html#全テストの結果)でも見られます。
 
 <!-- bench:every-test:ja -->
 
@@ -96,7 +96,7 @@ You do not need a fast computer, several cores or a graphics card (GPU). These s
 
 <!-- bench:everyday -->
 
-| Job | ludishtein-match | fastest-levenshtein | ludishtein-match is | Would you notice? |
+| Job | ludishtein | fastest-levenshtein | ludishtein is | Would you notice? |
 | --- | ---: | ---: | ---: | ---: |
 | Compare two words | **under 0.01 ms** | under 0.01 ms | 1.6× faster | No, both feel instant |
 | Find the closest of 20,377 English words | **under 0.01 ms** | 0.502 ms | 682× faster | No, both feel instant |
@@ -112,7 +112,7 @@ In most lists, an index saves more time than extra cores do. In this table, many
 
 <!-- bench:one-core -->
 
-| List | ludishtein-match, 1 core | RapidFuzz, 1 core | RapidFuzz, 18 cores | ludishtein-match on 1 core, against RapidFuzz on 18 |
+| List | ludishtein, 1 core | RapidFuzz, 1 core | RapidFuzz, 18 cores | ludishtein on 1 core, against RapidFuzz on 18 |
 | --- | ---: | ---: | ---: | ---: |
 | 1,000 made-up words | 0.261 µs | 2.46 µs | 0.198 µs | 1.4× slower |
 | 10,000 made-up words | 0.336 µs | 25.6 µs | 1.70 µs | **5.0× faster** |
@@ -130,7 +130,7 @@ For a short list, any package is fast enough, so choose by [what it can do](docs
 
 <!-- bench:everyday:ja -->
 
-| 処理 | ludishtein-match | fastest-levenshtein | ludishtein-match は | 違いを感じるか |
+| 処理 | ludishtein | fastest-levenshtein | ludishtein は | 違いを感じるか |
 | --- | ---: | ---: | ---: | ---: |
 | 二つの単語を比べる | **0.01 ミリ秒未満** | 0.01 ミリ秒未満 | 1.6 倍速い | いいえ。どちらも一瞬です |
 | 英単語 20,377 語から、いちばん近い単語を探す | **0.01 ミリ秒未満** | 0.502 ミリ秒 | 682 倍速い | いいえ。どちらも一瞬です |
@@ -146,7 +146,7 @@ For a short list, any package is fast enough, so choose by [what it can do](docs
 
 <!-- bench:one-core:ja -->
 
-| リスト | ludishtein-match、1 コア | RapidFuzz、1 コア | RapidFuzz、18 コア | 1 コアの ludishtein-match は、18 コアの RapidFuzz より |
+| リスト | ludishtein、1 コア | RapidFuzz、1 コア | RapidFuzz、18 コア | 1 コアの ludishtein は、18 コアの RapidFuzz より |
 | --- | ---: | ---: | ---: | ---: |
 | 架空の単語 1,000 語 | 0.261 µs | 2.46 µs | 0.198 µs | 1.4 倍遅い |
 | 架空の単語 10,000 語 | 0.336 µs | 25.6 µs | 1.70 µs | **5.0 倍速い** |
@@ -163,13 +163,13 @@ For a short list, any package is fast enough, so choose by [what it can do](docs
 ## Installation / インストール
 
 ```sh
-npm install @johnmorrisdotca/ludishtein-match
+npm install @johnmorrisdotca/ludishtein
 ```
 
 | Language / 言語 | Install / 入手方法 | Page / ページ |
 |---|---|---|
-| Python 3.10+ | `pip install ludishtein-match` | [PyPI](https://pypi.org/project/ludishtein-match/) · [README](native/python/README.md) |
-| Rust 1.77+ | `cargo add ludishtein-match` | [crates.io](https://crates.io/crates/ludishtein-match) · [README](rust/README.md) |
+| Python 3.10+ | `pip install ludishtein` | [PyPI](https://pypi.org/project/ludishtein/) · [README](native/python/README.md) |
+| Rust 1.77+ | `cargo add ludishtein` | [crates.io](https://crates.io/crates/ludishtein) · [README](rust/README.md) |
 | C++20 | [Header files](docs/guides/installation.md#c) / [ヘッダーファイル](docs/guides/ja/installation.md#c) | [README](native/README.md) |
 
 The npm package needs Node 22 or later, Bun, Deno or a current browser. [Installation](docs/guides/installation.md) covers Yarn, pnpm, a script tag and building from source, with a fix for each error.
@@ -183,7 +183,7 @@ One edit adds, removes or replaces one character. The number of edits between tw
 1 文字の追加、削除、置き換えを、それぞれ 1 回の編集と数えます。一方の文字列をもう一方に変えるのに必要な編集の回数が、編集距離（レーベンシュタイン距離）です。
 
 ```ts
-import { distance, fold, matcher, nearDuplicates, ranker } from "@johnmorrisdotca/ludishtein-match";
+import { distance, fold, matcher, nearDuplicates, ranker } from "@johnmorrisdotca/ludishtein";
 
 // Index a list once, then look up as many words as you like
 const didYouMean = matcher(["add", "commit", "comment", "push", "pull"]);
@@ -265,15 +265,15 @@ Each one does a different job.
 
 ## Benchmarks / ベンチマーク
 
-JavaScript and TypeScript packages that can both search a list and compare two strings, ranked by speed in the kinds of task that all of them can do. 1.0 would be the fastest in every test, and 2.0 means twice as long on average. Packages that only search lists are not ranked here. The fastest of them, Pass-Join and SymSpell, are second only to ludishtein-match at that task among the JavaScript and TypeScript packages: see [all the tables](docs/guides/how-the-packages-compare.md).
+JavaScript and TypeScript packages that can both search a list and compare two strings, ranked by speed in the kinds of task that all of them can do. 1.0 would be the fastest in every test, and 2.0 means twice as long on average. Packages that only search lists are not ranked here. The fastest of them, Pass-Join and SymSpell, are second only to ludishtein at that task among the JavaScript and TypeScript packages: see [all the tables](docs/guides/how-the-packages-compare.md).
 
-リストの検索と、二つの文字列の比較の両方ができる JavaScript/TypeScript のライブラリの順位です。そのすべてが対応している種類の処理について、速さを比べました。どのテストでも最速なら 1.0 です。2.0 は、平均で 2 倍の時間がかかるという意味です。リストの検索しかできないライブラリは、ここには入れていません。その中で最速の Pass-Join と SymSpell は、リストの検索では、JavaScript/TypeScript のライブラリの中で ludishtein-match に次ぐ速さです。[すべての表](docs/guides/ja/how-the-packages-compare.md)もご覧ください。
+リストの検索と、二つの文字列の比較の両方ができる JavaScript/TypeScript のライブラリの順位です。そのすべてが対応している種類の処理について、速さを比べました。どのテストでも最速なら 1.0 です。2.0 は、平均で 2 倍の時間がかかるという意味です。リストの検索しかできないライブラリは、ここには入れていません。その中で最速の Pass-Join と SymSpell は、リストの検索では、JavaScript/TypeScript のライブラリの中で ludishtein に次ぐ速さです。[すべての表](docs/guides/ja/how-the-packages-compare.md)もご覧ください。
 
 <!-- bench:overall-short -->
 
 | Rank | Package | Written in | Score | Tasks covered | Fastest in |
 | --- | --- | --- | ---: | ---: | ---: |
-| 1 | **ludishtein-match** | TypeScript, WebAssembly | **1.02** | 100% | 193 of 203 |
+| 1 | **ludishtein** | TypeScript, WebAssembly | **1.02** | 100% | 193 of 203 |
 | 2 | levenjs | JavaScript | 26.8 | 70% | 0 of 118 |
 | 3 | rapidfuzz-js | TypeScript | 26.8 | 100% | 0 of 202 |
 | 4 | fastest-levenshtein | TypeScript | 49.2 | 70% | 0 of 124 |
@@ -293,7 +293,7 @@ Where two scores differ by less than 10%, the two are about the same: levenjs an
 
 | 順位 | ライブラリ | 言語 | スコア | 対応している処理 | 最速だったテスト数 |
 | --- | --- | --- | ---: | ---: | ---: |
-| 1 | **ludishtein-match** | TypeScript, WebAssembly | **1.02** | 100% | 203 件中 193 件 |
+| 1 | **ludishtein** | TypeScript, WebAssembly | **1.02** | 100% | 203 件中 193 件 |
 | 2 | levenjs | JavaScript | 26.8 | 70% | 118 件中 0 件 |
 | 3 | rapidfuzz-js | TypeScript | 26.8 | 100% | 202 件中 0 件 |
 | 4 | fastest-levenshtein | TypeScript | 49.2 | 70% | 124 件中 0 件 |
@@ -321,9 +321,9 @@ How many times faster it found the closest word within 2 edits, in a list of abo
 
 The closest of 20,377 English words to a misspelled one, within 2 edits. The time is for one lookup.
 
-| Package | Written in | Time | ludishtein-match is |
+| Package | Written in | Time | ludishtein is |
 | --- | --- | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | 0.514 µs |  |
+| **ludishtein** | TypeScript, WebAssembly | 0.514 µs |  |
 | RapidFuzz (all cores) | C++, Python | 3.24 µs | **6.3× faster** |
 | symspell-ts | TypeScript | 20.0 µs | **39× faster** |
 | node-symspell | JavaScript | 22.6 µs | **43× faster** |
@@ -346,7 +346,7 @@ The closest of 20,377 English words to a misspelled one, within 2 edits. The tim
 | string-metrics-wasm | Rust, WebAssembly | 1,139 µs | **2,217× faster** |
 | rapid-fuzzy | Rust, native | 1,359 µs | **2,644× faster** |
 
-On 23,101 Japanese words in kana, ludishtein-match is again the fastest, 4.8× faster than RapidFuzz (all cores).
+On 23,101 Japanese words in kana, ludishtein is again the fastest, 4.8× faster than RapidFuzz (all cores).
 
 Words: English words: SCOWL (its own licence), from `@johnmorrisdotca/kotoba` 1.15.1; Japanese words in kana: JMdict (CC BY-SA 4.0), from `@johnmorrisdotca/jisho` 2.13.0.
 
@@ -356,9 +356,9 @@ Words: English words: SCOWL (its own licence), from `@johnmorrisdotca/kotoba` 1.
 
 英単語 20,377 語から、入力にいちばん近い単語を、2 文字違いまでの範囲で探します。時間は入力 1 語あたりです。
 
-| ライブラリ | 言語 | 時間 | ludishtein-match は |
+| ライブラリ | 言語 | 時間 | ludishtein は |
 | --- | --- | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | 0.514 µs |  |
+| **ludishtein** | TypeScript, WebAssembly | 0.514 µs |  |
 | RapidFuzz（全コア） | C++, Python | 3.24 µs | **6.3 倍速い** |
 | symspell-ts | TypeScript | 20.0 µs | **39 倍速い** |
 | node-symspell | JavaScript | 22.6 µs | **43 倍速い** |
@@ -381,7 +381,7 @@ Words: English words: SCOWL (its own licence), from `@johnmorrisdotca/kotoba` 1.
 | string-metrics-wasm | Rust, WebAssembly | 1,139 µs | **2,217 倍速い** |
 | rapid-fuzzy | Rust, native | 1,359 µs | **2,644 倍速い** |
 
-かなで書いた日本語 23,101 語では、ここでも ludishtein-match が最速で、次の RapidFuzz（全コア）の 4.8 倍の速さです。
+かなで書いた日本語 23,101 語では、ここでも ludishtein が最速で、次の RapidFuzz（全コア）の 4.8 倍の速さです。
 
 単語の出典：英単語：SCOWL（独自のライセンス）、`@johnmorrisdotca/kotoba` 1.15.1。日本語の単語（かな）：JMdict（CC BY-SA 4.0）、`@johnmorrisdotca/jisho` 2.13.0。
 
@@ -425,7 +425,7 @@ An index of 100,000 words takes 7.78 MB of memory, and 1.61 MB with rapidfuzz-js
 
 <!-- bench:score -->
 
-On an Apple M5 Max (macOS 27.0), ludishtein-match was fastest in 417 of 429 timed tests against the other npm packages, and in 299 of 429 when RapidFuzz's C++ on all 18 cores is included.
+On an Apple M5 Max (macOS 27.0), ludishtein was fastest in 417 of 429 timed tests against the other npm packages, and in 299 of 429 when RapidFuzz's C++ on all 18 cores is included.
 
 <!-- /bench:score -->
 
@@ -433,7 +433,7 @@ On an Apple M5 Max (macOS 27.0), ludishtein-match was fastest in 417 of 429 time
 
 <!-- bench:score:ja -->
 
-Apple M5 Max（macOS 27.0）で測った 429 件のテストのうち、ludishtein-match が最速だったのは、ほかの npm のライブラリとの比較では 417 件、全 18 コアを使う C++ の RapidFuzz も加えると 299 件です。
+Apple M5 Max（macOS 27.0）で測った 429 件のテストのうち、ludishtein が最速だったのは、ほかの npm のライブラリとの比較では 417 件、全 18 コアを使う C++ の RapidFuzz も加えると 299 件です。
 
 <!-- /bench:score:ja -->
 
@@ -441,7 +441,7 @@ Apple M5 Max（macOS 27.0）で測った 429 件のテストのうち、ludishte
 
 <!-- bench:by-size -->
 
-| Task | Size | ludishtein-match | Fastest other package | ludishtein-match is |
+| Task | Size | ludishtein | Fastest other package | ludishtein is |
 | --- | --- | ---: | ---: | ---: |
 | Closest word, within 2 edits | 100 words | 0.199 µs | RapidFuzz (all cores), 0.068 µs | 3.0× slower |
 | Closest word, within 2 edits | 1,000 words | 0.401 µs | RapidFuzz (all cores), 0.205 µs | 2.0× slower |
@@ -462,7 +462,7 @@ Apple M5 Max（macOS 27.0）で測った 429 件のテストのうち、ludishte
 
 <!-- bench:by-size:ja -->
 
-| 処理 | 大きさ | ludishtein-match | ほかで最も速いもの | ludishtein-match は |
+| 処理 | 大きさ | ludishtein | ほかで最も速いもの | ludishtein は |
 | --- | --- | ---: | ---: | ---: |
 | いちばん近い単語（2 文字違いまで） | 100 語 | 0.199 µs | RapidFuzz（全コア）、0.068 µs | 3.0 倍遅い |
 | いちばん近い単語（2 文字違いまで） | 1,000 語 | 0.401 µs | RapidFuzz（全コア）、0.205 µs | 2.0 倍遅い |
@@ -483,13 +483,13 @@ Apple M5 Max（macOS 27.0）で測った 429 件のテストのうち、ludishte
 
 <!-- bench:machine -->
 
-Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 24 December 2026. ludishtein-match 1.0.0, RapidFuzz 4.0.1 on Python 3.15.3, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0, talisman 1.1.6, rapidfuzz-js 0.13.0, rapid-fuzzy 2.3.2, @3leaps/string-metrics-wasm 0.3.11, @nlptools/distance-wasm 0.0.8, didyoumean2 7.0.4, symspell-ts 0.0.2, node-symspell 0.1.0, mnemonist 0.40.8, spellchecker-wasm 0.4.0, liblevenshtein 2.0.4, fastest-damerau-levenshtein 2.0.3, damerau-levenshtein 1.0.8, fast-levenshtein 3.0.0, levenshtein-edit-distance 3.0.1.
+Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 24 December 2026. ludishtein 1.0.0, RapidFuzz 4.0.1 on Python 3.15.3, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0, talisman 1.1.6, rapidfuzz-js 0.13.0, rapid-fuzzy 2.3.2, @3leaps/string-metrics-wasm 0.3.11, @nlptools/distance-wasm 0.0.8, didyoumean2 7.0.4, symspell-ts 0.0.2, node-symspell 0.1.0, mnemonist 0.40.8, spellchecker-wasm 0.4.0, liblevenshtein 2.0.4, fastest-damerau-levenshtein 2.0.3, damerau-levenshtein 1.0.8, fast-levenshtein 3.0.0, levenshtein-edit-distance 3.0.1.
 
 <!-- /bench:machine -->
 
 <!-- bench:machine:ja -->
 
-Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 24 日。ludishtein-match 1.0.0、RapidFuzz 4.0.1（Python 3.15.3）、fastest-levenshtein 1.0.16、js-levenshtein 1.1.6、leven 4.1.0、levenjs 0.2.0、ukkonen 2.2.0、talisman 1.1.6、rapidfuzz-js 0.13.0、rapid-fuzzy 2.3.2、@3leaps/string-metrics-wasm 0.3.11、@nlptools/distance-wasm 0.0.8、didyoumean2 7.0.4、symspell-ts 0.0.2、node-symspell 0.1.0、mnemonist 0.40.8、spellchecker-wasm 0.4.0、liblevenshtein 2.0.4、fastest-damerau-levenshtein 2.0.3、damerau-levenshtein 1.0.8、fast-levenshtein 3.0.0、levenshtein-edit-distance 3.0.1。
+Apple M5 Max（18 コア）、macOS 27.0.1、Node 26.15.1、2026 年 12 月 24 日。ludishtein 1.0.0、RapidFuzz 4.0.1（Python 3.15.3）、fastest-levenshtein 1.0.16、js-levenshtein 1.1.6、leven 4.1.0、levenjs 0.2.0、ukkonen 2.2.0、talisman 1.1.6、rapidfuzz-js 0.13.0、rapid-fuzzy 2.3.2、@3leaps/string-metrics-wasm 0.3.11、@nlptools/distance-wasm 0.0.8、didyoumean2 7.0.4、symspell-ts 0.0.2、node-symspell 0.1.0、mnemonist 0.40.8、spellchecker-wasm 0.4.0、liblevenshtein 2.0.4、fastest-damerau-levenshtein 2.0.3、damerau-levenshtein 1.0.8、fast-levenshtein 3.0.0、levenshtein-edit-distance 3.0.1。
 
 <!-- /bench:machine:ja -->
 
@@ -507,9 +507,9 @@ This is [fastest-levenshtein's own benchmark](https://github.com/ka-weihe/fastes
 
 Times a second through all 500 pairs, by the length of the strings. Higher is better.
 
-| Package | Written in | N=4 | N=8 | N=16 | N=32 | N=64 | N=128 | N=256 | N=512 | N=1,024 | ludishtein-match is |
+| Package | Written in | N=4 | N=8 | N=16 | N=32 | N=64 | N=128 | N=256 | N=512 | N=1,024 | ludishtein is |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **140,115** | **69,495** | **41,502** | **20,654** | **7,661** | **2,913** | **938** | **343** | **108** |  |
+| **ludishtein** | TypeScript, WebAssembly | **140,115** | **69,495** | **41,502** | **20,654** | **7,661** | **2,913** | **938** | **343** | **108** |  |
 | RapidFuzz (many at once) | C++, Python | 41,302 | 33,307 | 23,652 | 15,532 | 9,143 | 2,594 | 972 | 302 | 85 | 1.2× slower to 3.3× faster |
 | RapidFuzz (one at a time) | C++, Python | 28,299 | 24,749 | 19,079 | 13,381 | 8,381 | 2,559 | 941 | 301 | 85 | about the same to 4.9× faster |
 | rapid-fuzzy | Rust, native | 22,752 | 12,497 | 14,142 | 9,232 | 6,200 | 1,943 | 706 | 235 | 69 | 1.2× faster to 6.1× faster |
@@ -539,9 +539,9 @@ fast-levenshtein 3 calls fastest-levenshtein inside.
 
 500 組すべてを 1 秒に何回処理できるかを、文字列の長さごとに示します。大きいほど速いです。
 
-| ライブラリ | 言語 | N=4 | N=8 | N=16 | N=32 | N=64 | N=128 | N=256 | N=512 | N=1,024 | ludishtein-match は |
+| ライブラリ | 言語 | N=4 | N=8 | N=16 | N=32 | N=64 | N=128 | N=256 | N=512 | N=1,024 | ludishtein は |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein-match** | TypeScript, WebAssembly | **140,115** | **69,495** | **41,502** | **20,654** | **7,661** | **2,913** | **938** | **343** | **108** |  |
+| **ludishtein** | TypeScript, WebAssembly | **140,115** | **69,495** | **41,502** | **20,654** | **7,661** | **2,913** | **938** | **343** | **108** |  |
 | RapidFuzz（まとめて計算） | C++, Python | 41,302 | 33,307 | 23,652 | 15,532 | 9,143 | 2,594 | 972 | 302 | 85 | 1.2 倍遅い〜3.3 倍速い |
 | RapidFuzz（1 組ずつ） | C++, Python | 28,299 | 24,749 | 19,079 | 13,381 | 8,381 | 2,559 | 941 | 301 | 85 | ほぼ同じ〜4.9 倍速い |
 | rapid-fuzzy | Rust, native | 22,752 | 12,497 | 14,142 | 9,232 | 6,200 | 1,943 | 706 | 235 | 69 | 1.2 倍速い〜6.1 倍速い |
@@ -614,7 +614,7 @@ One mistake can break only one of the two halves of `commit`:
 名前は、英語の ludicrous（とんでもない）と Levenshtein（レーベンシュタイン）を合わせたものです。「とんでもない速さのレーベンシュタイン」という冗談です。Levenshtein のつづり間違いにも見えます。このライブラリが直すのは、ちょうどそのような間違いです。
 
 ```ts
-import { closest } from "@johnmorrisdotca/ludishtein-match";
+import { closest } from "@johnmorrisdotca/ludishtein";
 
 console.log(closest("Ludishtein", ["Einstein", "Levenshtein", "Rubinstein"])?.word);
 // Levenshtein
@@ -660,10 +660,10 @@ The algorithms are by Gene Myers, Heikki Hyyrö, and Guoliang Li and his co-auth
 ## The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
-Ludishtein Match is one of fifty packages, all made for the same site. Each is at
+Ludishtein is one of fifty packages, all made for the same site. Each is at
 [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). Each is MIT unless it says otherwise.
 
-Ludishtein Match は、同じサイトのために作られた 50 個のパッケージの一つです。どのパッケージも上の2つのアカウントのどちらかにあります。特に書かれていなければ、ライセンスは MIT です。
+Ludishtein は、同じサイトのために作られた 50 個のパッケージの一つです。どのパッケージも上の2つのアカウントのどちらかにあります。特に書かれていなければ、ライセンスは MIT です。
 
 **Games — board / ボードゲーム**
 
@@ -729,7 +729,7 @@ Ludishtein Match は、同じサイトのために作られた 50 個のパッ�
   日本語の単語と漢字。
 - [Kotoba](https://github.com/johnmorrisdotca/kotoba) (言葉), [demo](https://johnmorrisdotca.github.io/kotoba/): word lists and word-game rules.
   単語リストとことば遊びのルール。
-- [Ludishtein Match](https://github.com/johnmorrisdotca/ludishtein-match) (ルーディシュタイン・マッチ), [demo](https://johnmorrisdotca.github.io/ludishtein-match/): the closest word in a list.
+- [Ludishtein](https://github.com/johnmorrisdotca/ludishtein) (ルーディシュタイン), [demo](https://johnmorrisdotca.github.io/ludishtein/): the closest word in a list.
   いちばん近い単語の検索。
 - [Nanori](https://github.com/johnmorrisdotca/nanori) (名乗り), [demo](https://johnmorrisdotca.github.io/nanori/): Japanese names for test data.
   テストデータ用の日本人の名前。
@@ -799,9 +799,9 @@ Ludishtein Match は、同じサイトのために作られた 50 個のパッ�
   チケットとテレメトリーのクライアント。
 
 
-**This package is Ludishtein Match.** All fifty demos share one header and footer and link to each other.
+**This package is Ludishtein.** All fifty demos share one header and footer and link to each other.
 
-**このパッケージは Ludishtein Match です。** 50 個のデモはすべて同じヘッダーとフッターを使い、どのデモからもほかのデモに移れます。
+**このパッケージは Ludishtein です。** 50 個のデモはすべて同じヘッダーとフッターを使い、どのデモからもほかのデモに移れます。
 <!-- family:end -->
 
 ## Licence / ライセンス

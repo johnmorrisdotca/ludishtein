@@ -15,7 +15,7 @@ use alloc::vec::Vec;
 /// # Examples
 ///
 /// ```
-/// use ludishtein_match::{sort_words, Matcher, MatchOptions};
+/// use ludishtein::{sort_words, Matcher, MatchOptions};
 ///
 /// assert_eq!(sort_words("Smith  John"), "John Smith");
 ///

@@ -85,7 +85,7 @@ jobs:
             for swaps in "" --swaps; do
               file="results/${group%% *}$swaps.json"
               # shellcheck disable=SC2086
-              ./benchmark/target/release/ludishtein-match-benchmark $group $swaps --json > "$file"
+              ./benchmark/target/release/ludishtein-benchmark $group $swaps --json > "$file"
               jq -r '.[] | "\n\(.task)\(if .swaps then ", swaps as one edit" else "" end)", (.results[0].median as $ours | .results[] | "  \(.name): \(.median) ns, \(.median / $ours * 100 | round / 100)x\(if .wrong > 0 then ", \(.wrong) results differ" else "" end)")' "$file"
             done
           done

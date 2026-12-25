@@ -10,7 +10,7 @@ import { isSpace } from "./words.js";
  *
  * @example
  * ```ts
- * import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+ * import { fold, matcher } from "@johnmorrisdotca/ludishtein";
  *
  * console.log(fold("Québec"), fold("ＴＯＫＹＯ"));
  * // quebec tokyo
@@ -36,7 +36,7 @@ export function fold(text: string): string {
  *
  * @example
  * ```ts
- * import { matcher, sortWords } from "@johnmorrisdotca/ludishtein-match";
+ * import { matcher, sortWords } from "@johnmorrisdotca/ludishtein";
  *
  * const people = matcher(["Ann Lee", "John Smith"], { normalize: sortWords });
  * console.log(people("Smith Jon", 1)?.word);

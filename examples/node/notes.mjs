@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import process from "node:process";
-import { fold, matcher } from "@johnmorrisdotca/ludishtein-match";
+import { fold, matcher } from "@johnmorrisdotca/ludishtein";
 
 const notes = ["Buy milk", "Call Ann", "Water the plants"];
 
