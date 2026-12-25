@@ -1,6 +1,6 @@
 {
   "packages": {
-    "ludishtein": {"package":"@johnmorrisdotca/ludishtein","version":"1.0.0","language":"TypeScript","form":"WebAssembly","licence":"MIT","dependencies":0,"size":56820,"gzipped":22525,"parts":{"distance":{"size":16260,"gzipped":6946},"closest":{"size":19049,"gzipped":8080},"matcher":{"size":25338,"gzipped":10833},"extra":{"size":60915,"gzipped":23371},"small distance":{"size":1922,"gzipped":1010},"small":{"size":3672,"gzipped":1637}}},
+    "ludishtein": {"package":"@johnmorrisdotca/ludishtein","version":"1.0.0","language":"TypeScript","form":"WebAssembly","licence":"MIT","dependencies":0,"size":59116,"gzipped":23555,"parts":{"distance":{"size":16260,"gzipped":7027},"closest":{"size":19452,"gzipped":8294},"matcher":{"size":25972,"gzipped":11155},"splitter":{"size":27520,"gzipped":11789},"extra":{"size":60915,"gzipped":23516},"small distance":{"size":1922,"gzipped":1013},"small":{"size":4074,"gzipped":1759}}},
     "fastest-levenshtein": {"package":"fastest-levenshtein","version":"1.0.16","language":"TypeScript","licence":"MIT","dependencies":0,"size":2154,"gzipped":1005},
     "js-levenshtein": {"package":"js-levenshtein","version":"1.1.6","language":"JavaScript","licence":"MIT","dependencies":0,"size":1445,"gzipped":757},
     "leven": {"package":"leven","version":"4.1.0","language":"JavaScript","licence":"MIT","dependencies":0,"size":1178,"gzipped":603},

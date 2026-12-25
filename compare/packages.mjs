@@ -32,9 +32,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { OURS } from "./figures.mjs";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
-const load = createRequire(join(here, "package.json"));
+export const load = createRequire(join(here, "package.json"));
 export const installed = (path) => join(here, "node_modules", path);
-const esm = (path) => import(pathToFileURL(installed(path)).href);
+export const esm = (path) => import(pathToFileURL(installed(path)).href);
 
 // SymSpell counts a swap as one edit, so a word it finds can be further away than the limit in plain edits, but none within it
 // is missed. bench.mjs measures again what an index found, for every index alike.

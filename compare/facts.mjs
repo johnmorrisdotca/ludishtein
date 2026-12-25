@@ -447,6 +447,7 @@ export async function facts({ python, count } = {}) {
       distance: await weigh('export { distance } from "./index.js"', dist),
       closest: await weigh('export { closest } from "./index.js"', dist),
       matcher: await weigh('export { matcher } from "./index.js"', dist),
+      splitter: await weigh('export { splitter } from "./index.js"', dist),
       extra: await weigh('export * from "./extra.js"', dist),
       "small distance": await weigh('export { distance } from "./small.js"', dist),
       small: await weigh('export * from "./small.js"', dist),

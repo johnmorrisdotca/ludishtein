@@ -1,0 +1,252 @@
+{
+ "date": "2026-12-25",
+ "cpu": "Apple M1 Ultra",
+ "cores": 20,
+ "system": "macOS 27.2.1",
+ "node": "26.15.1",
+ "busy": 0.48,
+ "versions": {
+  "ludishtein": "1.0.1",
+  "symspell-ts": "0.0.2",
+  "node-symspell": "0.1.0"
+ },
+ "dictionary": 82834,
+ "sentences": 1000,
+ "typed": 5000,
+ "split": [
+  {
+   "name": "ludishtein",
+   "limit": 1,
+   "ready": 100.9,
+   "texts": [
+    {
+     "whole": 0.955,
+     "words": 0.9885,
+     "time": 0.2148
+    },
+    {
+     "whole": 0.51,
+     "words": 0.8985,
+     "time": 0.2371
+    },
+    {
+     "whole": 0.143,
+     "words": 0.7281,
+     "time": 0.2692
+    }
+   ]
+  },
+  {
+   "name": "ludishtein",
+   "limit": 2,
+   "ready": 190,
+   "texts": [
+    {
+     "whole": 0.955,
+     "words": 0.9885,
+     "time": 0.5844
+    },
+    {
+     "whole": 0.53,
+     "words": 0.9036,
+     "time": 0.7465
+    },
+    {
+     "whole": 0.205,
+     "words": 0.7641,
+     "time": 0.8544
+    }
+   ]
+  },
+  {
+   "name": "symspell-ts",
+   "limit": 0,
+   "ready": 593,
+   "texts": [
+    {
+     "whole": 0.955,
+     "words": 0.9885,
+     "time": 0.1881
+    },
+    {
+     "whole": 0.02,
+     "words": 0.6881,
+     "time": 0.1994
+    },
+    {
+     "whole": 0.008,
+     "words": 0.4616,
+     "time": 0.2188
+    }
+   ]
+  },
+  {
+   "name": "symspell-ts",
+   "limit": 1,
+   "ready": 728.4,
+   "texts": [
+    {
+     "whole": 0.475,
+     "words": 0.8518,
+     "time": 1.056
+    },
+    {
+     "whole": 0.259,
+     "words": 0.7718,
+     "time": 1.042
+    },
+    {
+     "whole": 0.09,
+     "words": 0.6325,
+     "time": 1.105
+    }
+   ]
+  },
+  {
+   "name": "symspell-ts",
+   "limit": 2,
+   "ready": 2468,
+   "texts": [
+    {
+     "whole": 0.457,
+     "words": 0.8315,
+     "time": 4.472
+    },
+    {
+     "whole": 0.228,
+     "words": 0.7406,
+     "time": 4.56
+    },
+    {
+     "whole": 0.097,
+     "words": 0.6032,
+     "time": 4.501
+    }
+   ]
+  },
+  {
+   "name": "node-symspell",
+   "limit": 0,
+   "ready": 502.5,
+   "texts": [
+    {
+     "whole": 0.955,
+     "words": 0.9885,
+     "time": 0.185
+    },
+    {
+     "whole": 0.02,
+     "words": 0.6792,
+     "time": 0.188
+    },
+    {
+     "whole": 0.008,
+     "words": 0.4482,
+     "time": 0.2149
+    }
+   ]
+  },
+  {
+   "name": "node-symspell",
+   "limit": 1,
+   "ready": 640.2,
+   "texts": [
+    {
+     "whole": 0.475,
+     "words": 0.8518,
+     "time": 0.9824
+    },
+    {
+     "whole": 0.259,
+     "words": 0.7718,
+     "time": 0.9984
+    },
+    {
+     "whole": 0.09,
+     "words": 0.6325,
+     "time": 0.9825
+    }
+   ]
+  },
+  {
+   "name": "node-symspell",
+   "limit": 2,
+   "ready": 1627,
+   "texts": [
+    {
+     "whole": 0.457,
+     "words": 0.8315,
+     "time": 4.242
+    },
+    {
+     "whole": 0.228,
+     "words": 0.7406,
+     "time": 4.183
+    },
+    {
+     "whole": 0.097,
+     "words": 0.6032,
+     "time": 4.456
+    }
+   ]
+  }
+ ],
+ "word": [
+  {
+   "name": "ludishtein without counts",
+   "ready": 55.37,
+   "typed": [
+    {
+     "right": 0.6606,
+     "time": 0.00114
+    },
+    {
+     "right": 0.4304,
+     "time": 0.004576
+    }
+   ]
+  },
+  {
+   "name": "ludishtein",
+   "ready": 75.98,
+   "typed": [
+    {
+     "right": 0.8478,
+     "time": 0.0008478
+    },
+    {
+     "right": 0.6406,
+     "time": 0.003628
+    }
+   ]
+  },
+  {
+   "name": "symspell-ts",
+   "ready": 1721,
+   "typed": [
+    {
+     "right": 0.8478,
+     "time": 0.01013
+    },
+    {
+     "right": 0.6406,
+     "time": 0.02286
+    }
+   ]
+  },
+  {
+   "name": "node-symspell",
+   "ready": 1484,
+   "typed": [
+    {
+     "right": 0.8478,
+     "time": 0.009522
+    },
+    {
+     "right": 0.6406,
+     "time": 0.02255
+    }
+   ]
+  }
+ ]
+}
