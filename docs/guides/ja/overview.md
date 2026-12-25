@@ -126,3 +126,9 @@ console.log(didYouMean("xyzzy", 2));
 - **ほかのライブラリからの移行：** [呼び出し方の対応表](coming-from-another-package.md)があります。
 - **しくみ：** [図を使った説明](how-it-works.md)、[計算量とメモリー使用量](time-and-memory.md)、[参考文献](references.md)があります。
 - **基礎からの学習：** [Learn 1：編集距離](learn-edit-distance.md)から順に読んでください。中学校の数学がわかれば読めます。
+
+## テキスト処理のほかのライブラリ
+
+それぞれ役割が違います。
+
+- [Kirimoji](https://johnmorrisdotca.github.io/kirimoji/)：日本語の文章を単語に分け、読みと辞書形を調べます。ふりがなも付けられます。

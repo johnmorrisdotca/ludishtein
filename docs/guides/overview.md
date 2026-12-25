@@ -126,3 +126,9 @@ Most of the other packages compare the query with every word, so the difference 
 - **Replacing another package:** [the calls side by side](coming-from-another-package.md).
 - **How it works:** [the method, with pictures](how-it-works.md), [complexity and memory use](time-and-memory.md), and [the papers](references.md).
 - **Learning the subject:** [Learn 1: Edit distance](learn-edit-distance.md) starts from the beginning and needs only school math.
+
+## More text processing packages
+
+Each one does a different job.
+
+- [Kirimoji](https://johnmorrisdotca.github.io/kirimoji/): splits Japanese text into words, with their readings, dictionary forms and furigana.
