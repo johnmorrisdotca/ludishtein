@@ -19,19 +19,19 @@ Every timed test, against the fastest of all the other packages, whatever they a
 
 | Rank | Package | Version | Written in | Score | Tasks covered | Fastest in | Index, MB | Size, kB |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | **ludishtein** | 1.0.0 | TypeScript, WebAssembly | **1.02** | 100% | 193 of 203 | 7.78 | 23.6 |
-| 2 | levenjs | 0.2.0 | JavaScript | 26.8 | 70% | 0 of 118 | – | 1.19 |
-| 3 | rapidfuzz-js | 0.13.0 | TypeScript | 26.8 | 100% | 0 of 202 | 1.61 | 19.6 |
-| 4 | fastest-levenshtein | 1.0.16 | TypeScript | 49.2 | 70% | 0 of 124 | – | 1 |
-| 5 | ukkonen | 2.2.0 | JavaScript | 54.5 | 70% | 0 of 118 | – | 0.845 |
-| 6 | distance-wasm | 0.0.8 | Rust, WebAssembly | 59.2 | 70% | 0 of 124 | – | 47.8 |
-| 7 | rapid-fuzzy | 2.3.2 | Rust, native | 66.1 | 90% | 0 of 153 | – | 1,137 |
-| 8 | string-metrics-wasm | 0.3.11 | Rust, WebAssembly | 69.8 | 90% | 0 of 160 | – | 135 |
-| 9 | leven | 4.1.0 | JavaScript | 85.8 | 70% | 0 of 118 | – | 0.603 |
-| 10 | js-levenshtein | 1.1.6 | JavaScript | 97.4 | 70% | 8 of 118 | – | 0.757 |
-| 11 | talisman | 1.1.6 | JavaScript | 136 | 70% | 1 of 136 | – | 1.07 |
+| 1 | **ludishtein** | 1.1.0 | TypeScript, WebAssembly | **1.01** | 100% | 195 of 203 | 7.84 | 26 |
+| 2 | rapidfuzz-js | 0.13.0 | TypeScript | 27.0 | 100% | 0 of 202 | 1.61 | 19.6 |
+| 3 | levenjs | 0.2.0 | JavaScript | 27.6 | 70% | 0 of 118 | – | 1.19 |
+| 4 | fastest-levenshtein | 1.0.16 | TypeScript | 49.7 | 70% | 0 of 124 | – | 1 |
+| 5 | ukkonen | 2.2.0 | JavaScript | 55.2 | 70% | 0 of 118 | – | 0.845 |
+| 6 | distance-wasm | 0.0.8 | Rust, WebAssembly | 60.0 | 70% | 0 of 124 | – | 47.8 |
+| 7 | rapid-fuzzy | 2.3.2 | Rust, native | 67.1 | 90% | 0 of 153 | – | 1,137 |
+| 8 | string-metrics-wasm | 0.3.11 | Rust, WebAssembly | 70.4 | 90% | 0 of 160 | – | 135 |
+| 9 | leven | 4.1.0 | JavaScript | 88.5 | 70% | 0 of 118 | – | 0.603 |
+| 10 | js-levenshtein | 1.1.6 | JavaScript | 100 | 70% | 7 of 118 | – | 0.757 |
+| 11 | talisman | 1.1.6 | JavaScript | 140 | 70% | 1 of 136 | – | 1.07 |
 
-Where two scores differ by less than 10%, the two are about the same: levenjs and rapidfuzz-js; ukkonen and distance-wasm; rapid-fuzzy and string-metrics-wasm.
+Where two scores differ by less than 10%, the two are about the same: rapidfuzz-js and levenjs; ukkonen and distance-wasm; rapid-fuzzy and string-metrics-wasm.
 
 Every package against every other. Each number is a percentage: the share of the tests that both packages can do in which the package of that row was faster than the package of the column. Every test counts the same, and every difference counts, however small. Two packages share between 1 and 202 tests, and a percentage of only a few tests says little: a number in brackets is from fewer than 10 tests. Packages 12 to 19 mostly search lists, so their numbers are about that task. A dash means that they have no test in common. The demo also shows, for each pair, the number of tests and how much faster one was on average.
 
@@ -39,27 +39,27 @@ Every package against every other. Each number is a percentage: the share of the
 
 |  | Package | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | ludishtein |  | 97 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 93 | 97 | 100 | 100 | 100 | 100 | 100 | 100 | 98 | 100 | (100) | (100) |
-| 2 | levenjs | 3 |  | 68 | 60 | 92 | 94 | 86 | 90 | 99 | 90 | 95 | 4 | 6 | 7 | 17 | 16 | 50 | 56 | 95 | – | – |
-| 3 | rapidfuzz-js | 0 | 32 |  | 48 | 84 | 73 | 76 | 81 | 87 | 73 | 78 | 5 | 11 | 13 | 22 | 22 | 33 | 46 | 80 | (50) | (100) |
-| 4 | fastest-levenshtein | 0 | 40 | 52 |  | 67 | 86 | 70 | 70 | 81 | 89 | 89 | 7 | 10 | 12 | 21 | 22 | 38 | 52 | 100 | – | – |
-| 5 | ukkonen | 0 | 8 | 16 | 33 |  | 38 | 75 | 84 | 61 | 50 | 62 | 2 | 6 | 6 | 15 | 16 | 15 | 44 | 63 | – | – |
-| 6 | distance-wasm | 0 | 6 | 27 | 14 | 62 |  | 64 | 63 | 73 | 82 | 81 | 3 | 7 | 7 | 21 | 19 | 13 | 39 | 80 | (33) | (100) |
-| 7 | rapid-fuzzy | 0 | 14 | 24 | 30 | 25 | 36 |  | 57 | 41 | 45 | 51 | 0 | 4 | 4 | 12 | 14 | 0 | 42 | 41 | (50) | (100) |
-| 8 | string-metrics-wasm | 0 | 10 | 19 | 30 | 16 | 38 | 43 |  | 36 | 41 | 56 | 0 | 4 | 4 | 12 | 11 | 0 | 35 | 47 | (50) | (100) |
-| 9 | leven | 0 | 1 | 13 | 19 | 39 | 27 | 59 | 64 |  | 38 | 70 | 0 | 4 | 4 | 12 | 12 | 7 | 43 | 67 | – | – |
-| 10 | js-levenshtein | 7 | 10 | 27 | 11 | 50 | 18 | 55 | 59 | 62 |  | 98 | 2 | 4 | 6 | 4 | 12 | 13 | 35 | 77 | – | – |
-| 11 | talisman | 3 | 5 | 22 | 11 | 38 | 19 | 49 | 44 | 30 | 2 |  | 0 | 2 | 2 | 6 | 11 | 7 | 33 | 50 | (100) | (100) |
-| 12 | mnemonist (Pass-Join) | 0 | 94 | 95 | 93 | 98 | 97 | 100 | 100 | 100 | 98 | 100 |  | 60 | 60 | 78 | 94 | 93 | 93 | 98 | – | – |
-| 13 | symspell-ts | 0 | 94 | 89 | 90 | 94 | 93 | 96 | 96 | 96 | 96 | 98 | 40 |  | 52 | 91 | 92 | 85 | 87 | 96 | (100) | (100) |
-| 14 | node-symspell | 0 | 93 | 87 | 88 | 94 | 93 | 96 | 96 | 96 | 94 | 98 | 40 | 48 |  | 90 | 94 | 83 | 87 | 96 | (100) | (100) |
-| 15 | mnemonist (SymSpell) | 0 | 83 | 78 | 79 | 85 | 79 | 88 | 88 | 88 | 96 | 94 | 22 | 9 | 10 |  | 64 | 72 | 79 | 96 | – | – |
-| 16 | spellchecker-wasm | 0 | 84 | 78 | 78 | 84 | 81 | 86 | 89 | 88 | 88 | 89 | 6 | 8 | 6 | 36 |  | 73 | 82 | 88 | (100) | (100) |
-| 17 | mnemonist (BK-tree) | 0 | 50 | 67 | 62 | 85 | 88 | 100 | 100 | 93 | 87 | 93 | 7 | 15 | 17 | 28 | 27 |  | 63 | 94 | – | – |
-| 18 | liblevenshtein | 2 | 44 | 54 | 48 | 56 | 61 | 58 | 65 | 57 | 65 | 67 | 7 | 13 | 13 | 21 | 18 | 37 |  | 81 | (100) | (100) |
-| 19 | didyoumean2 | 0 | 5 | 20 | 0 | 38 | 20 | 59 | 53 | 33 | 23 | 50 | 2 | 4 | 4 | 4 | 12 | 6 | 19 |  | – | – |
-| 20 | fastest-damerau-levenshtein | (0) | – | (50) | – | – | (67) | (50) | (50) | – | – | (0) | – | (0) | (0) | – | (0) | – | (0) | – |  | (100) |
-| 21 | damerau-levenshtein | (0) | – | (0) | – | – | (0) | (0) | (0) | – | – | (0) | – | (0) | (0) | – | (0) | – | (0) | – | (0) |  |
+| 1 | ludishtein |  | 100 | 99 | 100 | 100 | 100 | 100 | 100 | 100 | 94 | 99 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | (100) | (100) |
+| 2 | rapidfuzz-js | 0 |  | 33 | 48 | 88 | 72 | 77 | 82 | 86 | 76 | 79 | 5 | 11 | 11 | 22 | 22 | 33 | 46 | 82 | (50) | (100) |
+| 3 | levenjs | 1 | 67 |  | 59 | 90 | 93 | 86 | 90 | 98 | 92 | 94 | 4 | 6 | 6 | 16 | 17 | 48 | 56 | 94 | – | – |
+| 4 | fastest-levenshtein | 0 | 52 | 41 |  | 69 | 86 | 70 | 70 | 80 | 88 | 89 | 7 | 10 | 10 | 22 | 22 | 42 | 52 | 100 | – | – |
+| 5 | ukkonen | 0 | 12 | 10 | 31 |  | 36 | 78 | 82 | 63 | 52 | 63 | 2 | 6 | 6 | 16 | 15 | 17 | 44 | 66 | – | – |
+| 6 | distance-wasm | 0 | 28 | 7 | 14 | 64 |  | 64 | 63 | 73 | 84 | 79 | 3 | 7 | 7 | 19 | 21 | 13 | 39 | 80 | (33) | (100) |
+| 7 | rapid-fuzzy | 0 | 23 | 14 | 30 | 22 | 36 |  | 56 | 40 | 45 | 50 | 0 | 4 | 4 | 14 | 10 | 0 | 42 | 39 | (50) | (100) |
+| 8 | string-metrics-wasm | 0 | 18 | 10 | 30 | 18 | 37 | 44 |  | 36 | 41 | 56 | 0 | 4 | 4 | 11 | 12 | 0 | 35 | 47 | (50) | (100) |
+| 9 | leven | 0 | 14 | 2 | 20 | 37 | 27 | 60 | 64 |  | 38 | 71 | 0 | 4 | 4 | 12 | 12 | 11 | 39 | 69 | – | – |
+| 10 | js-levenshtein | 6 | 24 | 8 | 12 | 48 | 16 | 55 | 59 | 62 |  | 96 | 0 | 4 | 6 | 12 | 4 | 13 | 33 | 73 | – | – |
+| 11 | talisman | 1 | 21 | 6 | 11 | 37 | 21 | 50 | 44 | 29 | 4 |  | 0 | 2 | 2 | 11 | 6 | 7 | 33 | 50 | (100) | (100) |
+| 12 | mnemonist (Pass-Join) | 0 | 95 | 96 | 93 | 98 | 97 | 100 | 100 | 100 | 100 | 100 |  | 62 | 62 | 94 | 78 | 93 | 93 | 98 | – | – |
+| 13 | symspell-ts | 0 | 89 | 94 | 90 | 94 | 93 | 96 | 96 | 96 | 96 | 98 | 38 |  | 47 | 94 | 93 | 85 | 87 | 96 | (100) | (100) |
+| 14 | node-symspell | 0 | 89 | 94 | 90 | 94 | 93 | 96 | 96 | 96 | 94 | 98 | 38 | 53 |  | 94 | 91 | 85 | 87 | 96 | (100) | (100) |
+| 15 | spellchecker-wasm | 0 | 78 | 84 | 78 | 84 | 81 | 86 | 89 | 88 | 88 | 89 | 6 | 6 | 6 |  | 40 | 76 | 82 | 88 | (100) | (100) |
+| 16 | mnemonist (SymSpell) | 0 | 78 | 83 | 78 | 85 | 79 | 90 | 88 | 88 | 96 | 94 | 22 | 7 | 9 | 60 |  | 72 | 79 | 96 | – | – |
+| 17 | mnemonist (BK-tree) | 0 | 67 | 52 | 58 | 83 | 88 | 100 | 100 | 89 | 87 | 93 | 7 | 15 | 15 | 24 | 28 |  | 63 | 94 | – | – |
+| 18 | liblevenshtein | 0 | 54 | 44 | 48 | 56 | 61 | 58 | 65 | 61 | 67 | 67 | 7 | 13 | 13 | 18 | 21 | 37 |  | 79 | (100) | (100) |
+| 19 | didyoumean2 | 0 | 18 | 6 | 0 | 34 | 20 | 61 | 53 | 31 | 27 | 50 | 2 | 4 | 4 | 12 | 4 | 6 | 21 |  | – | – |
+| 20 | fastest-damerau-levenshtein | (0) | (50) | – | – | – | (67) | (50) | (50) | – | – | (0) | – | (0) | (0) | (0) | – | – | (0) | – |  | (100) |
+| 21 | damerau-levenshtein | (0) | (0) | – | – | – | (0) | (0) | (0) | – | – | (0) | – | (0) | (0) | (0) | – | – | (0) | – | (0) |  |
 
 ![Graph: the overall score of each JavaScript/TypeScript package, one row for each.](../images/overall-javascript.svg)
 
@@ -67,49 +67,49 @@ The score for each kind of task, and the place there. A dash means that the pack
 
 | Package | Closest word | Two strings | With a limit | Scores (not counted) | Batches | Edits (not counted) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein** | **1.01 · 1st** | **1.02 · 1st** | **1.03 · 1st** | **1.01 · 1st** | **1.00 · 1st** | **1.00 · 1st** |
-| levenjs | 271 · 10th | 2.19 · 2nd | 5.12 · 3rd | – | 13.4 · 2nd | – |
-| rapidfuzz-js | 273 · 11th | 2.38 · 3rd | 3.93 · 2nd | 4.06 · 4th | 17.1 · 5th | 2.50 · 2nd |
-| fastest-levenshtein | 249 · 9th | 2.65 · 4th | 81.3 · 8th | – | 14.3 · 4th | – |
-| ukkonen | 496 · 13th | 6.93 · 9th | 6.68 · 4th | – | 37.1 · 13th | – |
-| distance-wasm | 306 · 12th | 3.42 · 7th | 86.2 · 9th | – | 17.4 · 6th | – |
-| rapid-fuzzy | 695 · 16th | 2.82 · 6th | 23.0 · 5th | 3.83 · 3rd | 31.2 · 8th | – |
-| string-metrics-wasm | 735 · 17th | 2.74 · 5th | 28.3 · 6th | 3.78 · 2nd | 29.7 · 7th | – |
-| leven | 511 · 14th | 10.6 · 11th | 34.6 · 7th | – | 36.2 · 12th | – |
-| js-levenshtein | 586 · 15th | 5.26 · 8th | 101 · 10th | – | 33.4 · 10th | – |
-| talisman | 756 · 18th | 8.33 · 10th | 160 · 11th | – | 42.9 · 14th | – |
-| mnemonist (Pass-Join) | 15.2 · 2nd | – | – | – | 14.1 · 3rd | – |
-| symspell-ts | 19.2 · 3rd | – | – | – | 33.7 · 11th | – |
-| node-symspell | 19.8 · 4th | – | – | – | 31.6 · 9th | – |
-| mnemonist (SymSpell) | 50.5 · 5th | – | – | – | – | – |
-| spellchecker-wasm | 50.8 · 6th | – | – | – | – | – |
+| **ludishtein** | **1.00 · 1st** | **1.03 · 1st** | **1.01 · 1st** | **1.01 · 1st** | **1.00 · 1st** | **1.00 · 1st** |
+| rapidfuzz-js | 278 · 10th | 2.41 · 3rd | 3.92 · 2nd | 4.42 · 3rd | 16.6 · 5th | 2.46 · 2nd |
+| levenjs | 279 · 11th | 2.30 · 2nd | 5.36 · 3rd | – | 13.2 · 2nd | – |
+| fastest-levenshtein | 253 · 9th | 2.67 · 4th | 80.2 · 8th | – | 14.6 · 4th | – |
+| ukkonen | 506 · 13th | 7.02 · 9th | 6.90 · 4th | – | 35.6 · 12th | – |
+| distance-wasm | 308 · 12th | 3.52 · 7th | 88.0 · 9th | – | 17.5 · 6th | – |
+| rapid-fuzzy | 712 · 16th | 2.82 · 6th | 23.8 · 5th | 4.52 · 4th | 30.7 · 8th | – |
+| string-metrics-wasm | 748 · 17th | 2.77 · 5th | 28.5 · 6th | 4.26 · 2nd | 29.2 · 7th | – |
+| leven | 528 · 14th | 10.6 · 11th | 36.3 · 7th | – | 37.7 · 13th | – |
+| js-levenshtein | 607 · 15th | 5.33 · 8th | 108 · 10th | – | 33.5 · 11th | – |
+| talisman | 768 · 18th | 8.40 · 10th | 169 · 11th | – | 44.5 · 14th | – |
+| mnemonist (Pass-Join) | 15.2 · 2nd | – | – | – | 13.8 · 3rd | – |
+| symspell-ts | 19.5 · 3rd | – | – | – | 33.4 · 10th | – |
+| node-symspell | 20.1 · 4th | – | – | – | 30.7 · 8th | – |
+| spellchecker-wasm | 50.2 · 5th | – | – | – | – | – |
+| mnemonist (SymSpell) | 51.3 · 6th | – | – | – | – | – |
 | mnemonist (BK-tree) | 152 · 7th | – | – | – | – | – |
-| liblevenshtein | 234 · 8th | – | – | – | – | – |
-| didyoumean2 | 1,004 · 19th | – | – | – | – | – |
+| liblevenshtein | 232 · 8th | – | – | – | – | – |
+| didyoumean2 | 1,033 · 19th | – | – | – | – | – |
 
 A package has an overall rank if it can search a list, compare two strings and compare them with a limit. The others are at the end of this table, with no overall score: an average over other kinds of task could not be compared with the scores of the ranked ones.
 
-If every kind of task that counts has the same weight, the order is different: ludishtein, levenjs, rapidfuzz-js, fastest-levenshtein, ukkonen, rapid-fuzzy, distance-wasm, string-metrics-wasm, leven, js-levenshtein, talisman. The benchmarks that the other packages publish give no ranking of all of them: only ludishtein and rapidfuzz-js can do at least half of those tests, and ludishtein is the faster of the two.
+If every kind of task that counts has the same weight, the order is different: ludishtein, rapidfuzz-js, levenjs, fastest-levenshtein, ukkonen, rapid-fuzzy, distance-wasm, string-metrics-wasm, leven, js-levenshtein, talisman. The benchmarks that the other packages publish give no ranking of all of them: only ludishtein and rapidfuzz-js can do at least half of those tests, and ludishtein is the faster of the two.
 
-The weights are our choice, so we also tried 10,000 random sets of them. With every one, ludishtein was first. The other places are less certain: levenjs was 2nd to 3rd; rapidfuzz-js was 2nd to 4th; fastest-levenshtein was 2nd to 8th; ukkonen, rapid-fuzzy and string-metrics-wasm were 4th to 10th; distance-wasm was 5th to 9th; leven was 6th to 11th; js-levenshtein was 7th to 10th; talisman was 10th to 11th.
+The weights are our choice, so we also tried 10,000 random sets of them. With every one, ludishtein was first. The other places are less certain: rapidfuzz-js and levenjs were 2nd to 4th; fastest-levenshtein was 2nd to 8th; ukkonen was 4th to 9th; distance-wasm was 5th to 9th; rapid-fuzzy and string-metrics-wasm were 4th to 10th; leven was 6th to 11th; js-levenshtein was 7th to 10th; talisman was 10th to 11th.
 
 Without ludishtein, each package is compared with the fastest of the others. Only the tests that at least two of them can do are counted, so edit operations are not in this table. The packages with a dash have no overall score: to have one, a package must be able to search a list, compare two strings and compare them with a limit. At searching a list, mnemonist and symspell-ts are the fastest of the others.
 
 | Rank | Package | Score | Fastest in |
 | --- | --- | ---: | ---: |
-| 1 | levenjs | 5.67 | 17 of 118 |
-| 2 | rapidfuzz-js | 5.72 | 23 of 171 |
-| 3 | fastest-levenshtein | 10.6 | 15 of 124 |
-| 4 | ukkonen | 11.5 | 7 of 118 |
-| 5 | distance-wasm | 12.7 | 6 of 124 |
-| 6 | rapid-fuzzy | 14.2 | 20 of 153 |
-| 7 | string-metrics-wasm | 15.0 | 8 of 160 |
-| 8 | leven | 18.1 | 0 of 118 |
-| 9 | js-levenshtein | 20.5 | 10 of 118 |
-| 10 | talisman | 29.4 | 4 of 136 |
-| – | mnemonist (Pass-Join) | – | 29 of 60 |
-| – | symspell-ts | – | 18 of 62 |
-| – | node-symspell | – | 8 of 62 |
+| 1 | rapidfuzz-js | 5.66 | 22 of 171 |
+| 2 | levenjs | 5.74 | 17 of 118 |
+| 3 | fastest-levenshtein | 10.5 | 16 of 124 |
+| 4 | ukkonen | 11.4 | 8 of 118 |
+| 5 | distance-wasm | 12.6 | 6 of 124 |
+| 6 | rapid-fuzzy | 14.1 | 19 of 153 |
+| 7 | string-metrics-wasm | 14.8 | 9 of 160 |
+| 8 | leven | 18.3 | 0 of 118 |
+| 9 | js-levenshtein | 20.8 | 8 of 118 |
+| 10 | talisman | 29.6 | 4 of 136 |
+| – | mnemonist (Pass-Join) | – | 31 of 60 |
+| – | symspell-ts | – | 17 of 62 |
+| – | node-symspell | – | 7 of 62 |
 | – | mnemonist (SymSpell) | – | 1 of 58 |
 | – | spellchecker-wasm | – | 0 of 50 |
 | – | mnemonist (BK-tree) | – | 2 of 60 |
@@ -120,7 +120,7 @@ Not in the tables, because they can run fewer than half of the tests of every ki
 
 "Index" is the memory for an index of 100,000 words, and "Size" is what the package adds to a web page, minified and gzipped. Neither is part of the score.
 
-Apple M5 Max, macOS 27.0.1, Node 26.15.1, 24 December 2026.
+Apple M5 Max, macOS 27.0.1, Node 26.15.1, 25 December 2026.
 
 <!-- /bench:overall-javascript -->
 

@@ -90,7 +90,7 @@ console.log(didYouMean("dog", 0));
 
 長さに制限はありません。ただし、10 万文字どうしの比較は、待たされると感じるくらい時間がかかります。ファイル全体を比べるなら、`diff` のように行ごとに比べるツールのほうが、たいてい目的に合っています。
 
-長い文字列の計算には、ライブラリに入っている小さな WebAssembly を使います。ページの Content Security Policy が `'wasm-unsafe-eval'` を許していない場合は、JavaScript で計算します。時間は長くなりますが、答えは同じです。
+長い文字列、大きな表、`ranker` の計算には、ライブラリに入っている小さな WebAssembly を使います。ページの Content Security Policy が `'wasm-unsafe-eval'` を許していない場合は、JavaScript で計算します。時間は長くなりますが、答えは同じです。
 
 ## 入れ替えの数え方
 

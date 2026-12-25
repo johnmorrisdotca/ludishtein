@@ -90,7 +90,7 @@ A limit or a count of `1.9` counts as 1. `Infinity` is allowed for the limit and
 
 There is no maximum length, but comparing two different strings of a hundred thousand characters takes a noticeable time. For whole files, a tool that compares line by line, such as `diff`, usually gives a more useful result.
 
-For long strings the package uses a small WebAssembly module, which is included in it. If the Content Security Policy of a page does not allow that (`'wasm-unsafe-eval'`), JavaScript computes the same results more slowly.
+For long strings, large tables and `ranker`, the package uses small WebAssembly modules, which are included in it. If the Content Security Policy of a page does not allow that (`'wasm-unsafe-eval'`), JavaScript computes the same results more slowly.
 
 ## Swaps
 

@@ -11,7 +11,7 @@ Two things are different here: every package is timed the same way, and its resu
 
 <!-- bench:machine -->
 
-Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 24 December 2026. ludishtein 1.0.0, RapidFuzz 4.0.1 on Python 3.15.3, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0, talisman 1.1.6, rapidfuzz-js 0.13.0, rapid-fuzzy 2.3.2, @3leaps/string-metrics-wasm 0.3.11, @nlptools/distance-wasm 0.0.8, didyoumean2 7.0.4, symspell-ts 0.0.2, node-symspell 0.1.0, mnemonist 0.40.8, spellchecker-wasm 0.4.0, liblevenshtein 2.0.4, fastest-damerau-levenshtein 2.0.3, damerau-levenshtein 1.0.8, fast-levenshtein 3.0.0, levenshtein-edit-distance 3.0.1.
+Apple M5 Max with 18 cores, macOS 27.0.1, Node 26.15.1, 25 December 2026. ludishtein 1.1.0, RapidFuzz 4.0.1 on Python 3.15.3, fastest-levenshtein 1.0.16, js-levenshtein 1.1.6, leven 4.1.0, levenjs 0.2.0, ukkonen 2.2.0, talisman 1.1.6, rapidfuzz-js 0.13.0, rapid-fuzzy 2.3.2, @3leaps/string-metrics-wasm 0.3.11, @nlptools/distance-wasm 0.0.8, didyoumean2 7.0.4, symspell-ts 0.0.2, node-symspell 0.1.0, mnemonist 0.40.8, spellchecker-wasm 0.4.0, liblevenshtein 2.0.4, fastest-damerau-levenshtein 2.0.3, damerau-levenshtein 1.0.8, fast-levenshtein 3.0.0, levenshtein-edit-distance 3.0.1.
 
 <!-- /bench:machine -->
 
@@ -41,21 +41,21 @@ Times a second through all 500 pairs, by the length of the strings. Higher is be
 
 | Package | Written in | N=4 | N=8 | N=16 | N=32 | N=64 | N=128 | N=256 | N=512 | N=1,024 | ludishtein is |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **140,115** | **69,495** | **41,502** | **20,654** | **7,661** | **2,913** | **938** | **343** | **108** |  |
-| RapidFuzz (many at once) | C++, Python | 41,302 | 33,307 | 23,652 | 15,532 | 9,143 | 2,594 | 972 | 302 | 85 | 1.2× slower to 3.3× faster |
-| RapidFuzz (one at a time) | C++, Python | 28,299 | 24,749 | 19,079 | 13,381 | 8,381 | 2,559 | 941 | 301 | 85 | about the same to 4.9× faster |
-| rapid-fuzzy | Rust, native | 22,752 | 12,497 | 14,142 | 9,232 | 6,200 | 1,943 | 706 | 235 | 69 | 1.2× faster to 6.1× faster |
-| rapidfuzz-js | TypeScript | 50,603 | 32,772 | 21,003 | 10,997 | 3,383 | 1,257 | 396 | 130 | 38 | 1.8× faster to 2.8× faster |
-| string-metrics-wasm | Rust, WebAssembly | 30,215 | 13,949 | 14,698 | 8,929 | 4,680 | 1,571 | 586 | 203 | 62 | 1.6× faster to 4.9× faster |
-| fastest-levenshtein | TypeScript | 142,025 | 62,336 | 30,988 | 15,291 | 3,804 | 824 | 195 | 51 | 13 | about the same to 8.3× faster |
-| fast-levenshtein | JavaScript | 142,005 | 58,163 | 28,542 | 14,472 | 3,538 | 813 | 199 | 51 | 13 | about the same to 8.4× faster |
-| levenjs | JavaScript | 110,791 | 54,730 | 27,830 | 13,382 | 3,573 | 760 | 187 | 50 | 13 | 1.2× faster to 8.5× faster |
-| distance-wasm | Rust, WebAssembly | 55,409 | 35,931 | 22,827 | 13,078 | 3,514 | 786 | 197 | 50 | 13 | 1.5× faster to 8.4× faster |
-| js-levenshtein | JavaScript | 77,214 | 34,496 | 10,903 | 3,140 | 701 | 172 | 43 | 11 | 3 | 1.8× faster to 39× faster |
-| talisman | JavaScript | 71,329 | 23,151 | 7,667 | 1,653 | 405 | 103 | 26 | 7 | 2 | 1.9× faster to 67× faster |
-| levenshtein-edit-distance | JavaScript | 88,370 | 25,218 | 6,858 | 1,361 | 329 | 83 | 21 | 5 | 1 | 1.5× faster to 81× faster |
-| leven | JavaScript | 34,154 | 16,762 | 5,916 | 1,299 | 318 | 81 | 20 | 5 | 1 | 4.1× faster to 83× faster |
-| ukkonen | JavaScript | 19,778 | 9,560 | 3,695 | 1,093 | 299 | 79 | 21 | 5 | 1 | 7.0× faster to 82× faster |
+| **ludishtein** | TypeScript, WebAssembly | **134,436** | **66,587** | **37,316** | **19,109** | **7,078** | **2,794** | **895** | **318** | **101** |  |
+| RapidFuzz (many at once) | C++, Python | 39,255 | 31,251 | 22,194 | 14,502 | 8,617 | 2,487 | 923 | 285 | 80 | 1.3× slower to 3.4× faster |
+| RapidFuzz (one at a time) | C++, Python | 26,470 | 23,040 | 17,817 | 12,498 | 7,794 | 2,365 | 906 | 282 | 79 | 1.2× slower to 5.0× faster |
+| rapid-fuzzy | Rust, native | 22,360 | 12,234 | 13,771 | 8,816 | 5,787 | 1,892 | 688 | 223 | 64 | 1.2× faster to 6.0× faster |
+| string-metrics-wasm | Rust, WebAssembly | 29,718 | 13,626 | 13,878 | 8,628 | 4,435 | 1,555 | 569 | 196 | 60 | 1.5× faster to 4.8× faster |
+| rapidfuzz-js | TypeScript | 47,893 | 31,067 | 19,015 | 10,330 | 3,305 | 1,088 | 385 | 125 | 36 | 1.8× faster to 2.8× faster |
+| fast-levenshtein | JavaScript | 136,138 | 57,537 | 29,008 | 14,683 | 3,817 | 798 | 186 | 49 | 12 | about the same to 8.2× faster |
+| fastest-levenshtein | TypeScript | 135,080 | 58,796 | 29,107 | 14,411 | 3,857 | 762 | 189 | 48 | 12 | about the same to 8.2× faster |
+| levenjs | JavaScript | 104,767 | 57,374 | 24,793 | 12,525 | 3,267 | 750 | 178 | 46 | 12 | 1.1× faster to 8.5× faster |
+| distance-wasm | Rust, WebAssembly | 54,730 | 35,767 | 21,530 | 12,618 | 3,273 | 757 | 182 | 47 | 12 | 1.5× faster to 8.4× faster |
+| js-levenshtein | JavaScript | 74,538 | 32,634 | 10,294 | 3,032 | 672 | 160 | 41 | 10 | 3 | 1.8× faster to 38× faster |
+| talisman | JavaScript | 65,015 | 22,726 | 7,265 | 1,567 | 374 | 95 | 24 | 6 | 2 | 2.0× faster to 65× faster |
+| levenshtein-edit-distance | JavaScript | 83,306 | 24,022 | 6,728 | 1,262 | 301 | 77 | 19 | 5 | 1 | 1.6× faster to 83× faster |
+| leven | JavaScript | 31,870 | 15,624 | 5,557 | 1,241 | 299 | 76 | 19 | 5 | 1 | 4.2× faster to 83× faster |
+| ukkonen | JavaScript | 19,902 | 9,211 | 3,176 | 1,004 | 283 | 75 | 19 | 5 | 1 | 6.7× faster to 81× faster |
 
 RapidFuzz is C++, called through Python: that is part of its time.
 
@@ -77,20 +77,20 @@ How many times as fast ludishtein is, by the length of the strings. Under 1×, t
 
 | Compared with | N=4 | N=8 | N=16 | N=32 | N=64 | N=128 | N=256 | N=512 | N=1,024 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| RapidFuzz (many at once) | 3.3× | 2.0× | 1.7× | 1.3× | 0.83× | 1.1× | 0.96× | 1.1× | 1.2× |
-| RapidFuzz (one at a time) | 4.9× | 2.8× | 2.1× | 1.5× | 0.91× | 1.1× | 0.99× | 1.1× | 1.2× |
-| rapid-fuzzy | 6.1× | 5.5× | 2.9× | 2.2× | 1.2× | 1.4× | 1.3× | 1.4× | 1.5× |
-| rapidfuzz-js | 2.7× | 2.1× | 1.9× | 1.8× | 2.2× | 2.3× | 2.3× | 2.6× | 2.8× |
-| string-metrics-wasm | 4.6× | 4.9× | 2.8× | 2.3× | 1.6× | 1.8× | 1.6× | 1.6× | 1.7× |
-| fastest-levenshtein | 0.98× | 1.1× | 1.3× | 1.3× | 2.0× | 3.5× | 4.7× | 6.7× | 8.3× |
-| fast-levenshtein | 0.98× | 1.1× | 1.4× | 1.4× | 2.1× | 3.5× | 4.7× | 6.7× | 8.4× |
-| levenjs | 1.2× | 1.2× | 1.4× | 1.5× | 2.1× | 3.8× | 5.0× | 6.9× | 8.5× |
-| distance-wasm | 2.5× | 1.9× | 1.8× | 1.5× | 2.1× | 3.7× | 4.7× | 6.8× | 8.4× |
-| js-levenshtein | 1.8× | 2.0× | 3.8× | 6.5× | 10× | 16× | 21× | 31× | 39× |
-| talisman | 1.9× | 3.0× | 5.4× | 12× | 18× | 28× | 36× | 52× | 67× |
-| levenshtein-edit-distance | 1.5× | 2.7× | 6.0× | 15× | 23× | 34× | 44× | 64× | 81× |
-| leven | 4.1× | 4.1× | 7.0× | 15× | 24× | 36× | 46× | 66× | 83× |
-| ukkonen | 7.0× | 7.2× | 11× | 18× | 25× | 36× | 45× | 66× | 82× |
+| RapidFuzz (many at once) | 3.4× | 2.1× | 1.6× | 1.3× | 0.82× | 1.1× | 0.96× | 1.1× | 1.2× |
+| RapidFuzz (one at a time) | 5.0× | 2.8× | 2.0× | 1.5× | 0.90× | 1.1× | 0.98× | 1.1× | 1.2× |
+| rapid-fuzzy | 6.0× | 5.4× | 2.7× | 2.1× | 1.2× | 1.4× | 1.3× | 1.4× | 1.5× |
+| string-metrics-wasm | 4.5× | 4.8× | 2.6× | 2.2× | 1.5× | 1.7× | 1.5× | 1.6× | 1.6× |
+| rapidfuzz-js | 2.8× | 2.1× | 1.9× | 1.8× | 2.1× | 2.5× | 2.3× | 2.5× | 2.7× |
+| fast-levenshtein | 0.98× | 1.1× | 1.2× | 1.3× | 1.8× | 3.4× | 4.8× | 6.5× | 8.2× |
+| fastest-levenshtein | 0.99× | 1.1× | 1.2× | 1.3× | 1.8× | 3.6× | 4.7× | 6.6× | 8.2× |
+| levenjs | 1.2× | 1.1× | 1.5× | 1.5× | 2.1× | 3.7× | 5.0× | 6.8× | 8.5× |
+| distance-wasm | 2.4× | 1.8× | 1.7× | 1.5× | 2.1× | 3.6× | 4.9× | 6.7× | 8.4× |
+| js-levenshtein | 1.8× | 2.0× | 3.6× | 6.3× | 10× | 17× | 21× | 30× | 38× |
+| talisman | 2.0× | 2.9× | 5.1× | 12× | 18× | 29× | 37× | 53× | 65× |
+| levenshtein-edit-distance | 1.6× | 2.7× | 5.5× | 15× | 23× | 36× | 46× | 66× | 83× |
+| leven | 4.2× | 4.2× | 6.7× | 15× | 23× | 36× | 46× | 65× | 83× |
+| ukkonen | 6.7× | 7.2× | 11× | 19× | 25× | 37× | 46× | 64× | 81× |
 
 <!-- /bench:relative -->
 
@@ -106,21 +106,21 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | 50 paragraphs | 100 sentences | 2,000 words |
 | --- | --- | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **3,712** | **266** | **36.4** |
-| RapidFuzz (many at once) | C++, Python | 4,285 · 1.1× faster | 268 · about the same | 74.1 · 2.0× faster |
-| RapidFuzz (one at a time) | C++, Python | 4,326 · 1.1× faster | 293 · 1.1× faster | 98.2 · 2.6× faster |
-| distance-wasm | Rust, WebAssembly | could not | could not | 64.3 · 1.7× faster |
-| rapidfuzz-js | TypeScript | 8,976 · 2.4× faster | 456 · 1.7× faster | 76.9 · 2.1× faster |
-| fastest-levenshtein | TypeScript | 18,708 · 5.0× faster | 485 · 1.8× faster | 36.7 · about the same |
-| rapid-fuzzy | Rust, native | 5,603 · 1.5× faster | 414 · 1.5× faster | 158 · 4.3× faster |
-| fast-levenshtein | JavaScript | 18,567 · 5.0× faster | 491 · 1.8× faster | 42.1 · 1.1× faster |
-| string-metrics-wasm | Rust, WebAssembly | 6,419 · 1.7× faster | 496 · 1.8× faster | 137 · 3.7× faster |
-| levenjs | JavaScript | 20,064 · 5.4× faster | 496 · 1.8× faster | 44.3 · 1.2× faster |
-| js-levenshtein | JavaScript | 141,520 · 38× faster | 1,968 · 7.3× faster | 90.1 · 2.4× faster |
-| talisman | JavaScript | 237,380 · 63× faster | 4,026 · 15× faster | 130 · 3.5× faster |
-| levenshtein-edit-distance | JavaScript | 259,690 · 69× faster | 3,943 · 14× faster | 128 · 3.5× faster |
-| leven | JavaScript | 280,750 · 75× faster | 3,904 · 14× faster | 165 · 4.5× faster |
-| ukkonen | JavaScript | 267,000 · 71× faster | 5,562 · 20× faster | 283 · 7.7× faster |
+| **ludishtein** | TypeScript, WebAssembly | **4,063** | **281** | **35.4** |
+| RapidFuzz (many at once) | C++, Python | 4,544 · 1.1× faster | 283 · about the same | 78.3 · 2.2× faster |
+| RapidFuzz (one at a time) | C++, Python | 4,561 · 1.1× faster | 310 · 1.1× faster | 106 · 2.9× faster |
+| distance-wasm | Rust, WebAssembly | could not | could not | 69.3 · 1.9× faster |
+| rapidfuzz-js | TypeScript | 9,517 · 2.3× faster | 465 · 1.6× faster | 78.9 · 2.2× faster |
+| fastest-levenshtein | TypeScript | 19,859 · 4.8× faster | 504 · 1.7× faster | 35.4 · about the same |
+| fast-levenshtein | JavaScript | 20,073 · 4.9× faster | 512 · 1.8× faster | 41.0 · 1.1× faster |
+| rapid-fuzzy | Rust, native | 5,938 · 1.4× faster | 444 · 1.5× faster | 170 · 4.7× faster |
+| levenjs | JavaScript | 20,188 · 4.9× faster | 521 · 1.8× faster | 44.8 · 1.2× faster |
+| string-metrics-wasm | Rust, WebAssembly | 6,899 · 1.6× faster | 528 · 1.8× faster | 151 · 4.2× faster |
+| js-levenshtein | JavaScript | 150,640 · 37× faster | 2,137 · 7.6× faster | 92.6 · 2.6× faster |
+| talisman | JavaScript | 257,090 · 63× faster | 4,474 · 15× faster | 131 · 3.7× faster |
+| levenshtein-edit-distance | JavaScript | 275,780 · 67× faster | 4,039 · 14× faster | 140 · 3.9× faster |
+| leven | JavaScript | 285,470 · 70× faster | 4,551 · 16× faster | 179 · 5.0× faster |
+| ukkonen | JavaScript | 282,840 · 69× faster | 6,105 · 21× faster | 306 · 8.6× faster |
 
 Could not do some of it: distance-wasm: "unreachable".
 
@@ -146,20 +146,20 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | 15 pairs, from one letter to a paragraph |
 | --- | --- | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **33.8** |
-| RapidFuzz (many at once) | C++, Python | 45.0 · 1.3× faster |
-| RapidFuzz (one at a time) | C++, Python | 70.4 · 2.0× faster |
-| levenjs | JavaScript | 91.0 · 2.6× faster |
-| js-levenshtein | JavaScript | 111 · 3.2× faster |
-| rapidfuzz-js | TypeScript | 113 · 3.3× faster |
-| talisman | JavaScript | 128 · 3.7× faster |
-| rapid-fuzzy | Rust, native | 144 · 4.2× faster |
-| leven | JavaScript | 152 · 4.4× faster |
-| ukkonen | JavaScript | 172 · 5.0× faster |
-| string-metrics-wasm | Rust, WebAssembly | 195 · 5.7× faster |
-| fastest-levenshtein | TypeScript | 2,007 · 59× faster |
-| fast-levenshtein | JavaScript | 2,017 · 59× faster |
-| levenshtein-edit-distance | JavaScript | 19,905 · 589× faster |
+| **ludishtein** | TypeScript, WebAssembly | **35.4** |
+| RapidFuzz (many at once) | C++, Python | 47.8 · 1.3× faster |
+| RapidFuzz (one at a time) | C++, Python | 73.8 · 2.0× faster |
+| levenjs | JavaScript | 92.0 · 2.5× faster |
+| rapidfuzz-js | TypeScript | 120 · 3.3× faster |
+| js-levenshtein | JavaScript | 121 · 3.4× faster |
+| talisman | JavaScript | 130 · 3.6× faster |
+| rapid-fuzzy | Rust, native | 153 · 4.3× faster |
+| leven | JavaScript | 166 · 4.6× faster |
+| ukkonen | JavaScript | 180 · 5.0× faster |
+| string-metrics-wasm | Rust, WebAssembly | 203 · 5.7× faster |
+| fast-levenshtein | JavaScript | 2,151 · 60× faster |
+| fastest-levenshtein | TypeScript | 2,154 · 60× faster |
+| levenshtein-edit-distance | JavaScript | 21,374 · 603× faster |
 | distance-wasm | Rust, WebAssembly | could not |
 
 Could not do some of it: distance-wasm: "unreachable".
@@ -184,33 +184,33 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | One word | A short sentence | A short sentence, same start and end | A long text, few differences |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **25.2** | **80.5** | **76.5** | **1,051** |
-| levenjs | JavaScript | 33.6 · 1.3× faster | 103 · 1.2× faster | 87.2 · 1.1× faster | 53,868 · 51× faster |
-| RapidFuzz (one at a time) | C++, Python | 80.7 · 3.1× faster | 159 · 1.9× faster | 140 · 1.8× faster | 15,360 · 14× faster |
-| rapidfuzz-js | TypeScript | 56.8 · 2.2× faster | 147 · 1.8× faster | 126 · 1.6× faster | 28,461 · 27× faster |
-| ukkonen | JavaScript | 118 · 4.6× faster | 253 · 3.1× faster | 307 · 4.0× faster | 4,112 · 3.9× faster |
-| fastest-levenshtein | TypeScript | 29.4 · 1.1× faster | 95.5 · 1.1× faster | 222 · 2.9× faster | 67,642 · 64× faster |
-| rapid-fuzzy | Rust, native | 121 · 4.8× faster | 193 · 2.3× faster | 193 · 2.5× faster | 19,583 · 18× faster |
-| string-metrics-wasm | Rust, WebAssembly | 104 · 4.1× faster | 193 · 2.4× faster | 204 · 2.6× faster | 21,947 · 20× faster |
-| distance-wasm | Rust, WebAssembly | could not | 125 · 1.5× faster | 182 · 2.3× faster | 73,189 · 69× faster |
-| js-levenshtein | JavaScript | 56.6 · 2.2× faster | 429 · 5.3× faster | 206 · 2.6× faster | 304,560 · 289× faster |
-| talisman | JavaScript | 80.2 · 3.1× faster | 661 · 8.2× faster | 284 · 3.7× faster | 562,040 · 534× faster |
-| leven | JavaScript | 104 · 4.1× faster | 653 · 8.1× faster | 293 · 3.8× faster | 577,690 · 549× faster |
+| **ludishtein** | TypeScript, WebAssembly | **26.4** | **81.5** | **79.0** | **1,060** |
+| levenjs | JavaScript | 33.6 · 1.2× faster | 101 · 1.2× faster | 93.8 · 1.1× faster | 55,970 · 52× faster |
+| rapidfuzz-js | TypeScript | 58.2 · 2.2× faster | 144 · 1.7× faster | 131 · 1.6× faster | 29,380 · 27× faster |
+| RapidFuzz (one at a time) | C++, Python | 87.9 · 3.3× faster | 170 · 2.0× faster | 147 · 1.8× faster | 15,934 · 15× faster |
+| ukkonen | JavaScript | 122 · 4.6× faster | 255 · 3.1× faster | 316 · 3.9× faster | 4,303 · 4.0× faster |
+| fastest-levenshtein | TypeScript | 30.5 · 1.1× faster | 90.6 · 1.1× faster | 231 · 2.9× faster | 72,013 · 67× faster |
+| string-metrics-wasm | Rust, WebAssembly | 106 · 3.9× faster | 193 · 2.3× faster | 205 · 2.5× faster | 21,793 · 20× faster |
+| rapid-fuzzy | Rust, native | 122 · 4.6× faster | 197 · 2.4× faster | 194 · 2.4× faster | 20,001 · 18× faster |
+| distance-wasm | Rust, WebAssembly | could not | 125 · 1.5× faster | 173 · 2.1× faster | 76,592 · 72× faster |
+| js-levenshtein | JavaScript | 60.2 · 2.2× faster | 454 · 5.5× faster | 213 · 2.6× faster | 308,230 · 290× faster |
+| talisman | JavaScript | 73.8 · 2.7× faster | 648 · 7.9× faster | 285 · 3.6× faster | 585,960 · 552× faster |
+| leven | JavaScript | 110 · 4.1× faster | 704 · 8.6× faster | 314 · 3.9× faster | 602,740 · 568× faster |
 
 | Package | Written in | A long text, few differences, limit 3 | A long text, few differences, limit 20 | A long text, many differences | A long text, many differences, limit 40 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **523** | **1,102** | **13,101** | **358** |
-| RapidFuzz (one at a time) | C++, Python | 425 · 1.3× slower | 1,624 · 1.4× faster | 16,957 · 1.2× faster | 881 · 2.4× faster |
-| rapidfuzz-js | TypeScript | 1,638 · 3.1× faster | 9,731 · 8.8× faster | 32,094 · 2.4× faster | 617 · 1.7× faster |
-| levenjs | JavaScript | 1,276 · 2.4× faster | 26,121 · 23× faster | 57,190 · 4.3× faster | 3,326 · 9.3× faster |
-| ukkonen | JavaScript | 2,588 · 4.9× faster | 2,980 · 2.7× faster | 1,122,700 · 85× faster | 5,020 · 14× faster |
-| rapid-fuzzy | Rust, native | 20,974 · 40× faster | 19,580 · 17× faster | 21,916 · 1.6× faster | 20,610 · 57× faster |
-| string-metrics-wasm | Rust, WebAssembly | 23,458 · 44× faster | 21,983 · 19× faster | 24,128 · 1.8× faster | 22,745 · 63× faster |
-| fastest-levenshtein | TypeScript | 66,836 · 127× faster | 67,317 · 61× faster | 55,752 · 4.2× faster | 54,319 · 151× faster |
-| distance-wasm | Rust, WebAssembly | 73,253 · 140× faster | 73,078 · 66× faster | 58,171 · 4.4× faster | 57,638 · 161× faster |
-| leven | JavaScript | 640,030 · 1,223× faster | 570,510 · 517× faster | 1,163,900 · 88× faster | 51,157 · 143× faster |
-| js-levenshtein | JavaScript | 325,000 · 621× faster | 285,380 · 259× faster | 517,260 · 39× faster | 512,800 · 1,434× faster |
-| talisman | JavaScript | 626,200 · 1,197× faster | 558,750 · 507× faster | 1,069,100 · 81× faster | 1,095,800 · 3,064× faster |
+| **ludishtein** | TypeScript, WebAssembly | **532** | **1,104** | **13,447** | **372** |
+| RapidFuzz (one at a time) | C++, Python | 382 · 1.4× slower | 1,690 · 1.5× faster | 17,972 · 1.3× faster | 957 · 2.5× faster |
+| rapidfuzz-js | TypeScript | 1,614 · 3.0× faster | 10,046 · 9.1× faster | 32,818 · 2.4× faster | 639 · 1.7× faster |
+| levenjs | JavaScript | 1,357 · 2.5× faster | 30,589 · 27× faster | 58,932 · 4.3× faster | 3,501 · 9.4× faster |
+| ukkonen | JavaScript | 2,622 · 4.9× faster | 3,185 · 2.8× faster | 1,242,500 · 92× faster | 5,359 · 14× faster |
+| rapid-fuzzy | Rust, native | 21,538 · 40× faster | 19,963 · 18× faster | 22,493 · 1.6× faster | 21,131 · 56× faster |
+| string-metrics-wasm | Rust, WebAssembly | 23,429 · 44× faster | 21,792 · 19× faster | 24,251 · 1.8× faster | 23,240 · 62× faster |
+| fastest-levenshtein | TypeScript | 70,610 · 132× faster | 71,613 · 64× faster | 60,382 · 4.4× faster | 57,534 · 154× faster |
+| distance-wasm | Rust, WebAssembly | 75,956 · 142× faster | 76,482 · 69× faster | 62,245 · 4.6× faster | 60,701 · 163× faster |
+| leven | JavaScript | 674,810 · 1,268× faster | 590,490 · 535× faster | 1,215,800 · 90× faster | 54,218 · 145× faster |
+| js-levenshtein | JavaScript | 347,340 · 653× faster | 306,270 · 277× faster | 555,670 · 41× faster | 555,100 · 1,491× faster |
+| talisman | JavaScript | 668,300 · 1,256× faster | 582,400 · 527× faster | 1,140,600 · 84× faster | 1,173,700 · 3,153× faster |
 
 Could not do some of it: distance-wasm: "unreachable".
 
@@ -238,33 +238,33 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | One word | A sentence, few differences | Paragraphs, few differences | Longer texts, few differences |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **25.3** | **242** | **638** | **1,083** |
-| ukkonen | JavaScript | 127 · 5.0× faster | 513 · 2.1× faster | 1,887 · 2.9× faster | 4,191 · 3.8× faster |
-| RapidFuzz (one at a time) | C++, Python | 81.3 · 3.2× faster | 239 · about the same | 4,783 · 7.4× faster | 15,181 · 14× faster |
-| rapidfuzz-js | TypeScript | 57.3 · 2.2× faster | 268 · 1.1× faster | 8,395 · 13× faster | 29,062 · 26× faster |
-| rapid-fuzzy | Rust, native | 121 · 4.7× faster | 344 · 1.4× faster | 6,355 · 9.9× faster | 19,553 · 18× faster |
-| string-metrics-wasm | Rust, WebAssembly | 106 · 4.1× faster | 456 · 1.8× faster | 7,371 · 11× faster | 21,411 · 19× faster |
-| levenjs | JavaScript | 33.9 · 1.3× faster | 421 · 1.7× faster | 14,944 · 23× faster | 54,648 · 50× faster |
-| fastest-levenshtein | TypeScript | 30.5 · 1.2× faster | 736 · 3.0× faster | 28,397 · 44× faster | 68,793 · 63× faster |
-| distance-wasm | Rust, WebAssembly | could not | 848 · 3.5× faster | 29,994 · 47× faster | 72,025 · 66× faster |
-| js-levenshtein | JavaScript | 58.4 · 2.3× faster | 1,682 · 6.9× faster | 73,981 · 115× faster | 292,310 · 269× faster |
-| talisman | JavaScript | 79.1 · 3.1× faster | 2,752 · 11× faster | 142,960 · 224× faster | 572,620 · 528× faster |
-| leven | JavaScript | 106 · 4.1× faster | 2,650 · 10× faster | 148,380 · 232× faster | 584,100 · 539× faster |
+| **ludishtein** | TypeScript, WebAssembly | **27.2** | **258** | **649** | **1,109** |
+| ukkonen | JavaScript | 122 · 4.4× faster | 520 · 2.0× faster | 1,905 · 2.9× faster | 4,224 · 3.8× faster |
+| RapidFuzz (one at a time) | C++, Python | 81.3 · 2.9× faster | 258 · about the same | 4,989 · 7.6× faster | 15,935 · 14× faster |
+| rapidfuzz-js | TypeScript | 57.6 · 2.1× faster | 264 · about the same | 8,467 · 13× faster | 29,385 · 26× faster |
+| rapid-fuzzy | Rust, native | 124 · 4.5× faster | 359 · 1.3× faster | 6,504 · 10× faster | 20,068 · 18× faster |
+| string-metrics-wasm | Rust, WebAssembly | 111 · 4.0× faster | 463 · 1.7× faster | 7,668 · 11× faster | 23,060 · 20× faster |
+| levenjs | JavaScript | 36.2 · 1.3× faster | 430 · 1.6× faster | 15,299 · 23× faster | 55,996 · 50× faster |
+| fastest-levenshtein | TypeScript | 30.1 · 1.1× faster | 773 · 2.9× faster | 29,496 · 45× faster | 73,177 · 65× faster |
+| distance-wasm | Rust, WebAssembly | could not | 893 · 3.4× faster | 31,838 · 49× faster | 76,384 · 68× faster |
+| js-levenshtein | JavaScript | 60.3 · 2.2× faster | 1,765 · 6.8× faster | 82,345 · 126× faster | 302,500 · 272× faster |
+| talisman | JavaScript | 74.2 · 2.7× faster | 2,987 · 11× faster | 152,650 · 235× faster | 622,240 · 561× faster |
+| leven | JavaScript | 108 · 3.9× faster | 2,763 · 10× faster | 165,130 · 254× faster | 620,340 · 559× faster |
 
 | Package | Written in | Longer texts, many differences | Longer texts, few differences, limit 20 | Longer texts, many differences, limit 40 |
 | --- | --- | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **13,058** | **1,053** | **361** |
-| RapidFuzz (one at a time) | C++, Python | 17,098 · 1.3× faster | 1,607 · 1.5× faster | 899 · 2.4× faster |
-| rapidfuzz-js | TypeScript | 31,957 · 2.4× faster | 9,937 · 9.4× faster | 611 · 1.6× faster |
-| levenjs | JavaScript | 58,157 · 4.4× faster | 25,895 · 24× faster | 3,285 · 9.0× faster |
-| rapid-fuzzy | Rust, native | 21,760 · 1.6× faster | 19,437 · 18× faster | 20,402 · 56× faster |
-| string-metrics-wasm | Rust, WebAssembly | 24,031 · 1.8× faster | 21,576 · 20× faster | 22,625 · 62× faster |
-| ukkonen | JavaScript | 1,167,900 · 89× faster | 3,124 · 2.9× faster | 5,151 · 14× faster |
-| distance-wasm | Rust, WebAssembly | 58,874 · 4.5× faster | 72,172 · 68× faster | 57,441 · 159× faster |
-| fastest-levenshtein | TypeScript | 57,039 · 4.3× faster | 82,305 · 78× faster | 66,367 · 183× faster |
-| leven | JavaScript | 1,094,400 · 83× faster | 564,070 · 535× faster | 52,291 · 144× faster |
-| js-levenshtein | JavaScript | 516,040 · 39× faster | 295,170 · 280× faster | 499,120 · 1,382× faster |
-| talisman | JavaScript | 1,082,600 · 82× faster | 570,940 · 542× faster | 1,110,600 · 3,075× faster |
+| **ludishtein** | TypeScript, WebAssembly | **13,908** | **1,157** | **380** |
+| RapidFuzz (one at a time) | C++, Python | 17,943 · 1.2× faster | 1,689 · 1.4× faster | 943 · 2.4× faster |
+| rapidfuzz-js | TypeScript | 32,477 · 2.3× faster | 10,234 · 8.8× faster | 632 · 1.6× faster |
+| levenjs | JavaScript | 62,094 · 4.4× faster | 29,032 · 25× faster | 3,408 · 8.9× faster |
+| rapid-fuzzy | Rust, native | 22,621 · 1.6× faster | 20,600 · 17× faster | 21,352 · 56× faster |
+| string-metrics-wasm | Rust, WebAssembly | 25,196 · 1.8× faster | 22,979 · 19× faster | 22,848 · 60× faster |
+| ukkonen | JavaScript | 1,269,200 · 91× faster | 3,193 · 2.7× faster | 5,283 · 13× faster |
+| fastest-levenshtein | TypeScript | 61,745 · 4.4× faster | 73,545 · 63× faster | 57,610 · 151× faster |
+| distance-wasm | Rust, WebAssembly | 62,666 · 4.5× faster | 78,810 · 68× faster | 60,618 · 159× faster |
+| leven | JavaScript | 1,168,500 · 84× faster | 597,800 · 516× faster | 54,494 · 143× faster |
+| js-levenshtein | JavaScript | 575,210 · 41× faster | 306,550 · 264× faster | 535,320 · 1,408× faster |
+| talisman | JavaScript | 1,137,200 · 81× faster | 626,300 · 541× faster | 1,168,500 · 3,075× faster |
 
 Could not do some of it: distance-wasm: "unreachable".
 
@@ -288,19 +288,19 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | 8 characters | 32 characters | 128 characters | 1,024 characters |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **14.9** | **67.6** | **459** | **8,021** |
-| RapidFuzz (many at once) | C++, Python | 48.9 · 3.2× faster | 76.6 · 1.1× faster | 645 · 1.4× faster | 23,890 · 2.9× faster |
-| ukkonen | JavaScript | 56.7 · 3.7× faster | 138 · 2.0× faster | 671 · 1.4× faster | 14,597 · 1.8× faster |
-| RapidFuzz (one at a time) | C++, Python | 72.6 · 4.8× faster | 105 · 1.5× faster | 670 · 1.4× faster | 24,047 · 2.9× faster |
-| rapidfuzz-js | TypeScript | 40.0 · 2.6× faster | 103 · 1.5× faster | 1,008 · 2.1× faster | 48,851 · 6.0× faster |
-| levenjs | JavaScript | 21.5 · 1.4× faster | 81.9 · 1.2× faster | 1,365 · 2.9× faster | 95,781 · 11× faster |
-| rapid-fuzzy | Rust, native | 88.6 · 5.9× faster | 173 · 2.5× faster | 883 · 1.9× faster | 30,102 · 3.7× faster |
-| string-metrics-wasm | Rust, WebAssembly | 65.4 · 4.3× faster | 198 · 2.9× faster | 1,132 · 2.4× faster | 33,048 · 4.1× faster |
-| fastest-levenshtein | TypeScript | 33.0 · 2.2× faster | 132 · 1.9× faster | 1,739 · 3.7× faster | 96,927 · 12× faster |
-| distance-wasm | Rust, WebAssembly | 51.3 · 3.4× faster | 157 · 2.3× faster | 1,880 · 4.0× faster | 100,450 · 12× faster |
-| js-levenshtein | JavaScript | 15.0 · about the same | 190 · 2.8× faster | 6,125 · 13× faster | 527,240 · 65× faster |
-| talisman | JavaScript | 21.8 · 1.4× faster | 266 · 3.9× faster | 13,621 · 29× faster | 1,143,200 · 142× faster |
-| leven | JavaScript | 50.9 · 3.4× faster | 294 · 4.3× faster | 11,396 · 24× faster | 959,990 · 119× faster |
+| **ludishtein** | TypeScript, WebAssembly | **15.2** | **71.5** | **449** | **8,344** |
+| RapidFuzz (many at once) | C++, Python | 51.1 · 3.3× faster | 81.3 · 1.1× faster | 650 · 1.4× faster | 25,266 · 3.0× faster |
+| ukkonen | JavaScript | 58.6 · 3.8× faster | 138 · 1.9× faster | 676 · 1.5× faster | 14,182 · 1.6× faster |
+| RapidFuzz (one at a time) | C++, Python | 75.5 · 4.9× faster | 111 · 1.5× faster | 684 · 1.5× faster | 25,305 · 3.0× faster |
+| rapidfuzz-js | TypeScript | 39.6 · 2.6× faster | 104 · 1.4× faster | 1,031 · 2.2× faster | 50,021 · 5.9× faster |
+| levenjs | JavaScript | 21.4 · 1.4× faster | 81.6 · 1.1× faster | 1,388 · 3.0× faster | 98,357 · 11× faster |
+| rapid-fuzzy | Rust, native | 87.4 · 5.7× faster | 180 · 2.5× faster | 909 · 2.0× faster | 31,209 · 3.7× faster |
+| string-metrics-wasm | Rust, WebAssembly | 66.2 · 4.3× faster | 196 · 2.7× faster | 1,138 · 2.5× faster | 33,728 · 4.0× faster |
+| fastest-levenshtein | TypeScript | 35.9 · 2.3× faster | 135 · 1.8× faster | 1,754 · 3.9× faster | 100,630 · 12× faster |
+| distance-wasm | Rust, WebAssembly | 51.1 · 3.3× faster | 163 · 2.2× faster | 1,950 · 4.3× faster | 106,200 · 12× faster |
+| js-levenshtein | JavaScript | 15.7 · about the same | 191 · 2.6× faster | 6,453 · 14× faster | 547,820 · 65× faster |
+| talisman | JavaScript | 23.2 · 1.5× faster | 257 · 3.5× faster | 13,965 · 31× faster | 1,145,200 · 137× faster |
+| leven | JavaScript | 51.9 · 3.4× faster | 306 · 4.2× faster | 11,991 · 26× faster | 996,500 · 119× faster |
 
 The benchmark published by [rapidfuzz-js](https://github.com/sarunast/rapidfuzz-js/blob/main/BENCHMARKS.md). The strings, or the way they are generated, and the work are its author's; the timing and the checks are the same for every package.
 
@@ -322,19 +322,19 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | Levenshtein | Levenshtein similarity | Damerau-Levenshtein | Jaro-Winkler | Dice, pairs of characters | Hamming |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **58.9** | **63.2** | **101** | **80.0** | **88.5** | **21.3** |
-| levenjs | JavaScript | 81.6 · 1.3× faster | – | – | – | – | – |
-| fastest-levenshtein | TypeScript | 105 · 1.7× faster | – | – | – | – | – |
-| RapidFuzz (one at a time) | C++, Python | 117 · 1.9× faster | 205 · 3.2× faster | 759 · 7.5× faster | 191 · 2.3× faster | – | 35.4 · 1.6× faster |
-| distance-wasm | Rust, WebAssembly | 138 · 2.3× faster | 142 · 2.2× faster | 1,064 · 10× faster | 212\* · 2.6× faster | – | 43.3 · 2.0× faster |
-| rapidfuzz-js | TypeScript | 99.0 · 1.6× faster | 114 · 1.8× faster | 866 · 8.6× faster | 282 · 3.5× faster | 765 · 8.6× faster | 37.2 · 1.7× faster |
-| string-metrics-wasm | Rust, WebAssembly | 158 · 2.6× faster | 163 · 2.5× faster | 817 · 8.1× faster | 184 · 2.3× faster | – | – |
-| talisman | JavaScript | 363 · 6.1× faster | – | – | 406 · 5.0× faster | – | 27.3 · 1.2× faster |
-| rapid-fuzzy | Rust, native | 163 · 2.7× faster | 169 · 2.6× faster | 873 · 8.6× faster | 192 · 2.3× faster | 316\* · 3.5× faster | 77.7 · 3.6× faster |
-| js-levenshtein | JavaScript | 240 · 4.0× faster | – | – | – | – | – |
-| fastest-damerau-levenshtein | TypeScript | – | – | 431 · 4.2× faster | – | – | – |
-| leven | JavaScript | 433 · 7.3× faster | – | – | – | – | – |
-| ukkonen | JavaScript | 532 · 9.0× faster | – | – | – | – | – |
+| **ludishtein** | TypeScript, WebAssembly | **64.1** | **68.3** | **107** | **89.4** | **95.0** | **22.7** |
+| levenjs | JavaScript | 88.2 · 1.3× faster | – | – | – | – | – |
+| fastest-levenshtein | TypeScript | 117 · 1.8× faster | – | – | – | – | – |
+| RapidFuzz (one at a time) | C++, Python | 131 · 2.0× faster | 225 · 3.2× faster | 820 · 7.6× faster | 197 · 2.2× faster | – | 36.9 · 1.6× faster |
+| distance-wasm | Rust, WebAssembly | 150 · 2.3× faster | 153 · 2.2× faster | 1,127 · 10× faster | 230\* · 2.5× faster | – | 45.9 · 2.0× faster |
+| rapidfuzz-js | TypeScript | 104 · 1.6× faster | 125 · 1.8× faster | 925 · 8.6× faster | 305 · 3.4× faster | 801 · 8.4× faster | 36.9 · 1.6× faster |
+| string-metrics-wasm | Rust, WebAssembly | 169 · 2.6× faster | 174 · 2.5× faster | 869 · 8.0× faster | 198 · 2.2× faster | – | – |
+| talisman | JavaScript | 370 · 5.7× faster | – | – | 472 · 5.2× faster | – | 27.4 · 1.2× faster |
+| rapid-fuzzy | Rust, native | 173 · 2.6× faster | 185 · 2.7× faster | 825 · 7.6× faster | 206 · 2.3× faster | 345\* · 3.6× faster | 86.1 · 3.7× faster |
+| js-levenshtein | JavaScript | 258 · 4.0× faster | – | – | – | – | – |
+| fastest-damerau-levenshtein | TypeScript | – | – | 445 · 4.1× faster | – | – | – |
+| leven | JavaScript | 444 · 6.9× faster | – | – | – | – | – |
+| ukkonen | JavaScript | 559 · 8.7× faster | – | – | – | – | – |
 
 \* Some results were different, so it is not counted as the fastest: distance-wasm in 1 of 6, rapid-fuzzy in 1 of 6.
 
@@ -358,20 +358,20 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | 1,000 words against 100,000 |
 | --- | --- | ---: |
-| RapidFuzz (all cores) | C++, Python | 0.371 · 119× slower |
-| RapidFuzz (many at once) | C++, Python | 4.78 · 9.3× slower |
-| **ludishtein** | TypeScript, WebAssembly | **44.0** |
-| fastest-levenshtein | TypeScript | 64.7 · 1.4× faster |
-| distance-wasm | Rust, WebAssembly | 71.5 · 1.6× faster |
-| rapid-fuzzy | Rust, native | 79.7 · 1.8× faster |
-| levenjs | JavaScript | 81.3 · 1.8× faster |
-| RapidFuzz (one at a time) | C++, Python | 103 · 2.3× faster |
-| rapidfuzz-js | TypeScript | 125 · 2.8× faster |
-| string-metrics-wasm | Rust, WebAssembly | 134 · 3.0× faster |
-| js-levenshtein | JavaScript | 167 · 3.7× faster |
-| talisman | JavaScript | 220 · 5.0× faster |
-| leven | JavaScript | 284 · 6.4× faster |
-| ukkonen | JavaScript | 463 · 10× faster |
+| RapidFuzz (all cores) | C++, Python | 0.389 · 121× slower |
+| RapidFuzz (many at once) | C++, Python | 5.02 · 9.4× slower |
+| **ludishtein** | TypeScript, WebAssembly | **47.0** |
+| fastest-levenshtein | TypeScript | 67.6 · 1.4× faster |
+| distance-wasm | Rust, WebAssembly | 74.1 · 1.5× faster |
+| levenjs | JavaScript | 82.5 · 1.7× faster |
+| rapid-fuzzy | Rust, native | 83.7 · 1.7× faster |
+| RapidFuzz (one at a time) | C++, Python | 111 · 2.3× faster |
+| rapidfuzz-js | TypeScript | 128 · 2.7× faster |
+| string-metrics-wasm | Rust, WebAssembly | 139 · 2.9× faster |
+| js-levenshtein | JavaScript | 175 · 3.7× faster |
+| talisman | JavaScript | 230 · 4.8× faster |
+| leven | JavaScript | 301 · 6.3× faster |
+| ukkonen | JavaScript | 479 · 10× faster |
 
 The benchmark published by [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz#benchmark). The strings, or the way they are generated, and the work are its author's; the timing and the checks are the same for every package. Changed: Those that take one pair at a time do 10 of the 1,000 words, and the time is for each distance.
 
@@ -387,90 +387,90 @@ Nanoseconds for each pair. Lower is better.
 
 | Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
-| Ratio, 1 character | **10.1** | RapidFuzz (many at once) 15.0 (1.4× faster), rapidfuzz-js 27.9 (2.7× faster), string-metrics-wasm 45.6 (4.4× faster), rapid-fuzzy 61.9 (6.1× faster), RapidFuzz (one at a time) 117 (11× faster) |
-| Ratio, 3 characters | **20.5** | rapidfuzz-js 46.8 (2.2× faster), RapidFuzz (many at once) 50.9 (2.4× faster), string-metrics-wasm 77.1 (3.7× faster), rapid-fuzzy 86.1 (4.1× faster), RapidFuzz (one at a time) 155 (7.5× faster) |
-| Ratio, 7 characters | **34.4** | RapidFuzz (many at once) 54.9 (1.5× faster), rapidfuzz-js 61.1 (1.7× faster), string-metrics-wasm 94.9 (2.7× faster), rapid-fuzzy 108 (3.1× faster), RapidFuzz (one at a time) 159 (4.6× faster) |
-| Ratio, 15 characters | **46.9** | RapidFuzz (many at once) 65.9 (1.4× faster), rapidfuzz-js 96.9 (2.0× faster), string-metrics-wasm 116 (2.4× faster), rapid-fuzzy 143 (3.0× faster), RapidFuzz (one at a time) 167 (3.5× faster) |
-| Ratio, 31 characters | **75.7** | RapidFuzz (many at once) 78.6 (about the same), rapidfuzz-js 163 (2.1× faster), string-metrics-wasm 165 (2.1× faster), RapidFuzz (one at a time) 179 (2.3× faster), rapid-fuzzy 206 (2.7× faster) |
-| Ratio, 63 characters | **174** | RapidFuzz (many at once) 108 (1.7× slower), RapidFuzz (one at a time) 208 (1.1× faster), rapidfuzz-js 244 (1.4× faster), string-metrics-wasm 291 (1.6× faster), rapid-fuzzy 339 (1.9× faster) |
-| Ratio, 95 characters | **338** | RapidFuzz (many at once) 162 (2.1× slower), RapidFuzz (one at a time) 270 (1.3× slower), rapidfuzz-js 484 (1.4× faster), string-metrics-wasm 496 (1.4× faster), rapid-fuzzy 509 (1.5× faster) |
-| Ratio, 127 characters | **406** | RapidFuzz (many at once) 203 (2.0× slower), RapidFuzz (one at a time) 315 (1.3× slower), string-metrics-wasm 618 (1.5× faster), rapid-fuzzy 623 (1.5× faster), rapidfuzz-js 688 (1.6× faster) |
-| Ratio, 191 characters | **765** | RapidFuzz (many at once) 324 (2.4× slower), RapidFuzz (one at a time) 435 (1.8× slower), rapid-fuzzy 907 (1.1× faster), string-metrics-wasm 1,049 (1.3× faster), rapidfuzz-js 1,359 (1.7× faster) |
-| Ratio, 255 characters | **1,041** | RapidFuzz (many at once) 457 (2.3× slower), RapidFuzz (one at a time) 561 (1.9× slower), rapid-fuzzy 1,239 (1.1× faster), string-metrics-wasm 1,516 (1.4× faster), rapidfuzz-js 1,991 (1.9× faster) |
-| Ratio, 383 characters | **1,950** | RapidFuzz (many at once) 756 (2.6× slower), RapidFuzz (one at a time) 862 (2.3× slower), rapid-fuzzy 1,979 (about the same), string-metrics-wasm 2,566 (1.3× faster), rapidfuzz-js 4,164 (2.1× faster) |
-| Ratio, 511 characters | **3,030** | RapidFuzz (many at once) 1,161 (2.7× slower), RapidFuzz (one at a time) 1,276 (2.4× slower), rapid-fuzzy 3,478 (1.1× faster), string-metrics-wasm 4,012 (1.3× faster), rapidfuzz-js 6,908 (2.2× faster) |
-| Partial ratio, 1 character | **20.3** | string-metrics-wasm 52.7 (2.5× faster), rapid-fuzzy 94.8 (4.6× faster), RapidFuzz (many at once) 101 (4.9× faster), RapidFuzz (one at a time) 207 (10× faster), rapidfuzz-js 531 (26× faster) |
-| Partial ratio, 3 characters | **34.3** | string-metrics-wasm 82.1\* (2.3× faster), RapidFuzz (many at once) 114 (3.3× faster), rapid-fuzzy 141\* (4.1× faster), RapidFuzz (one at a time) 217 (6.3× faster), rapidfuzz-js 566 (16× faster) |
-| Partial ratio, 7 characters | **76.6** | string-metrics-wasm 102\* (1.3× faster), RapidFuzz (many at once) 150 (1.9× faster), rapid-fuzzy 219\* (2.8× faster), RapidFuzz (one at a time) 257 (3.3× faster), rapidfuzz-js 640 (8.3× faster) |
-| Partial ratio, 15 characters | **192** | string-metrics-wasm 129\* (1.5× slower), RapidFuzz (many at once) 245 (1.2× faster), rapid-fuzzy 284\* (1.4× faster), RapidFuzz (one at a time) 349 (1.8× faster), rapidfuzz-js 879 (4.5× faster) |
-| Partial ratio, 31 characters | **279** | string-metrics-wasm 178\* (1.6× slower), rapid-fuzzy 409\* (1.4× faster), RapidFuzz (many at once) 629 (2.2× faster), RapidFuzz (one at a time) 737 (2.6× faster), rapidfuzz-js 1,967 (7.0× faster) |
-| Partial ratio, 63 characters | **1,220** | string-metrics-wasm 294\* (4.2× slower), rapid-fuzzy 761\* (1.7× slower), RapidFuzz (many at once) 1,806 (1.4× faster), RapidFuzz (one at a time) 1,922 (1.5× faster), rapidfuzz-js 10,357 (8.4× faster) |
-| Partial ratio, 95 characters | **1,852** | string-metrics-wasm 507\* (3.7× slower), rapid-fuzzy 1,713\* (about the same), RapidFuzz (many at once) 2,961 (1.5× faster), RapidFuzz (one at a time) 3,075 (1.6× faster), rapidfuzz-js 29,159 (15× faster) |
-| Partial ratio, 127 characters | **2,608** | string-metrics-wasm 636\* (4.1× slower), rapid-fuzzy 2,715\* (about the same), RapidFuzz (many at once) 4,336 (1.6× faster), RapidFuzz (one at a time) 4,477 (1.7× faster), rapidfuzz-js 64,350 (24× faster) |
-| Partial ratio, 191 characters | **3,967** | string-metrics-wasm 1,057\* (3.8× slower), rapid-fuzzy 3,866\* (about the same), RapidFuzz (many at once) 7,475 (1.8× faster), RapidFuzz (one at a time) 7,648 (1.9× faster), rapidfuzz-js 332,280 (83× faster) |
-| Partial ratio, 255 characters | **6,020** | string-metrics-wasm 1,548\* (3.9× slower), RapidFuzz (many at once) 11,790 (1.9× faster), RapidFuzz (one at a time) 11,890 (1.9× faster), rapid-fuzzy 11,930\* (1.9× faster), rapidfuzz-js 838,440 (139× faster) |
-| Partial ratio, 383 characters | **10,549** | string-metrics-wasm 2,637\* (4.1× slower), rapid-fuzzy 12,883\* (1.2× faster), RapidFuzz (many at once) 23,293 (2.2× faster), RapidFuzz (one at a time) 23,536 (2.2× faster), rapidfuzz-js 2,866,400 (271× faster) |
-| Partial ratio, 511 characters | **16,229** | string-metrics-wasm 4,085\* (4.0× slower), rapid-fuzzy 20,103\* (1.2× faster), RapidFuzz (many at once) 39,355 (2.4× faster), RapidFuzz (one at a time) 39,485 (2.4× faster), rapidfuzz-js 6,663,300 (410× faster) |
-| Token sort ratio, 1 character | **37.9** | RapidFuzz (many at once) 56.9 (1.5× faster), rapidfuzz-js 99.0 (2.6× faster), rapid-fuzzy 117 (3.0× faster), string-metrics-wasm 136 (3.5× faster), RapidFuzz (one at a time) 160 (4.2× faster) |
-| Token sort ratio, 3 characters | **57.4** | RapidFuzz (many at once) 98.9 (1.7× faster), rapidfuzz-js 142 (2.4× faster), rapid-fuzzy 142\* (2.4× faster), string-metrics-wasm 180 (3.1× faster), RapidFuzz (one at a time) 203 (3.5× faster) |
-| Token sort ratio, 7 characters | **88.6** | RapidFuzz (many at once) 113 (1.2× faster), rapidfuzz-js 187 (2.1× faster), string-metrics-wasm 215 (2.4× faster), RapidFuzz (one at a time) 217 (2.4× faster), rapid-fuzzy 218\* (2.4× faster) |
-| Token sort ratio, 15 characters | **153** | RapidFuzz (many at once) 173 (1.1× faster), RapidFuzz (one at a time) 277 (1.8× faster), rapid-fuzzy 287\* (1.8× faster), rapidfuzz-js 346 (2.2× faster), string-metrics-wasm 373 (2.4× faster) |
-| Token sort ratio, 31 characters | **234** | RapidFuzz (many at once) 210 (1.2× slower), RapidFuzz (one at a time) 314 (1.3× faster), rapid-fuzzy 405\* (1.7× faster), string-metrics-wasm 483 (2.0× faster), rapidfuzz-js 539 (2.2× faster) |
-| Token sort ratio, 63 characters | **505** | RapidFuzz (many at once) 320 (1.6× slower), RapidFuzz (one at a time) 428 (1.2× slower), rapid-fuzzy 691\* (1.3× faster), string-metrics-wasm 786 (1.5× faster), rapidfuzz-js 1,361 (2.6× faster) |
-| Token sort ratio, 95 characters | **682** | RapidFuzz (many at once) 408 (1.7× slower), RapidFuzz (one at a time) 527 (1.3× slower), string-metrics-wasm 996 (1.4× faster), rapid-fuzzy 1,241\* (1.8× faster), rapidfuzz-js 1,863 (2.7× faster) |
-| Token sort ratio, 127 characters | **1,145** | RapidFuzz (many at once) 689 (1.7× slower), RapidFuzz (one at a time) 818 (1.4× slower), string-metrics-wasm 1,775 (1.5× faster), rapid-fuzzy 1,875\* (1.6× faster), rapidfuzz-js 2,605 (2.2× faster) |
-| Token sort ratio, 191 characters | **1,461** | RapidFuzz (many at once) 945 (1.6× slower), RapidFuzz (one at a time) 1,083 (1.4× slower), string-metrics-wasm 2,494 (1.7× faster), rapid-fuzzy 2,923\* (2.0× faster), rapidfuzz-js 4,325 (2.9× faster) |
-| Token sort ratio, 255 characters | **2,071** | RapidFuzz (many at once) 1,363 (1.6× slower), RapidFuzz (one at a time) 1,494 (1.4× slower), string-metrics-wasm 3,602 (1.7× faster), rapid-fuzzy 4,517\* (2.1× faster), rapidfuzz-js 5,875 (2.8× faster) |
-| Token sort ratio, 383 characters | **3,647** | RapidFuzz (many at once) 2,262 (1.7× slower), RapidFuzz (one at a time) 2,507 (1.5× slower), string-metrics-wasm 6,523 (1.7× faster), rapid-fuzzy 7,991\* (2.1× faster), rapidfuzz-js 10,522 (2.8× faster) |
-| Token sort ratio, 511 characters | **5,268** | RapidFuzz (many at once) 3,250 (1.7× slower), RapidFuzz (one at a time) 3,545 (1.5× slower), string-metrics-wasm 9,521 (1.8× faster), rapid-fuzzy 12,288\* (2.3× faster), rapidfuzz-js 15,139 (2.8× faster) |
-| Token set ratio, 1 character | **32.1** | RapidFuzz (many at once) 21.4 (1.5× slower), string-metrics-wasm 41.3\* (1.2× faster), rapid-fuzzy 80.6\* (2.5× faster), RapidFuzz (one at a time) 125 (3.8× faster), rapidfuzz-js 138 (4.2× faster) |
-| Token set ratio, 3 characters | **71.3** | RapidFuzz (many at once) 153 (2.1× faster), RapidFuzz (one at a time) 257 (3.6× faster), rapid-fuzzy 275\* (3.8× faster), string-metrics-wasm 285\* (3.9× faster), rapidfuzz-js 286 (4.0× faster) |
-| Token set ratio, 7 characters | **131** | RapidFuzz (many at once) 204 (1.5× faster), RapidFuzz (one at a time) 308 (2.3× faster), rapid-fuzzy 413\* (3.1× faster), rapidfuzz-js 440 (3.3× faster), string-metrics-wasm 440\* (3.3× faster) |
-| Token set ratio, 15 characters | **180** | RapidFuzz (many at once) 234 (1.2× faster), RapidFuzz (one at a time) 337 (1.8× faster), rapid-fuzzy 473\* (2.6× faster), rapidfuzz-js 588 (3.2× faster), string-metrics-wasm 602\* (3.3× faster) |
-| Token set ratio, 31 characters | **369** | RapidFuzz (many at once) 358 (about the same), RapidFuzz (one at a time) 470 (1.2× faster), rapid-fuzzy 862\* (2.3× faster), string-metrics-wasm 1,003\* (2.7× faster), rapidfuzz-js 1,102 (2.9× faster) |
-| Token set ratio, 63 characters | **617** | RapidFuzz (many at once) 400 (1.6× slower), RapidFuzz (one at a time) 506 (1.3× slower), string-metrics-wasm 1,118\* (1.8× faster), rapid-fuzzy 1,211\* (1.9× faster), rapidfuzz-js 1,941 (3.1× faster) |
-| Token set ratio, 95 characters | **1,015** | RapidFuzz (many at once) 647 (1.6× slower), RapidFuzz (one at a time) 755 (1.4× slower), string-metrics-wasm 1,855\* (1.8× faster), rapid-fuzzy 2,274\* (2.2× faster), rapidfuzz-js 3,094 (3.0× faster) |
-| Token set ratio, 127 characters | **1,178** | RapidFuzz (many at once) 745 (1.6× slower), RapidFuzz (one at a time) 848 (1.4× slower), string-metrics-wasm 2,054\* (1.7× faster), rapid-fuzzy 2,732\* (2.3× faster), rapidfuzz-js 3,810 (3.2× faster) |
-| Token set ratio, 191 characters | **1,826** | RapidFuzz (many at once) 1,097 (1.7× slower), RapidFuzz (one at a time) 1,240 (1.5× slower), string-metrics-wasm 3,311\* (1.8× faster), rapid-fuzzy 4,616\* (2.5× faster), rapidfuzz-js 6,673 (3.6× faster) |
-| Token set ratio, 255 characters | **2,637** | RapidFuzz (many at once) 1,727 (1.6× slower), RapidFuzz (one at a time) 1,901 (1.4× slower), string-metrics-wasm 5,473\* (2.0× faster), rapid-fuzzy 6,939\* (2.6× faster), rapidfuzz-js 9,471 (3.5× faster) |
-| Token set ratio, 383 characters | **4,450** | RapidFuzz (many at once) 2,551 (1.8× slower), RapidFuzz (one at a time) 2,830 (1.6× slower), string-metrics-wasm 7,577\* (1.7× faster), rapid-fuzzy 11,266\* (2.5× faster), rapidfuzz-js 15,025 (3.3× faster) |
-| Token set ratio, 511 characters | **6,399** | RapidFuzz (many at once) 3,680 (1.8× slower), RapidFuzz (one at a time) 4,024 (1.6× slower), string-metrics-wasm 10,889\* (1.7× faster), rapid-fuzzy 16,609\* (2.5× faster), rapidfuzz-js 21,270 (3.3× faster) |
-| Partial token sort ratio, 1 character | **43.1** | RapidFuzz (many at once) 142 (3.2× faster), RapidFuzz (one at a time) 244 (5.6× faster), rapidfuzz-js 561 (13× faster) |
-| Partial token sort ratio, 3 characters | **66.7** | RapidFuzz (many at once) 163 (2.4× faster), RapidFuzz (one at a time) 270 (4.0× faster), rapidfuzz-js 620 (9.2× faster) |
-| Partial token sort ratio, 7 characters | **124** | RapidFuzz (many at once) 226 (1.8× faster), RapidFuzz (one at a time) 334 (2.6× faster), rapidfuzz-js 792 (6.3× faster) |
-| Partial token sort ratio, 15 characters | **188** | RapidFuzz (many at once) 257 (1.3× faster), RapidFuzz (one at a time) 363 (1.9× faster), rapidfuzz-js 768 (4.0× faster) |
-| Partial token sort ratio, 31 characters | **392** | RapidFuzz (many at once) 759 (1.9× faster), RapidFuzz (one at a time) 839 (2.1× faster), rapidfuzz-js 2,356 (6.0× faster) |
-| Partial token sort ratio, 63 characters | **1,350** | RapidFuzz (many at once) 1,740 (1.2× faster), RapidFuzz (one at a time) 1,878 (1.3× faster), rapidfuzz-js 10,279 (7.6× faster) |
-| Partial token sort ratio, 95 characters | **2,077** | RapidFuzz (many at once) 2,762 (1.3× faster), RapidFuzz (one at a time) 2,921 (1.4× faster), rapidfuzz-js 29,749 (14× faster) |
-| Partial token sort ratio, 127 characters | **2,845** | RapidFuzz (many at once) 3,290 (1.1× faster), RapidFuzz (one at a time) 3,416 (1.2× faster), rapidfuzz-js 53,055 (18× faster) |
-| Partial token sort ratio, 191 characters | **4,099** | RapidFuzz (many at once) 5,762 (1.4× faster), RapidFuzz (one at a time) 5,913 (1.4× faster), rapidfuzz-js 235,580 (57× faster) |
-| Partial token sort ratio, 255 characters | **6,339** | RapidFuzz (many at once) 8,818 (1.3× faster), RapidFuzz (one at a time) 8,996 (1.4× faster), rapidfuzz-js 583,900 (92× faster) |
-| Partial token sort ratio, 383 characters | **11,095** | RapidFuzz (many at once) 17,203 (1.5× faster), RapidFuzz (one at a time) 17,385 (1.5× faster), rapidfuzz-js 1,924,900 (173× faster) |
-| Partial token sort ratio, 511 characters | **16,950** | RapidFuzz (many at once) 28,359 (1.6× faster), RapidFuzz (one at a time) 28,742 (1.6× faster), rapidfuzz-js 4,484,100 (264× faster) |
-| Partial token set ratio, 1 character | **61.3** | RapidFuzz (many at once) 180 (2.9× faster), RapidFuzz (one at a time) 283 (4.6× faster), rapidfuzz-js 759 (12× faster) |
-| Partial token set ratio, 3 characters | **90.5** | RapidFuzz (many at once) 208 (2.3× faster), RapidFuzz (one at a time) 309 (3.4× faster), rapidfuzz-js 837 (9.2× faster) |
-| Partial token set ratio, 7 characters | **136** | RapidFuzz (many at once) 248 (1.8× faster), RapidFuzz (one at a time) 355 (2.6× faster), rapidfuzz-js 988 (7.2× faster) |
-| Partial token set ratio, 15 characters | **268** | RapidFuzz (many at once) 404 (1.5× faster), RapidFuzz (one at a time) 511 (1.9× faster), rapidfuzz-js 1,472 (5.5× faster) |
-| Partial token set ratio, 31 characters | **491** | RapidFuzz (many at once) 840 (1.7× faster), RapidFuzz (one at a time) 937 (1.9× faster), rapidfuzz-js 2,918 (5.9× faster) |
-| Partial token set ratio, 63 characters | **1,431** | RapidFuzz (many at once) 1,470 (about the same), RapidFuzz (one at a time) 1,585 (1.1× faster), rapidfuzz-js 8,399 (5.8× faster) |
-| Partial token set ratio, 95 characters | **2,196** | RapidFuzz (many at once) 2,422 (1.1× faster), RapidFuzz (one at a time) 2,550 (1.1× faster), rapidfuzz-js 25,600 (11× faster) |
-| Partial token set ratio, 127 characters | **3,116** | RapidFuzz (many at once) 3,420 (about the same), RapidFuzz (one at a time) 3,534 (1.1× faster), rapidfuzz-js 55,868 (17× faster) |
-| Partial token set ratio, 191 characters | **4,849** | RapidFuzz (many at once) 5,735 (1.1× faster), RapidFuzz (one at a time) 5,857 (1.2× faster), rapidfuzz-js 242,530 (50× faster) |
-| Partial token set ratio, 255 characters | **7,741** | RapidFuzz (many at once) 9,556 (1.2× faster), RapidFuzz (one at a time) 9,754 (1.2× faster), rapidfuzz-js 618,570 (79× faster) |
-| Partial token set ratio, 383 characters | **11,773** | RapidFuzz (one at a time) 16,359 (1.3× faster), RapidFuzz (many at once) 16,376 (1.3× faster), rapidfuzz-js 1,782,700 (151× faster) |
-| Partial token set ratio, 511 characters | **17,882** | RapidFuzz (many at once) 28,022 (1.5× faster), RapidFuzz (one at a time) 28,181 (1.5× faster), rapidfuzz-js 4,327,300 (241× faster) |
-| Weighted ratio, 1 character | **19.5** | rapidfuzz-js 46.5 (2.3× faster), RapidFuzz (many at once) 140 (7.1× faster), RapidFuzz (one at a time) 248 (12× faster), rapid-fuzzy 312\* (16× faster) |
-| Weighted ratio, 3 characters | **42.8** | rapidfuzz-js 123 (2.8× faster), RapidFuzz (many at once) 251 (5.8× faster), RapidFuzz (one at a time) 359 (8.3× faster), rapid-fuzzy 438\* (10× faster) |
-| Weighted ratio, 7 characters | **135** | RapidFuzz (many at once) 301 (2.2× faster), RapidFuzz (one at a time) 406 (3.0× faster), rapidfuzz-js 528 (3.9× faster), rapid-fuzzy 799\* (5.9× faster) |
-| Weighted ratio, 15 characters | **209** | RapidFuzz (many at once) 369 (1.7× faster), RapidFuzz (one at a time) 476 (2.2× faster), rapidfuzz-js 895 (4.2× faster), rapid-fuzzy 931\* (4.4× faster) |
-| Weighted ratio, 31 characters | **345** | RapidFuzz (many at once) 471 (1.3× faster), RapidFuzz (one at a time) 583 (1.6× faster), rapidfuzz-js 1,422 (4.1× faster), rapid-fuzzy 1,498\* (4.3× faster) |
-| Weighted ratio, 63 characters | **778** | RapidFuzz (many at once) 698 (1.2× slower), RapidFuzz (one at a time) 812 (about the same), rapid-fuzzy 2,754\* (3.5× faster), rapidfuzz-js 3,381 (4.3× faster) |
-| Weighted ratio, 95 characters | **1,155** | RapidFuzz (many at once) 1,085 (about the same), RapidFuzz (one at a time) 1,200 (about the same), rapidfuzz-js 5,484 (4.7× faster), rapid-fuzzy 6,317\* (5.4× faster) |
-| Weighted ratio, 127 characters | **1,438** | RapidFuzz (many at once) 1,321 (about the same), RapidFuzz (one at a time) 1,440 (about the same), rapidfuzz-js 6,911 (4.8× faster), rapid-fuzzy 8,444\* (5.8× faster) |
-| Weighted ratio, 191 characters | **2,568** | RapidFuzz (many at once) 1,995 (1.3× slower), RapidFuzz (one at a time) 2,160 (1.2× slower), rapidfuzz-js 12,389 (4.8× faster), rapid-fuzzy 14,707\* (5.7× faster) |
-| Weighted ratio, 255 characters | **3,428** | RapidFuzz (many at once) 2,530 (1.4× slower), RapidFuzz (one at a time) 2,651 (1.3× slower), rapidfuzz-js 15,914 (4.6× faster), rapid-fuzzy 21,787\* (6.3× faster) |
-| Weighted ratio, 383 characters | **6,032** | RapidFuzz (many at once) 4,312 (1.4× slower), RapidFuzz (one at a time) 4,537 (1.4× slower), rapidfuzz-js 27,875 (4.6× faster), rapid-fuzzy 40,040\* (6.6× faster) |
-| Weighted ratio, 511 characters | **9,279** | RapidFuzz (many at once) 6,400 (1.5× slower), RapidFuzz (one at a time) 6,788 (1.4× slower), rapidfuzz-js 41,232 (4.4× faster), rapid-fuzzy 68,952\* (7.4× faster) |
+| Ratio, 1 character | **10.8** | RapidFuzz (many at once) 15.5 (1.4× faster), rapidfuzz-js 27.8 (2.5× faster), string-metrics-wasm 46.2 (4.2× faster), rapid-fuzzy 64.0 (5.9× faster), RapidFuzz (one at a time) 120 (11× faster) |
+| Ratio, 3 characters | **23.0** | rapidfuzz-js 47.9 (2.0× faster), RapidFuzz (many at once) 55.5 (2.4× faster), string-metrics-wasm 80.4 (3.4× faster), rapid-fuzzy 91.4 (3.9× faster), RapidFuzz (one at a time) 161 (6.9× faster) |
+| Ratio, 7 characters | **37.1** | RapidFuzz (many at once) 60.1 (1.6× faster), rapidfuzz-js 62.8 (1.6× faster), string-metrics-wasm 103 (2.7× faster), rapid-fuzzy 118 (3.1× faster), RapidFuzz (one at a time) 164 (4.4× faster) |
+| Ratio, 15 characters | **48.3** | RapidFuzz (many at once) 71.7 (1.4× faster), rapidfuzz-js 101 (2.0× faster), string-metrics-wasm 126 (2.6× faster), rapid-fuzzy 154 (3.1× faster), RapidFuzz (one at a time) 175 (3.6× faster) |
+| Ratio, 31 characters | **77.5** | RapidFuzz (many at once) 83.8 (about the same), rapidfuzz-js 165 (2.1× faster), string-metrics-wasm 175 (2.2× faster), RapidFuzz (one at a time) 182 (2.3× faster), rapid-fuzzy 223 (2.8× faster) |
+| Ratio, 63 characters | **173** | RapidFuzz (many at once) 117 (1.5× slower), RapidFuzz (one at a time) 215 (1.2× faster), rapidfuzz-js 236 (1.3× faster), string-metrics-wasm 308 (1.7× faster), rapid-fuzzy 364 (2.1× faster) |
+| Ratio, 95 characters | **346** | RapidFuzz (many at once) 188 (1.9× slower), RapidFuzz (one at a time) 283 (1.3× slower), rapidfuzz-js 482 (1.3× faster), rapid-fuzzy 515 (1.4× faster), string-metrics-wasm 528 (1.5× faster) |
+| Ratio, 127 characters | **422** | RapidFuzz (many at once) 207 (2.1× slower), RapidFuzz (one at a time) 323 (1.4× slower), rapid-fuzzy 638 (1.5× faster), string-metrics-wasm 655 (1.5× faster), rapidfuzz-js 703 (1.6× faster) |
+| Ratio, 191 characters | **784** | RapidFuzz (many at once) 325 (2.5× slower), RapidFuzz (one at a time) 443 (1.8× slower), rapid-fuzzy 947 (1.2× faster), string-metrics-wasm 1,100 (1.4× faster), rapidfuzz-js 1,381 (1.7× faster) |
+| Ratio, 255 characters | **1,091** | RapidFuzz (many at once) 468 (2.4× slower), RapidFuzz (one at a time) 598 (1.9× slower), rapid-fuzzy 1,303 (1.1× faster), string-metrics-wasm 1,571 (1.4× faster), rapidfuzz-js 2,073 (1.8× faster) |
+| Ratio, 383 characters | **1,959** | RapidFuzz (many at once) 788 (2.5× slower), RapidFuzz (one at a time) 926 (2.2× slower), rapid-fuzzy 2,058 (about the same), string-metrics-wasm 2,642 (1.3× faster), rapidfuzz-js 4,368 (2.2× faster) |
+| Ratio, 511 characters | **3,160** | RapidFuzz (many at once) 1,212 (2.7× slower), RapidFuzz (one at a time) 1,330 (2.4× slower), rapid-fuzzy 3,542 (1.1× faster), string-metrics-wasm 4,102 (1.2× faster), rapidfuzz-js 7,228 (2.2× faster) |
+| Partial ratio, 1 character | **20.9** | string-metrics-wasm 56.1 (2.6× faster), rapid-fuzzy 94.1 (4.5× faster), RapidFuzz (many at once) 105 (5.0× faster), RapidFuzz (one at a time) 209 (10× faster), rapidfuzz-js 556 (26× faster) |
+| Partial ratio, 3 characters | **35.6** | string-metrics-wasm 89.0\* (2.4× faster), RapidFuzz (many at once) 118 (3.3× faster), rapid-fuzzy 140\* (3.9× faster), RapidFuzz (one at a time) 219 (6.1× faster), rapidfuzz-js 595 (16× faster) |
+| Partial ratio, 7 characters | **79.9** | string-metrics-wasm 107\* (1.3× faster), RapidFuzz (many at once) 152 (1.9× faster), rapid-fuzzy 218\* (2.7× faster), RapidFuzz (one at a time) 271 (3.3× faster), rapidfuzz-js 662 (8.2× faster) |
+| Partial ratio, 15 characters | **207** | string-metrics-wasm 132\* (1.6× slower), RapidFuzz (many at once) 251 (1.2× faster), rapid-fuzzy 285\* (1.3× faster), RapidFuzz (one at a time) 363 (1.7× faster), rapidfuzz-js 902 (4.3× faster) |
+| Partial ratio, 31 characters | **304** | string-metrics-wasm 187\* (1.7× slower), rapid-fuzzy 413\* (1.3× faster), RapidFuzz (many at once) 643 (2.1× faster), RapidFuzz (one at a time) 754 (2.4× faster), rapidfuzz-js 2,039 (6.7× faster) |
+| Partial ratio, 63 characters | **1,246** | string-metrics-wasm 320\* (3.9× slower), rapid-fuzzy 781\* (1.6× slower), RapidFuzz (many at once) 1,939 (1.5× faster), RapidFuzz (one at a time) 1,978 (1.5× faster), rapidfuzz-js 10,985 (8.8× faster) |
+| Partial ratio, 95 characters | **1,860** | string-metrics-wasm 539\* (3.5× slower), rapid-fuzzy 1,718\* (about the same), RapidFuzz (many at once) 3,162 (1.6× faster), RapidFuzz (one at a time) 3,256 (1.7× faster), rapidfuzz-js 30,491 (16× faster) |
+| Partial ratio, 127 characters | **2,730** | string-metrics-wasm 673\* (4.1× slower), rapid-fuzzy 2,846\* (about the same), RapidFuzz (many at once) 4,491 (1.6× faster), RapidFuzz (one at a time) 4,612 (1.6× faster), rapidfuzz-js 68,859 (25× faster) |
+| Partial ratio, 191 characters | **4,137** | string-metrics-wasm 1,092\* (3.8× slower), rapid-fuzzy 4,055\* (about the same), RapidFuzz (many at once) 7,703 (1.8× faster), RapidFuzz (one at a time) 8,079 (1.9× faster), rapidfuzz-js 349,580 (84× faster) |
+| Partial ratio, 255 characters | **6,189** | string-metrics-wasm 1,621\* (3.9× slower), rapid-fuzzy 12,076\* (1.9× faster), RapidFuzz (many at once) 12,273 (1.9× faster), RapidFuzz (one at a time) 12,491 (2.0× faster), rapidfuzz-js 851,880 (137× faster) |
+| Partial ratio, 383 characters | **11,175** | string-metrics-wasm 2,745\* (4.1× slower), rapid-fuzzy 13,046\* (1.1× faster), RapidFuzz (many at once) 23,917 (2.1× faster), RapidFuzz (one at a time) 24,547 (2.1× faster), rapidfuzz-js 2,942,500 (263× faster) |
+| Partial ratio, 511 characters | **16,604** | string-metrics-wasm 4,196\* (4.0× slower), rapid-fuzzy 20,599\* (1.2× faster), RapidFuzz (many at once) 40,419 (2.4× faster), RapidFuzz (one at a time) 41,435 (2.4× faster), rapidfuzz-js 6,860,000 (413× faster) |
+| Token sort ratio, 1 character | **38.7** | RapidFuzz (many at once) 59.2 (1.5× faster), rapidfuzz-js 101 (2.6× faster), rapid-fuzzy 117 (3.0× faster), string-metrics-wasm 140 (3.6× faster), RapidFuzz (one at a time) 162 (4.1× faster) |
+| Token sort ratio, 3 characters | **58.8** | RapidFuzz (many at once) 102 (1.7× faster), rapid-fuzzy 146\* (2.4× faster), rapidfuzz-js 147 (2.4× faster), string-metrics-wasm 183 (3.1× faster), RapidFuzz (one at a time) 209 (3.5× faster) |
+| Token sort ratio, 7 characters | **85.9** | RapidFuzz (many at once) 118 (1.3× faster), rapidfuzz-js 190 (2.2× faster), RapidFuzz (one at a time) 223 (2.5× faster), string-metrics-wasm 224 (2.6× faster), rapid-fuzzy 226\* (2.6× faster) |
+| Token sort ratio, 15 characters | **153** | RapidFuzz (many at once) 177 (1.1× faster), RapidFuzz (one at a time) 290 (1.8× faster), rapid-fuzzy 296\* (1.9× faster), rapidfuzz-js 368 (2.4× faster), string-metrics-wasm 383 (2.5× faster) |
+| Token sort ratio, 31 characters | **236** | RapidFuzz (many at once) 221 (about the same), RapidFuzz (one at a time) 328 (1.3× faster), rapid-fuzzy 411\* (1.7× faster), string-metrics-wasm 502 (2.1× faster), rapidfuzz-js 548 (2.3× faster) |
+| Token sort ratio, 63 characters | **521** | RapidFuzz (many at once) 334 (1.6× slower), RapidFuzz (one at a time) 451 (1.2× slower), rapid-fuzzy 712\* (1.3× faster), string-metrics-wasm 859 (1.6× faster), rapidfuzz-js 1,409 (2.7× faster) |
+| Token sort ratio, 95 characters | **702** | RapidFuzz (many at once) 457 (1.6× slower), RapidFuzz (one at a time) 552 (1.3× slower), string-metrics-wasm 1,092 (1.5× faster), rapid-fuzzy 1,289\* (1.8× faster), rapidfuzz-js 1,907 (2.7× faster) |
+| Token sort ratio, 127 characters | **1,160** | RapidFuzz (many at once) 725 (1.7× slower), RapidFuzz (one at a time) 871 (1.4× slower), string-metrics-wasm 1,840 (1.5× faster), rapid-fuzzy 1,925\* (1.6× faster), rapidfuzz-js 2,613 (2.2× faster) |
+| Token sort ratio, 191 characters | **1,631** | RapidFuzz (many at once) 1,008 (1.7× slower), RapidFuzz (one at a time) 1,130 (1.5× slower), string-metrics-wasm 2,566 (1.5× faster), rapid-fuzzy 3,018\* (1.8× faster), rapidfuzz-js 4,451 (2.7× faster) |
+| Token sort ratio, 255 characters | **2,222** | RapidFuzz (many at once) 1,417 (1.6× slower), RapidFuzz (one at a time) 1,535 (1.5× slower), string-metrics-wasm 3,839 (1.7× faster), rapid-fuzzy 4,660\* (2.0× faster), rapidfuzz-js 6,043 (2.7× faster) |
+| Token sort ratio, 383 characters | **3,712** | RapidFuzz (many at once) 2,460 (1.6× slower), RapidFuzz (one at a time) 2,614 (1.5× slower), string-metrics-wasm 6,716 (1.8× faster), rapid-fuzzy 8,230\* (2.2× faster), rapidfuzz-js 10,817 (2.9× faster) |
+| Token sort ratio, 511 characters | **5,482** | RapidFuzz (many at once) 3,565 (1.6× slower), RapidFuzz (one at a time) 3,698 (1.5× slower), string-metrics-wasm 9,315 (1.6× faster), rapid-fuzzy 13,141\* (2.3× faster), rapidfuzz-js 15,671 (2.8× faster) |
+| Token set ratio, 1 character | **33.9** | RapidFuzz (many at once) 21.8 (1.6× slower), string-metrics-wasm 41.6\* (1.2× faster), rapid-fuzzy 80.4\* (2.3× faster), RapidFuzz (one at a time) 128 (3.7× faster), rapidfuzz-js 141 (4.1× faster) |
+| Token set ratio, 3 characters | **77.3** | RapidFuzz (many at once) 159 (2.0× faster), RapidFuzz (one at a time) 263 (3.4× faster), rapid-fuzzy 267\* (3.4× faster), rapidfuzz-js 289 (3.7× faster), string-metrics-wasm 305\* (3.9× faster) |
+| Token set ratio, 7 characters | **142** | RapidFuzz (many at once) 208 (1.4× faster), RapidFuzz (one at a time) 315 (2.2× faster), rapid-fuzzy 418\* (2.9× faster), rapidfuzz-js 441 (3.1× faster), string-metrics-wasm 470\* (3.3× faster) |
+| Token set ratio, 15 characters | **194** | RapidFuzz (many at once) 241 (1.2× faster), RapidFuzz (one at a time) 360 (1.8× faster), rapid-fuzzy 475\* (2.4× faster), rapidfuzz-js 591 (3.0× faster), string-metrics-wasm 613\* (3.1× faster) |
+| Token set ratio, 31 characters | **392** | RapidFuzz (many at once) 372 (about the same), RapidFuzz (one at a time) 485 (1.2× faster), rapid-fuzzy 870\* (2.2× faster), string-metrics-wasm 1,012\* (2.5× faster), rapidfuzz-js 1,161 (2.9× faster) |
+| Token set ratio, 63 characters | **640** | RapidFuzz (many at once) 413 (1.6× slower), RapidFuzz (one at a time) 537 (1.2× slower), string-metrics-wasm 1,149\* (1.7× faster), rapid-fuzzy 1,225\* (1.9× faster), rapidfuzz-js 1,960 (3.0× faster) |
+| Token set ratio, 95 characters | **1,072** | RapidFuzz (many at once) 668 (1.7× slower), RapidFuzz (one at a time) 807 (1.4× slower), string-metrics-wasm 1,835\* (1.7× faster), rapid-fuzzy 2,290\* (2.1× faster), rapidfuzz-js 3,138 (2.9× faster) |
+| Token set ratio, 127 characters | **1,267** | RapidFuzz (many at once) 762 (1.7× slower), RapidFuzz (one at a time) 863 (1.5× slower), string-metrics-wasm 2,064\* (1.6× faster), rapid-fuzzy 2,668\* (2.1× faster), rapidfuzz-js 3,867 (3.0× faster) |
+| Token set ratio, 191 characters | **1,927** | RapidFuzz (many at once) 1,153 (1.7× slower), RapidFuzz (one at a time) 1,294 (1.5× slower), string-metrics-wasm 3,422\* (1.7× faster), rapid-fuzzy 4,486\* (2.3× faster), rapidfuzz-js 6,740 (3.4× faster) |
+| Token set ratio, 255 characters | **2,798** | RapidFuzz (many at once) 1,829 (1.6× slower), RapidFuzz (one at a time) 1,970 (1.5× slower), string-metrics-wasm 5,714\* (2.0× faster), rapid-fuzzy 6,900\* (2.4× faster), rapidfuzz-js 9,951 (3.5× faster) |
+| Token set ratio, 383 characters | **4,404** | RapidFuzz (many at once) 2,760 (1.6× slower), RapidFuzz (one at a time) 2,889 (1.6× slower), string-metrics-wasm 7,894\* (1.7× faster), rapid-fuzzy 11,483\* (2.6× faster), rapidfuzz-js 15,539 (3.5× faster) |
+| Token set ratio, 511 characters | **6,457** | RapidFuzz (many at once) 3,959 (1.7× slower), RapidFuzz (one at a time) 4,064 (1.6× slower), string-metrics-wasm 11,196\* (1.7× faster), rapid-fuzzy 16,696\* (2.5× faster), rapidfuzz-js 21,595 (3.3× faster) |
+| Partial token sort ratio, 1 character | **44.2** | RapidFuzz (many at once) 145 (3.2× faster), RapidFuzz (one at a time) 250 (5.6× faster), rapidfuzz-js 580 (13× faster) |
+| Partial token sort ratio, 3 characters | **65.4** | RapidFuzz (many at once) 168 (2.5× faster), RapidFuzz (one at a time) 273 (4.1× faster), rapidfuzz-js 630 (9.6× faster) |
+| Partial token sort ratio, 7 characters | **129** | RapidFuzz (many at once) 233 (1.8× faster), RapidFuzz (one at a time) 339 (2.6× faster), rapidfuzz-js 813 (6.3× faster) |
+| Partial token sort ratio, 15 characters | **192** | RapidFuzz (many at once) 269 (1.4× faster), RapidFuzz (one at a time) 372 (1.9× faster), rapidfuzz-js 768 (4.0× faster) |
+| Partial token sort ratio, 31 characters | **383** | RapidFuzz (many at once) 788 (2.0× faster), RapidFuzz (one at a time) 871 (2.2× faster), rapidfuzz-js 2,330 (6.0× faster) |
+| Partial token sort ratio, 63 characters | **1,384** | RapidFuzz (many at once) 1,823 (1.3× faster), RapidFuzz (one at a time) 1,952 (1.4× faster), rapidfuzz-js 10,528 (7.6× faster) |
+| Partial token sort ratio, 95 characters | **2,102** | RapidFuzz (many at once) 2,877 (1.3× faster), RapidFuzz (one at a time) 3,017 (1.4× faster), rapidfuzz-js 30,644 (14× faster) |
+| Partial token sort ratio, 127 characters | **2,848** | RapidFuzz (many at once) 3,402 (1.1× faster), RapidFuzz (one at a time) 3,540 (1.2× faster), rapidfuzz-js 54,159 (19× faster) |
+| Partial token sort ratio, 191 characters | **4,171** | RapidFuzz (many at once) 5,948 (1.4× faster), RapidFuzz (one at a time) 6,216 (1.4× faster), rapidfuzz-js 237,330 (56× faster) |
+| Partial token sort ratio, 255 characters | **6,419** | RapidFuzz (many at once) 9,117 (1.4× faster), RapidFuzz (one at a time) 9,355 (1.4× faster), rapidfuzz-js 592,950 (92× faster) |
+| Partial token sort ratio, 383 characters | **11,254** | RapidFuzz (many at once) 18,254 (1.6× faster), RapidFuzz (one at a time) 18,435 (1.6× faster), rapidfuzz-js 1,968,100 (174× faster) |
+| Partial token sort ratio, 511 characters | **17,128** | RapidFuzz (many at once) 29,206 (1.7× faster), RapidFuzz (one at a time) 29,431 (1.7× faster), rapidfuzz-js 4,592,100 (268× faster) |
+| Partial token set ratio, 1 character | **64.1** | RapidFuzz (many at once) 182 (2.8× faster), RapidFuzz (one at a time) 299 (4.6× faster), rapidfuzz-js 764 (11× faster) |
+| Partial token set ratio, 3 characters | **93.1** | RapidFuzz (many at once) 208 (2.2× faster), RapidFuzz (one at a time) 327 (3.5× faster), rapidfuzz-js 851 (9.1× faster) |
+| Partial token set ratio, 7 characters | **143** | RapidFuzz (many at once) 256 (1.7× faster), RapidFuzz (one at a time) 358 (2.5× faster), rapidfuzz-js 993 (6.9× faster) |
+| Partial token set ratio, 15 characters | **273** | RapidFuzz (many at once) 416 (1.5× faster), RapidFuzz (one at a time) 531 (1.9× faster), rapidfuzz-js 1,472 (5.3× faster) |
+| Partial token set ratio, 31 characters | **496** | RapidFuzz (many at once) 890 (1.7× faster), RapidFuzz (one at a time) 976 (1.9× faster), rapidfuzz-js 2,889 (5.8× faster) |
+| Partial token set ratio, 63 characters | **1,443** | RapidFuzz (many at once) 1,552 (about the same), RapidFuzz (one at a time) 1,665 (1.1× faster), rapidfuzz-js 8,563 (5.9× faster) |
+| Partial token set ratio, 95 characters | **2,238** | RapidFuzz (many at once) 2,535 (1.1× faster), RapidFuzz (one at a time) 2,630 (1.1× faster), rapidfuzz-js 26,439 (11× faster) |
+| Partial token set ratio, 127 characters | **3,294** | RapidFuzz (many at once) 3,507 (about the same), RapidFuzz (one at a time) 3,719 (1.1× faster), rapidfuzz-js 57,034 (17× faster) |
+| Partial token set ratio, 191 characters | **4,872** | RapidFuzz (many at once) 5,853 (1.2× faster), RapidFuzz (one at a time) 6,076 (1.2× faster), rapidfuzz-js 252,570 (51× faster) |
+| Partial token set ratio, 255 characters | **7,634** | RapidFuzz (many at once) 9,804 (1.2× faster), RapidFuzz (one at a time) 10,021 (1.3× faster), rapidfuzz-js 629,910 (82× faster) |
+| Partial token set ratio, 383 characters | **11,856** | RapidFuzz (many at once) 16,600 (1.4× faster), RapidFuzz (one at a time) 17,183 (1.4× faster), rapidfuzz-js 1,816,500 (153× faster) |
+| Partial token set ratio, 511 characters | **18,770** | RapidFuzz (many at once) 28,617 (1.5× faster), RapidFuzz (one at a time) 30,876 (1.6× faster), rapidfuzz-js 4,419,600 (235× faster) |
+| Weighted ratio, 1 character | **19.8** | rapidfuzz-js 51.5 (2.5× faster), RapidFuzz (many at once) 143 (7.2× faster), RapidFuzz (one at a time) 244 (12× faster), rapid-fuzzy 330\* (16× faster) |
+| Weighted ratio, 3 characters | **43.8** | rapidfuzz-js 125 (2.8× faster), RapidFuzz (many at once) 265 (6.0× faster), RapidFuzz (one at a time) 363 (8.2× faster), rapid-fuzzy 459\* (10× faster) |
+| Weighted ratio, 7 characters | **140** | RapidFuzz (many at once) 315 (2.2× faster), RapidFuzz (one at a time) 421 (3.0× faster), rapidfuzz-js 532 (3.8× faster), rapid-fuzzy 820\* (5.8× faster) |
+| Weighted ratio, 15 characters | **215** | RapidFuzz (many at once) 384 (1.7× faster), RapidFuzz (one at a time) 495 (2.3× faster), rapidfuzz-js 940 (4.3× faster), rapid-fuzzy 980\* (4.5× faster) |
+| Weighted ratio, 31 characters | **355** | RapidFuzz (many at once) 502 (1.4× faster), RapidFuzz (one at a time) 597 (1.6× faster), rapidfuzz-js 1,538 (4.3× faster), rapid-fuzzy 1,648\* (4.6× faster) |
+| Weighted ratio, 63 characters | **795** | RapidFuzz (many at once) 734 (about the same), RapidFuzz (one at a time) 848 (about the same), rapid-fuzzy 3,047\* (3.8× faster), rapidfuzz-js 3,425 (4.3× faster) |
+| Weighted ratio, 95 characters | **1,160** | RapidFuzz (many at once) 1,121 (about the same), RapidFuzz (one at a time) 1,247 (about the same), rapidfuzz-js 5,716 (4.9× faster), rapid-fuzzy 6,658\* (5.7× faster) |
+| Weighted ratio, 127 characters | **1,472** | RapidFuzz (many at once) 1,374 (about the same), RapidFuzz (one at a time) 1,502 (about the same), rapidfuzz-js 7,420 (5.0× faster), rapid-fuzzy 8,571\* (5.8× faster) |
+| Weighted ratio, 191 characters | **2,567** | RapidFuzz (many at once) 2,092 (1.3× slower), RapidFuzz (one at a time) 2,241 (1.2× slower), rapidfuzz-js 13,360 (5.2× faster), rapid-fuzzy 14,673\* (5.7× faster) |
+| Weighted ratio, 255 characters | **3,366** | RapidFuzz (many at once) 2,626 (1.3× slower), RapidFuzz (one at a time) 2,827 (1.2× slower), rapidfuzz-js 16,393 (4.8× faster), rapid-fuzzy 22,320\* (6.6× faster) |
+| Weighted ratio, 383 characters | **6,140** | RapidFuzz (many at once) 4,560 (1.4× slower), RapidFuzz (one at a time) 4,837 (1.3× slower), rapidfuzz-js 30,004 (4.8× faster), rapid-fuzzy 40,098\* (6.5× faster) |
+| Weighted ratio, 511 characters | **9,351** | RapidFuzz (many at once) 6,653 (1.5× slower), RapidFuzz (one at a time) 7,157 (1.4× slower), rapidfuzz-js 43,720 (4.6× faster), rapid-fuzzy 69,990\* (7.4× faster) |
 
 \* Some results were different, so it is not counted as the fastest: rapid-fuzzy in 46 of 84, string-metrics-wasm in 23 of 84.
 
@@ -492,29 +492,29 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | Ratio | Indel | LCSseq | Partial ratio |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **22.2** | **19.3** | **19.5** | **8.74** |
-| distance-wasm | Rust, WebAssembly | – | – | 67.3 · 3.4× faster | – |
-| RapidFuzz (many at once) | C++, Python | 61.8 · 2.7× faster | 54.6 · 2.8× faster | 54.1 · 2.7× faster | 92.2 · 10× faster |
-| string-metrics-wasm | Rust, WebAssembly | 80.2 · 3.6× faster | 73.7 · 3.8× faster | 73.2 · 3.7× faster | 49.4 · 5.6× faster |
-| rapidfuzz-js | TypeScript | 54.3 · 2.4× faster | 50.6 · 2.6× faster | 52.0 · 2.6× faster | 284 · 32× faster |
-| RapidFuzz (one at a time) | C++, Python | 162 · 7.2× faster | 76.5 · 3.9× faster | 75.6 · 3.8× faster | 202 · 23× faster |
-| rapid-fuzzy | Rust, native | 106 · 4.7× faster | 101 · 5.2× faster | – | 268 · 30× faster |
+| **ludishtein** | TypeScript, WebAssembly | **24.5** | **20.9** | **19.4** | **9.72** |
+| distance-wasm | Rust, WebAssembly | – | – | 68.8 · 3.5× faster | – |
+| RapidFuzz (many at once) | C++, Python | 65.4 · 2.6× faster | 57.5 · 2.7× faster | 56.5 · 2.9× faster | 92.3 · 9.5× faster |
+| string-metrics-wasm | Rust, WebAssembly | 80.2 · 3.2× faster | 76.5 · 3.6× faster | 74.9 · 3.8× faster | 51.2 · 5.2× faster |
+| rapidfuzz-js | TypeScript | 56.0 · 2.2× faster | 51.6 · 2.4× faster | 52.2 · 2.6× faster | 288 · 29× faster |
+| RapidFuzz (one at a time) | C++, Python | 166 · 6.7× faster | 79.6 · 3.8× faster | 78.6 · 4.0× faster | 201 · 20× faster |
+| rapid-fuzzy | Rust, native | 113 · 4.5× faster | 103 · 4.9× faster | – | 275 · 28× faster |
 
 | Package | Written in | Token sort ratio | Token set ratio | Levenshtein | Jaro-Winkler |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **123** | **153** | **16.7** | **25.8** |
-| fastest-levenshtein | TypeScript | – | – | 16.8 · about the same | – |
-| levenjs | JavaScript | – | – | 19.3 · 1.1× faster | – |
-| RapidFuzz (many at once) | C++, Python | 137 · 1.1× faster | 184 · 1.2× faster | 52.8 · 3.1× faster | 57.4 · 2.2× faster |
-| talisman | JavaScript | – | – | 34.6 · 2.0× faster | 46.6 · 1.8× faster |
-| js-levenshtein | JavaScript | – | – | 32.7 · 1.9× faster | – |
-| distance-wasm | Rust, WebAssembly | – | – | 34.0 · 2.0× faster | 55.6 · 2.1× faster |
-| rapid-fuzzy | Rust, native | 182 · 1.4× faster | 277 · 1.8× faster | 104 · 6.2× faster | 102 · 3.9× faster |
-| RapidFuzz (one at a time) | C++, Python | 236 · 1.9× faster | 281 · 1.8× faster | 77.2 · 4.6× faster | 157 · 6.1× faster |
-| rapidfuzz-js | TypeScript | 300 · 2.4× faster | 459 · 3.0× faster | 42.8 · 2.5× faster | 179 · 6.9× faster |
-| string-metrics-wasm | Rust, WebAssembly | 367 · 2.9× faster | 832 · 5.4× faster | 78.0 · 4.6× faster | 83.0 · 3.2× faster |
-| leven | JavaScript | – | – | 67.4 · 4.0× faster | – |
-| ukkonen | JavaScript | – | – | 106 · 6.3× faster | – |
+| **ludishtein** | TypeScript, WebAssembly | **126** | **158** | **16.5** | **25.6** |
+| fastest-levenshtein | TypeScript | – | – | 18.2 · about the same | – |
+| levenjs | JavaScript | – | – | 19.7 · 1.1× faster | – |
+| RapidFuzz (many at once) | C++, Python | 140 · 1.1× faster | 186 · 1.1× faster | 55.1 · 3.3× faster | 59.9 · 2.3× faster |
+| talisman | JavaScript | – | – | 36.5 · 2.2× faster | 46.7 · 1.8× faster |
+| js-levenshtein | JavaScript | – | – | 34.2 · 2.0× faster | – |
+| distance-wasm | Rust, WebAssembly | – | – | 35.2 · 2.1× faster | 56.9 · 2.2× faster |
+| rapid-fuzzy | Rust, native | 188 · 1.4× faster | 268 · 1.6× faster | 110 · 6.6× faster | 103 · 4.0× faster |
+| RapidFuzz (one at a time) | C++, Python | 241 · 1.9× faster | 294 · 1.8× faster | 81.0 · 4.9× faster | 163 · 6.3× faster |
+| rapidfuzz-js | TypeScript | 309 · 2.4× faster | 462 · 2.9× faster | 43.0 · 2.5× faster | 190 · 7.4× faster |
+| string-metrics-wasm | Rust, WebAssembly | 366 · 2.9× faster | 839 · 5.3× faster | 79.2 · 4.7× faster | 84.6 · 3.3× faster |
+| leven | JavaScript | – | – | 66.2 · 4.0× faster | – |
+| ukkonen | JavaScript | – | – | 106 · 6.4× faster | – |
 
 The benchmark published by [string-metrics-wasm](https://github.com/3leaps/string-metrics-wasm). The strings, or the way they are generated, and the work are its author's; the timing and the checks are the same for every package.
 
@@ -536,39 +536,39 @@ Nanoseconds for each pair. Lower is better.
 
 | Task | ludishtein | The others, and how ludishtein compares |
 | --- | ---: | --- |
-| Levenshtein, short strings | **13.4** | levenjs 14.5 (about the same), fastest-levenshtein 17.2 (1.2× faster), js-levenshtein 18.4 (1.3× faster), talisman 21.0 (1.5× faster), rapidfuzz-js 33.5 (2.5× faster), distance-wasm 39.2 (2.9× faster), leven 45.0 (3.3× faster), string-metrics-wasm 62.7 (4.6× faster), RapidFuzz (one at a time) 62.8 (4.6× faster), ukkonen 73.5 (5.4× faster), rapid-fuzzy 83.7 (6.2× faster) |
-| Levenshtein, medium strings | **66.1** | RapidFuzz (one at a time) 87.1 (1.3× faster), rapidfuzz-js 95.0 (1.4× faster), levenjs 107 (1.6× faster), rapid-fuzzy 151 (2.2× faster), string-metrics-wasm 157 (2.3× faster), distance-wasm 189 (2.8× faster), js-levenshtein 238 (3.6× faster), fastest-levenshtein 239 (3.6× faster), talisman 343 (5.1× faster), leven 418 (6.3× faster), ukkonen 576 (8.7× faster) |
-| Levenshtein, long strings | **1,163** | RapidFuzz (one at a time) 1,271 (about the same), rapid-fuzzy 1,772 (1.5× faster), rapidfuzz-js 2,129 (1.8× faster), string-metrics-wasm 2,212 (1.9× faster), levenjs 2,970 (2.5× faster), distance-wasm 5,232 (4.4× faster), fastest-levenshtein 5,331 (4.5× faster), js-levenshtein 17,138 (14× faster), talisman 29,122 (25× faster), leven 30,693 (26× faster), ukkonen 34,729 (29× faster) |
-| LCSseq, short strings | **15.4** | rapidfuzz-js 38.3 (2.4× faster), distance-wasm 55.5 (3.6× faster), RapidFuzz (one at a time) 62.2 (4.0× faster), string-metrics-wasm 64.1 (4.1× faster) |
-| LCSseq, medium strings | **52.4** | RapidFuzz (one at a time) 59.4 (1.1× faster), rapidfuzz-js 88.4 (1.6× faster), string-metrics-wasm 139 (2.6× faster), distance-wasm 1,115 (21× faster) |
-| LCSseq, long strings | **773** | RapidFuzz (one at a time) 324 (2.4× slower), string-metrics-wasm 1,120 (1.4× faster), rapidfuzz-js 1,572 (2.0× faster), distance-wasm 42,868 (55× faster) |
-| Jaccard, single characters, short strings | **22.5** | distance-wasm 105 (4.6× faster) |
-| Jaccard, single characters, medium strings | **107** | distance-wasm 182 (1.7× faster) |
-| Jaccard, single characters, long strings | **276** | distance-wasm 640 (2.3× faster) |
-| Cosine, single characters, short strings | **31.2** | distance-wasm 112 (3.5× faster), rapidfuzz-js 263 (8.4× faster) |
-| Cosine, single characters, medium strings | **127** | distance-wasm 190\* (1.4× faster), rapidfuzz-js 1,425 (11× faster) |
-| Cosine, single characters, long strings | **398** | distance-wasm 629\* (1.5× faster), rapidfuzz-js 6,393 (16× faster) |
-| Dice, single characters, short strings | **21.4** | distance-wasm 75.0 (3.5× faster), rapidfuzz-js 265 (12× faster) |
-| Dice, single characters, medium strings | **106** | distance-wasm 154 (1.4× faster), rapidfuzz-js 1,438 (13× faster) |
-| Dice, single characters, long strings | **279** | distance-wasm 600 (2.1× faster), rapidfuzz-js 6,441 (23× faster) |
-| Jaccard, pairs of characters, short strings | **28.7** | distance-wasm 238 (8.2× faster) |
-| Jaccard, pairs of characters, medium strings | **129** | distance-wasm 2,447 (18× faster) |
-| Jaccard, pairs of characters, long strings | **559** | distance-wasm 13,204 (23× faster) |
-| Cosine, pairs of characters, short strings | **33.1** | rapidfuzz-js 199 (6.0× faster), distance-wasm 238 (7.2× faster) |
-| Cosine, pairs of characters, medium strings | **168** | rapidfuzz-js 1,347 (7.9× faster), distance-wasm 2,446\* (14× faster) |
-| Cosine, pairs of characters, long strings | **809** | rapidfuzz-js 6,762 (8.3× faster), distance-wasm 13,331\* (16× faster) |
-| Damerau-Levenshtein, short strings | **20.8** | RapidFuzz (one at a time) 63.3 (3.0× faster), rapidfuzz-js 67.4 (3.2× faster), distance-wasm 80.8 (3.8× faster), string-metrics-wasm 98.7 (4.7× faster), rapid-fuzzy 124 (5.9× faster), fastest-damerau-levenshtein 247 (11× faster) |
-| Damerau-Levenshtein, medium strings | **124** | fastest-damerau-levenshtein 383 (3.0× faster), RapidFuzz (one at a time) 687 (5.5× faster), string-metrics-wasm 812 (6.5× faster), rapidfuzz-js 841 (6.7× faster), rapid-fuzzy 874 (7.0× faster), distance-wasm 2,326 (18× faster) |
-| Damerau-Levenshtein, long strings | **3,686** | fastest-damerau-levenshtein 7,796 (2.1× faster), RapidFuzz (one at a time) 64,261 (17× faster), string-metrics-wasm 65,134 (17× faster), rapid-fuzzy 65,450 (17× faster), rapidfuzz-js 75,986 (20× faster), distance-wasm 90,315 (24× faster) |
-| Sift4, short strings | **20.0** | talisman 25.3 (1.2× faster), distance-wasm 33.5 (1.6× faster) |
-| Sift4, medium strings | **107** | distance-wasm 109 (about the same), talisman 124 (1.1× faster) |
-| Sift4, long strings | **299** | distance-wasm 636 (2.1× faster), talisman 1,934 (6.4× faster) |
-| Smith-Waterman, short strings | **22.0** | distance-wasm 63.6 (2.8× faster), talisman 102 (4.6× faster), RapidFuzz (one at a time) 164 (7.4× faster) |
-| Smith-Waterman, medium strings | **163** | RapidFuzz (one at a time) 1,239 (7.6× faster), distance-wasm 2,544 (15× faster), talisman 7,324 (45× faster) |
-| Smith-Waterman, long strings | **5,819** | RapidFuzz (one at a time) 54,451 (9.3× faster), distance-wasm 68,797 (11× faster), talisman 288,410 (49× faster) |
-| Ratcliff-Obershelp, short strings | **33.4** | distance-wasm 71.5 (2.1× faster), talisman 1,457 (43× faster) |
-| Ratcliff-Obershelp, medium strings | **205** | distance-wasm 1,439 (7.0× faster), talisman 12,378\* (60× faster) |
-| Ratcliff-Obershelp, long strings | **5,258** | distance-wasm 64,875 (12× faster), talisman 145,090\* (27× faster) |
+| Levenshtein, short strings | **14.5** | levenjs 15.2 (about the same), fastest-levenshtein 17.7 (1.2× faster), js-levenshtein 18.8 (1.2× faster), talisman 21.3 (1.4× faster), rapidfuzz-js 33.7 (2.3× faster), distance-wasm 39.1 (2.7× faster), leven 45.5 (3.1× faster), string-metrics-wasm 64.8 (4.4× faster), RapidFuzz (one at a time) 64.9 (4.4× faster), ukkonen 74.4 (5.1× faster), rapid-fuzzy 87.1 (6.0× faster) |
+| Levenshtein, medium strings | **65.8** | RapidFuzz (one at a time) 88.8 (1.3× faster), rapidfuzz-js 93.9 (1.4× faster), levenjs 109 (1.6× faster), rapid-fuzzy 147 (2.2× faster), string-metrics-wasm 169 (2.5× faster), distance-wasm 195 (2.9× faster), fastest-levenshtein 243 (3.6× faster), js-levenshtein 252 (3.8× faster), talisman 370 (5.6× faster), leven 421 (6.3× faster), ukkonen 590 (8.9× faster) |
+| Levenshtein, long strings | **1,176** | RapidFuzz (one at a time) 1,297 (1.1× faster), rapid-fuzzy 1,798 (1.5× faster), rapidfuzz-js 2,196 (1.8× faster), string-metrics-wasm 2,223 (1.8× faster), levenjs 3,074 (2.6× faster), fastest-levenshtein 4,965 (4.2× faster), distance-wasm 5,532 (4.7× faster), js-levenshtein 18,013 (15× faster), talisman 31,808 (27× faster), leven 32,233 (27× faster), ukkonen 36,765 (31× faster) |
+| LCSseq, short strings | **16.0** | rapidfuzz-js 38.7 (2.4× faster), distance-wasm 55.0 (3.4× faster), RapidFuzz (one at a time) 64.0 (3.9× faster), string-metrics-wasm 64.7 (4.0× faster) |
+| LCSseq, medium strings | **58.1** | RapidFuzz (one at a time) 60.8 (about the same), rapidfuzz-js 89.7 (1.5× faster), string-metrics-wasm 143 (2.4× faster), distance-wasm 1,131 (19× faster) |
+| LCSseq, long strings | **786** | RapidFuzz (one at a time) 339 (2.4× slower), string-metrics-wasm 1,180 (1.5× faster), rapidfuzz-js 1,586 (2.0× faster), distance-wasm 44,077 (56× faster) |
+| Jaccard, single characters, short strings | **22.1** | distance-wasm 106 (4.7× faster) |
+| Jaccard, single characters, medium strings | **108** | distance-wasm 187 (1.7× faster) |
+| Jaccard, single characters, long strings | **279** | distance-wasm 636 (2.2× faster) |
+| Cosine, single characters, short strings | **32.1** | distance-wasm 115 (3.5× faster), rapidfuzz-js 260 (8.1× faster) |
+| Cosine, single characters, medium strings | **129** | distance-wasm 191\* (1.4× faster), rapidfuzz-js 1,449 (11× faster) |
+| Cosine, single characters, long strings | **386** | distance-wasm 661\* (1.7× faster), rapidfuzz-js 6,952 (17× faster) |
+| Dice, single characters, short strings | **21.6** | distance-wasm 76.3 (3.5× faster), rapidfuzz-js 263 (12× faster) |
+| Dice, single characters, medium strings | **108** | distance-wasm 154 (1.4× faster), rapidfuzz-js 1,463 (13× faster) |
+| Dice, single characters, long strings | **288** | distance-wasm 597 (2.0× faster), rapidfuzz-js 6,879 (23× faster) |
+| Jaccard, pairs of characters, short strings | **30.0** | distance-wasm 241 (8.0× faster) |
+| Jaccard, pairs of characters, medium strings | **132** | distance-wasm 2,485 (18× faster) |
+| Jaccard, pairs of characters, long strings | **563** | distance-wasm 13,631 (24× faster) |
+| Cosine, pairs of characters, short strings | **33.4** | rapidfuzz-js 202 (6.0× faster), distance-wasm 243 (7.2× faster) |
+| Cosine, pairs of characters, medium strings | **173** | rapidfuzz-js 1,395 (8.0× faster), distance-wasm 2,487\* (14× faster) |
+| Cosine, pairs of characters, long strings | **832** | rapidfuzz-js 6,989 (8.4× faster), distance-wasm 13,370\* (16× faster) |
+| Damerau-Levenshtein, short strings | **20.9** | RapidFuzz (one at a time) 64.7 (3.0× faster), rapidfuzz-js 68.1 (3.2× faster), distance-wasm 83.9 (4.0× faster), string-metrics-wasm 101 (4.8× faster), rapid-fuzzy 124 (5.9× faster), fastest-damerau-levenshtein 248 (11× faster) |
+| Damerau-Levenshtein, medium strings | **125** | fastest-damerau-levenshtein 385 (3.0× faster), string-metrics-wasm 819 (6.5× faster), RapidFuzz (one at a time) 830 (6.6× faster), rapidfuzz-js 851 (6.8× faster), rapid-fuzzy 927 (7.4× faster), distance-wasm 2,288 (18× faster) |
+| Damerau-Levenshtein, long strings | **3,777** | fastest-damerau-levenshtein 7,771 (2.0× faster), string-metrics-wasm 67,012 (17× faster), rapid-fuzzy 67,308 (17× faster), RapidFuzz (one at a time) 78,244 (20× faster), rapidfuzz-js 80,672 (21× faster), distance-wasm 92,705 (24× faster) |
+| Sift4, short strings | **21.8** | talisman 28.0 (1.2× faster), distance-wasm 34.5 (1.5× faster) |
+| Sift4, medium strings | **110** | distance-wasm 107 (about the same), talisman 132 (1.1× faster) |
+| Sift4, long strings | **315** | distance-wasm 664 (2.1× faster), talisman 1,996 (6.3× faster) |
+| Smith-Waterman, short strings | **22.2** | distance-wasm 64.2 (2.8× faster), talisman 106 (4.7× faster), RapidFuzz (one at a time) 174 (7.8× faster) |
+| Smith-Waterman, medium strings | **171** | RapidFuzz (one at a time) 1,291 (7.5× faster), distance-wasm 2,543 (14× faster), talisman 7,477 (43× faster) |
+| Smith-Waterman, long strings | **6,158** | RapidFuzz (one at a time) 58,052 (9.4× faster), distance-wasm 70,433 (11× faster), talisman 299,090 (48× faster) |
+| Ratcliff-Obershelp, short strings | **33.5** | distance-wasm 78.0 (2.3× faster), talisman 1,459 (43× faster) |
+| Ratcliff-Obershelp, medium strings | **208** | distance-wasm 1,466 (7.0× faster), talisman 12,323\* (59× faster) |
+| Ratcliff-Obershelp, long strings | **5,504** | distance-wasm 65,069 (11× faster), talisman 147,110\* (26× faster) |
 
 \* Some results were different, so it is not counted as the fastest: distance-wasm in 4 of 33, talisman in 2 of 33.
 
@@ -590,14 +590,14 @@ Nanoseconds for each pair. Lower is better. After the dot: how much faster or sl
 
 | Package | Written in | 4 characters | 16 characters | 64 characters | 256 characters | 1,024 characters | 4,096 characters |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **26.9** | **88.9** | **666** | **7,596** | **112,780** | **1,771,000** |
-| fastest-damerau-levenshtein | TypeScript | 288 · 10× faster | 423 · 4.7× faster | 3,857 · 5.7× faster | 28,045 · 3.6× faster | 346,410 · 3.0× faster | 5,013,700 · 2.8× faster |
-| RapidFuzz (many at once) | C++, Python | 81.6 · 3.0× faster | 1,245 · 13× faster | 13,645 · 20× faster | 170,560 · 22× faster | 2,485,000 · 22× faster | 40,091,000 · 22× faster |
-| RapidFuzz (one at a time) | C++, Python | 112 · 4.1× faster | 1,258 · 14× faster | 13,622 · 20× faster | 164,060 · 21× faster | 2,481,500 · 22× faster | 39,127,000 · 22× faster |
-| rapidfuzz-js | TypeScript | 94.8 · 3.5× faster | 1,186 · 13× faster | 16,424 · 24× faster | 217,990 · 28× faster | 3,324,600 · 29× faster | 55,622,000 · 31× faster |
-| rapid-fuzzy | Rust, native | 219 · 8.1× faster | 2,331 · 26× faster | 20,332 · 30× faster | 220,080 · 28× faster | 3,148,400 · 27× faster | 52,459,250 · 29× faster |
-| string-metrics-wasm | Rust, WebAssembly | 282 · 10× faster | 2,753 · 30× faster | 27,794 · 41× faster | 309,420 · 40× faster | 4,593,700 · 40× faster | 99,976,000 · 56× faster |
-| distance-wasm | Rust, WebAssembly | 275\* · 10× faster | 2,169\* · 24× faster | 33,178\* · 49× faster | 534,260\* · 70× faster | 8,597,300\* · 76× faster | 139,440,000\* · 78× faster |
+| **ludishtein** | TypeScript, WebAssembly | **26.8** | **92.7** | **675** | **7,720** | **113,840** | **1,786,200** |
+| fastest-damerau-levenshtein | TypeScript | 288 · 10× faster | 428 · 4.6× faster | 3,886 · 5.7× faster | 29,929 · 3.8× faster | 355,390 · 3.1× faster | 5,140,400 · 2.8× faster |
+| RapidFuzz (one at a time) | C++, Python | 112 · 4.2× faster | 1,362 · 14× faster | 14,263 · 21× faster | 172,460 · 22× faster | 2,573,900 · 22× faster | 40,607,000 · 22× faster |
+| RapidFuzz (many at once) | C++, Python | 84.2 · 3.1× faster | 1,324 · 14× faster | 14,819 · 21× faster | 191,510 · 24× faster | 2,921,800 · 25× faster | 42,997,000 · 24× faster |
+| rapidfuzz-js | TypeScript | 97.6 · 3.6× faster | 1,197 · 12× faster | 16,646 · 24× faster | 223,980 · 29× faster | 3,394,000 · 29× faster | 56,374,000 · 31× faster |
+| rapid-fuzzy | Rust, native | 226 · 8.4× faster | 2,505 · 27× faster | 21,611 · 32× faster | 229,370 · 29× faster | 3,319,100 · 29× faster | 51,620,000 · 28× faster |
+| string-metrics-wasm | Rust, WebAssembly | 297 · 11× faster | 2,919 · 31× faster | 29,221 · 43× faster | 322,290 · 41× faster | 4,624,500 · 40× faster | 103,720,000 · 58× faster |
+| distance-wasm | Rust, WebAssembly | 279\* · 10× faster | 2,173\* · 23× faster | 34,176\* · 50× faster | 552,670\* · 71× faster | 8,916,100\* · 78× faster | 142,660,000\* · 79× faster |
 
 \* Some results were different, so it is not counted as the fastest: distance-wasm in 6 of 6.
 
@@ -621,14 +621,14 @@ Microseconds for each word. Lower is better. After the dot: how much faster or s
 
 | Package | Written in | 82,834 words, within 1 edit, a swap as one edit | 82,834 words, within 2 edits, a swap as one edit | 82,834 words, within 3 edits, a swap as one edit | 500,000 words, within 1 edit, a swap as one edit | 500,000 words, within 2 edits, a swap as one edit | 500,000 words, within 3 edits, a swap as one edit |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **0.302** | **1.14** | **2.76** | **0.569** | **2.27** | **6.18** |
-| node-symspell | JavaScript | 1.29 · 4.2× faster | 5.67 · 4.9× faster | 12.7 · 4.5× faster | 1.91 · 3.3× faster | 10.2 · 4.5× faster | 27.6 · 4.4× faster |
-| symspell-ts | TypeScript | 1.28 · 4.2× faster | 7.27 · 6.3× faster | 11.5 · 4.1× faster | 2.00 · 3.5× faster | 10.7 · 4.7× faster | 26.5 · 4.2× faster |
-| mnemonist (SymSpell) | JavaScript | 1.68 · 5.5× faster | 7.53\* · 6.5× faster | 11.2\* · 4.0× faster | 2.65 · 4.6× faster | could not | could not |
-| spellchecker-wasm | Rust, WebAssembly | 3.55 · 11× faster | 18.4 · 16× faster | 44.0\* · 15× faster | 4.86 · 8.5× faster | 32.7 · 14× faster | 108\* · 17× faster |
-| RapidFuzz (many at once) | C++, Python | 171 · 564× faster | 187 · 163× faster | 197 · 71× faster | 1,022 · 1,796× faster | 1,071 · 472× faster | 1,097 · 177× faster |
-| liblevenshtein | CoffeeScript | 54.0 · 178× faster | 580 · 508× faster | 2,817 · 1,019× faster | 204 · 359× faster | 2,670 · 1,178× faster | 14,242 · 2,304× faster |
-| RapidFuzz (one at a time) | C++, Python | 1,106 · 3,659× faster | 1,119 · 980× faster | 1,109 · 401× faster | 3,404 · 5,985× faster | 3,386 · 1,494× faster | 3,422 · 553× faster |
+| **ludishtein** | TypeScript, WebAssembly | **0.311** | **1.29** | **3.04** | **0.620** | **2.43** | **6.23** |
+| symspell-ts | TypeScript | 1.33 · 4.2× faster | 5.95 · 4.6× faster | 13.8 · 4.5× faster | 2.31 · 3.7× faster | 11.3 · 4.6× faster | 29.9 · 4.7× faster |
+| node-symspell | JavaScript | 1.65 · 5.3× faster | 6.40 · 4.9× faster | 13.5 · 4.4× faster | 2.30 · 3.7× faster | 11.4 · 4.7× faster | 30.1 · 4.8× faster |
+| mnemonist (SymSpell) | JavaScript | 1.98 · 6.3× faster | 7.62\* · 5.9× faster | 12.0\* · 3.9× faster | 2.88 · 4.6× faster | could not | could not |
+| spellchecker-wasm | Rust, WebAssembly | 3.56 · 11× faster | 19.7 · 15× faster | 44.9\* · 14× faster | 5.02 · 8.1× faster | 34.2 · 14× faster | 115\* · 18× faster |
+| RapidFuzz (many at once) | C++, Python | 179 · 573× faster | 199 · 154× faster | 208 · 68× faster | 1,091 · 1,761× faster | 1,113 · 458× faster | 1,179 · 189× faster |
+| liblevenshtein | CoffeeScript | 55.4 · 177× faster | 589 · 457× faster | 2,931 · 962× faster | 230 · 372× faster | 2,616 · 1,077× faster | 13,978 · 2,242× faster |
+| RapidFuzz (one at a time) | C++, Python | 1,140 · 3,659× faster | 1,155 · 896× faster | 1,163 · 381× faster | 3,570 · 5,761× faster | 3,734 · 1,538× faster | 3,602 · 577× faster |
 
 \* Some results were different, so it is not counted as the fastest: mnemonist (SymSpell) in 2 of 6, spellchecker-wasm in 2 of 6.
 
@@ -652,15 +652,15 @@ Microseconds for each word. Lower is better. After the dot: how much faster or s
 
 | Package | Written in | 102,305 words, every one within 1 edit | 102,305 words, every one within 2 edits | 102,305 words, every one within 3 edits |
 | --- | --- | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **0.780** | **16.6** | **115** |
-| symspell-ts | TypeScript | 3.83 · 4.9× faster | 22.4 · 1.3× faster | 196 · 1.6× faster |
-| node-symspell | JavaScript | 3.86 · 4.9× faster | 22.3 · 1.3× faster | 203 · 1.7× faster |
-| mnemonist (SymSpell) | JavaScript | 1.85 · 2.3× faster | 40.8 · 2.4× faster | could not |
-| mnemonist (Pass-Join) | JavaScript | 5.92 · 7.5× faster | 101 · 6.0× faster | 528 · 4.5× faster |
-| spellchecker-wasm | Rust, WebAssembly | 6.02 · 7.7× faster | 80.3 · 4.8× faster | 1,177\* · 10× faster |
-| RapidFuzz (many at once) | C++, Python | 175 · 224× faster | 220 · 13× faster | 255 · 2.2× faster |
-| liblevenshtein | CoffeeScript | 76.9 · 98× faster | 714 · 43× faster | 3,345 · 28× faster |
-| mnemonist (BK-tree) | JavaScript | 229 · 293× faster | 2,087 · 126× faster | 5,034 · 43× faster |
+| **ludishtein** | TypeScript, WebAssembly | **0.977** | **17.3** | **120** |
+| symspell-ts | TypeScript | 3.93 · 4.0× faster | 25.4 · 1.4× faster | 209 · 1.7× faster |
+| node-symspell | JavaScript | 4.28 · 4.3× faster | 24.4 · 1.4× faster | 205 · 1.7× faster |
+| mnemonist (SymSpell) | JavaScript | 2.00 · 2.0× faster | 42.7 · 2.4× faster | could not |
+| mnemonist (Pass-Join) | JavaScript | 6.18 · 6.3× faster | 105 · 6.0× faster | 555 · 4.6× faster |
+| spellchecker-wasm | Rust, WebAssembly | 6.16 · 6.3× faster | 86.5 · 4.9× faster | 1,204\* · 10× faster |
+| RapidFuzz (many at once) | C++, Python | 185 · 188× faster | 231 · 13× faster | 268 · 2.2× faster |
+| liblevenshtein | CoffeeScript | 78.3 · 80× faster | 742 · 42× faster | 3,498 · 29× faster |
+| mnemonist (BK-tree) | JavaScript | 250 · 255× faster | 2,280 · 131× faster | 5,386 · 44× faster |
 
 \* Some results were different, so it is not counted as the fastest: spellchecker-wasm in 1 of 3.
 

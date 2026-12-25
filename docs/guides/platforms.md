@@ -43,18 +43,17 @@ If it does not work on one of them, please [open an issue](https://github.com/jo
 
 | Platform | Engine | Lookup | fastest-levenshtein | ludishtein is | Two strings | fastest-levenshtein | ludishtein is |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Node 22.22.0 | V8 12.4.254.21 | **0.476** | 186 | 392× faster | **13.6** | 38.9 | 2.8× faster |
-| Node 24.24.0 | V8 13.6.233.17 | **0.474** | 189 | 398× faster | **14.2** | 38.6 | 2.7× faster |
-| Node 26.15.1 | V8 14.6.202.34 | **0.494** | 191 | 387× faster | **14.4** | 40.4 | 2.7× faster |
-| Bun 1.5.0 | JavaScriptCore | **0.508** | 157 | 309× faster | **10.3** | 23.7 | 2.2× faster |
-| Deno 2.9.10 | V8 15.8.62.23 | **0.485** | 178 | 367× faster | **14.3** | 34.2 | 2.3× faster |
-| Chromium 156.0.8078.4 | V8 | **0.475** | 167 | 351× faster | **9.96** | 30.6 | 3.0× faster |
-| Firefox 157.0 | SpiderMonkey | **0.826** | 224 | 271× faster | **23.0** | 46.3 | 2.0× faster |
-| WebKit 27.2 | JavaScriptCore | **0.528** | 154 | 291× faster | **10.2** | 24.3 | 2.3× faster |
+| Node 24.24.0 | V8 13.6.233.17 | **0.487** | 204 | 419× faster | **13.9** | 43.0 | 3.1× faster |
+| Node 26.15.1 | V8 14.6.202.34 | **0.502** | 204 | 406× faster | **15.2** | 41.2 | 2.7× faster |
+| Bun 1.4.5 | JavaScriptCore | **0.540** | 159 | 293× faster | **10.5** | 24.5 | 2.3× faster |
+| Deno 2.9.10 | V8 15.8.62.23 | **0.464** | 186 | 400× faster | **14.5** | 37.4 | 2.5× faster |
+| Chromium 156.0.8078.4 | V8 | **0.511** | 177 | 345× faster | **10.2** | 32.7 | 3.1× faster |
+| Firefox 157.0 | SpiderMonkey | **0.826** | 242 | 293× faster | **25.1** | 50.6 | 2.0× faster |
+| WebKit 27.2 | JavaScriptCore | **0.550** | 159 | 288× faster | **10.4** | 26.4 | 2.5× faster |
 
 Every checked result was correct on all of them.
 
-Apple M5 Max, 24 December 2026.
+Apple M5 Max, 25 December 2026. Not measured, because it could not be started here: Node 22.
 
 <!-- /bench:platforms -->
 

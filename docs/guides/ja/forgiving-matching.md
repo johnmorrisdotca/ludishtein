@@ -96,30 +96,30 @@ console.log(customers("サクラ商事㈱"));
 
 | ライブラリ | 言語 | 近い順に 5 語、2 文字違いまで | 近い順に 5 語、上限なし | 20,377 語、2 文字違いまで、入れ替えは 1 文字違い | 文字列どうし、入れ替えは 1 文字違い | 大文字小文字とアクセント記号を区別しない、2 文字違いまで |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **6.71** | **17.5** | **0.611** | **0.037** | **0.627** |
-| RapidFuzz（全コア） | C++, Python | 3.24 · 2.1 倍遅い | 3.67 · 4.8 倍遅い | 3.38 · 5.5 倍速い | 0.015 · 2.5 倍遅い | 3.56 · 5.6 倍速い |
-| symspell-ts | TypeScript | 19.1 · 2.8 倍速い | – | 4.29 · 7.0 倍速い | – | – |
-| node-symspell | JavaScript | 22.0 · 3.2 倍速い | – | 4.60 · 7.5 倍速い | – | – |
-| mnemonist (Pass-Join) | JavaScript | 44.3 · 6.6 倍速い | – | – | – | – |
-| RapidFuzz（まとめて計算） | C++, Python | 43.6 · 6.5 倍速い | 50.6 · 2.8 倍速い | 43.6 · 71 倍速い | 0.058 · 1.5 倍速い | 43.0 · 68 倍速い |
-| mnemonist (SymSpell) | JavaScript | 66.1 · 9.8 倍速い | – | 8.66\* · 14 倍速い | – | – |
-| spellchecker-wasm | Rust, WebAssembly | 111 · 16 倍速い | – | 14.7 · 24 倍速い | – | – |
-| RapidFuzz（1 組ずつ） | C++, Python | 210 · 31 倍速い | 278 · 15 倍速い | 241 · 394 倍速い | 0.080 · 2.1 倍速い | 179 · 285 倍速い |
-| fastest-levenshtein | TypeScript | 476 · 70 倍速い | 564 · 32 倍速い | – | – | – |
-| levenjs | JavaScript | 535 · 79 倍速い | 649 · 37 倍速い | – | – | – |
-| mnemonist (BK-tree) | JavaScript | 415 · 61 倍速い | – | – | – | – |
-| js-levenshtein | JavaScript | 867 · 129 倍速い | 932 · 53 倍速い | – | – | – |
-| talisman | JavaScript | 1,135 · 169 倍速い | 1,230 · 70 倍速い | 1,209 · 1,980 倍速い | 0.124 · 3.3 倍速い | – |
-| string-metrics-wasm | Rust, WebAssembly | 1,820 · 271 倍速い | 1,715 · 98 倍速い | 836 · 1,369 倍速い | 0.108 · 2.9 倍速い | – |
-| distance-wasm | Rust, WebAssembly | 740 · 110 倍速い | 851 · 48 倍速い | 1,180 · 1,931 倍速い | 0.503 · 13 倍速い | – |
-| rapidfuzz-js | TypeScript | 841 · 125 倍速い | 1,205 · 69 倍速い | 728 · 1,192 倍速い | 0.062 · 1.6 倍速い | 672 · 1,070 倍速い |
-| leven | JavaScript | 1,089 · 162 倍速い | 1,392 · 79 倍速い | – | – | – |
-| ukkonen | JavaScript | 1,234 · 183 倍速い | 1,699 · 97 倍速い | – | – | – |
-| rapid-fuzzy | Rust, native | 1,945 · 289 倍速い | 2,172 · 124 倍速い | 1,891 · 3,096 倍速い | 0.199 · 5.4 倍速い | – |
-| fastest-damerau-levenshtein | TypeScript | – | – | 2,374 · 3,886 倍速い | 0.304 · 8.3 倍速い | – |
-| liblevenshtein | CoffeeScript | 377 · 56 倍速い | – | 382 · 625 倍速い | – | – |
-| didyoumean2 | TypeScript | 561 · 83 倍速い | 1,722 · 98 倍速い | – | – | 1,966 · 3,134 倍速い |
-| damerau-levenshtein | JavaScript | – | – | 4,366 · 7,149 倍速い | 1.84 · 50 倍速い | – |
+| **ludishtein** | TypeScript, WebAssembly | **6.89** | **18.0** | **0.733** | **0.037** | **0.628** |
+| RapidFuzz（全コア） | C++, Python | 3.49 · 2.0 倍遅い | 3.95 · 4.6 倍遅い | 3.59 · 4.9 倍速い | 0.016 · 2.3 倍遅い | 3.83 · 6.0 倍速い |
+| symspell-ts | TypeScript | 21.2 · 3.0 倍速い | – | 4.68 · 6.3 倍速い | – | – |
+| node-symspell | JavaScript | 22.8 · 3.3 倍速い | – | 4.86 · 6.6 倍速い | – | – |
+| mnemonist (Pass-Join) | JavaScript | 45.9 · 6.6 倍速い | – | – | – | – |
+| mnemonist (SymSpell) | JavaScript | 63.7 · 9.2 倍速い | – | 8.82\* · 12 倍速い | – | – |
+| RapidFuzz（まとめて計算） | C++, Python | 47.1 · 6.8 倍速い | 56.6 · 3.1 倍速い | 46.6 · 63 倍速い | 0.061 · 1.6 倍速い | 46.8 · 74 倍速い |
+| spellchecker-wasm | Rust, WebAssembly | 110 · 15 倍速い | – | 15.5 · 21 倍速い | – | – |
+| RapidFuzz（1 組ずつ） | C++, Python | 222 · 32 倍速い | 290 · 16 倍速い | 251 · 342 倍速い | 0.083 · 2.2 倍速い | 179 · 284 倍速い |
+| fastest-levenshtein | TypeScript | 479 · 69 倍速い | 576 · 32 倍速い | – | – | – |
+| levenjs | JavaScript | 594 · 86 倍速い | 699 · 38 倍速い | – | – | – |
+| mnemonist (BK-tree) | JavaScript | 431 · 62 倍速い | – | – | – | – |
+| js-levenshtein | JavaScript | 874 · 126 倍速い | 968 · 53 倍速い | – | – | – |
+| talisman | JavaScript | 1,139 · 165 倍速い | 1,267 · 70 倍速い | 1,164 · 1,588 倍速い | 0.134 · 3.6 倍速い | – |
+| string-metrics-wasm | Rust, WebAssembly | 1,926 · 279 倍速い | 1,793 · 99 倍速い | 932 · 1,272 倍速い | 0.116 · 3.1 倍速い | – |
+| distance-wasm | Rust, WebAssembly | 746 · 108 倍速い | 883 · 49 倍速い | 1,201 · 1,638 倍速い | 0.519 · 14 倍速い | – |
+| rapidfuzz-js | TypeScript | 862 · 125 倍速い | 1,189 · 66 倍速い | 699 · 953 倍速い | 0.065 · 1.7 倍速い | 697 · 1,109 倍速い |
+| leven | JavaScript | 1,107 · 160 倍速い | 1,430 · 79 倍速い | – | – | – |
+| ukkonen | JavaScript | 1,278 · 185 倍速い | 1,799 · 100 倍速い | – | – | – |
+| rapid-fuzzy | Rust, native | 2,084 · 302 倍速い | 2,220 · 123 倍速い | 1,847 · 2,520 倍速い | 0.214 · 5.8 倍速い | – |
+| fastest-damerau-levenshtein | TypeScript | – | – | 2,417 · 3,297 倍速い | 0.313 · 8.5 倍速い | – |
+| liblevenshtein | CoffeeScript | 386 · 56 倍速い | – | 427 · 582 倍速い | – | – |
+| didyoumean2 | TypeScript | 562 · 81 倍速い | 1,805 · 100 倍速い | – | – | 2,037 · 3,243 倍速い |
+| damerau-levenshtein | JavaScript | – | – | 4,349 · 5,935 倍速い | 1.90 · 51 倍速い | – |
 
 \* 答えの一部が違ったもの。最速には数えていません：mnemonist (SymSpell)（5 件中 1 件）。
 

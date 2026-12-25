@@ -163,18 +163,18 @@ console.log(ratio(words("Blue Door Café (Halifax)"), words("blue door cafe, hal
 
 | 内容 | ludishtein | ほかのライブラリ（かっこ内は ludishtein と比べた速さ） |
 | --- | ---: | --- |
-| 1,000 件から 1 位、Weighted ratio | **6.05** | RapidFuzz（全コア）18.1 (2.9 倍速い)、rapidfuzz-js 173 (28 倍速い)、RapidFuzz（まとめて計算）251 (41 倍速い)、RapidFuzz（1 組ずつ）257 (42 倍速い)、rapid-fuzzy 675\* (111 倍速い) |
-| 1,000 件から上位 5 件、Weighted ratio | **61.3** | RapidFuzz（全コア）22.8 (2.7 倍遅い)、rapidfuzz-js 253 (4.1 倍速い)、RapidFuzz（まとめて計算）306 (4.9 倍速い)、RapidFuzz（1 組ずつ）312 (5.0 倍速い)、rapid-fuzzy 680\* (11 倍速い) |
-| 1,000 件から 1 位、Ratio | **14.4** | RapidFuzz（全コア）0.319 (46 倍遅い)、RapidFuzz（まとめて計算）4.22 (3.5 倍遅い)、RapidFuzz（1 組ずつ）19.1 (1.3 倍速い)、rapidfuzz-js 23.2 (1.6 倍速い)、rapid-fuzzy 61.0 (4.2 倍速い)、string-metrics-wasm 110 (7.6 倍速い) |
-| 1,000 件から上位 5 件、Ratio | **18.9** | RapidFuzz（全コア）0.422 (45 倍遅い)、RapidFuzz（まとめて計算）5.62 (3.4 倍遅い)、RapidFuzz（1 組ずつ）19.1 (ほぼ同じ)、rapidfuzz-js 32.0 (1.6 倍速い)、rapid-fuzzy 65.5 (3.4 倍速い)、string-metrics-wasm 118 (6.2 倍速い) |
-| 1,000 件から 1 位、レーベンシュタインのスコア | **17.5** | RapidFuzz（全コア）0.592 (30 倍遅い)、RapidFuzz（まとめて計算）7.96 (2.3 倍遅い)、RapidFuzz（1 組ずつ）30.5 (1.7 倍速い)、distance-wasm 57.2 (3.2 倍速い)、rapid-fuzzy 73.7 (4.2 倍速い)、rapidfuzz-js 74.1 (4.2 倍速い)、string-metrics-wasm 127 (7.2 倍速い) |
-| 1,000 件から上位 5 件、レーベンシュタインのスコア | **28.5** | RapidFuzz（全コア）0.688 (42 倍遅い)、RapidFuzz（まとめて計算）9.47 (3.1 倍遅い)、RapidFuzz（1 組ずつ）34.6 (1.2 倍速い)、distance-wasm 57.8 (2.0 倍速い)、rapid-fuzzy 78.0 (2.7 倍速い)、rapidfuzz-js 99.1 (3.4 倍速い)、string-metrics-wasm 135 (4.7 倍速い) |
-| 10,000 件から 1 位、Weighted ratio | **37.9** | RapidFuzz（全コア）168 (4.4 倍速い)、rapidfuzz-js 1,661 (43 倍速い)、RapidFuzz（まとめて計算）2,393 (63 倍速い)、RapidFuzz（1 組ずつ）2,408 (63 倍速い)、rapid-fuzzy 6,902\* (182 倍速い) |
-| 10,000 件から上位 5 件、Weighted ratio | **203** | RapidFuzz（全コア）224 (1.1 倍速い)、rapidfuzz-js 2,405 (11 倍速い)、RapidFuzz（1 組ずつ）2,954 (14 倍速い)、RapidFuzz（まとめて計算）2,999 (14 倍速い)、rapid-fuzzy 6,956\* (34 倍速い) |
-| 10,000 件から 1 位、Ratio | **63.4** | RapidFuzz（全コア）2.71 (24 倍遅い)、RapidFuzz（まとめて計算）38.1 (1.7 倍遅い)、RapidFuzz（1 組ずつ）203 (3.1 倍速い)、rapidfuzz-js 237 (3.7 倍速い)、rapid-fuzzy 648 (10 倍速い)、string-metrics-wasm 1,113 (17 倍速い) |
-| 10,000 件から上位 5 件、Ratio | **121** | RapidFuzz（全コア）2.97 (41 倍遅い)、RapidFuzz（まとめて計算）41.3 (3.0 倍遅い)、RapidFuzz（1 組ずつ）180 (1.4 倍速い)、rapidfuzz-js 307 (2.5 倍速い)、rapid-fuzzy 660 (5.4 倍速い)、string-metrics-wasm 1,138 (9.3 倍速い) |
-| 10,000 件から 1 位、レーベンシュタインのスコア | **76.4** | RapidFuzz（全コア）5.40 (15 倍遅い)、RapidFuzz（まとめて計算）75.3 (ほぼ同じ)、RapidFuzz（1 組ずつ）279 (3.6 倍速い)、distance-wasm 556 (7.2 倍速い)、rapidfuzz-js 639 (8.3 倍速い)、rapid-fuzzy 803 (10 倍速い)、string-metrics-wasm 1,294 (16 倍速い) |
-| 10,000 件から上位 5 件、レーベンシュタインのスコア | **155** | RapidFuzz（全コア）5.62 (28 倍遅い)、RapidFuzz（まとめて計算）78.9 (2.0 倍遅い)、RapidFuzz（1 組ずつ）312 (2.0 倍速い)、distance-wasm 551 (3.5 倍速い)、rapid-fuzzy 780 (5.0 倍速い)、rapidfuzz-js 810 (5.2 倍速い)、string-metrics-wasm 1,364 (8.7 倍速い) |
+| 1,000 件から 1 位、Weighted ratio | **6.15** | RapidFuzz（全コア）21.8 (3.5 倍速い)、rapidfuzz-js 174 (28 倍速い)、RapidFuzz（まとめて計算）265 (43 倍速い)、RapidFuzz（1 組ずつ）270 (43 倍速い)、rapid-fuzzy 717\* (116 倍速い) |
+| 1,000 件から上位 5 件、Weighted ratio | **62.0** | RapidFuzz（全コア）26.5 (2.4 倍遅い)、rapidfuzz-js 264 (4.2 倍速い)、RapidFuzz（1 組ずつ）325 (5.2 倍速い)、RapidFuzz（まとめて計算）326 (5.2 倍速い)、rapid-fuzzy 721\* (11 倍速い) |
+| 1,000 件から 1 位、Ratio | **6.39** | RapidFuzz（全コア）0.338 (19 倍遅い)、RapidFuzz（まとめて計算）4.51 (1.5 倍遅い)、RapidFuzz（1 組ずつ）19.0 (2.9 倍速い)、rapidfuzz-js 24.4 (3.8 倍速い)、rapid-fuzzy 62.3 (9.7 倍速い)、string-metrics-wasm 113 (17 倍速い) |
+| 1,000 件から上位 5 件、Ratio | **7.07** | RapidFuzz（全コア）0.456 (16 倍遅い)、RapidFuzz（まとめて計算）6.05 (1.2 倍遅い)、RapidFuzz（1 組ずつ）18.7 (2.6 倍速い)、rapidfuzz-js 33.0 (4.6 倍速い)、rapid-fuzzy 65.4 (9.2 倍速い)、string-metrics-wasm 122 (17 倍速い) |
+| 1,000 件から 1 位、レーベンシュタインのスコア | **8.13** | RapidFuzz（全コア）0.656 (13 倍遅い)、RapidFuzz（まとめて計算）8.53 (ほぼ同じ)、RapidFuzz（1 組ずつ）30.3 (3.7 倍速い)、distance-wasm 60.2 (7.3 倍速い)、rapidfuzz-js 77.6 (9.5 倍速い)、rapid-fuzzy 78.6 (9.6 倍速い)、string-metrics-wasm 133 (16 倍速い) |
+| 1,000 件から上位 5 件、レーベンシュタインのスコア | **9.34** | RapidFuzz（全コア）0.759 (13 倍遅い)、RapidFuzz（まとめて計算）10.2 (ほぼ同じ)、RapidFuzz（1 組ずつ）35.5 (3.7 倍速い)、distance-wasm 60.9 (6.5 倍速い)、rapid-fuzzy 83.6 (8.9 倍速い)、rapidfuzz-js 104 (11 倍速い)、string-metrics-wasm 145 (15 倍速い) |
+| 10,000 件から 1 位、Weighted ratio | **39.7** | RapidFuzz（全コア）210 (5.2 倍速い)、rapidfuzz-js 1,738 (43 倍速い)、RapidFuzz（まとめて計算）2,525 (63 倍速い)、RapidFuzz（1 組ずつ）2,545 (64 倍速い)、rapid-fuzzy 7,411\* (186 倍速い) |
+| 10,000 件から上位 5 件、Weighted ratio | **205** | RapidFuzz（全コア）271 (1.3 倍速い)、rapidfuzz-js 2,419 (11 倍速い)、RapidFuzz（まとめて計算）3,140 (15 倍速い)、RapidFuzz（1 組ずつ）3,152 (15 倍速い)、rapid-fuzzy 7,230\* (35 倍速い) |
+| 10,000 件から 1 位、Ratio | **66.5** | RapidFuzz（全コア）2.90 (23 倍遅い)、RapidFuzz（まとめて計算）41.0 (1.7 倍遅い)、RapidFuzz（1 組ずつ）224 (3.3 倍速い)、rapidfuzz-js 247 (3.7 倍速い)、rapid-fuzzy 703 (10 倍速い)、string-metrics-wasm 1,148 (17 倍速い) |
+| 10,000 件から上位 5 件、Ratio | **61.3** | RapidFuzz（全コア）3.07 (20 倍遅い)、RapidFuzz（まとめて計算）44.3 (1.4 倍遅い)、RapidFuzz（1 組ずつ）201 (3.2 倍速い)、rapidfuzz-js 320 (5.2 倍速い)、rapid-fuzzy 666 (10 倍速い)、string-metrics-wasm 1,206 (19 倍速い) |
+| 10,000 件から 1 位、レーベンシュタインのスコア | **80.0** | RapidFuzz（全コア）5.92 (14 倍遅い)、RapidFuzz（まとめて計算）80.7 (ほぼ同じ)、RapidFuzz（1 組ずつ）295 (3.6 倍速い)、distance-wasm 583 (7.2 倍速い)、rapidfuzz-js 663 (8.2 倍速い)、rapid-fuzzy 860 (10 倍速い)、string-metrics-wasm 1,359 (16 倍速い) |
+| 10,000 件から上位 5 件、レーベンシュタインのスコア | **78.9** | RapidFuzz（全コア）6.02 (14 倍遅い)、RapidFuzz（まとめて計算）84.2 (ほぼ同じ)、RapidFuzz（1 組ずつ）331 (4.1 倍速い)、distance-wasm 582 (7.3 倍速い)、rapid-fuzzy 851 (10 倍速い)、rapidfuzz-js 856 (10 倍速い)、string-metrics-wasm 1,392 (17 倍速い) |
 
 \* 答えの一部が違ったもの。最速には数えていません：rapid-fuzzy（12 件中 4 件）。
 
@@ -184,8 +184,8 @@ console.log(ratio(words("Blue Door Café (Halifax)"), words("blue door cafe, hal
 
 | 内容 | ludishtein | ほかのライブラリ（かっこ内は ludishtein と比べた速さ） |
 | --- | ---: | --- |
-| 二つの項目に分けた名前 1,000 件から 1 件 | **17.0** | RapidFuzz（全コア）1.67 (11 倍遅い)、RapidFuzz（まとめて計算）6.20 (2.8 倍遅い)、RapidFuzz（1 組ずつ）45.7 (2.6 倍速い)、distance-wasm 91.3 (5.3 倍速い)、rapidfuzz-js 162 (9.5 倍速い)、string-metrics-wasm 218 (12 倍速い)、rapid-fuzzy 277 (16 倍速い) |
-| 二つの項目に分けた名前 10,000 件から 1 件 | **185** | RapidFuzz（全コア）16.4 (12 倍遅い)、RapidFuzz（まとめて計算）63.6 (3.0 倍遅い)、RapidFuzz（1 組ずつ）441 (2.3 倍速い)、distance-wasm 924 (4.9 倍速い)、rapidfuzz-js 1,614 (8.7 倍速い)、string-metrics-wasm 2,315 (12 倍速い)、rapid-fuzzy 2,894 (15 倍速い) |
+| 二つの項目に分けた名前 1,000 件から 1 件 | **17.4** | RapidFuzz（全コア）1.78 (9.8 倍遅い)、RapidFuzz（まとめて計算）6.48 (2.7 倍遅い)、RapidFuzz（1 組ずつ）46.4 (2.6 倍速い)、distance-wasm 93.6 (5.3 倍速い)、rapidfuzz-js 168 (9.6 倍速い)、string-metrics-wasm 221 (12 倍速い)、rapid-fuzzy 289 (16 倍速い) |
+| 二つの項目に分けた名前 10,000 件から 1 件 | **192** | RapidFuzz（全コア）17.0 (12 倍遅い)、RapidFuzz（まとめて計算）66.4 (3.0 倍遅い)、RapidFuzz（1 組ずつ）452 (2.3 倍速い)、distance-wasm 929 (4.8 倍速い)、rapidfuzz-js 1,710 (8.8 倍速い)、string-metrics-wasm 2,412 (12 倍速い)、rapid-fuzzy 3,003 (15 倍速い) |
 
 <!-- /bench:ranking -->
 
@@ -197,55 +197,55 @@ console.log(ratio(words("Blue Door Café (Halifax)"), words("blue door cafe, hal
 
 | 内容 | ludishtein | ほかで最速 | RapidFuzz（最速の呼び方） | ludishtein は |
 | --- | ---: | ---: | ---: | ---: |
-| Ratio、名前 | **36.8** | RapidFuzz（まとめて計算）50.3 | RapidFuzz（まとめて計算）50.3 · 1.3 倍速い | **1.3 倍速い** |
-| Ratio、文 | **224** | RapidFuzz（まとめて計算）125 | RapidFuzz（まとめて計算）125 · 1.8 倍遅い | **1.8 倍遅い** |
-| Ratio、段落 | **1,381** | RapidFuzz（まとめて計算）695 | RapidFuzz（まとめて計算）695 · 2.0 倍遅い | **2.0 倍遅い** |
-| Partial ratio、名前 | **138** | RapidFuzz（まとめて計算）259 | RapidFuzz（まとめて計算）259 · 1.8 倍速い | **1.8 倍速い** |
-| Partial ratio、文 | **1,195** | RapidFuzz（まとめて計算）1,240 | RapidFuzz（まとめて計算）1,240 · ほぼ同じ | **ほぼ同じ** |
-| Partial ratio、段落 | **17,038** | RapidFuzz（まとめて計算）11,227 | RapidFuzz（まとめて計算）11,227 · 1.6 倍遅い | **1.6 倍遅い** |
-| Token sort ratio、名前 | **126** | RapidFuzz（まとめて計算）148 | RapidFuzz（まとめて計算）148 · 1.1 倍速い | **1.1 倍速い** |
-| Token sort ratio、文 | **862** | RapidFuzz（まとめて計算）835 | RapidFuzz（まとめて計算）835 · ほぼ同じ | **ほぼ同じ** |
-| Token sort ratio、段落 | **6,928** | RapidFuzz（まとめて計算）5,990 | RapidFuzz（まとめて計算）5,990 · 1.2 倍遅い | **1.2 倍遅い** |
-| Token set ratio、名前 | **164** | RapidFuzz（まとめて計算）246 | RapidFuzz（まとめて計算）246 · 1.5 倍速い | **1.5 倍速い** |
-| Token set ratio、文 | **1,232** | RapidFuzz（まとめて計算）1,057 | RapidFuzz（まとめて計算）1,057 · 1.2 倍遅い | **1.2 倍遅い** |
-| Token set ratio、段落 | **7,922** | RapidFuzz（まとめて計算）7,476 | RapidFuzz（まとめて計算）7,476 · ほぼ同じ | **ほぼ同じ** |
-| Token ratio、名前 | **182** | RapidFuzz（まとめて計算）312 | RapidFuzz（まとめて計算）312 · 1.7 倍速い | **1.7 倍速い** |
-| Token ratio、文 | **1,379** | RapidFuzz（まとめて計算）1,286 | RapidFuzz（まとめて計算）1,286 · ほぼ同じ | **ほぼ同じ** |
-| Token ratio、段落 | **9,525** | RapidFuzz（まとめて計算）8,618 | RapidFuzz（まとめて計算）8,618 · 1.2 倍遅い | **1.2 倍遅い** |
-| Partial token sort ratio、名前 | **228** | RapidFuzz（まとめて計算）336 | RapidFuzz（まとめて計算）336 · 1.4 倍速い | **1.4 倍速い** |
-| Partial token sort ratio、文 | **1,855** | RapidFuzz（まとめて計算）1,994 | RapidFuzz（まとめて計算）1,994 · ほぼ同じ | **ほぼ同じ** |
-| Partial token sort ratio、段落 | **21,721** | RapidFuzz（まとめて計算）16,560 | RapidFuzz（まとめて計算）16,560 · 1.4 倍遅い | **1.4 倍遅い** |
-| Partial token set ratio、名前 | **183** | RapidFuzz（まとめて計算）246 | RapidFuzz（まとめて計算）246 · 1.3 倍速い | **1.3 倍速い** |
-| Partial token set ratio、文 | **1,442** | RapidFuzz（まとめて計算）1,221 | RapidFuzz（まとめて計算）1,221 · 1.2 倍遅い | **1.2 倍遅い** |
-| Partial token set ratio、段落 | **8,750** | RapidFuzz（まとめて計算）7,852 | RapidFuzz（まとめて計算）7,852 · 1.2 倍遅い | **1.2 倍遅い** |
-| Partial token ratio、名前 | **178** | RapidFuzz（まとめて計算）248 | RapidFuzz（まとめて計算）248 · 1.3 倍速い | **1.3 倍速い** |
-| Partial token ratio、文 | **1,382** | RapidFuzz（まとめて計算）1,221 | RapidFuzz（まとめて計算）1,221 · 1.2 倍遅い | **1.2 倍遅い** |
-| Partial token ratio、段落 | **9,523** | RapidFuzz（まとめて計算）8,512 | RapidFuzz（まとめて計算）8,512 · 1.2 倍遅い | **1.2 倍遅い** |
-| Weighted ratio、名前 | **176** | RapidFuzz（まとめて計算）279 | RapidFuzz（まとめて計算）279 · 1.5 倍速い | **1.5 倍速い** |
-| Weighted ratio、文 | **1,638** | RapidFuzz（まとめて計算）1,536 | RapidFuzz（まとめて計算）1,536 · ほぼ同じ | **ほぼ同じ** |
-| Weighted ratio、段落 | **8,663** | RapidFuzz（まとめて計算）7,975 | RapidFuzz（まとめて計算）7,975 · ほぼ同じ | **ほぼ同じ** |
-| Quick ratio、名前 | **39.8** | RapidFuzz（まとめて計算）50.8 | RapidFuzz（まとめて計算）50.8 · 1.2 倍速い | **1.2 倍速い** |
-| Quick ratio、文 | **230** | RapidFuzz（まとめて計算）124 | RapidFuzz（まとめて計算）124 · 1.9 倍遅い | **1.9 倍遅い** |
-| Quick ratio、段落 | **1,386** | RapidFuzz（まとめて計算）699 | RapidFuzz（まとめて計算）699 · 2.0 倍遅い | **2.0 倍遅い** |
+| Ratio、名前 | **35.3** | RapidFuzz（まとめて計算）53.9 | RapidFuzz（まとめて計算）53.9 · 1.5 倍速い | **1.5 倍速い** |
+| Ratio、文 | **231** | RapidFuzz（まとめて計算）140 | RapidFuzz（まとめて計算）140 · 1.7 倍遅い | **1.7 倍遅い** |
+| Ratio、段落 | **1,425** | RapidFuzz（まとめて計算）714 | RapidFuzz（まとめて計算）714 · 2.0 倍遅い | **2.0 倍遅い** |
+| Partial ratio、名前 | **138** | RapidFuzz（まとめて計算）270 | RapidFuzz（まとめて計算）270 · 1.9 倍速い | **1.9 倍速い** |
+| Partial ratio、文 | **1,200** | RapidFuzz（まとめて計算）1,324 | RapidFuzz（まとめて計算）1,324 · 1.1 倍速い | **1.1 倍速い** |
+| Partial ratio、段落 | **17,327** | RapidFuzz（1 組ずつ）11,699 | RapidFuzz（1 組ずつ）11,699 · 1.5 倍遅い | **1.5 倍遅い** |
+| Token sort ratio、名前 | **131** | RapidFuzz（まとめて計算）155 | RapidFuzz（まとめて計算）155 · 1.1 倍速い | **1.1 倍速い** |
+| Token sort ratio、文 | **890** | RapidFuzz（まとめて計算）849 | RapidFuzz（まとめて計算）849 · ほぼ同じ | **ほぼ同じ** |
+| Token sort ratio、段落 | **7,285** | RapidFuzz（まとめて計算）6,366 | RapidFuzz（まとめて計算）6,366 · 1.2 倍遅い | **1.2 倍遅い** |
+| Token set ratio、名前 | **172** | RapidFuzz（まとめて計算）261 | RapidFuzz（まとめて計算）261 · 1.5 倍速い | **1.5 倍速い** |
+| Token set ratio、文 | **1,220** | RapidFuzz（まとめて計算）1,147 | RapidFuzz（まとめて計算）1,147 · ほぼ同じ | **ほぼ同じ** |
+| Token set ratio、段落 | **8,350** | RapidFuzz（まとめて計算）8,014 | RapidFuzz（まとめて計算）8,014 · ほぼ同じ | **ほぼ同じ** |
+| Token ratio、名前 | **185** | RapidFuzz（まとめて計算）333 | RapidFuzz（まとめて計算）333 · 1.7 倍速い | **1.7 倍速い** |
+| Token ratio、文 | **1,338** | RapidFuzz（まとめて計算）1,375 | RapidFuzz（まとめて計算）1,375 · ほぼ同じ | **ほぼ同じ** |
+| Token ratio、段落 | **9,705** | RapidFuzz（まとめて計算）9,276 | RapidFuzz（まとめて計算）9,276 · ほぼ同じ | **ほぼ同じ** |
+| Partial token sort ratio、名前 | **222** | RapidFuzz（まとめて計算）350 | RapidFuzz（まとめて計算）350 · 1.5 倍速い | **1.5 倍速い** |
+| Partial token sort ratio、文 | **1,819** | RapidFuzz（まとめて計算）2,126 | RapidFuzz（まとめて計算）2,126 · 1.1 倍速い | **1.1 倍速い** |
+| Partial token sort ratio、段落 | **21,719** | RapidFuzz（まとめて計算）17,443 | RapidFuzz（まとめて計算）17,443 · 1.3 倍遅い | **1.3 倍遅い** |
+| Partial token set ratio、名前 | **178** | RapidFuzz（まとめて計算）259 | RapidFuzz（まとめて計算）259 · 1.4 倍速い | **1.4 倍速い** |
+| Partial token set ratio、文 | **1,462** | RapidFuzz（まとめて計算）1,275 | RapidFuzz（まとめて計算）1,275 · 1.2 倍遅い | **1.2 倍遅い** |
+| Partial token set ratio、段落 | **9,121** | RapidFuzz（まとめて計算）8,469 | RapidFuzz（まとめて計算）8,469 · ほぼ同じ | **ほぼ同じ** |
+| Partial token ratio、名前 | **192** | RapidFuzz（まとめて計算）266 | RapidFuzz（まとめて計算）266 · 1.3 倍速い | **1.3 倍速い** |
+| Partial token ratio、文 | **1,457** | RapidFuzz（まとめて計算）1,303 | RapidFuzz（まとめて計算）1,303 · 1.2 倍遅い | **1.2 倍遅い** |
+| Partial token ratio、段落 | **9,910** | RapidFuzz（まとめて計算）9,215 | RapidFuzz（まとめて計算）9,215 · ほぼ同じ | **ほぼ同じ** |
+| Weighted ratio、名前 | **168** | RapidFuzz（まとめて計算）300 | RapidFuzz（まとめて計算）300 · 1.7 倍速い | **1.7 倍速い** |
+| Weighted ratio、文 | **1,661** | RapidFuzz（まとめて計算）1,632 | RapidFuzz（まとめて計算）1,632 · ほぼ同じ | **ほぼ同じ** |
+| Weighted ratio、段落 | **9,037** | RapidFuzz（まとめて計算）8,505 | RapidFuzz（まとめて計算）8,505 · ほぼ同じ | **ほぼ同じ** |
+| Quick ratio、名前 | **40.0** | RapidFuzz（まとめて計算）54.7 | RapidFuzz（まとめて計算）54.7 · 1.3 倍速い | **1.3 倍速い** |
+| Quick ratio、文 | **237** | RapidFuzz（まとめて計算）132 | RapidFuzz（まとめて計算）132 · 1.8 倍遅い | **1.8 倍遅い** |
+| Quick ratio、段落 | **1,423** | RapidFuzz（まとめて計算）721 | RapidFuzz（まとめて計算）721 · 2.0 倍遅い | **2.0 倍遅い** |
 
 **名前どうし、全ライブラリ**
 
 | ライブラリ | 言語 | Ratio | Partial ratio | Token sort ratio | Token set ratio | Token ratio |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **36.8** | **138** | **126** | **164** | **182** |
-| RapidFuzz（まとめて計算） | C++, Python | 50.3 · 1.3 倍速い | 259 · 1.8 倍速い | 148 · 1.1 倍速い | 246 · 1.5 倍速い | 312 · 1.7 倍速い |
-| RapidFuzz（1 組ずつ） | C++, Python | 155 · 4.2 倍速い | 365 · 2.6 倍速い | 250 · 1.9 倍速い | 345 · 2.1 倍速い | 420 · 2.3 倍速い |
-| rapid-fuzzy | Rust, native | 133 · 3.6 倍速い | 352\* · 2.5 倍速い | 235\* · 1.8 倍速い | 534\* · 3.2 倍速い | – |
-| string-metrics-wasm | Rust, WebAssembly | 110 · 2.9 倍速い | 282\* · 2.0 倍速い | 351 · 2.7 倍速い | 767\* · 4.6 倍速い | – |
-| rapidfuzz-js | TypeScript | 71.9 · 1.9 倍速い | 690 · 4.9 倍速い | 333 · 2.6 倍速い | 575 · 3.5 倍速い | 764 · 4.1 倍速い |
+| **ludishtein** | TypeScript, WebAssembly | **35.3** | **138** | **131** | **172** | **185** |
+| RapidFuzz（まとめて計算） | C++, Python | 53.9 · 1.5 倍速い | 270 · 1.9 倍速い | 155 · 1.1 倍速い | 261 · 1.5 倍速い | 333 · 1.7 倍速い |
+| RapidFuzz（1 組ずつ） | C++, Python | 165 · 4.6 倍速い | 371 · 2.6 倍速い | 263 · 2.0 倍速い | 362 · 2.0 倍速い | 437 · 2.3 倍速い |
+| rapid-fuzzy | Rust, native | 139 · 3.9 倍速い | 370\* · 2.6 倍速い | 242\* · 1.8 倍速い | 560\* · 3.2 倍速い | – |
+| string-metrics-wasm | Rust, WebAssembly | 111 · 3.1 倍速い | 299\* · 2.1 倍速い | 359 · 2.7 倍速い | 796\* · 4.6 倍速い | – |
+| rapidfuzz-js | TypeScript | 75.1 · 2.1 倍速い | 707 · 5.1 倍速い | 336 · 2.5 倍速い | 574 · 3.3 倍速い | 790 · 4.2 倍速い |
 
 | ライブラリ | 言語 | Partial token sort ratio | Partial token set ratio | Partial token ratio | Weighted ratio | Quick ratio |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein** | TypeScript, WebAssembly | **228** | **183** | **178** | **176** | **39.8** |
-| RapidFuzz（まとめて計算） | C++, Python | 336 · 1.4 倍速い | 246 · 1.3 倍速い | 248 · 1.3 倍速い | 279 · 1.5 倍速い | 50.8 · 1.2 倍速い |
-| RapidFuzz（1 組ずつ） | C++, Python | 446 · 1.9 倍速い | 348 · 1.9 倍速い | 359 · 2.0 倍速い | 387 · 2.1 倍速い | 154 · 3.8 倍速い |
-| rapidfuzz-js | TypeScript | 885 · 3.8 倍速い | 771 · 4.2 倍速い | 822 · 4.6 倍速い | 731 · 4.1 倍速い | – |
-| rapid-fuzzy | Rust, native | – | – | – | 1,023\* · 5.7 倍速い | – |
+| **ludishtein** | TypeScript, WebAssembly | **222** | **178** | **192** | **168** | **40.0** |
+| RapidFuzz（まとめて計算） | C++, Python | 350 · 1.5 倍速い | 259 · 1.4 倍速い | 266 · 1.3 倍速い | 300 · 1.7 倍速い | 54.7 · 1.3 倍速い |
+| RapidFuzz（1 組ずつ） | C++, Python | 458 · 2.0 倍速い | 357 · 2.0 倍速い | 366 · 1.9 倍速い | 413 · 2.4 倍速い | 166 · 4.1 倍速い |
+| rapidfuzz-js | TypeScript | 915 · 4.1 倍速い | 798 · 4.4 倍速い | 829 · 4.3 倍速い | 776 · 4.6 倍速い | – |
+| rapid-fuzzy | Rust, native | – | – | – | 1,011\* · 6.0 倍速い | – |
 
 \* 答えの一部が違ったもの。最速には数えていません：rapid-fuzzy（30 件中 12 件）、string-metrics-wasm（30 件中 6 件）。
 
