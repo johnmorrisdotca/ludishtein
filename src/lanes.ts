@@ -17,8 +17,10 @@ export const LONGEST = 64;
 // The bytes of a register.
 const BYTES = 16;
 const PAGE = 0x10000;
+// A table has a row for every character of its strings, so with many kinds of them it costs more than it saves.
+const KINDS = 256;
 // The tables of one block of groups are about this large at most: a row for each character that its strings have.
-const BLOCK = 1 << 22;
+const BLOCK = 1 << 24;
 
 // Groups of one width, one after another in memory, each a table of `stride` bytes.
 interface Stretch {
@@ -63,7 +65,7 @@ function instance(): Exports | null {
 
 const bitsFor = (length: number) => (length <= 8 ? 8 : length <= 16 ? 16 : length <= 32 ? 32 : 64);
 
-/** The strings made ready, or null where WebAssembly or its vectors cannot be had. */
+/** The strings made ready, or null where WebAssembly or its vectors cannot be had, or they would not save time. */
 export function lanes(words: readonly string[]): Lanes | null {
   const made = module === null ? null : instance();
   if (made === null) return null;
@@ -76,6 +78,17 @@ export function lanes(words: readonly string[]): Lanes | null {
     else byLength[length].push(at);
   }
   const order = Int32Array.from(byLength.flat());
+  const known = new Uint8Array(0x10000);
+  let kinds = 0;
+  for (const at of order) {
+    for (let i = 0; i < words[at].length; i++) {
+      const unit = words[at].charCodeAt(i);
+      if (known[unit] === 0) {
+        known[unit] = 1;
+        if (++kinds > KINDS) return null;
+      }
+    }
+  }
 
   // The groups: as narrow as the shortest string left can have it, as long as that fills the lanes or nearly so.
   const groups: { bits: number; first: number; count: number }[] = [];

@@ -100,3 +100,14 @@ fn many_words_at_once_give_what_one_at_a_time_gives() {
     }
     assert!(pairs >= 100_000);
 }
+
+#[test]
+fn a_table_of_words_with_many_kinds_of_characters_is_the_same() {
+    let letters: Vec<char> = (0x4e00..0x4f40).filter_map(char::from_u32).collect();
+    let mut seed = 5;
+    let queries = of_length(40, 3, &letters, &mut seed);
+    let choices = of_length(2000, 3, &letters, &mut seed);
+    let want: Vec<usize> =
+        queries.iter().flat_map(|query| choices.iter().map(move |choice| distance(query, choice))).collect();
+    assert_eq!(distance_table(&queries, &choices, 1), want);
+}

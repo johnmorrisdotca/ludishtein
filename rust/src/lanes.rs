@@ -201,6 +201,27 @@ fn units<S: AsRef<str>>(texts: &[S]) -> Vec<Vec<u16>> {
     texts.iter().map(|text| text.as_ref().encode_utf16().collect()).collect()
 }
 
+// A table has a row for every character of its strings, so with many kinds of them it costs more than it saves, in time
+// and in memory.
+const KINDS: usize = 256;
+
+fn many_kinds<S: AsRef<str>>(words: &[S]) -> bool {
+    let mut known = alloc::vec![false; 0x10000];
+    let mut kinds = 0;
+    words.iter().any(|word| {
+        if word.as_ref().encode_utf16().nth(LONGEST).is_some() {
+            return false;
+        }
+        word.as_ref().encode_utf16().any(|unit| {
+            if !known[usize::from(unit)] {
+                known[usize::from(unit)] = true;
+                kinds += 1;
+            }
+            kinds > KINDS
+        })
+    })
+}
+
 fn filled<Q, C, const SWAPS: bool>(queries: &[Q], choices: &[C], threads: usize) -> Vec<usize>
 where
     Q: AsRef<str> + Sync,
@@ -209,7 +230,7 @@ where
     let columns = choices.len();
     let cells = queries.len().checked_mul(columns).expect("the table is too large");
     let measure = if SWAPS { osa_distance } else { distance };
-    if columns < FEW || queries.len() < FEW_TEXTS || cells < SMALL {
+    if columns < FEW || queries.len() < FEW_TEXTS || cells < SMALL || many_kinds(choices) {
         return crate::score_table(measure, queries, choices, threads);
     }
     let mut out = alloc::vec![0; cells];
@@ -260,7 +281,8 @@ where
 /// The result has `queries.len() * choices.len()` values, row by row: that of query `r` and choice `c` is at
 /// `r * choices.len() + c`. `threads` is the most threads to use, and 0 is one for each core. In a large table many
 /// strings are compared at once, which is several times faster than [`score_table`](crate::score_table) with
-/// `distance`.
+/// `distance`. That needs the longer list to have no more than 256 different characters, as text in a Latin alphabet or
+/// in kana does; with more, such as in kanji, they are compared one at a time.
 ///
 /// # Examples
 ///

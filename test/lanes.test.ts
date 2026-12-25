@@ -59,12 +59,25 @@ describe("many words at once", () => {
     for (const swaps of [false, true]) assert.equal(await wrong(mixed, mixed, swaps), 0);
   }, 60_000);
 
-  test("is right where the words have thousands of different characters between them", async () => {
+  test("leaves words with many kinds of characters to be compared one at a time", async () => {
+    const { lanes } = await import("../src/lanes.js");
+    const characters = Array.from({ length: 257 }, (_, at) => String.fromCharCode(0x4e00 + at));
+    assert.ok(lanes(characters.slice(1)));
+    assert.equal(lanes(characters), null);
     const letter = () => String.fromCharCode(0x4e00 + Math.floor(next() * 6000));
     const choices = Array.from({ length: 6000 }, () =>
       Array.from({ length: 1 + Math.floor(next() * 8) }, letter).join(""),
     );
     const queries = [choices[1], choices[4000].slice(1), choices[5999], ""];
+    assert.equal(await wrong(queries, choices, false), 0);
+  }, 60_000);
+
+  test("is right where the tables are too large to be made all at once", async () => {
+    const letter = () => String.fromCharCode(0x4e00 + Math.floor(next() * 256));
+    const choices = Array.from({ length: 40_000 }, () =>
+      Array.from({ length: 17 + Math.floor(next() * 16) }, letter).join(""),
+    );
+    const queries = [choices[1], choices[20_000].slice(1), choices[39_999], ""];
     assert.equal(await wrong(queries, choices, false), 0);
   }, 60_000);
 
