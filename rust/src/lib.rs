@@ -13,6 +13,8 @@ mod blocks;
 mod distance;
 mod edits;
 #[cfg(feature = "threads")]
+mod lanes;
+#[cfg(feature = "threads")]
 mod many;
 mod matcher;
 mod measures;
@@ -25,6 +27,8 @@ mod units;
 
 pub use distance::{distance, distance_within, osa_distance, osa_distance_within};
 pub use edits::{apply_edits, edit_blocks, edit_operations, Change, EditBlock, EditOperation};
+#[cfg(feature = "threads")]
+pub use lanes::{distance_table, osa_distance_table};
 #[cfg(feature = "threads")]
 pub use many::score_table;
 pub use matcher::{closest, closest_with, near_duplicates, near_duplicates_with, Match, MatchOptions, Matcher, Pair};

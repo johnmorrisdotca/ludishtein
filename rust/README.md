@@ -137,16 +137,18 @@ A `Matcher` has the indexes for 1 and 2 edits from the start. It builds those fo
 
 ### Many at once / まとめて計算
 
-With the `threads` feature (`cargo add ludishtein --features threads`), `score_table` computes every query with every choice, and `Matcher::closest_many` looks up many words. Both share the work over cores only when that is likely to save time, and the answers are those of one thread, in the same order. On a busy computer that can be misjudged; 1 thread rules it out.
+With the `threads` feature (`cargo add ludishtein --features threads`), `score_table` computes every query with every choice, `distance_table` does that for the edit distance, many words at once and several times faster, and `Matcher::closest_many` looks up many words. All share the work over cores only when that is likely to save time, and the answers are those of one thread, in the same order. On a busy computer that can be misjudged; 1 thread rules it out.
 
-`threads` 機能を有効にすると（`cargo add ludishtein --features threads`）、`score_table` は検索語と候補のすべての組み合わせを計算し、`Matcher::closest_many` はたくさんの単語をまとめて調べます。どちらも、速くなりそうな場合だけ複数のコアに分けます。答えと順番は、1 スレッドのときと同じです。忙しいパソコンでは判断が外れることがあります。スレッド数を 1 にすれば、分けません。
+`threads` 機能を有効にすると（`cargo add ludishtein --features threads`）、`score_table` は検索語と候補のすべての組み合わせを計算し、`distance_table` は編集距離について同じことを、たくさんの単語をまとめて比べることで、何倍も速く行います。`Matcher::closest_many` はたくさんの単語をまとめて調べます。どれも、速くなりそうな場合だけ複数のコアに分けます。答えと順番は、1 スレッドのときと同じです。忙しいパソコンでは判断が外れることがあります。スレッド数を 1 にすれば、分けません。
 
 ```rust,ignore
-use ludishtein::{distance, score_table, Matcher};
+use ludishtein::{distance, distance_table, score_table, Matcher};
 
 // 0 threads means one for each core
 let table = score_table(distance, &["comit", "psh"], &["commit", "push"], 0);
 assert_eq!(table, [1, 5, 6, 1]);
+
+assert_eq!(distance_table(&["comit", "psh"], &["commit", "push"], 0), table);
 
 let matcher = Matcher::new(&["commit", "push"]);
 let found = matcher.closest_many(&["comit", "psh"], 2, 0);

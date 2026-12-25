@@ -6,7 +6,7 @@ use std::sync::Mutex;
 use std::time::Instant;
 use std::{env, fs, thread};
 
-use ludishtein::{distance, score_table, Matcher};
+use ludishtein::{distance_table, Matcher};
 use rapidfuzz::distance::levenshtein;
 
 fn lines(folder: &str, name: &str) -> Vec<String> {
@@ -67,7 +67,7 @@ fn main() {
         for count in [1, 100, 1000] {
             let queries = &lines(&folder, "queries")[..count];
             let task = format!("table {count}");
-            add(&task, "ludishtein", threads, timed(|| total(score_table(distance, queries, &words, threads))));
+            add(&task, "ludishtein", threads, timed(|| total(distance_table(queries, &words, threads))));
             add(&task, "rapidfuzz", threads, timed(|| total(rapid_table(queries, &words, threads))));
         }
         let matcher = Matcher::new(&words);

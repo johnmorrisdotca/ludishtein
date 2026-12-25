@@ -15,7 +15,7 @@ const START: Duration = Duration::from_micros(30);
 const LOTS: usize = 8;
 
 /// Fills `out`, whose places are numbered from 0, on up to `threads` threads. 0 is one for each core.
-fn shared<T: Send>(out: &mut [T], threads: usize, work: impl Fn(usize, &mut [T]) + Sync) {
+pub(crate) fn shared<T: Send>(out: &mut [T], threads: usize, work: impl Fn(usize, &mut [T]) + Sync) {
     let cores = thread::available_parallelism().map_or(1, |count| count.get());
     let most = if threads == 0 { cores } else { threads.min(cores) };
     let total = out.len();

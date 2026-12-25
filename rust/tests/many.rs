@@ -1,7 +1,7 @@
 //! The calls that share their work over threads give what one thread gives, in the same order.
 #![cfg(feature = "threads")]
 
-use ludishtein::{distance, osa_distance, score_table, MatchOptions, Matcher};
+use ludishtein::{distance, distance_table, osa_distance, osa_distance_table, score_table, MatchOptions, Matcher};
 
 // The same texts on every run, many of them near one another.
 fn words(count: usize, mut seed: u64) -> Vec<String> {
@@ -47,4 +47,56 @@ fn closest_many_is_closest_for_each_query() {
         }
     }
     assert!(Matcher::new(&list).closest_many::<String>(&[], None, 0).is_empty());
+}
+
+// Words of one length, or of the lengths around the last of each width of lane.
+fn of_length(count: usize, length: usize, letters: &[char], seed: &mut u64) -> Vec<String> {
+    let mut next = move || {
+        *seed = seed.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1);
+        (*seed >> 33) as usize
+    };
+    (0..count).map(|_| (0..length).map(|_| letters[next() % letters.len()]).collect()).collect()
+}
+
+fn check(rows: &[String], columns: &[String], threads: usize) -> usize {
+    for (got, measure) in [
+        (distance_table(rows, columns, threads), distance as fn(&str, &str) -> usize),
+        (osa_distance_table(rows, columns, threads), osa_distance),
+    ] {
+        assert_eq!(got.len(), rows.len() * columns.len());
+        for (at, &found) in got.iter().enumerate() {
+            let (row, column) = (&rows[at / columns.len()], &columns[at % columns.len()]);
+            assert_eq!(found, measure(row, column), "{row:?} and {column:?}");
+        }
+    }
+    rows.len() * columns.len()
+}
+
+#[test]
+fn many_words_at_once_give_what_one_at_a_time_gives() {
+    let alphabets: [Vec<char>; 4] =
+        ["ab", "abcdefghijklmnopqrstuvwxyz", "あいうえお漢字語", "a😀b😁é"].map(|letters| letters.chars().collect());
+    let lengths = [0, 1, 7, 8, 9, 15, 16, 17, 31, 32, 33, 63, 64, 65];
+    let mut seed = 5;
+    for letters in &alphabets {
+        for &length in &lengths {
+            // Not a multiple of any number of lanes.
+            let columns = of_length(299, length, letters, &mut seed);
+            let mut rows: Vec<String> =
+                lengths.iter().flat_map(|&other| of_length(1, other, letters, &mut seed)).collect();
+            rows.extend_from_slice(&columns[..3]);
+            check(&rows, &columns, 1);
+        }
+    }
+    // Lists of mixed lengths, longer than a block, and turned over.
+    let mut pairs = 0;
+    for seed in 6..10 {
+        let long = words(2500, seed);
+        let short = words(23, seed + 100);
+        for threads in [1, 0] {
+            pairs += check(&short, &long, threads);
+            pairs += check(&long, &short, threads);
+        }
+    }
+    assert!(pairs >= 100_000);
 }
