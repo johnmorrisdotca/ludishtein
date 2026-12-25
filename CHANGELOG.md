@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - The site and the README list the other packages of the family.
+- The guide to the measures says how `jaro` rounds.
 
 ## [1.0.0] - 2026-12-24
 
