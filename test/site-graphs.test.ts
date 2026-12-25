@@ -101,7 +101,7 @@ describe.skipIf(!existsSync(FILE))("the figures of the live graphs", () => {
           if (prepare !== undefined && !has(prepare)) missing.push(`${name}, prepared: ${id}`);
         }
     for (const [id, { gzipped }] of Object.entries<{ gzipped?: number }>(results.facts.packages)) {
-      const name = { RapidFuzz: "RapidFuzz (many at once)", "ludishtein": "ludishtein, everything" }[id];
+      const name = { RapidFuzz: "RapidFuzz (many at once)", ludishtein: "ludishtein, everything" }[id];
       if (gzipped && !shown.get(name ?? nameOf(id, en))?.has(five(gzipped / 1000))) missing.push(`size: ${id}`);
     }
     assert.deepEqual(missing, []);

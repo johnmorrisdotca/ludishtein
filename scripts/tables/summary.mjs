@@ -102,13 +102,7 @@ export const summaryBlocks = {
     }
     return join2(
       table(
-        [
-          t("Job", "処理"),
-          OURS,
-          beside,
-          t("ludishtein is", "ludishtein は"),
-          t("Would you notice?", "違いを感じるか"),
-        ],
+        [t("Job", "処理"), OURS, beside, t("ludishtein is", "ludishtein は"), t("Would you notice?", "違いを感じるか")],
         rows,
         1,
       ),
