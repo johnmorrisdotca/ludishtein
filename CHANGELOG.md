@@ -2,10 +2,15 @@
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-24
+
+Better documentation. The code is the same as in 1.0.0.
+
 - The site and the README list the other packages of the family.
 - The guide to the measures says how `jaro` rounds.
 - The README and the overview point to the other text processing packages.
 - The READMEs have tables in the place of their pictures.
+- The README starts with a benchmark.
 - The README says when no index is needed, and that the package works where WebAssembly is not allowed.
 - The figures of the guides are drawn in the page: they follow its colours, and their words can be selected.
 
