@@ -233,6 +233,68 @@ export const factBlocks = {
     );
   },
 
+  many(results, t) {
+    const { parallel } = results;
+    if (!parallel) return NOT_YET(t);
+    const words = thousands(parallel.words);
+    const taskName = (task) => {
+      const [kind, count] = task.split(" ");
+      if (kind === "pairs") return t(`${thousands(parallel.pairs)} pairs`, `${thousands(parallel.pairs)} 組`);
+      const many = thousands(Number(count));
+      return kind === "table"
+        ? `${many} × ${words}`
+        : t(`closest of ${words} for each of ${many}`, `${many} 語それぞれに、${words} 語の中でいちばん近い単語`);
+    };
+    const threads = [...new Set(parallel.results.map((one) => one.threads))];
+    const rows = new Map();
+    for (const { language, task, name, threads: count, time } of parallel.results) {
+      const key = `${language} ${task} ${name}`;
+      const own = name === "ludishtein";
+      const label = own ? "**ludishtein**" : language === "Rust" ? "rapidfuzz" : "RapidFuzz";
+      if (!rows.has(key)) rows.set(key, [language, taskName(task), label]);
+      rows.get(key)[3 + threads.indexOf(count)] = figure(time);
+    }
+    const first = parallel.cold.map(({ task, time, alone }) => [taskName(task), figure(alone), figure(time)]);
+    const listed = Object.entries(parallel.versions).map(([name, version]) => `${name} ${version}`);
+    return join2(
+      t(
+        "Time for the whole batch, in ms. Lower is better. The columns are the most threads that may be used: in TypeScript, workers. Compare within one language. Closest words are within 2 edits.",
+        "全体にかかった時間（ミリ秒）です。小さいほど速いです。列の数は、使えるスレッドの最大数です。TypeScript ではワーカーの数です。同じ言語の中で比べてください。いちばん近い単語は、2 文字違いまでで探します。",
+      ),
+      table(
+        [
+          t("Language", "言語"),
+          t("Batch", "処理の内容"),
+          t("Package", "ライブラリ"),
+          ...threads.map((count) => t(`${count} thread${count === 1 ? "" : "s"}`, `${count} スレッド`)),
+        ],
+        rows.values().toArray(),
+      ),
+      t(
+        "The first call in TypeScript, which has its workers to start:",
+        "TypeScript で最初に呼び出すときは、ワーカーの起動も必要です。",
+      ),
+      table(
+        [
+          t("Batch", "処理の内容"),
+          t("1 thread", "1 スレッド"),
+          t("First call, workers as needed", "最初の呼び出し（ワーカーは必要な数だけ）"),
+        ],
+        first,
+      ),
+      parallel.busy > 0.15
+        ? t(
+            "Provisional: the computer was busy with other work.",
+            "仮の結果です。測定中、パソコンではほかの処理も動いていました。",
+          )
+        : [],
+      t(
+        `${parallel.cpu} with ${parallel.cores} cores, ${parallel.system}, Node ${parallel.node}, ${dateIn(parallel.date, t)}. ${listed.join(", ")}. rapidfuzz's Rust crate has no threads of its own, so its rows are shared over the same number of threads by the benchmark.`,
+        `${parallel.cpu}（${parallel.cores} コア）、${parallel.system}、Node ${parallel.node}、${dateIn(parallel.date, t)}。${listed.join("、")}。Rust の rapidfuzz には自分でスレッドに分ける機能がないので、測定側で同じ数のスレッドに分けています。`,
+      ),
+    );
+  },
+
   features(results, t) {
     const { features, absent, packages } = results.facts ?? {};
     if (!features) return NOT_YET(t);

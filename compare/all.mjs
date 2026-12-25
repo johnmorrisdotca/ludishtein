@@ -18,6 +18,7 @@ const steps = [
   ["compare/platforms.mjs"],
   ["compare/small.mjs"],
   ["compare/split.mjs"],
+  ["compare/parallel.mjs", ...python],
   ["compare/demo.mjs"],
   ["scripts/charts.mjs"],
   ["scripts/tables.mjs"],

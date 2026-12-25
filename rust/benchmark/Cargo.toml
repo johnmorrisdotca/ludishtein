@@ -6,7 +6,7 @@ publish = false
 description = "Benchmarks of ludishtein and the other crates that do the same jobs."
 
 [dependencies]
-ludishtein = { path = ".." }
+ludishtein = { path = "..", features = ["threads"] }
 
 bk-tree = "0.5.0"
 distance = "0.4.0"
