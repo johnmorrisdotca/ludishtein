@@ -90,7 +90,7 @@ python -c 'from ludishtein import Matcher; print(Matcher(["add", "commit"]).clos
 
 2 行目を実行すると、`Match(word='commit', index=1, distance=1)` と表示されます。
 
-Python 3.10 以降が必要です。ビルド済みのパッケージ（wheel）は、Linux と macOS の x86-64 と arm64、Windows の x86-64 に用意しています。そのほかの環境では pip がソースからビルドするので、C++20 のコンパイラーが必要です。くわしくは [Python 版の README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/python/README.md) にあります。
+Python 3.10 以降が必要です。ビルド済みのパッケージ（wheel）は、Linux と macOS の x86-64 と arm64、Windows の x86-64 に用意しています。そのほかの環境では pip がソースからビルドするので、C++20 のコンパイラー（GCC の場合は 11 以降）が必要です。くわしくは [Python 版の README](https://github.com/johnmorrisdotca/ludishtein/blob/main/native/python/README.md) にあります。
 
 ## Rust
 

@@ -26,7 +26,7 @@ sub closest {
     my ($key, $keys) = ($query, $words);
     if ($normalize) {
         $keys = _normalized($normalize, _strings($words, 'words'));
-        $key  = _normalized($normalize, _strings([$query], 'the query'))->[0];
+        $key  = _normalized($normalize, [ _string($query, 'the query') ])->[0];
     }
     my ($index, $distance) = _closest($key, $keys, $max, $swaps) or return undef;    ## no critic (ProhibitExplicitReturnUndef)
     return { word => $words->[$index], index => $index, distance => $distance };
@@ -96,7 +96,7 @@ sub search {
 sub _key {
     my ($self, $query) = @_;
     my $normalize = $self->{normalize} or return $query;
-    my $given     = Text::Ludishtein::_strings([$query], 'the query')->[0];
+    my $given     = Text::Ludishtein::_string($query, 'the query');
     return scalar $normalize->($given);
 }
 

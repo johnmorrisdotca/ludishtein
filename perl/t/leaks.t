@@ -15,6 +15,31 @@ plan skip_all => 'cannot read how much memory is used here' unless resident();
 my $long  = "\x{6771}\x{4EAC}" x 200;
 my @words = map { "word$_" . "\x{3042}" x ($_ % 7) } 1 .. 200;
 
+{
+
+    package Acts;
+    use overload '""' => sub { $_[0]->() }, fallback => 1;
+}
+
+# A later value turns an earlier one into something that dies when it is read.
+sub dies_late {
+    my @words = ('word' x 500) x 50;
+    my $late = bless sub {
+        $words[49] = bless sub { die "too late\n" }, 'Acts';
+        return 'word';
+    }, 'Acts';
+    push @words, $late;
+    eval { closest('word', \@words) };
+    @words = ('word' x 500) x 50;
+    push @words, $late;
+    eval { near_duplicates(\@words, 1) };
+    @words = ('word' x 500) x 50;
+    push @words, $late;
+    eval { Text::Ludishtein::Matcher->new(\@words) };
+    @words = ();    # the list holds code that holds the list
+    return;
+}
+
 sub work {
     distance($long,  substr $long, 1);
     ratio('a b c',   'c b a');
@@ -32,6 +57,7 @@ sub work {
     eval { closest('a', [ 'b', undef ]) };
     eval { Text::Ludishtein::Matcher->new([ 'b', [] ]) };
     eval { closest('a', ['b'], normalize => sub { die "no\n" }) };
+    dies_late();
     return;
 }
 

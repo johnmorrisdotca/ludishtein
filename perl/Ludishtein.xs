@@ -38,8 +38,14 @@ namespace {
 
 // ---- Arguments, before any C++ object exists ----
 
-// The scalar to read a string from. A tied or overloaded value is copied, so that its code runs once, here.
+// Perl's stack holds the arguments without counting them, so code run for one of them could free another.
+void keep(pTHX_ SV** arguments, SSize_t total) {
+    for (SSize_t i = 0; i < total; ++i) sv_2mortal(SvREFCNT_inc_simple_NN(arguments[i]));
+}
+
+// A copy of the string, which no Perl code can change or free. A tied or overloaded value runs its code once, here.
 SV* string_of(pTHX_ SV* value, const char* name, SSize_t item) {
+    sv_2mortal(SvREFCNT_inc_simple_NN(value));
     SvGETMAGIC(value);
     const char* wrong = nullptr;
     if (!SvOK(value)) wrong = "undef";
@@ -50,7 +56,6 @@ SV* string_of(pTHX_ SV* value, const char* name, SSize_t item) {
     }
     STRLEN length;
     const char* const bytes = SvPV_nomg_const(value, length);
-    if (!SvROK(value) && !SvGMAGICAL(value)) return value;
     return newSVpvn_flags(bytes, length, SVs_TEMP | (SvUTF8(value) ? SVf_UTF8 : 0));
 }
 
@@ -60,11 +65,23 @@ AV* array_of(pTHX_ SV* value, const char* name) {
     return (AV*)SvRV(value);
 }
 
-// The strings of an array, each checked and held until the statement ends.
+// The strings of an array, each checked. When all are plain strings already, reading them runs no Perl code, and the
+// array is used as it is: a copy of each would take longer than the search. Otherwise they are all copied, because the
+// code of a later one could change or free an earlier one. So this is read after every argument that can run code.
 AV* strings_of(pTHX_ SV* value, const char* name) {
     AV* const given = array_of(aTHX_ value, name);
-    AV* const out = (AV*)sv_2mortal((SV*)newAV());
+    sv_2mortal(SvREFCNT_inc_simple_NN((SV*)given));
     const SSize_t total = av_len(given) + 1;
+    if (!SvRMAGICAL((SV*)given)) {
+        SSize_t plain = 0;
+        while (plain < total) {
+            SV* const one = AvARRAY(given)[plain];
+            if (one == nullptr || !SvPOK(one) || SvGMAGICAL(one) || SvROK(one)) break;
+            ++plain;
+        }
+        if (plain == total) return given;
+    }
+    AV* const out = (AV*)sv_2mortal((SV*)newAV());
     if (total > 0) av_extend(out, total - 1);
     for (SSize_t i = 0; i < total; ++i) {
         SV** const at = av_fetch(given, i, 0);
@@ -74,15 +91,26 @@ AV* strings_of(pTHX_ SV* value, const char* name) {
     return out;
 }
 
+// An object is read by its string form, once; looks_like_number says no to the reference itself.
+SV* number_of(pTHX_ SV* value) {
+    if (!SvROK(value) || !SvAMAGIC(value)) return value;
+    STRLEN length;
+    const char* const bytes = SvPV_nomg_const(value, length);
+    return newSVpvn_flags(bytes, length, SVs_TEMP);
+}
+
 // A whole number of `least` or more. undef means no limit.
 std::size_t count_of(pTHX_ SV* value, const char* name, int least) {
     if (value == nullptr) return lm::any;
     SvGETMAGIC(value);
     if (!SvOK(value)) return lm::any;
+    value = number_of(aTHX_ value);
     if (!looks_like_number(value)) croak("%s must be a whole number", name);
     const NV number = SvNV_nomg(value);
     if (!(number >= least) || number != std::floor(number)) croak("%s must be a whole number, %d or more", name, least);
-    return number >= 1e15 ? lm::any : static_cast<std::size_t>(number);
+    // A number this large is no limit, and on a 32-bit computer it would not fit.
+    const NV largest = std::min(static_cast<NV>(1e15), static_cast<NV>(lm::any));
+    return number >= largest ? lm::any : static_cast<std::size_t>(number);
 }
 
 // ---- Strings, as C++ reads them ----
@@ -301,6 +329,7 @@ distance(first, second, option = NULL)
     weighted_ratio = 18
   PPCODE:
     {
+        keep(aTHX_ &ST(0), items);
         const bool limited = ix == (int)lm::Kind::distance || ix == (int)lm::Kind::osa_distance;
         const bool weighed = ix == (int)lm::Kind::jaro_winkler;
         if (option != NULL && !limited && !weighed) croak("%s takes two strings", GvNAME(CvGV(cv)));
@@ -311,6 +340,7 @@ distance(first, second, option = NULL)
         if (weighed && option != NULL) {
             SvGETMAGIC(option);
             if (SvOK(option)) {
+                option = number_of(aTHX_ option);
                 if (!looks_like_number(option)) croak("prefix_weight must be a number from 0 to 1");
                 weight = SvNV_nomg(option);
             }
@@ -329,6 +359,7 @@ partial_match(first, second)
     SV* second
   PPCODE:
     {
+        keep(aTHX_ &ST(0), items);
         SV* const a = string_of(aTHX_ first, "first", -1);
         SV* const b = string_of(aTHX_ second, "second", -1);
         HV* const out = (HV*)sv_2mortal((SV*)newHV());
@@ -348,6 +379,7 @@ sort_words(text)
     SV* text
   PPCODE:
     {
+        keep(aTHX_ &ST(0), items);
         SV* const given = string_of(aTHX_ text, "text", -1);
         SV* const out = sv_2mortal(newSVpvs(""));
         LUD_TRY
@@ -382,6 +414,7 @@ edit_operations(source, target)
     SV* target
   PPCODE:
     {
+        keep(aTHX_ &ST(0), items);
         SV* const a = string_of(aTHX_ source, "source", -1);
         SV* const b = string_of(aTHX_ target, "target", -1);
         AV* const out = (AV*)sv_2mortal((SV*)newAV());
@@ -408,11 +441,24 @@ edit_operations(source, target)
     }
 
 SV*
+_string(value, name)
+    SV* value
+    const char* name
+  CODE:
+    {
+        SV* const copy = string_of(aTHX_ value, name, -1);
+        RETVAL = SvREFCNT_inc_simple_NN(copy);
+    }
+  OUTPUT:
+    RETVAL
+
+SV*
 _strings(words, name)
     SV* words
     const char* name
   CODE:
     {
+        keep(aTHX_ &ST(0), items);
         AV* const held = strings_of(aTHX_ words, name);
         const SSize_t total = av_len(held) + 1;
         AV* const out = newAV();
@@ -431,10 +477,11 @@ _closest(query, words, max_distance, swaps)
     SV* swaps
   PPCODE:
     {
-        SV* const key = string_of(aTHX_ query, "the query", -1);
-        AV* const list = strings_of(aTHX_ words, "words");
+        keep(aTHX_ &ST(0), items);
         const std::size_t most = count_of(aTHX_ max_distance, "max_distance", 0);
         const bool swapping = SvTRUE(swaps);
+        SV* const key = string_of(aTHX_ query, "the query", -1);
+        AV* const list = strings_of(aTHX_ words, "words");
         ld::Found found;
         LUD_TRY
             const Chars text(aTHX_ key);
@@ -468,9 +515,10 @@ _near_duplicates(words, max_distance, swaps)
     SV* swaps
   CODE:
     {
-        AV* const list = strings_of(aTHX_ words, "words");
+        keep(aTHX_ &ST(0), items);
         const std::size_t most = count_of(aTHX_ max_distance, "max_distance", 0);
         const bool swapping = SvTRUE(swaps);
+        AV* const list = strings_of(aTHX_ words, "words");
         AV* const out = (AV*)sv_2mortal((SV*)newAV());
         LUD_TRY
             std::vector<std::u32string> texts(av_len(list) + 1);
@@ -503,10 +551,11 @@ _index(words, swaps, prepare_for)
     SV* prepare_for
   CODE:
     {
-        AV* const list = strings_of(aTHX_ words, "words");
+        keep(aTHX_ &ST(0), items);
         const bool swapping = SvTRUE(swaps);
         SvGETMAGIC(prepare_for);
         const std::size_t prepared = SvOK(prepare_for) ? count_of(aTHX_ prepare_for, "prepare_for", 0) : 0;
+        AV* const list = strings_of(aTHX_ words, "words");
         Index* made = nullptr;
         LUD_TRY
             std::vector<Chars> texts(av_len(list) + 1);
@@ -541,6 +590,7 @@ _closest(handle, query, max_distance)
     SV* max_distance
   PPCODE:
     {
+        keep(aTHX_ &ST(0), items);
         SV* const key = string_of(aTHX_ query, "the query", -1);
         const std::size_t most = count_of(aTHX_ max_distance, "max_distance", 0);
         const Index& index = index_of(aTHX_ handle);
@@ -566,6 +616,7 @@ _search(handle, query, count, max_distance)
     SV* max_distance
   PPCODE:
     {
+        keep(aTHX_ &ST(0), items);
         SV* const key = string_of(aTHX_ query, "the query", -1);
         const std::size_t wanted = count_of(aTHX_ count, "count", 1);
         const std::size_t most = count_of(aTHX_ max_distance, "max_distance", 0);
