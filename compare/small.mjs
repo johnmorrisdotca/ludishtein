@@ -15,7 +15,7 @@ import { lettersTask } from "./pair-tasks.mjs";
 
 const OURS = {
   "ludishtein/small": "../dist/small.js",
-  "ludishtein": "../dist/index.js",
+  ludishtein: "../dist/index.js",
 };
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const NAMES = [...Object.keys(OURS), "fastest-levenshtein", "js-levenshtein", "leven", "levenjs", "ukkonen"];
