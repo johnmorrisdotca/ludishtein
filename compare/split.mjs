@@ -1,6 +1,6 @@
 // Splitting words written without spaces, and choosing between words equally close by how common they are, beside the two
 // JavaScript ports of SymSpell that do both. Everyone gets the same list and counts, the dictionary that comes with
-// symspell-ts. Each runs in a process of its own. Writes results/split.json.
+// symspell-ts. For splitting with edits, SymSpell gets every count multiplied by 300, where it is right most often. Each runs in a process of its own. Writes results/split.json.
 //
 //   node compare/split.mjs             after pnpm build
 //   node compare/split.mjs --print     show it, write nothing
@@ -8,8 +8,9 @@
 // The sentences in sentences.txt are from the documents of this repository, with every word in the dictionary. The typing
 // mistakes are made from a fixed seed.
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
-import { cpus, release, type } from "node:os";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpus, release, tmpdir, type } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { busy, versionOf } from "./bench.mjs";
 import { esm, load } from "./packages.mjs";
@@ -65,21 +66,31 @@ const typed = [1, 2].map((edits) => {
   return out;
 });
 
+// SymSpell's method divides a count by a total fixed for a larger body of text than this dictionary was counted in. The
+// splitting depends on the size of the counts, so with edits they are multiplied by the factor that was right most often on
+// sentences kept apart from those measured here. Without edits the counts as they come do best.
+const FACTOR = 300;
+const listOf = (factor) => words.map((word, at) => `${word} ${counts[at] * factor}`).join("\n");
+
 const symSpells = {
-  "symspell-ts": async (limit) => {
+  "symspell-ts": async (limit, factor) => {
     const { SymSpell, Verbosity } = await esm("symspell-ts/dist/index.js");
     const index = new SymSpell(83000, limit, 7);
-    index.loadDictionary(words.map((word, at) => `${word} ${counts[at]}`).join("\n"), 0, 1);
+    index.loadDictionary(listOf(factor), 0, 1);
     return {
       split: (text) => index.wordSegmentation(text, limit).correctedString,
       word: (text) => index.lookup(text, Verbosity.Top, limit)[0]?.term,
     };
   },
-  "node-symspell": async (limit) => {
+  "node-symspell": async (limit, factor) => {
     const loaded = load("node-symspell");
     const SymSpell = loaded.default ?? loaded;
     const index = new SymSpell(limit, 7);
-    await index.loadDictionary(fileURLToPath(DICTIONARY), 0, 1);
+    // It reads its list from a file.
+    const file = join(tmpdir(), `split-counts-${process.pid}.txt`);
+    writeFileSync(file, listOf(factor));
+    await index.loadDictionary(file, 0, 1);
+    rmSync(file);
     return {
       split: (text) => index.wordSegmentation(text, { maxEditDistance: limit }).correctedString,
       word: (text) => index.lookup(text, 0, limit)[0]?.term,
@@ -96,14 +107,14 @@ const SPLITTERS = {
 const LOOKUPS = ["ludishtein without counts", "ludishtein", "symspell-ts", "node-symspell"];
 
 async function splitterOf(name, limit) {
-  if (name !== "ludishtein") return (await symSpells[name](limit)).split;
+  if (name !== "ludishtein") return (await symSpells[name](limit, limit ? FACTOR : 1)).split;
   const { splitter } = await import("../dist/index.js");
   const split = splitter(words, { counts, swaps: true, maxDistance: limit });
   return (text) => split(text).text;
 }
 
 async function lookupOf(name) {
-  if (!name.startsWith("ludishtein")) return (await symSpells[name](2)).word;
+  if (!name.startsWith("ludishtein")) return (await symSpells[name](2, 1)).word;
   const { matcher } = await import("../dist/index.js");
   const lookup = matcher(words, { swaps: true, counts: name === "ludishtein" ? counts : undefined });
   return (text) => lookup(text, 2)?.word;
@@ -204,6 +215,7 @@ if (does === "split") {
       "node-symspell": versionOf("node-symspell"),
     },
     dictionary: words.length,
+    factor: FACTOR,
     sentences: sentences.length,
     typed: typed[0].length,
     split,

@@ -170,7 +170,7 @@ export const factBlocks = {
     if (!split) return NOT_YET(t);
     const percent = (share) => `${(share * 100).toFixed(1)}%`;
     const rows = split.split.map((one) => {
-      const name = `${one.name === "ludishtein" ? "**ludishtein**" : one.name}, ${t(`${one.limit} edit${one.limit === 1 ? "" : "s"}`, `${one.limit} 文字違いまで`)}`;
+      const name = `${one.name === "ludishtein" ? "**ludishtein**" : one.name}${t(", ", "、")}${t(`${one.limit} edit${one.limit === 1 ? "" : "s"}`, `${one.limit} 文字違いまで`)}${one.name !== "ludishtein" && one.limit ? t(`, counts × ${split.factor}`, `、使用回数 × ${split.factor}`) : ""}`;
       return [
         name,
         ...one.texts.map(({ whole }) => percent(whole)),
@@ -180,19 +180,19 @@ export const factBlocks = {
         figure(one.ready),
       ];
     });
-    const noisy = t(["none", "1 in 20", "1 in 8"], ["なし", "20 文字に 1 つ", "8 文字に 1 つ"]);
+    const noisy = t(["none", "1 in 20", "1 in 8"], ["間違いなし", "間違い 20 文字に 1 つ", "間違い 8 文字に 1 つ"]);
     return join2(
       t(
         `${thousands(split.sentences)} sentences from the documents of this repository, typed without spaces, with a dictionary of ${thousands(split.dictionary)} words and their counts. "Edits" is the most in one word. Mistakes are one in that many letters.`,
-        `このリポジトリの文書から取った ${thousands(split.sentences)} の英文を、空白なしで入力したものです。辞書は ${thousands(split.dictionary)} 語で、使用回数が付いています。打ち間違いは、何文字に 1 つ入れたかを示します。`,
+        `このリポジトリの文書から取った ${thousands(split.sentences)} の英文を、空白を抜いて入力しました。辞書は ${thousands(split.dictionary)} 語で、使用回数が付いています。「文字違いまで」は 1 語あたりの上限です。「20 文字に 1 つ」は、20 文字につき 1 つの割合で打ち間違いを入れたことを示します。`,
       ),
       table(
         [
           t("Package and edits", "ライブラリと違いの上限"),
-          ...noisy.map((level) => t(`Sentences right, mistakes ${level}`, `文が正しい（間違い ${level}）`)),
-          ...noisy.map((level) => t(`Words right, mistakes ${level}`, `単語が正しい（間違い ${level}）`)),
+          ...noisy.map((level) => t(`Sentences right, mistakes ${level}`, `文の正解率（${level}）`)),
+          ...noisy.map((level) => t(`Words right, mistakes ${level}`, `単語の正解率（${level}）`)),
           t("ms a sentence, mistakes none", "1 文の時間（ms、間違いなし）"),
-          t("ms a sentence, mistakes 1 in 20", "1 文の時間（ms、20 文字に 1 つ）"),
+          t("ms a sentence, mistakes 1 in 20", "1 文の時間（ms、間違い 20 文字に 1 つ）"),
           t("ms to get ready", "準備の時間（ms）"),
         ],
         rows,
@@ -216,15 +216,15 @@ export const factBlocks = {
     return join2(
       t(
         `${thousands(split.typed)} words of four letters or more, each drawn as often as it is used and typed with one mistake, then ${thousands(split.typed)} with two. Each is asked for the closest word of ${thousands(split.dictionary)}, within 2 edits, with a swap of two letters as one. A higher share and a lower time are better.`,
-        `4 文字以上の単語を、よく使われる順の割合で ${thousands(split.typed)} 語選び、打ち間違いを 1 つ入れました。2 つ入れた ${thousands(split.typed)} 語も用意しました。${thousands(split.dictionary)} 語の中から、2 文字違いまでで、いちばん近い単語を探します。文字の入れ替えは 1 文字違いと数えます。割合は高いほど、時間は短いほど良い結果です。`,
+        `よく使う単語ほど選ばれやすいようにして、4 文字以上の単語を ${thousands(split.typed)} 語選び、打ち間違いを 1 つ入れました。さらに ${thousands(split.typed)} 語を選び、打ち間違いを 2 つ入れました。${thousands(split.dictionary)} 語の中から、2 文字違いまでで、いちばん近い単語を探します。隣り合う文字の入れ替えは 1 文字違いと数えます。割合は高いほど、時間は短いほど良い結果です。`,
       ),
       table(
         [
           t("Package", "ライブラリ"),
-          t("Right, one mistake", "正解（間違い 1 つ）"),
-          t("Right, two", "正解（間違い 2 つ）"),
-          t("µs, one mistake", "時間（µs、1 つ）"),
-          t("µs, two", "時間（µs、2 つ）"),
+          t("Right, one mistake", "正解率（間違い 1 つ）"),
+          t("Right, two", "正解率（間違い 2 つ）"),
+          t("µs, one mistake", "時間（µs、間違い 1 つ）"),
+          t("µs, two", "時間（µs、間違い 2 つ）"),
           t("ms to get ready", "準備の時間（ms）"),
         ],
         rows,

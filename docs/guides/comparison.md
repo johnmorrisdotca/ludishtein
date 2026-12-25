@@ -1482,7 +1482,7 @@ Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludi
 
 ## Splitting words and common words
 
-`splitter` splits words written without spaces, with typing mistakes allowed, and the `counts` option chooses between words equally close by how common they are. SymSpell does both. Here are its two JavaScript ports beside this package, all with the same words and counts. SymSpell is shown with 0, 1 and 2 edits, because it splits best with a different number for typed text with and without mistakes.
+`splitter` splits words written without spaces, with typing mistakes allowed, and the `counts` option chooses between words equally close by how common they are. SymSpell does both. Here are its two JavaScript ports beside this package, all with the same words and counts. SymSpell is shown with 0, 1 and 2 edits, because it splits best with a different number for typed text with and without mistakes. With edits its counts are multiplied by 300, the factor that was right most often on other sentences: its method depends on how large the counts are, and with the counts as they come it got under half of the sentences with no mistakes right.
 
 <!-- bench:split -->
 
@@ -1490,22 +1490,22 @@ Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludi
 
 | Package and edits | Sentences right, mistakes none | Sentences right, mistakes 1 in 20 | Sentences right, mistakes 1 in 8 | Words right, mistakes none | Words right, mistakes 1 in 20 | Words right, mistakes 1 in 8 | ms a sentence, mistakes none | ms a sentence, mistakes 1 in 20 | ms to get ready |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein**, 1 edit | 95.5% | 51.0% | 14.3% | 98.9% | 89.8% | 72.8% | 0.186 | 0.182 | 149 |
-| **ludishtein**, 2 edits | 95.5% | 53.0% | 20.5% | 98.9% | 90.4% | 76.4% | 0.455 | 0.588 | 217 |
-| symspell-ts, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 68.8% | 46.2% | 0.158 | 0.165 | 600 |
-| symspell-ts, 1 edit | 47.5% | 25.9% | 9.0% | 85.2% | 77.2% | 63.2% | 0.984 | 1.00 | 699 |
-| symspell-ts, 2 edits | 45.7% | 22.8% | 9.7% | 83.2% | 74.1% | 60.3% | 4.27 | 4.43 | 2,188 |
-| node-symspell, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 67.9% | 44.8% | 0.195 | 0.176 | 549 |
-| node-symspell, 1 edit | 47.5% | 25.9% | 9.0% | 85.2% | 77.2% | 63.2% | 0.913 | 0.944 | 687 |
-| node-symspell, 2 edits | 45.7% | 22.8% | 9.7% | 83.2% | 74.1% | 60.3% | 4.19 | 4.33 | 1,617 |
-
-Provisional: the computer was busy with other work.
+| **ludishtein**, 1 edit | 95.5% | 51.0% | 14.3% | 98.9% | 89.8% | 72.8% | 0.202 | 0.225 | 119 |
+| **ludishtein**, 2 edits | 95.5% | 53.0% | 20.5% | 98.9% | 90.4% | 76.4% | 0.435 | 0.544 | 106 |
+| symspell-ts, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 68.8% | 46.2% | 0.155 | 0.184 | 560 |
+| symspell-ts, 1 edit, counts × 300 | 76.4% | 33.4% | 7.5% | 93.5% | 80.9% | 63.0% | 1.02 | 0.939 | 676 |
+| symspell-ts, 2 edits, counts × 300 | 76.3% | 33.1% | 10.4% | 93.5% | 80.9% | 65.0% | 4.51 | 4.39 | 1,509 |
+| node-symspell, 0 edits | 95.5% | 2.0% | 0.8% | 98.9% | 67.9% | 44.8% | 0.190 | 0.192 | 552 |
+| node-symspell, 1 edit, counts × 300 | 76.4% | 33.4% | 7.5% | 93.5% | 80.9% | 63.0% | 0.886 | 0.924 | 589 |
+| node-symspell, 2 edits, counts × 300 | 76.3% | 33.1% | 10.4% | 93.5% | 80.9% | 65.0% | 4.22 | 4.23 | 1,604 |
 
 Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludishtein 1.0.1, symspell-ts 0.0.2, node-symspell 0.1.0. Each uses one core.
 
 <!-- /bench:split -->
 
 With no mistakes, every package at its best splits the same share of the sentences correctly. There symspell-ts with 0 edits takes a little less time than this package, and it also does with mistakes, but it cannot correct one. The sentences come from technical writing about this package, so other texts will give other figures. All the words in them are in the dictionary.
+
+With edits, SymSpell stays behind this package in these sentences, because it changes words that were typed correctly. With 1 edit and the counts multiplied by 300, `tryityourselfsection` becomes "try it your self section", and `thereisnofourthcase` becomes "the re is no fourth case". With the counts as they come, it drops short words instead: in `makestwowordsthesamealookupreturnsthefirst` the "a" before "lookup" is lost. The likely reason is that its method weighs each count against a fixed total: large counts favour more words, and small counts favour fewer.
 
 The second table is for single words.
 
@@ -1515,12 +1515,10 @@ The second table is for single words.
 
 | Package | Right, one mistake | Right, two | µs, one mistake | µs, two | ms to get ready |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **ludishtein**, without counts | 66.1% | 43.0% | 0.895 | 4.28 | 71.8 |
-| **ludishtein**, with counts | 84.8% | 64.1% | 0.948 | 2.56 | 81.8 |
-| symspell-ts | 84.8% | 64.1% | 10.0 | 22.8 | 1,651 |
-| node-symspell | 84.8% | 64.1% | 9.41 | 21.1 | 1,371 |
-
-Provisional: the computer was busy with other work.
+| **ludishtein**, without counts | 66.1% | 43.0% | 1.14 | 4.77 | 62.4 |
+| **ludishtein**, with counts | 84.8% | 64.1% | 0.751 | 2.63 | 73.3 |
+| symspell-ts | 84.8% | 64.1% | 9.36 | 19.1 | 1,528 |
+| node-symspell | 84.8% | 64.1% | 7.86 | 18.6 | 1,359 |
 
 Apple M1 Ultra with 20 cores, macOS 27.2.1, Node 26.15.1, 25 December 2026. ludishtein 1.0.1, symspell-ts 0.0.2, node-symspell 0.1.0. Each uses one core.
 

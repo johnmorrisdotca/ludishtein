@@ -258,7 +258,7 @@ For a single lookup, `closest(query, words, limit)` returns the same result with
 |---|---|
 | Python or C++ with years of use behind it, arrays, or many cores for every score<br>長く使われてきた Python や C++ のライブラリ、配列の比較、全コアを使ったスコア計算 | [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) |
 | A download of the fewest possible bytes, where size matters more than speed. For a distance or a closest word in under 2 kB, this package has [`/small`](docs/guides/comparison.md#the-small-import)<br>速さよりも、1 バイトでも小さいことを優先する場合。2 kB 未満で距離やいちばん近い単語を求めるなら、このライブラリにも [`/small`](docs/guides/ja/comparison.md#小さいサイズの-import) があります | [leven](https://github.com/sindresorhus/leven), [js-levenshtein](https://github.com/gustf/js-levenshtein) |
-| A whole line corrected, with spaces typed in the wrong places. For common words first and words written without spaces, this package has [`counts` and `splitter`](docs/guides/comparison.md#splitting-words-and-common-words)<br>空白の位置を間違えた文をまとめて直す場合。よく使う単語を先に出したり、続けて書いた単語を分けたりするなら、このライブラリの [`counts` と `splitter`](docs/guides/ja/comparison.md#単語の分割とよく使う単語) が使えます | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
+| A whole line corrected, with spaces typed in the wrong places. For common words first and words written without spaces, this package has [`counts` and `splitter`](docs/guides/comparison.md#splitting-words-and-common-words)<br>空白の位置を間違えた文を丸ごと直す場合。よく使う単語を先に出したり、続けて書いた単語を分けたりするなら、このライブラリの [`counts` と `splitter`](docs/guides/ja/comparison.md#単語の分割とよく使う単語) が使えます | [SymSpell](https://github.com/wolfgarbe/SymSpell) |
 | Search in documents<br>文書の検索 | [MiniSearch](https://github.com/lucaong/minisearch), [Fuse.js](https://github.com/krisk/Fuse) |
 
 ## More text processing packages / そのほかのテキスト処理ライブラリ

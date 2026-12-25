@@ -74,7 +74,7 @@ description: "すべての関数、引数、初期値を 1 ページにまとめ
 | 呼び出し | 返すもの |
 |---|---|
 | `distance(one, other, limit?)` | 編集の回数。`limit` を超えると `limit + 1` |
-| `closest(query, words, maxDistance?, options?)` | `Match`。なければ `undefined`。オプションは `swaps` と `normalize`、`counts` |
+| `closest(query, words, maxDistance?, options?)` | `Match`。なければ `undefined`。オプションは `swaps`、`normalize`、`counts` |
 
 ```ts
 import { closest, distance } from "@johnmorrisdotca/ludishtein/small";
@@ -90,7 +90,7 @@ console.log(distance("kitten", "sitting"), closest("comit", ["add", "commit", "p
 | 呼び出し | 返り値 |
 |---|---|
 | `splitter(words, options?)` | 関数 `split` |
-| `split(text)` | `Split`：`{ text, distance, words }`。`words` の中身は `{ word, index, distance, start, end }` |
+| `split(text)` | `Split`：`{ text, distance, words }`。`words` の各要素は `{ word, index, distance, start, end }` |
 
 ```ts
 import { splitter } from "@johnmorrisdotca/ludishtein";
@@ -102,9 +102,9 @@ console.log(split("thequikcbrownfox").text);
 // the quick brown fox
 ```
 
-文字列を単語に区切る方法を比べて、いちばんありそうなものを選びます。よく使う単語が多く、違いが少ないほど、ありそうだと考えます。どの単語にも当てはまらない部分は、入力のまま返し、`index` は -1 です。入力にある空白は残します。オプションの `maxDistance` は、1 語あたりの違いの上限で、指定しなければ 1 です。1 文字の部分は違いを認めず、2 文字か 3 文字の部分は 1 文字違いまでです。大きくすると、2 か所打ち間違えた単語も見つけやすくなりますが、時間がかかります。[正しく分けられる割合と、かかる時間](comparison.md#単語の分割とよく使う単語)を測りました。
+文字列を単語に区切る方法をいろいろ試して、いちばんそれらしいものを選びます。区切った単語がよく使われるものであるほど、また違いが少ないほど、それらしいと判断します。どの単語にも当てはまらない部分は、入力のまま返し、`index` は -1 です。入力にもともとある空白は残します。オプションの `maxDistance` は、1 語あたりの違いの上限で、指定しなければ 1 です。1 文字の部分は違いを認めず、2 文字か 3 文字の部分は 1 文字違いまでです。`maxDistance` を大きくすると、2 か所打ち間違えた単語も見つけやすくなりますが、時間は長くなります。[どのくらい正しく分けられるかと、かかる時間](comparison.md#単語の分割とよく使う単語)も測っています。
 
-いちばん長い単語より `maxDistance` を超えて長い部分は、調べません。`normalize` で文字列が短くなる場合は、分ける前に、文字列にその処理をしてください。`splitter` は TypeScript 版だけの機能です。Python、C++、Rust 版にはありません。
+いちばん長い単語の文字数に `maxDistance` を足した長さより長い部分は、調べません。そのため、`normalize` で文字列が短くなる場合は、分ける前の文字列に同じ処理をしておいてください。`splitter` は TypeScript 版だけの機能です。Python、C++、Rust 版にはありません。
 
 ## 文字列を整える
 
@@ -128,10 +128,10 @@ console.log(split("thequikcbrownfox").text);
 
 | 名前 | 使える関数 | 初期値 | 働き |
 |---|---|---|---|
-| `swaps` | `matcher`、`closest`、`nearDuplicates`, `splitter` | `false` | 隣り合う文字の入れ替えを 1 回の編集と数える |
-| `normalize` | 上の三つと `ranker` | なし | 比べる前に、すべての文字列に使う関数。答えは元の単語のまま |
-| `counts` | `matcher`, `closest`, `splitter` | なし | 単語ごとの使用回数。単語一つにつき、0 以上の数を一つ指定します。同じ近さの単語では、よく使うものが先になります。 |
-| `maxDistance` | `splitter` | 1 | 1 語あたりの違いの上限。 |
+| `swaps` | `matcher`、`closest`、`nearDuplicates`、`splitter` | `false` | 隣り合う文字の入れ替えを 1 回の編集と数える |
+| `normalize` | 上の四つと `ranker` | なし | 比べる前に、すべての文字列に使う関数。答えは元の単語のまま |
+| `counts` | `matcher`、`closest`、`splitter` | なし | 単語ごとの使用回数。1 語につき 0 以上の数を一つ指定する。同じ近さの単語では、よく使うものを先にする |
+| `maxDistance` | `splitter` | 1 | 1 語あたりの違いの上限 |
 | `prepareFor` | `matcher` | 2 | 索引を最初から何文字違いまで作っておくか。最大 5。どの値でも、答えは同じ |
 | `score` | `ranker` | `weightedRatio` | 順位を決めるスコアの関数 |
 
