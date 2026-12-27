@@ -330,8 +330,9 @@ class Calls(unittest.TestCase):
 
     def test_fold_letters(self):
         # The cases are shared with the TypeScript tests.
-        cases = Path(__file__).parents[3] / "test" / "data" / "fold.json"
-        if not cases.exists():
+        places = (folder / "test" / "data" / "fold.json" for folder in Path(__file__).resolve().parents)
+        cases = next((place for place in places if place.exists()), None)
+        if cases is None:
             self.skipTest("the shared cases are only in the repository")
         for text, folded in json.loads(cases.read_text(encoding="utf-8")):
             self.assertEqual(lm.fold(text), folded, text)
