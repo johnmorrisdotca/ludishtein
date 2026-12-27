@@ -11,10 +11,11 @@ closest     the lines of a word list closest to <word>, best first
 duplicates  the lines of a list that are the same or nearly, tab-separated
 
 A list is UTF-8, one entry per line. With no file, reads standard input.
+Two swapped letters count as one mistake; capitals and accents are ignored.
 
   --limit <n>     closest only: how many lines (default 5)
   --distance <n>  the most typing mistakes allowed
-                  (default: any for closest, 1 for duplicates)
+                  (default: 1 for duplicates; for closest, 0, 1 or 2 by the length of the word)
   --json          write JSON
   --help          show this help
   --version       show the version
@@ -76,13 +77,15 @@ async function main() {
   const limit = values.limit === undefined ? 5 : number("limit", values.limit, 1);
   const distance = values.distance === undefined ? undefined : number("distance", values.distance, 0);
 
-  const { matcher, nearDuplicates } = await import("../dist/index.js");
+  const { fold, matcher, nearDuplicates } = await import("../dist/index.js");
+  const options = { swaps: true, normalize: fold };
   const lines = await read(rest);
   let found;
   let rows;
   if (job === "closest") {
-    found = matcher(lines)
-      .search(word, limit, distance)
+    const most = word.length < 3 ? 0 : word.length < 6 ? 1 : 2;
+    found = matcher(lines, options)
+      .search(word, limit, distance ?? most)
       .map((match) => ({ word: match.word, distance: match.distance }));
     rows = found.map((match) => match.word);
     if (found.length === 0) process.exitCode = 1;
@@ -94,7 +97,7 @@ async function main() {
     const repeats = entries.flatMap((entry, at) =>
       copies.get(entry) > 1 ? [{ first: at, second: at, distance: 0 }] : [],
     );
-    found = [...repeats, ...nearDuplicates(entries, distance ?? 1)]
+    found = [...repeats, ...nearDuplicates(entries, distance ?? 1, options)]
       .sort((a, b) => a.first - b.first || a.second - b.second)
       .map(({ first, second, distance }) => ({
         entries:

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
-import { matcher } from "../src/index.js";
+import { fold, matcher } from "../src/index.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const built = existsSync(join(root, "dist/index.js"));
@@ -24,14 +24,24 @@ describe.skipIf(!built)("the ludishtein command", () => {
   const list = `${words.join("\n")}\n`;
 
   it("writes the closest lines, best first, as the API does", () => {
-    const expected = matcher(words).search("comit", 5);
-    const result = run(["closest", "comit"], list);
+    const expected = matcher(words, { swaps: true, normalize: fold }).search("comit", 5, 3);
+    const result = run(["closest", "comit", "--distance", "3"], list);
     expect(result.stdout).toBe(expected.map(({ word }) => `${word}\n`).join(""));
     expect(result.status).toBe(0);
     expect(run(["closest", "comit", "--limit", "1"], list).stdout).toBe("commit\n");
-    expect(JSON.parse(run(["closest", "comit", "--limit", "2", "--json"], list).stdout)).toEqual(
+    expect(JSON.parse(run(["closest", "comit", "--limit", "2", "--distance", "3", "--json"], list).stdout)).toEqual(
       expected.slice(0, 2).map(({ word, distance }) => ({ word, distance })),
     );
+  });
+
+  it("counts a swap as one mistake, ignores capitals and accents, and leaves out distant lines", () => {
+    expect(run(["closest", "recieve"], "relieve\nbelieve\nreceive\nbanana\n").stdout).toBe(
+      "relieve\nreceive\nbelieve\n",
+    );
+    expect(run(["closest", "QUEBCE"], "Toronto\nQuébec\n").stdout).toBe("Québec\n");
+    expect(run(["closest", "ab"], "abc\nab\n").stdout).toBe("ab\n");
+    expect(run(["closest", "zzqxv"], list).status).toBe(1);
+    expect(run(["duplicates"], "Jno Smith\nJON SMITH\n").stdout).toBe("Jno Smith\tJON SMITH\n");
   });
 
   it("writes nothing and exits 1 when no line is close enough", () => {
@@ -116,7 +126,7 @@ describe.skipIf(!built)("the ludishtein command", () => {
 
   it("stops quietly when its output is closed", async () => {
     const long = file("long.txt", `${"a".repeat(100)}\n`.repeat(20_000));
-    const child = spawn(process.execPath, [command, "closest", "a", "--limit", "20000", long]);
+    const child = spawn(process.execPath, [command, "closest", "a", "--limit", "20000", "--distance", "100", long]);
     let errors = "";
     child.stderr.on("data", (chunk) => (errors += chunk));
     child.stdout.destroy();

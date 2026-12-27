@@ -257,14 +257,13 @@ For a single lookup, `closest(query, words, limit)` returns the same result with
 
 ## Command line / コマンドライン
 
-The `ludishtein` command has two jobs: `closest <word>` finds the closest lines in a word list, and `duplicates` finds the lines that are the same or nearly the same. Give it files with one entry on each line, or send the list to standard input. `--distance` sets the most typing mistakes allowed, `--limit` sets how many lines `closest` writes (5 if you do not give it), `--json` writes JSON, and `--help` shows the rest.
+The `ludishtein` command has two jobs: `closest <word>` finds the closest lines in a word list, and `duplicates` finds the lines that are the same or nearly the same. Give it files with one entry on each line, or send the list to standard input. Two swapped letters count as one mistake, and capitals and accents are ignored. `--distance` sets the most typing mistakes allowed, `--limit` sets how many lines `closest` writes (5 if you do not give it), `--json` writes JSON, and `--help` shows the rest.
 
-`ludishtein` コマンドでできることは 2 つです。`closest <word>` は単語の一覧からいちばん近い行を探し、`duplicates` は同じ行やよく似た行を探します。1 行に 1 件ずつ書いたファイルを指定するか、一覧を標準入力に渡します。`--distance` で打ち間違いを何文字まで許すか、`--limit` で `closest` が何行出すか（指定しないと 5 行）を決めます。`--json` を付けると JSON で出力し、そのほかの使い方は `--help` で表示します。
+`ludishtein` コマンドでできることは 2 つです。`closest <word>` は単語のリストからいちばん近い行を探し、`duplicates` は同じ行やよく似た行を探します。1 行に 1 件ずつ書いたファイルを指定するか、リストを標準入力に渡します。隣り合う 2 文字の入れ替えは 1 文字の打ち間違いと数え、大文字と小文字、アクセントの違いは無視します。`--distance` で打ち間違いを何文字まで許すか、`--limit` で `closest` が何行出すか（指定しないと 5 行）を決めます。`--json` を付けると JSON で出力し、そのほかの使い方は `--help` で表示します。
 
 ```console
-$ printf 'add\ncommit\ncomment\npush\npull\n' | npx @johnmorrisdotca/ludishtein closest comit --limit 2
+$ printf 'add\ncommit\ncomment\npush\npull\n' | npx @johnmorrisdotca/ludishtein closest comit
 commit
-comment
 $ printf 'Jon Smith\nMary Jones\nJohn Smith\nMary Jones\n' | npx @johnmorrisdotca/ludishtein duplicates
 Jon Smith	John Smith
 Mary Jones	Mary Jones
