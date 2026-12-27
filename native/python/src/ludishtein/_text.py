@@ -5,7 +5,6 @@ from collections.abc import Iterable
 
 from ._types import EditOperation
 
-
 # Letters that Unicode does not take apart into a plain letter and a mark, so NFKD leaves them as they are.
 _PLAIN = str.maketrans(
     {"ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ħ": "h", "ŧ": "t", "ı": "i"}
