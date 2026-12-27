@@ -5,7 +5,7 @@ order: 1
 description: "What the package does, how to install it, a first example, its speed, and where to read next."
 ---
 
-Ludishtein is a fuzzy string matching library for JavaScript and TypeScript that finds the closest word in a list, with versions for [C++, Python and Rust](languages.md). If somebody types `comit` and your program knows `commit`, it finds `commit` and tells you how far apart the two are.
+Ludishtein is a fuzzy string matching library for JavaScript and TypeScript that finds the closest word in a list, with versions for [C++, Python, Rust and Perl](languages.md). If somebody types `comit` and your program knows `commit`, it finds `commit` and tells you how far apart the two are.
 
 The name is a joke: Levenshtein distance in [ludicrous mode](questions.md#why-the-name).
 
@@ -15,7 +15,7 @@ The name is a joke: Levenshtein distance in [ludicrous mode](questions.md#why-th
 - **Fast on long lists.** An index lets a search skip most of the list. See the [benchmarks](comparison.md), which include the tests where other packages are faster.
 - **No index for a small list.** `closest` compares the words directly. `matcher` is for a longer list, or one that is searched often.
 - **No dependencies.** It runs in Node 22 or later, Bun, Deno and current browsers, and sends no data anywhere. TypeScript types are included. WebAssembly only speeds up long strings, large tables and `ranker`: where a page does not allow it, JavaScript gives the same results.
-- **The same results in every language.** The C++, Python and Rust versions are tested against the results of the TypeScript version. Only [emoji and rare characters](languages.md#what-counts-as-a-character) can be counted differently.
+- **The same results in every language.** The C++, Python, Rust and Perl versions are tested against the results of the TypeScript version. Only [emoji and rare characters](languages.md#what-counts-as-a-character) can be counted differently.
 - **Unicode.** Works with text in any script, counted in [UTF-16 units](notes-and-limits.md#what-counts-as-a-character), and [Japanese](japanese-words.md) has its own guide.
 
 ## How the packages compare

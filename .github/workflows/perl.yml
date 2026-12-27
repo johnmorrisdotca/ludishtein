@@ -1,0 +1,71 @@
+name: Perl
+on:
+  push:
+    branches: [main]
+    paths: [perl/**, native/include/**, native/test/vectors.mjs, .github/workflows/perl.yml]
+  pull_request:
+    paths: [perl/**, native/include/**, native/test/vectors.mjs, .github/workflows/perl.yml]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+# GitHub's machines are free for a public repository only, so every job is skipped while it is private.
+jobs:
+  unix:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            perl: "5.16"
+          - os: ubuntu-latest
+            perl: "5.42"
+          - os: macos-latest
+            perl: "5.42"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: ${{ matrix.perl }}
+          multi-thread: true
+      # The CPAN archive, then a build and the tests from the packed file.
+      - run: sh perl/tools/dist.sh
+  # Every case of the TypeScript version, not only the sample in the archive.
+  results:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: node native/test/vectors.mjs "$RUNNER_TEMP/vectors.txt"
+      - run: perl Makefile.PL && make
+        working-directory: perl
+      - run: LUDISHTEIN_CASES="$RUNNER_TEMP/vectors.txt" make test
+        working-directory: perl
+  # Strawberry Perl from 5.38 on has a GCC that can build C++20.
+  windows:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: "5.42"
+          distribution: strawberry
+      - run: perl Makefile.PL && gmake && gmake test
+        shell: cmd
+        working-directory: perl

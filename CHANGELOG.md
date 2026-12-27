@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- A Perl version, `Text::Ludishtein`, in `perl/`, with the same results. It is not on CPAN yet.
+
 ## [1.2.0] - 2026-12-25
 
 Faster in places, with the same answers.

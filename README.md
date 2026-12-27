@@ -10,9 +10,9 @@
 
 <p align="center"><a href="https://johnmorrisdotca.github.io/ludishtein/">Try it / 試す</a> · <a href="https://johnmorrisdotca.github.io/ludishtein/docs/">Documentation / ドキュメント</a> · <a href="docs/guides/how-the-packages-compare.md">How the packages compare / ライブラリの比較</a> · <a href="docs/guides/comparison.md">Benchmarks / ベンチマーク</a> · <a href="CHANGELOG.md">Changelog / 変更履歴</a></p>
 
-Ludishtein is a fuzzy string matching library for JavaScript, TypeScript, Python, C++ and Rust that finds the closest word in a list: the "Did you mean?" of a search box or a command line.
+Ludishtein is a fuzzy string matching library for JavaScript, TypeScript, Python, C++, Rust and Perl that finds the closest word in a list: the "Did you mean?" of a search box or a command line.
 
-Ludishtein は、入力にいちばん近い単語をリストの中から探す、JavaScript、TypeScript、Python、C++、Rust 用のあいまい検索ライブラリです。検索欄やコマンドラインの「もしかして」機能に使えます。
+Ludishtein は、入力にいちばん近い単語をリストの中から探す、JavaScript、TypeScript、Python、C++、Rust、Perl 用のあいまい検索ライブラリです。検索欄やコマンドラインの「もしかして」機能に使えます。
 
 <!-- bench:at-a-glance -->
 
@@ -37,7 +37,7 @@ Finding the closest of 20,377 English words, within 2 edits. RapidFuzz, fastest-
 - **No index for a small list.** `closest` compares the words directly. `matcher` is for a longer list, or one that is searched often.
 - **Many at once.** [`/parallel`](docs/guides/api.md#many-at-once-on-every-core) computes a large batch of distances or lookups on every core.
 - **No dependencies.** ES modules with TypeScript types, for Node, Bun, Deno and browsers. WebAssembly only speeds up long strings, large tables and `ranker`: where a page does not allow it, JavaScript gives the same results.
-- **The same results in every language.** The Python, C++ and Rust versions are tested against the results of the TypeScript version. Only [emoji and rare characters](docs/guides/languages.md#what-counts-as-a-character) can be counted differently.
+- **The same results in every language.** The Python, C++, Rust and Perl versions are tested against the results of the TypeScript version. Only [emoji and rare characters](docs/guides/languages.md#what-counts-as-a-character) can be counted differently.
 - **Unicode.** Works with text in any script, counted in [UTF-16 units](docs/guides/notes-and-limits.md#what-counts-as-a-character), and has a guide for [Japanese words](docs/guides/japanese-words.md).
 
 <!-- -->
@@ -47,7 +47,7 @@ Finding the closest of 20,377 English words, within 2 edits. RapidFuzz, fastest-
 - **短いリストなら索引は不要。** `closest` は、索引を作らずに単語を直接比べます。長いリストや、何度も検索するリストには `matcher` を使います。
 - **まとめて計算。** [`/parallel`](docs/guides/ja/api.md#たくさんの計算を全コアで行う) は、大量の距離の計算や検索を、全コアで行います。
 - **依存パッケージなし。** TypeScript の型が付いた ES モジュールで、Node、Bun、Deno、ブラウザーで動きます。WebAssembly は、長い文字列の比較、大きな表の計算、`ranker` を速くするためだけに使います。WebAssembly を許可していないページでは、代わりに JavaScript が同じ結果を出します。
-- **どの版でも同じ結果。** Python、C++、Rust 版は、TypeScript 版の結果と一致するかをテストしています。版によって数え方が違うことがあるのは、[絵文字とまれな文字](docs/guides/ja/languages.md#1-文字の数え方)だけです。
+- **どの版でも同じ結果。** Python、C++、Rust、Perl 版は、TypeScript 版の結果と一致するかをテストしています。版によって数え方が違うことがあるのは、[絵文字とまれな文字](docs/guides/ja/languages.md#1-文字の数え方)だけです。
 - **Unicode に対応。** どの言語の文字でも使えます。文字は [UTF-16 のコード単位](docs/guides/ja/notes-and-limits.md#1-文字の数え方)で数えます。[日本語の単語を探す](docs/guides/ja/japanese-words.md)ためのガイドもあります。
 
 ## How the packages compare / ライブラリの比較
@@ -173,6 +173,7 @@ npm install @johnmorrisdotca/ludishtein
 | Python 3.10+ | `pip install ludishtein` | [PyPI](https://pypi.org/project/ludishtein/) · [README](native/python/README.md) |
 | Rust 1.77+ | `cargo add ludishtein` | [crates.io](https://crates.io/crates/ludishtein) · [README](rust/README.md) |
 | C++20 | [Header files](docs/guides/installation.md#c) / [ヘッダーファイル](docs/guides/ja/installation.md#c) | [README](native/README.md) |
+| Perl 5.16+ | [From source](docs/guides/installation.md#perl) / [ソースから](docs/guides/ja/installation.md#perl) | [README](perl/README.md) |
 
 The npm package needs Node 22 or later, Bun, Deno or a current browser. [Installation](docs/guides/installation.md) covers Yarn, pnpm, a script tag and building from source, with a fix for each error.
 
