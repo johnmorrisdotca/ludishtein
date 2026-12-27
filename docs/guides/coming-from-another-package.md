@@ -82,7 +82,7 @@ console.log(didYouMean(" trois-rivieres ", 2)?.word);
 | `matchPath: ["name"]` | pass the names, then use [`index`](getting-started.md#search-a-list-of-objects) |
 | `caseSensitive: true`, `deburr: false`, `trimSpaces: false` | leave `normalize` out |
 
-Its `deburr` also changes `ø` to `o` and `ß` to `ss`. `fold` keeps both as they are.
+Its `deburr` also changes `ø` to `o` and `ß` to `ss`. `fold` does the same.
 
 ## RapidFuzz and rapidfuzz-js
 

@@ -1,8 +1,27 @@
 import { isSpace } from "./words.js";
 
+const ASCII = /^[ -~]*$/;
+
+// Letters that Unicode does not take apart into a plain letter and a mark, so NFKD leaves them as they are.
+const PLAIN: Record<string, string> = {
+  ß: "ss",
+  æ: "ae",
+  œ: "oe",
+  ø: "o",
+  ł: "l",
+  đ: "d",
+  ð: "d",
+  þ: "th",
+  ħ: "h",
+  ŧ: "t",
+  ı: "i",
+};
+
 /**
  * Lower-cases a text and takes off its accents, for matching that ignores both. Full-width letters become ordinary ones
  * and half-width kana full-width. The marks of Japanese kana stay, because か and が are different letters.
+ * ß becomes ss, æ ae, œ oe and þ th; ø, ł, đ, ð, ħ, ŧ and ı become o, l, d, d, h, t and i. So the result can be longer
+ * than the text.
  *
  * @param text Any text.
  * @returns The folded text.
@@ -20,11 +39,13 @@ import { isSpace } from "./words.js";
  */
 export function fold(text: string): string {
   if (typeof text !== "string") throw new TypeError("fold takes a string");
-  return text
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
+  if (ASCII.test(text)) return text.toLowerCase();
+  const unmarked = text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  if (ASCII.test(unmarked)) return unmarked.toLowerCase();
+  return unmarked
     .normalize("NFC")
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/[ßæœøłđðþħŧı]/g, (letter) => PLAIN[letter]);
 }
 
 /**

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-27
+
+- `fold` now writes `ß` as `ss`, `æ` as `ae`, `œ` as `oe` and `þ` as `th`, and `ø`, `ł`, `đ`, `ð`, `ħ`, `ŧ` and `ı` as `o`, `l`, `d`, `d`, `h`, `t` and `i`, in TypeScript and Python. **Searches with `fold`, and the `ludishtein` command, can now find more matches**, and folded strings can be longer than before. `matchRating` can give other codes for names with these letters.
+- `fold` is faster for plain English text and for letters with accents, so building a list with it takes less time.
+
 ## [1.3.0] - 2026-12-27
 
 - `ludishtein`: a command with two jobs. `closest <word>` writes the closest lines of a word list, and `duplicates` writes the lines that are the same or nearly. Two swapped letters count as one mistake, and capitals and accents are ignored. It reads files or standard input, and writes JSON with `--json`.

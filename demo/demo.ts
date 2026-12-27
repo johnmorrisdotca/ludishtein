@@ -85,7 +85,9 @@ function drawAnswer() {
   const marks = new Map<number, string>();
   const rights = new Map<number, string>();
   if (current && best && best.distance > 0) {
-    const folded = on("fold") && fold(value).length === value.length && fold(best.word).length === best.word.length;
+    // The marks are placed by position, so folded texts can only stand in where no letter changes its length.
+    const inPlace = (text: string) => Array.from(text).every((letter) => fold(letter).length === letter.length);
+    const folded = on("fold") && inPlace(value) && inPlace(best.word);
     for (const { kind, fromIndex, toIndex } of editOperations(
       folded ? fold(value) : value,
       folded ? fold(best.word) : best.word,

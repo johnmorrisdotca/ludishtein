@@ -5,12 +5,18 @@ from collections.abc import Iterable
 
 from ._types import EditOperation
 
+# Letters that Unicode does not take apart into a plain letter and a mark, so NFKD leaves them as they are.
+_PLAIN = str.maketrans(
+    {"ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ħ": "h", "ŧ": "t", "ı": "i"}
+)
+
 
 def fold(text: str) -> str:
     """Removes differences of case and accents from a string, for matching that ignores both.
 
     Full-width letters become ordinary ones, and half-width kana become full-width. The marks of Japanese kana stay,
-    because か and が are different characters.
+    because か and が are different characters. ß becomes ss, æ ae, œ oe and þ th; ø, ł, đ, ð, ħ, ŧ and ı become o, l,
+    d, d, h, t and i. So the result can be longer than the string.
 
     >>> from ludishtein import Matcher, fold
     >>> fold("Québec"), fold("ＴＯＫＹＯ")
@@ -21,7 +27,7 @@ def fold(text: str) -> str:
     if text.isascii():
         return text.lower()
     letters = (letter for letter in unicodedata.normalize("NFKD", text) if not "\u0300" <= letter <= "\u036f")
-    return unicodedata.normalize("NFC", "".join(letters)).lower()
+    return unicodedata.normalize("NFC", "".join(letters)).lower().translate(_PLAIN)
 
 
 def sort_words(text: str) -> str:

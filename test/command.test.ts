@@ -44,6 +44,11 @@ describe.skipIf(!built)("the ludishtein command", () => {
     expect(run(["duplicates"], "Jno Smith\nJON SMITH\n").stdout).toBe("Jno Smith\tJON SMITH\n");
   });
 
+  it("takes ß as ss and ø as o", () => {
+    expect(run(["closest", "soren", "--distance", "0"], "Søren\nSara\n").stdout).toBe("Søren\n");
+    expect(run(["duplicates", "--distance", "0"], "Strauß\nStrauss\n").stdout).toBe("Strauß\tStrauss\n");
+  });
+
   it("writes nothing and exits 1 when no line is close enough", () => {
     for (const args of [
       ["closest", "xyzzy", "--distance", "1"],

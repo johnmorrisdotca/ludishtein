@@ -26,7 +26,7 @@ console.log(closest("psuh", ["pull", "push"], 1, { swaps: true }));
 
 ## 大文字とアクセント
 
-`fold` は、大文字を小文字にし、アクセントを取ります。全角の英数字は半角に、半角カナは全角になります。
+`fold` は、大文字を小文字にし、アクセントを取ります。全角の英数字は半角に、半角カナは全角になります。`ß` は `ss`、`æ` は `ae`、`œ` は `oe`、`þ` は `th` になります。`ø`、`ł`、`đ`、`ð`、`ħ`、`ŧ`、`ı` は、それぞれ `o`、`l`、`d`、`d`、`h`、`t`、`i` になります。
 
 ```ts
 import { fold, matcher } from "@johnmorrisdotca/ludishtein";
@@ -41,7 +41,7 @@ console.log(fold("ＴＯＫＹＯ"), fold("ﾄｳｷｮｳ"));
 
 ![図：入力の QUEBCE と、リストの Québec の両方に fold をかけると、quebce と quebec になる。swaps を使うと 1 文字違いで、答えはリストに書いたとおりの Québec になる。](../../images/learn/fold-steps.ja.svg)
 
-`ø`、`ł`、`ß` は、Unicode ではアクセント付きの文字ではなく独立した文字なので、そのまま残ります。「か」と「が」も区別します。
+そのため、`fold` で文字列が長くなることがあります。たとえば `Straße` は `strasse` になります。「か」と「が」は区別します。
 
 ## 語順
 

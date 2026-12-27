@@ -228,12 +228,15 @@ guideFigures["ratio-words"] = (t) => {
   return { title: t("What each ratio looks at", "それぞれのスコアは、どこを見るか"), height: 84 + 4 * 164 - 14, out };
 };
 
+const PLAIN = { ß: "ss", æ: "ae", œ: "oe", ø: "o", ł: "l", đ: "d", ð: "d", þ: "th", ħ: "h", ŧ: "t", ı: "i" };
+
 const folded = (words) =>
   words
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .normalize("NFC")
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/[ßæœøłđðþħŧı]/g, (letter) => PLAIN[letter]);
 
 guideFigures["fold-steps"] = (t) => {
   const [typed, word] = ["QUEBCE", "Québec"];
