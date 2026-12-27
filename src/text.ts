@@ -1,5 +1,7 @@
 import { isSpace } from "./words.js";
 
+const ASCII = /^[ -~]*$/;
+
 // Letters that Unicode does not take apart into a plain letter and a mark, so NFKD leaves them as they are.
 const PLAIN: Record<string, string> = {
   ß: "ss",
@@ -37,9 +39,10 @@ const PLAIN: Record<string, string> = {
  */
 export function fold(text: string): string {
   if (typeof text !== "string") throw new TypeError("fold takes a string");
-  return text
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
+  if (ASCII.test(text)) return text.toLowerCase();
+  const unmarked = text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  if (ASCII.test(unmarked)) return unmarked.toLowerCase();
+  return unmarked
     .normalize("NFC")
     .toLowerCase()
     .replace(/[ßæœøłđðþħŧı]/g, (letter) => PLAIN[letter]);
