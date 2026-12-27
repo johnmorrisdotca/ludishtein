@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- `fold` now writes `ß` as `ss`, `æ` as `ae`, `œ` as `oe` and `þ` as `th`, and `ø`, `ł`, `đ`, `ð`, `ħ`, `ŧ` and `ı` as `o`, `l`, `d`, `d`, `h`, `t` and `i`. **Searches with `fold` can now find more matches**, and folded strings can be longer than before.
+- The version number follows the TypeScript version, which has the same `fold`.
+
 ## 1.1.0
 
 The version number follows the TypeScript and Rust versions. The code is the same as in 1.0.1.
