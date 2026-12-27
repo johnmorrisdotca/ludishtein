@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { describe, test } from "vitest";
 import { closest, distance, fold, matcher, nearDuplicates, osaDistance, sortWords } from "../src/index.js";
@@ -234,6 +235,14 @@ describe("normalize", () => {
   test("fold keeps Japanese letters that differ by a mark apart", () => {
     assert.equal(fold("がぎぐ パピプ"), "がぎぐ パピプ");
     assert.notEqual(fold("か"), fold("が"));
+  });
+
+  test("fold writes letters that Unicode does not take apart as plain ones", () => {
+    const cases = JSON.parse(readFileSync(new URL("data/fold.json", import.meta.url), "utf8")) as [string, string][];
+    for (const [text, folded] of cases) assert.equal(fold(text), folded, text);
+    assert.deepEqual(nearDuplicates(["Strauß", "Strauss"], 0, { normalize: fold }), [
+      { first: 0, second: 1, distance: 0 },
+    ]);
   });
 
   test("sortWords ignores the order of words", () => {

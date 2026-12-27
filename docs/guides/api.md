@@ -137,7 +137,7 @@ The calling thread is busy while it does its own part, so in a page call these f
 
 | Call | Returns |
 |---|---|
-| `fold(text)` | the string in lower case and without accents |
+| `fold(text)` | the string in lower case and without accents, with `ß` as `ss`, `ø` as `o` and [the like](forgiving-matching.md#case-and-accents) |
 | `sortWords(text)` | the string with its words in alphabetical order |
 
 ## Arguments

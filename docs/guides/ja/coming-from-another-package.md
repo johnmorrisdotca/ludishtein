@@ -82,7 +82,7 @@ console.log(didYouMean(" trois-rivieres ", 2)?.word);
 | `matchPath: ["name"]` | 名前だけを渡し、[`index`](getting-started.md#元のデータを取り出す) を使う |
 | `caseSensitive: true`、`deburr: false`、`trimSpaces: false` | `normalize` を付けない |
 
-didyoumean2 の `deburr` は、`ø` を `o` に、`ß` を `ss` に変えます。`fold` は、どちらもそのまま残します。
+didyoumean2 の `deburr` は、`ø` を `o` に、`ß` を `ss` に変えます。`fold` も同じように変えます。
 
 ## RapidFuzz と rapidfuzz-js
 

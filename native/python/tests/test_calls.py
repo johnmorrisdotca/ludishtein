@@ -5,6 +5,7 @@ import copy
 import ctypes
 import gc
 import inspect
+import json
 import math
 import os
 import pickle
@@ -17,6 +18,7 @@ import unittest
 import warnings
 import weakref
 from collections.abc import Sequence
+from pathlib import Path
 
 import ludishtein as lm
 
@@ -325,6 +327,14 @@ class Calls(unittest.TestCase):
         self.assertEqual(matcher.closest_many(["MONTREAL"], threads=None), [("Montréal", 0, 0)])
         self.assertEqual(lm.fold("ﾊﾟﾝ"), "パン")
         self.assertEqual(lm.fold("がぎ"), "がぎ")
+
+    def test_fold_letters(self):
+        # The cases are shared with the TypeScript tests.
+        cases = Path(__file__).parents[3] / "test" / "data" / "fold.json"
+        if not cases.exists():
+            self.skipTest("the shared cases are only in the repository")
+        for text, folded in json.loads(cases.read_text(encoding="utf-8")):
+            self.assertEqual(lm.fold(text), folded, text)
 
     def test_from_many_threads(self):
         words = [f"word number {i}" for i in range(3000)]

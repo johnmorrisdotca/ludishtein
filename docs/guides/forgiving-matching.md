@@ -26,7 +26,7 @@ console.log(closest("psuh", ["pull", "push"], 1, { swaps: true }));
 
 ## Case and accents
 
-`fold` converts a string to lower case and removes its accents. It also converts full-width letters to normal width, and half-width kana to full width.
+`fold` converts a string to lower case and removes its accents. It also converts full-width letters to normal width, and half-width kana to full width. It writes `ß` as `ss`, `æ` as `ae`, `œ` as `oe` and `þ` as `th`, and `ø`, `ł`, `đ`, `ð`, `ħ`, `ŧ` and `ı` as `o`, `l`, `d`, `d`, `h`, `t` and `i`.
 
 ```ts
 import { fold, matcher } from "@johnmorrisdotca/ludishtein";
@@ -41,7 +41,7 @@ console.log(fold("ＴＯＫＹＯ"), fold("ﾄｳｷｮｳ"));
 
 ![Figure: QUEBCE as typed and Québec from the list are both folded, to quebce and quebec. With swaps they are one edit apart, and the answer is Québec as it is written in the list.](../images/learn/fold-steps.svg)
 
-In Unicode, `ø`, `ł` and `ß` are letters of their own, not letters with an accent, so `fold` does not change them. It also keeps か and が apart.
+So `fold` can make a string longer: `Straße` becomes `strasse`. It keeps か and が apart.
 
 ## The order of words
 

@@ -155,9 +155,9 @@ Match(word='commit', index=1, distance=3)
 
 ### Case, accents and word order / 大文字と小文字、アクセント、語順
 
-`normalize` is a function that is applied to every string before it is compared. `fold` removes differences of case and accents, and `sort_words` ignores the order of the words. The result still has the word as it is in the list.
+`normalize` is a function that is applied to every string before it is compared. `fold` removes differences of case and accents, also writing `ß` as `ss`, `ø` as `o` and the like, and `sort_words` ignores the order of the words. The result still has the word as it is in the list.
 
-`normalize` は、比べる前にすべての文字列に使う関数です。`fold` は大文字と小文字、アクセントの違いをなくし、`sort_words` は語順の違いをなくします。結果の単語は、リストに書いたままの形で返ります。
+`normalize` は、比べる前にすべての文字列に使う関数です。`fold` は大文字と小文字、アクセントの違いをなくします。`ß` は `ss`、`ø` は `o` のように置き換えます。`sort_words` は語順の違いをなくします。結果の単語は、リストに書いたままの形で返ります。
 
 ```python
 >>> ld.Matcher(["Ann Lee", "John Smith"], normalize=ld.sort_words).closest("Smith Jon", 1)
