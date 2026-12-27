@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- `ludishtein`: a command with two jobs. `closest <word>` writes the closest lines of a word list, and `duplicates` writes the lines that are the same or nearly. It reads files or standard input, and writes JSON with `--json`.
 - A Perl version, `Text::Ludishtein`, in `perl/`, with the same results. It is not on CPAN yet.
 
 ## [1.2.0] - 2026-12-25

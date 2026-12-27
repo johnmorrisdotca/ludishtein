@@ -59,6 +59,7 @@
     "./dist/parallel-worker.js"
   ],
   "bin": {
+    "ludishtein": "bin/ludishtein.mjs",
     "ludishtein-bench": "compare/quick.mjs"
   },
   "main": "./dist/index.js",
@@ -88,6 +89,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "bin",
     "dist",
     "compare/*.mjs",
     "!compare/demo.mjs",

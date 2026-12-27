@@ -255,6 +255,21 @@ For a single lookup, `closest(query, words, limit)` returns the same result with
 | Jaro, Jaro-Winkler<br>ジャロ、ジャロ・ウィンクラー | `jaro`, `jaroWinkler` | Matching characters at similar positions, for names<br>近い位置にある同じ文字。人名向き |
 | RapidFuzz ratios<br>RapidFuzz と同じスコア | `ratio`, `partialRatio`, `tokenSortRatio`, `tokenSetRatio`, `weightedRatio` … | A score from 0 to 100, for phrases<br>0 から 100 のスコア。文や商品名向き |
 
+## Command line / コマンドライン
+
+The `ludishtein` command has two jobs: `closest <word>` finds the closest lines in a word list, and `duplicates` finds the lines that are the same or nearly the same. Give it files with one entry on each line, or send the list to standard input. `--distance` sets the most typing mistakes allowed, `--limit` sets how many lines `closest` writes (5 if you do not give it), `--json` writes JSON, and `--help` shows the rest.
+
+`ludishtein` コマンドでできることは 2 つです。`closest <word>` は単語の一覧からいちばん近い行を探し、`duplicates` は同じ行やよく似た行を探します。1 行に 1 件ずつ書いたファイルを指定するか、一覧を標準入力に渡します。`--distance` で打ち間違いを何文字まで許すか、`--limit` で `closest` が何行出すか（指定しないと 5 行）を決めます。`--json` を付けると JSON で出力し、そのほかの使い方は `--help` で表示します。
+
+```console
+$ printf 'add\ncommit\ncomment\npush\npull\n' | npx @johnmorrisdotca/ludishtein closest comit --limit 2
+commit
+comment
+$ printf 'Jon Smith\nMary Jones\nJohn Smith\nMary Jones\n' | npx @johnmorrisdotca/ludishtein duplicates
+Jon Smith	John Smith
+Mary Jones	Mary Jones
+```
+
 ## When to use another package / ほかのライブラリが向く場合
 
 | You need / 必要なもの | Try / おすすめ |
