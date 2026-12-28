@@ -1,0 +1,14 @@
+{
+  "try": {
+    "en": "Did you mean?",
+    "ja": "もしかして"
+  },
+  "duplicates": {
+    "en": "Duplicates",
+    "ja": "重複を探す"
+  },
+  "noscript": {
+    "en": "The search and the benchmarks on this page need JavaScript. The results can be read in <a href=\"docs/\">the documentation</a>.",
+    "ja": "このページの検索とベンチマークにはJavaScriptが必要です。結果は<a href=\"docs/ja/\">ドキュメント</a>で読めます。"
+  }
+}

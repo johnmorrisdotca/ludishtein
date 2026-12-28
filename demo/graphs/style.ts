@@ -66,9 +66,7 @@ export const STYLE = `
 .lg-group{margin-top:.8rem}
 .lg-strips>.lg-head{align-items:end}
 .lg-strips>*{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 8.4rem;gap:0 .9rem;align-items:center;padding:.15rem .3rem;border-radius:6px}
-.lg-strip button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:600;line-height:1.25;padding:.2rem 0;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
-.lg-strip button:hover{text-decoration-color:currentColor}
-.lg-strip button:focus-visible{outline:2px solid var(--on);outline-offset:2px;border-radius:4px}
+.lg-strip button{justify-content:flex-start;text-align:left;line-height:1.25}
 .lg-strip small{grid-column:2/-1;font-size:.85rem;margin-top:-.1rem}
 .lg-strip small span{white-space:nowrap}
 .lg-strips .lg-sign[data-lit]{opacity:1!important;outline:3px solid var(--gold,#e0b43b);z-index:1}
@@ -112,9 +110,7 @@ export const STYLE = `
 .lg-table:not(:has(.lg-grid)) :is(th,td):nth-child(2){text-align:start}
 .lg-table tbody th{white-space:normal;max-width:17rem;word-break:auto-phrase}
 .lg-table [data-ours] :is(th,td){font-weight:700}
-.lg-table th button{all:unset;cursor:pointer;font-weight:700;line-height:1.25}
-.lg-table th button:hover{text-decoration:underline}
-.lg-table th button:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.lg-table th button{white-space:normal;line-height:1.25}
 .lg-table th[aria-sort] button::after{content:"\\00a0↑";color:var(--accent)}
 .lg-table th[aria-sort="descending"] button::after{content:"\\00a0↓"}
 .lg-grid :is(td,thead th){text-align:center!important;padding:4px .45rem}

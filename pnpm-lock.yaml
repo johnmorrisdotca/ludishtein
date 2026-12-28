@@ -33,8 +33,8 @@ importers:
         specifier: 2.13.0
         version: 2.13.0
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.20.0
-        version: 1.20.0(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)
+        specifier: ^2.1.3
+        version: 2.1.3(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)
       '@johnmorrisdotca/kotoba':
         specifier: 1.15.1
         version: 1.15.1
@@ -413,14 +413,17 @@ packages:
     resolution: {integrity: sha512-/37keGE/Dj+guTwJJvTk9sUrN0sS7LM5MdmM+H74o0V5i1WWx3Aq6Up0upHcaUa8n/4MjlrAYPCn2nzL3MQwlA==}
     engines: {node: '>=22'}
 
-  '@johnmorrisdotca/kazoku-ui@1.20.0':
-    resolution: {integrity: sha512-879woYbO095z2JKyRL2E/5g1qMQW+V1EyOM2WWR16opvgYPmvDyE8WV4VVx4AVct5WcA3ICdpN1E+ZLo61+KQg==}
+  '@johnmorrisdotca/kazoku-ui@2.1.3':
+    resolution: {integrity: sha512-aPJy1BMZc6/aZLoq9XN0ooPmt22m/7KVpmvPwLh6ZbLkcjAKMhuvCjXDRKJkN5V3SkcfwpydXea8OrltDLDZjQ==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
       esbuild: '>=0.25.0'
       marked: '>=15.0.0'
       pagefind: '>=1.0.0'
+      radix-ui: '>=1.6.0'
+      react: '>=19.0.0'
+      react-dom: '>=19.0.0'
       three: '>=0.160.0'
       typescript: '>=5.0.0'
     peerDependenciesMeta:
@@ -430,6 +433,12 @@ packages:
         optional: true
       pagefind:
         optional: true
+      radix-ui:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
       three:
         optional: true
       typescript:
@@ -437,6 +446,11 @@ packages:
 
   '@johnmorrisdotca/kotoba@1.15.1':
     resolution: {integrity: sha512-yZCtZ+oh7UVIjDZRBfHYKcVi4PnGqeN7IywIXKdLOpuaVZZgC2XrdJcMWbbkCvrZlXOT5lL3lUzw5gwj1WmGDA==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  '@johnmorrisdotca/ludishtein@1.1.0':
+    resolution: {integrity: sha512-04gMenfg+TUe57aZ/xSxdxA72fAz2/khF0RYcoI18vtWjK4oLMp4WyaG06zDQXsfyz1Huap2FJoHQe/BG7YHVA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1302,14 +1316,20 @@ snapshots:
 
   '@johnmorrisdotca/jisho@2.13.0': {}
 
-  '@johnmorrisdotca/kazoku-ui@1.20.0(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@2.1.3(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)':
+    dependencies:
+      '@johnmorrisdotca/ludishtein': 1.1.0
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.4.2
       pagefind: 1.6.0
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
       typescript: 5.9.3
 
   '@johnmorrisdotca/kotoba@1.15.1': {}
+
+  '@johnmorrisdotca/ludishtein@1.1.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

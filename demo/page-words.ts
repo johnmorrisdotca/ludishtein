@@ -1,20 +1,17 @@
 // The words of the page itself, in English and Japanese.
+import site from "../docs/site.json" with { type: "json" };
 import { language } from "./dom.js";
 
 export const WORDS = {
   en: {
-    what: "Did you mean?",
-    description:
-      "Fast fuzzy matching: the closest word in a long list in microseconds. Near-duplicates, similarity scores and differences too. No dependencies.",
+    pitch: site.pitch.en,
+    name: site.name.en,
+    nameLink: "About the name",
     docs: "Docs",
     benchmarks: "Benchmarks",
     learn: "Learn",
     site: "Site",
-    theme: "Theme",
-    headline: "Fuzzy matching in microseconds, even in a long list.",
     intro: "Finds the closest word to a typo. Try it: the search runs in your browser and nothing is sent anywhere.",
-    find: "Did you mean?",
-    duplicates: "Duplicates",
     list: "Word list",
     dictionary: "English words",
     japanese: "Japanese words",
@@ -62,24 +59,17 @@ export const WORDS = {
     jaro: "Jaro",
     jaroWinkler: "Jaro-Winkler",
     ratio: "Ratio",
-    credits:
-      "Written by John Morris. MIT licence. The benchmarks use fastest-levenshtein, js-levenshtein, leven, levenjs, mnemonist, rapidfuzz-js, string-metrics-wasm and ukkonen, each MIT. English words from SCOWL, some of them through Kotoba. Japanese words from JMdict, the property of the Electronic Dictionary Research and Development Group, under CC BY-SA 4.0, through Jisho. ",
-    licences: "Licence texts",
   },
   ja: {
-    what: "「もしかして」機能",
-    description:
-      "高速なあいまい検索ライブラリです。長いリストから、いちばん近い単語を数マイクロ秒で探します。重複チェック、類似度のスコア、違いの表示もできます。依存パッケージはありません。",
+    pitch: site.pitch.ja,
+    name: site.name.ja,
+    nameLink: "名前について",
     docs: "ドキュメント",
     benchmarks: "ベンチマーク",
     learn: "学ぶ",
     site: "サイト",
-    theme: "テーマ",
-    headline: "長いリストでも、あいまい検索は数マイクロ秒。",
     intro:
       "打ち間違えた単語にいちばん近い単語を探します。試してみてください。検索はブラウザー内で行うので、データはどこにも送信されません。",
-    find: "もしかして",
-    duplicates: "重複チェック",
     list: "単語リスト",
     dictionary: "英単語",
     japanese: "日本語の単語",
@@ -127,9 +117,6 @@ export const WORDS = {
     jaro: "Jaro",
     jaroWinkler: "Jaro-Winkler",
     ratio: "Ratio",
-    credits:
-      "制作：John Morris。MITライセンス。ベンチマークには fastest-levenshtein、js-levenshtein、leven、levenjs、mnemonist、rapidfuzz-js、string-metrics-wasm、ukkonen（いずれもMIT）を使っています。英単語はSCOWL（一部はKotobaに収録のもの）、日本語の単語はJishoに収録のJMdict（Electronic Dictionary Research and Development Groupの著作物、CC BY-SA 4.0）によります。",
-    licences: "ライセンス全文",
   },
 };
 

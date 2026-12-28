@@ -61,6 +61,7 @@ export function strips(data: Tests, tests: number[], { state, tip, change }: Vie
     });
     const name = element("button", data.tests[test].label);
     name.type = "button";
+    name.className = "fam-button";
     name.title = say("open");
     name.addEventListener("click", () => change({ test }));
     const ours = all.find((one) => one.sign === "ours");

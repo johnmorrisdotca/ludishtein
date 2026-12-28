@@ -49,98 +49,14 @@ a:hover {
   color: var(--on);
 }
 
-/* The top: the name, the links, the language and the Menu. */
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 16px;
-  margin-bottom: 22px;
-}
-
-.top kazoku-page-header {
-  flex: 0 0 auto;
-}
-
-.top kazoku-page-header::part(link) {
-  display: none;
-}
-
-.top kazoku-page-header::part(line) {
-  font-size: 1.05rem;
-  margin: 0;
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-.top nav {
-  flex: 1 1 auto;
-  justify-content: flex-end;
-}
-
-.top a {
-  font-size: 0.95rem;
-}
-
-.pages {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-/* On a phone the language and the Menu stay beside the name, and the links go below. */
-@media (max-width: 759px) {
-  .top {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 6px 4px;
-  }
-  .top nav {
-    display: contents;
-  }
-  .pages {
-    grid-column: 1 / -1;
-    order: 1;
-    margin: 0 -8px;
-  }
-  .pages a {
-    padding: 0 8px;
-    min-width: var(--control-height);
-    justify-content: center;
-  }
-}
-
-@media (min-width: 760px) {
-  .top {
-    column-gap: 10px;
-  }
-  .pages a {
-    padding: 0 7px;
-  }
-}
-
-h1 {
-  font-size: clamp(1.8rem, 1rem + 2.6vw, 2.75rem);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  margin: 0 0 8px;
-  text-wrap: balance;
-}
-
 #intro {
   margin: 0 0 18px;
   color: var(--muted);
   font-size: 1.05rem;
 }
 
-:lang(ja) h1,
 :lang(ja) h2 {
   word-break: auto-phrase;
-}
-
-.fam-tabs button {
-  flex-basis: auto;
-  white-space: nowrap;
 }
 
 /* Bars: each measure against the longest of its list. */
@@ -174,10 +90,6 @@ h1 {
 }
 
 /* The search, and how much faster it is. */
-#find {
-  padding: 0;
-}
-
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -185,14 +97,14 @@ h1 {
 
 .search,
 .speed,
-.more {
+.search-options {
   min-width: 0;
-  padding: 16px 14px;
+  padding: 16px 0;
 }
 
 .search,
 .speed,
-.more {
+.search-options {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -211,17 +123,17 @@ h1 {
   }
   .search {
     grid-area: search;
-    padding: 22px 28px 14px;
+    padding: 0 24px 14px 0;
   }
-  .more {
+  .search-options {
     grid-area: more;
-    padding: 0 28px 22px;
+    padding: 0 24px 0 0;
   }
   .speed {
     grid-area: speed;
     border-top: 0;
     border-left: 1px solid var(--rule);
-    padding: 22px 24px;
+    padding: 0 0 0 24px;
   }
 }
 
@@ -348,12 +260,6 @@ h1 {
   gap: 6px;
 }
 
-.typos button {
-  font-weight: 500;
-  font-size: 0.9rem;
-  padding: 0 10px;
-}
-
 .quiet {
   display: flex;
   flex-wrap: wrap;
@@ -374,7 +280,7 @@ h1 {
   font-size: 0.8rem;
 }
 
-.more pre {
+.search-options pre {
   flex: 1 0 auto;
 }
 
@@ -459,17 +365,6 @@ h1 {
   font-weight: 600;
 }
 
-.install {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: 8px 8px 8px 14px;
-  background: var(--page);
-}
-
 .also {
   display: flex;
   flex-wrap: wrap;
@@ -487,12 +382,6 @@ h1 {
 
 .also span {
   flex-basis: 100%;
-}
-
-.install code {
-  flex: 1 1 14rem;
-  font-size: 0.8rem;
-  overflow-wrap: anywhere;
 }
 
 /* Duplicates. */
@@ -545,9 +434,9 @@ h1 {
   flex: none;
 }
 
-/* The sections below. */
+/* The guide and project sections. */
 .front {
-  margin-top: 56px;
+  margin-top: 32px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
@@ -787,10 +676,6 @@ h1 {
     max-height: calc(100vh - 16px);
     overflow-y: auto;
   }
-  /* A panel that hides what overflows would keep the chart from following the board. */
-  .fam-panels {
-    overflow: clip;
-  }
 }
 
 #status {
@@ -805,20 +690,12 @@ h1 {
 }
 
 .cell {
-  position: relative;
   display: grid;
-  align-content: start;
+  place-content: start stretch;
   gap: 1px;
   min-height: 48px;
   padding: 5px 8px;
   text-align: left;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  background: transparent;
-}
-
-.cell:hover {
-  border-color: var(--ink);
 }
 
 .cell span {
@@ -826,13 +703,13 @@ h1 {
   color: var(--muted);
 }
 
+.cell[aria-pressed="true"] span {
+  color: var(--ink);
+}
+
 .cell b {
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
-}
-
-.cell[data-first="false"] {
-  background: color-mix(in srgb, var(--bad) 7%, transparent);
 }
 
 .cell[data-first="true"] b {
@@ -843,11 +720,6 @@ h1 {
 
 .cell[data-first="false"] b {
   color: var(--slower);
-}
-
-.cell[aria-pressed="true"] {
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 #board {
@@ -973,13 +845,21 @@ h1 {
   margin-left: 6px;
 }
 
-/* How the packages compare, right under the search. */
-#compare {
+/* How the packages compare. */
+#comparison {
   gap: 12px;
   scroll-margin-top: 16px;
 }
 
-#compare[hidden] {
+#benchmarks {
+  scroll-margin-top: 16px;
+}
+
+#comparison:not([hidden]) + #benchmarks {
+  margin-top: 32px;
+}
+
+#comparison[hidden] {
   display: none;
 }
 
@@ -1118,17 +998,10 @@ h1 {
     display: table-cell;
   }
   #ranking button.narrow-only {
-    display: block;
+    display: flex;
     width: 100%;
-    min-height: var(--control-height);
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
+    justify-content: flex-start;
     text-align: left;
-    text-decoration: underline;
-    cursor: pointer;
   }
 }
 
@@ -1183,19 +1056,8 @@ h1 {
 }
 
 #ranking .grid button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
+  justify-content: flex-start;
   text-align: left;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-#ranking .grid button[aria-pressed="true"] {
-  font-weight: 800;
-  color: var(--on);
 }
 
 #ranking .grid td[data-more="faster"] {

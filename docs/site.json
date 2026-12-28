@@ -5,12 +5,17 @@
   "home": "overview",
   "script": "graphs.js",
   "pitch": {
-    "en": "Finds the closest word in a long list, in microseconds.",
-    "ja": "長いリストから、いちばん近い単語を数マイクロ秒で探します。"
+    "en": "Finds the closest word in a long list, in microseconds. It also finds near-duplicates, scores similarity and shows the differences between two strings. No dependencies.",
+    "ja": "長いリストから、いちばん近い単語を数マイクロ秒で探します。重複チェック、類似度のスコア、二つの文字列の違いの表示もできます。依存パッケージはありません。"
   },
   "name": {
     "en": "The name is \"ludicrous\" plus \"Levenshtein\".",
     "ja": "名前は、ludicrous（とんでもない）と Levenshtein（レーベンシュタイン）を合わせたものです。"
+  },
+  "credits": {
+    "en": "The benchmarks use fastest-levenshtein, js-levenshtein, leven, levenjs, mnemonist, rapidfuzz-js, string-metrics-wasm and ukkonen, each MIT. English words from SCOWL, some of them through Kotoba. Japanese words from JMdict, the property of the Electronic Dictionary Research and Development Group, under CC BY-SA 4.0, through Jisho.",
+    "ja": "ベンチマークには fastest-levenshtein、js-levenshtein、leven、levenjs、mnemonist、rapidfuzz-js、string-metrics-wasm、ukkonen（いずれもMIT）を使っています。英単語はSCOWL（一部はKotobaに収録のもの）、日本語の単語はJishoに収録のJMdict（Electronic Dictionary Research and Development Groupの著作物、CC BY-SA 4.0）によります。",
+    "href": "https://johnmorrisdotca.github.io/ludishtein/licences.txt"
   },
   "entries": {
     ".": {
