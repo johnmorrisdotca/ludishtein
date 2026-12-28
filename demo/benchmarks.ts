@@ -92,7 +92,7 @@ function drawBoard() {
                 element("b", running?.test === test ? "…" : outcome?.failed ? "!" : (summary?.text ?? "–")),
               );
               cell.type = "button";
-              cell.className = "cell";
+              cell.className = "cell fam-chip";
               cell.dataset.test = test.id;
               cell.setAttribute("aria-pressed", String(test === chosen));
               if (summary) cell.dataset.first = String(summary.first);

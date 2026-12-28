@@ -11,87 +11,58 @@
 </head>
 <body>
 <main>
-  <header class="top">
-    <kazoku-page-header name="Ludishtein" what="Did you mean?" meta></kazoku-page-header>
-    <nav id="site" aria-label="Site">
-      <div class="pages">
-        <a href="#compare" data-say="compare">Compare</a>
-        <a data-docs href="docs/" data-say="docs">Docs</a>
-        <a href="#benchmarks" data-say="benchmarks">Benchmarks</a>
-        <a data-guide="learn-edit-distance" href="docs/guides/learn-edit-distance.html" data-say="learn">Learn</a>
-      </div>
-      <kazoku-language-picker languages="en ja" address storage="ludishtein.lang"></kazoku-language-picker>
-      <kazoku-menu which="menu" class="fam-menu">
-        <div class="fam-menu-row"><span class="fam-menu-label" data-say="theme">Theme</span><kazoku-theme-switch address storage="johnmorrisdotca.theme"></kazoku-theme-switch></div>
-        <div class="fam-menu-row fam-menu-links"><a href="https://github.com/johnmorrisdotca/ludishtein">GitHub</a><a href="https://www.npmjs.com/package/@johnmorrisdotca/ludishtein">npm</a></div>
-      </kazoku-menu>
-    </nav>
-  </header>
+  <!--family:header-->
+  <noscript><p><!--noscript:en--><br><span lang="ja"><!--noscript:ja--></span></p></noscript>
 
-  <h1 data-say="headline">Fuzzy matching in microseconds, even in a long list.</h1>
+  <!--family:tabs-->
+  <!--tab:try-->
   <p id="intro" data-say="intro">Finds the closest word to a typo. Try it: the search runs in your browser and nothing is sent anywhere.</p>
-  <noscript><p>The search and the benchmarks on this page need JavaScript. The results can be read in <a href="docs/">the documentation</a>.</p></noscript>
-
-  <div class="fam-panels">
-    <div class="fam-tabs" role="tablist">
-      <button type="button" role="tab" id="tab-find" aria-controls="find" data-say="find">Did you mean?</button>
-      <button type="button" role="tab" id="tab-duplicates" aria-controls="duplicates" data-say="duplicates">Duplicates</button>
-      <button type="button" role="tab" id="tab-benchmarks" aria-controls="benchmarks" data-say="benchmarks">Benchmarks</button>
-    </div>
-
-    <section class="fam-panel" id="find" role="tabpanel" aria-labelledby="tab-find">
-      <div class="hero">
-        <div class="search">
-          <div class="box">
-            <div id="marks" aria-hidden="true"></div>
-            <input id="typed" value="ludacrous" data-say-label="typed" aria-label="Type a word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-          </div>
-          <div class="result">
-            <div aria-live="polite">
-              <!--answer-->
-            </div>
-            <p id="timing" class="timing"></p>
-          </div>
-          <fieldset class="fam-actions typos" id="typos" data-say-label="typos" aria-label="Words with typos to try"></fieldset>
-        </div>
-        <div class="speed">
-          <h2 data-say="faster">ludishtein is this many times faster than</h2>
-          <p class="task" id="task"></p>
-          <p class="task" data-say="longer">A longer bar means a slower package.</p>
-          <ul id="headline" class="headline"></ul>
-          <p class="fam-fine" id="measured"></p>
-          <p class="more-links"><a href="#benchmarks" data-say="allResults">All results</a> <a href="#compare" data-say="allRankings">How all packages compare</a> <a data-guide="comparison" data-anchor="where-other-packages-are-faster" data-anchor-ja="ほかのライブラリのほうが速いテスト" href="docs/guides/comparison.html#where-other-packages-are-faster" data-say="othersFaster">Where others are faster</a></p>
-          <div class="install">
-            <code>npm install @johnmorrisdotca/ludishtein</code>
-            <button type="button" class="fam-button" data-primary="true" data-copy="npm install @johnmorrisdotca/ludishtein" data-say="copy">Copy</button>
-          </div>
-          <p class="fam-fine also"><span data-say="also">For JavaScript, Python, Rust and C++:</span> <a href="https://www.npmjs.com/package/@johnmorrisdotca/ludishtein">npm</a> <a href="https://pypi.org/project/ludishtein/">PyPI</a> <a href="https://crates.io/crates/ludishtein">crates.io</a> <a href="https://github.com/johnmorrisdotca/ludishtein">GitHub</a></p>
-        </div>
-        <div class="more">
-          <div class="quiet">
-            <fieldset class="fam-seg" id="lists" data-say-label="list" aria-label="Word list">
-              <button type="button" data-list="dictionary" data-say="dictionary" aria-pressed="true">English words</button>
-              <button type="button" data-list="japanese" data-say="japanese" aria-pressed="false">Japanese words</button>
-              <button type="button" data-list="countries" data-say="countries" aria-pressed="false">Countries</button>
-              <button type="button" data-list="colours" data-say="colours" aria-pressed="false">CSS colours</button>
-              <button type="button" data-list="commands" data-say="commands" aria-pressed="false">git commands</button>
-            </fieldset>
-            <fieldset class="fam-actions" data-say-label="options" aria-label="Options">
-              <button type="button" class="fam-button" id="swaps" aria-pressed="true" data-say="swaps">Swaps count as one edit</button>
-              <button type="button" class="fam-button" id="fold" aria-pressed="false" data-say="fold">Ignore case and accents</button>
-            </fieldset>
-          </div>
-          <pre><code id="code"></code></pre>
-        </div>
+  <div class="hero" id="find">
+    <div class="search">
+      <div class="box">
+        <div id="marks" aria-hidden="true"></div>
+        <input id="typed" value="ludacrous" data-say-label="typed" aria-label="Type a word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
       </div>
-    </section>
+      <div class="result">
+        <div aria-live="polite">
+          <!--answer-->
+        </div>
+        <p id="timing" class="timing"></p>
+      </div>
+      <fieldset class="fam-actions" id="typos" data-say-label="typos" aria-label="Words with typos to try"></fieldset>
+    </div>
+    <div class="speed">
+      <h2 data-say="faster">ludishtein is this many times faster than</h2>
+      <p class="task" id="task"></p>
+      <p class="task" data-say="longer">A longer bar means a slower package.</p>
+      <ul id="headline" class="headline"></ul>
+      <p class="fam-fine" id="measured"></p>
+      <p class="more-links"><a href="#benchmarks" data-say="allResults">All results</a> <a href="#compare" data-say="allRankings">How all packages compare</a> <a data-guide="comparison" data-anchor="where-other-packages-are-faster" data-anchor-ja="ほかのライブラリのほうが速いテスト" href="docs/guides/comparison.html#where-other-packages-are-faster" data-say="othersFaster">Where others are faster</a></p>
+    </div>
+    <div class="search-options">
+      <div class="quiet">
+        <fieldset class="fam-seg" id="lists" data-say-label="list" aria-label="Word list">
+          <button type="button" data-list="dictionary" data-say="dictionary" aria-pressed="true">English words</button>
+          <button type="button" data-list="japanese" data-say="japanese" aria-pressed="false">Japanese words</button>
+          <button type="button" data-list="countries" data-say="countries" aria-pressed="false">Countries</button>
+          <button type="button" data-list="colours" data-say="colours" aria-pressed="false">CSS colours</button>
+          <button type="button" data-list="commands" data-say="commands" aria-pressed="false">git commands</button>
+        </fieldset>
+        <fieldset class="fam-actions" data-say-label="options" aria-label="Options">
+          <button type="button" class="fam-button" id="swaps" aria-pressed="true" data-say="swaps">Swaps count as one edit</button>
+          <button type="button" class="fam-button" id="fold" aria-pressed="false" data-say="fold">Ignore case and accents</button>
+        </fieldset>
+      </div>
+      <pre><code id="code"></code></pre>
+    </div>
+  </div>
 
-    <section class="fam-panel" id="duplicates" role="tabpanel" aria-labelledby="tab-duplicates" hidden>
-      <div class="bench">
-        <div class="side">
-          <div class="choice">
-            <label class="fam-label" for="entries" data-say="entries">One entry per line</label>
-            <textarea id="entries" class="fam-field" rows="10" spellcheck="false">Jon Smith
+  <!--tab:duplicates-->
+        <div class="bench">
+          <div class="side">
+            <div class="choice">
+              <label class="fam-label" for="entries" data-say="entries">One entry per line</label>
+              <textarea id="entries" class="fam-field" rows="10" spellcheck="false">Jon Smith
 Mary Jones
 John Smith
 Marie Tremblay
@@ -100,44 +71,24 @@ Marie Tremblay
 Anne Lee
 Ann Lee
 Peter Brown</textarea>
+            </div>
+            <div class="choice">
+              <span class="fam-label" id="limit-label" data-say="limit">Edit distance limit</span>
+              <fieldset class="fam-seg" id="limits" aria-labelledby="limit-label">
+                <button type="button" data-limit="1" aria-pressed="false">1</button>
+                <button type="button" data-limit="2" aria-pressed="true">2</button>
+                <button type="button" data-limit="3" aria-pressed="false">3</button>
+              </fieldset>
+            </div>
           </div>
-          <div class="choice">
-            <span class="fam-label" id="limit-label" data-say="limit">Edit distance limit</span>
-            <fieldset class="fam-seg" id="limits" aria-labelledby="limit-label">
-              <button type="button" data-limit="1" aria-pressed="false">1</button>
-              <button type="button" data-limit="2" aria-pressed="true">2</button>
-              <button type="button" data-limit="3" aria-pressed="false">3</button>
-            </fieldset>
+          <div class="side" aria-live="polite">
+            <p class="found" id="found"></p>
+            <ul id="pairs" class="pairs"></ul>
           </div>
         </div>
-        <div class="side" aria-live="polite">
-          <p class="found" id="found"></p>
-          <ul id="pairs" class="pairs"></ul>
-        </div>
-      </div>
-    </section>
 
-    <section class="fam-panel" id="benchmarks" role="tabpanel" aria-labelledby="tab-benchmarks" hidden>
-      <p id="benchmarks-intro"></p>
-      <div class="fam-row">
-        <button type="button" class="fam-button" data-primary="true" id="start"></button>
-        <p role="status" id="status"></p>
-      </div>
-      <p class="fam-fine" id="legend"></p>
-      <div class="board-and-chosen">
-        <div id="board"></div>
-        <div id="chosen">
-          <h2 id="chosen-name">Test</h2>
-          <p class="fam-fine" id="chosen-note"></p>
-          <button type="button" class="fam-button" id="start-one"></button>
-          <ul id="factors"></ul>
-          <ul id="bars"></ul>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <section id="compare" class="front" aria-labelledby="compare-heading" hidden>
+  <!--tab:compare-->
+  <section id="comparison" class="front" aria-labelledby="compare-heading" hidden>
     <div class="overall-head">
       <h2 id="compare-heading">How the packages compare</h2>
       <span id="draft" hidden>Draft</span>
@@ -157,6 +108,26 @@ Peter Brown</textarea>
     <p class="fam-fine" id="scored"><span id="scored-text"></span> <a id="scored-how" data-guide="how-the-packages-compare" data-anchor="how-it-is-scored" data-anchor-ja="採点方法" href="docs/guides/how-the-packages-compare.html#how-it-is-scored">How it is scored</a></p>
   </section>
 
+  <section id="benchmarks">
+    <p id="benchmarks-intro"></p>
+    <div class="fam-row">
+      <button type="button" class="fam-button" data-primary="true" id="start"></button>
+      <p role="status" id="status"></p>
+    </div>
+    <p class="fam-fine" id="legend"></p>
+    <div class="board-and-chosen">
+      <div id="board"></div>
+      <div id="chosen">
+        <h2 id="chosen-name">Test</h2>
+        <p class="fam-fine" id="chosen-note"></p>
+        <button type="button" class="fam-button" id="start-one"></button>
+        <ul id="factors"></ul>
+        <ul id="bars"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!--tab:works-->
   <section class="front" aria-labelledby="does">
     <h2 id="does" data-front="does">What it does</h2>
     <ul class="jobs">
@@ -205,6 +176,9 @@ Peter Brown</textarea>
     <p><a class="onward" data-guide="learn-edit-distance" href="docs/guides/learn-edit-distance.html" data-front="allLearn">Start the 11 Learn pages</a></p>
   </section>
 
+  <!--tab:use-->
+  <!--family:install-->
+  <p class="fam-fine also"><span data-say="also">For JavaScript, Python, Rust and C++:</span> <a href="https://pypi.org/project/ludishtein/">PyPI</a> <a href="https://crates.io/crates/ludishtein">crates.io</a></p>
   <section class="front project" aria-labelledby="start-heading">
     <h2 id="start-heading" data-front="start">In your project</h2>
     <fieldset class="fam-seg" id="managers" data-say-label="manager" aria-label="Package manager or language">
@@ -264,10 +238,12 @@ Peter Brown</textarea>
     </div>
   </section>
 
+  <!--/family:tabs-->
+
   <p class="fam-sr" role="status" id="said"></p>
-  <kazoku-page-credits credits="Written by John Morris. MIT licence."></kazoku-page-credits>
   <!--family:footer-->
 </main>
+<!--family:script-->
 <script type="module" src="kazoku-parts.js"></script>
 <script type="module" src="demo.js"></script>
 </body>

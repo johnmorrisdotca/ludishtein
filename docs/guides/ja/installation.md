@@ -173,7 +173,7 @@ Rust 版のソースを自分のプロジェクトで使うには、そのプロ
 ```sh
 npm outdated @johnmorrisdotca/ludishtein
 npm install @johnmorrisdotca/ludishtein@latest
-npm install --save-exact @johnmorrisdotca/ludishtein@1.4.0
+npm install --save-exact @johnmorrisdotca/ludishtein@1.4.1
 npm uninstall @johnmorrisdotca/ludishtein
 ```
 
@@ -213,7 +213,7 @@ const { closest } = await import("@johnmorrisdotca/ludishtein");
 
 ```text
 npm warn EBADENGINE Unsupported engine {
-npm warn EBADENGINE   package: '@johnmorrisdotca/ludishtein@1.4.0',
+npm warn EBADENGINE   package: '@johnmorrisdotca/ludishtein@1.4.1',
 npm warn EBADENGINE   required: { node: '>=22' },
 ```
 

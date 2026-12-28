@@ -1,4 +1,4 @@
-// How the packages compare, right under the search: every package against every other, and the overall ranking, for each language. From site/overall.json.
+// How the packages compare, in the Compare tab: every package against every other, and the overall ranking, for each language. From site/overall.json.
 import { $, element, language } from "./dom.js";
 
 type Text = { en: string; ja: string };
@@ -187,7 +187,7 @@ function drawTable(title: string, rows: Row[], among: Row[], counted: string[]) 
     name.className = "wide-only";
     const open = element("button", row.name);
     open.type = "button";
-    open.className = "narrow-only";
+    open.className = "narrow-only fam-button";
     open.setAttribute("aria-expanded", "false");
     const header = element("th", name, open);
     header.scope = "row";
@@ -279,6 +279,7 @@ function drawPairs(title: string, { names, rows }: { names: string[]; rows: (Pai
       ...rows.map((row, at) => {
         const open = element("button", names[at] as string);
         open.type = "button";
+        open.className = "fam-chip";
         open.setAttribute("aria-pressed", String(at === picked));
         open.addEventListener("click", () => {
           pick(at);
@@ -381,7 +382,7 @@ function searching(packages: Row[], partial: Row[]) {
 
 export function drawRanking() {
   const table = ranking.languages.find(({ id }) => id === chosen);
-  $("compare").hidden = ranking.languages.length === 0;
+  $("comparison").hidden = ranking.languages.length === 0;
   $("compare-heading").textContent = say("heading");
   $("draft").textContent = say(ranking.draft ? "draft" : "provisional");
   $("draft").hidden = !(ranking.draft || table?.provisional);
@@ -444,13 +445,21 @@ export async function setUpRanking() {
     if (found?.[1] !== undefined && found[1] in LANGUAGES) chosen = found[1];
     view = VIEWS.find((one) => one === found?.[2]) ?? view;
     drawRanking();
-    if (found) $("compare").scrollIntoView();
+    if (!found) return;
+    // A ranking address includes the language and view after the tab name.
+    if ($("compare").hidden) {
+      const address = location.hash;
+      $("tab-compare").click();
+      history.replaceState(history.state, "", address);
+    }
+    $("comparison").scrollIntoView();
   };
   const keep = () => {
     history.replaceState(history.state, "", `#compare/${chosen}/${view}`);
     drawRanking();
   };
   addEventListener("hashchange", follow);
+  addEventListener("popstate", follow);
   for (const button of $("languages").querySelectorAll("button")) {
     button.addEventListener("click", () => {
       chosen = button.dataset.language as string;
@@ -466,4 +475,5 @@ export async function setUpRanking() {
   }
   ranking = (await (await fetch("overall.json")).json()) as Ranking;
   follow();
+  if (location.hash === "#benchmarks") $("benchmarks").scrollIntoView();
 }

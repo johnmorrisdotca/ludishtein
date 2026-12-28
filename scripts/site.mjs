@@ -3,7 +3,13 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { COMMON_WORDS } from "@johnmorrisdotca/jisho/words-common";
-import { FAMILY_WORDS, familyFooter } from "@johnmorrisdotca/kazoku-ui/family-template";
+import {
+  FAMILY_SCRIPT,
+  FAMILY_TAB_NAMES,
+  familyFooter,
+  familyHeader,
+  withFamilyTabs,
+} from "@johnmorrisdotca/kazoku-ui/family-template";
 import { EN_WORDS } from "@johnmorrisdotca/kotoba/words-en";
 import { build } from "esbuild";
 import { read } from "../compare/results.mjs";
@@ -23,21 +29,39 @@ const answer = `<p class="mean" id="mean" data-count="${dictionary.length}" data
                 .slice(1)
                 .map(({ word, distance }) => `<li><b>${word}</b> <span>${distance} edits</span></li>`)
                 .join("")}</ol>`;
-// The family's footer, with its words in both languages for the page to choose from.
-const footer = familyFooter({ id: "ludishtein" })
-  .replace('<span data-say="foot"></span>', "")
-  .replace(/data-say="(\w+)">[^<]*/g, (_, key) => {
-    const [english, japanese] = [FAMILY_WORDS.en[key], FAMILY_WORDS.ja[key]].map((text) =>
-      text.replaceAll("&", "&amp;"),
-    );
-    return `data-en="${english}" data-ja="${japanese}">${english}`;
-  });
-writeFileSync(
-  "site/index.html",
-  readFileSync("demo/index.html", "utf8")
-    .replace("<!--answer-->", () => answer)
-    .replace("<!--family:footer-->", () => footer),
-);
+const id = "ludishtein";
+const cards = process.env.FAMILY_CARDS ?? "cards/";
+if (cards === "cards/") cpSync("demo/cards", "site/cards", { recursive: true });
+const { credits } = JSON.parse(readFileSync("docs/site.json", "utf8"));
+const words = JSON.parse(readFileSync("demo/static-words.json", "utf8"));
+const header = familyHeader({
+  id,
+  links: [
+    { href: "#compare", say: "compare" },
+    { href: "docs/", say: "docs" },
+    { href: "#benchmarks", say: "benchmarks" },
+    { href: "docs/guides/learn-edit-distance.html", say: "learn" },
+  ],
+}).replace("<nav>", '<nav data-say-label="site">');
+const footer = familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: "licences.txt", cards });
+const page = readFileSync("demo/index.html", "utf8")
+  .replace("<!--answer-->", () => answer)
+  .replace("<!--noscript:en-->", () => words.noscript.en)
+  .replace("<!--noscript:ja-->", () => words.noscript.ja)
+  .replace("<!--family:header-->", () => header)
+  .replace("<!--family:footer-->", () => footer)
+  .replace("<!--family:script-->", () => `<script>${FAMILY_SCRIPT}</script>`);
+const front = withFamilyTabs(page, {
+  id,
+  own: [{ id: "duplicates", ...words.duplicates }],
+  docs: "docs/",
+  api: "api.html",
+  cards,
+});
+// The search has its own name in both languages.
+const label = ({ en, ja }) => `data-text-en="${en}" data-text-ja="${ja}">${en}</a>`;
+writeFileSync("site/index.html", front.replace(label(FAMILY_TAB_NAMES.try), label(words.try)));
+
 // The overall ranking. OVERALL names another file to draft the page with; with neither, the page leaves the ranking out.
 const overall = process.env.OVERALL ?? "compare/results/overall.json";
 writeFileSync("site/overall.json", existsSync(overall) ? readFileSync(overall) : '{"languages":[]}');

@@ -19,6 +19,7 @@ const fits = async (page: Page) =>
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
   ).toBeLessThanOrEqual(0);
+const tab = (page: Page, id: string) => page.locator(`[data-family-tabs] #tab-${id}`);
 const typed = (page: Page) => page.getByRole("textbox", { name: "Type a word" });
 const TIME = /^[\d,.]+ µs to find the closest of [\d,]+ words, measured in your browser\.$/;
 
@@ -139,8 +140,9 @@ test("the install commands copy, and each language has its own", async ({ page, 
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("./");
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
-  await page.locator(".install").getByRole("button", { name: "Copy" }).click();
-  await expect(page.locator(".install button")).toHaveText("Copied");
+  await tab(page, "use").click();
+  await page.locator("#use .fam-install").getByRole("button", { name: "Copy" }).click();
+  await expect(page.locator("#use .fam-install button")).toHaveText("Copied");
   expect(await clipboard()).toBe("npm install @johnmorrisdotca/ludishtein");
   for (const [way, command] of [
     ["pnpm", "pnpm add @johnmorrisdotca/ludishtein"],
@@ -164,7 +166,7 @@ test("the install commands copy, and each language has its own", async ({ page, 
 
 test("duplicates are found, and the limit and the entries change them", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("tab", { name: "Duplicates" }).click();
+  await page.locator("[data-family-tabs]").getByRole("tab", { name: "Duplicates" }).click();
   const pairs = page.locator("#pairs li");
   await expect(pairs.filter({ hasText: "Jon Smith and John Smith" })).toContainText("1 edit · lines 1 and 3");
   await expect(pairs.filter({ hasText: "Marie Tremblay and Marie Tremblay" })).toContainText("exact match");
@@ -173,6 +175,10 @@ test("duplicates are found, and the limit and the entries change them", async ({
   await expect(page.locator("#found")).toHaveText("No near-duplicates.");
   await page.locator("#limits").getByRole("button", { name: "3" }).click();
   await expect(pairs).toHaveText(["abcdef and abcxyz3 edits · lines 1 and 3"]);
+  await page.goto("./#find");
+  await expect(typed(page)).toBeVisible();
+  await page.goto("./#duplicates");
+  await expect(page.locator("#entries")).toBeVisible();
 });
 
 for (const [group, name, rows] of [
@@ -250,19 +256,29 @@ test("the benchmarks stop when asked", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Run these: Scores" })).toBeEnabled();
 });
 
-test("the links at the top lead where they say", async ({ page }) => {
+test("the links at the top lead where they say", async ({ page }, info) => {
   await page.goto("./");
   const top = page.getByRole("navigation", { name: "Site" });
-  await expect(top.getByRole("link")).toHaveText(["Compare", "Docs", "Benchmarks", "Learn"]);
+  const phone = info.project.name === "phone";
+  const menu = page.locator("kazoku-menu.fam-menu");
+  const links = phone ? menu.locator(".fam-menu-pages > a") : page.locator("header nav > a");
+  const open = () => top.getByRole("button", { name: "Menu" }).click();
+  await expect(page.locator("header h1")).toHaveText("Ludishtein ルーディシュタイン");
+  await expect(page.locator("header .slogan")).toHaveText("Fuzzy matching in microseconds, even in a long list.");
+  await expect(page.locator('header [data-say="pitch"]')).toContainText("Finds the closest word");
+  await expect(tab(page, "try")).toHaveText("Did you mean?");
   // The theme and the links to GitHub and npm are in the one Menu, as on every site of the family.
   await expect(page.getByRole("radio", { name: "Dark" }).or(page.getByRole("button", { name: "Dark" }))).toBeHidden();
-  await top.getByRole("button", { name: "Menu" }).click();
+  await open();
+  await expect(links).toHaveText(["Compare", "Docs", "Benchmarks", "Learn"]);
   await expect(page.locator("kazoku-theme-switch")).toBeVisible();
-  await expect(page.locator("kazoku-menu").getByRole("link")).toHaveText(["GitHub", "npm"]);
+  await expect(menu.locator(".fam-menu-links > a")).toHaveText(["GitHub", "npm"]);
   await page.keyboard.press("Escape");
   await expect(page.locator("kazoku-theme-switch")).toBeHidden();
-  await top.getByRole("link", { name: "Benchmarks" }).click();
-  await expect(page.getByRole("tab", { name: "Benchmarks" })).toHaveAttribute("aria-selected", "true");
+  if (phone) await open();
+  await links.filter({ hasText: "Benchmarks" }).click();
+  await expect(tab(page, "compare")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#benchmarks")).toBeInViewport();
   await expect(page.locator("#board .cell")).toHaveCount(72);
 });
 
@@ -272,6 +288,9 @@ test("the page shows what the package does, and its links lead to pages in the s
     ["ja", "docs/ja"],
   ] as const) {
     await page.goto(`./?lang=${lang}`);
+    await expect(tab(page, "try")).toHaveText(lang === "ja" ? "もしかして" : "Did you mean?");
+    await expect(tab(page, "duplicates")).toHaveText(lang === "ja" ? "重複を探す" : "Duplicates");
+    await tab(page, "works").click();
     await expect(page.locator(".jobs > li")).toHaveCount(6);
     await expect(page.locator("#card-twice li[data-twice]")).toHaveCount(2);
     await expect(page.locator("#card-score b")).toHaveText("100");
@@ -284,6 +303,8 @@ test("the page shows what the package does, and its links lead to pages in the s
       await expect.poll(() => figure.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
       await expect(figure).toHaveAttribute("src", lang === "ja" ? /\.ja\.svg$/ : /[^a]\.svg$/);
     }
+    await tab(page, "use").click();
+    await expect(page.locator("#use .reading")).toBeVisible();
     for (const link of await page.locator("[data-guide]").all()) {
       const slug = await link.getAttribute("data-guide");
       expect(await link.getAttribute("href")).toMatch(new RegExp(`^${folder}/guides/${slug}\\.html(#.+)?$`));
@@ -315,7 +336,11 @@ test("nothing leaves the page", async ({ page, context, baseURL }) => {
 
 test("the licences of the other packages are in one file, linked from the credits", async ({ page, request }) => {
   await page.goto("./");
-  await expect(page.getByRole("link", { name: "Licence texts" })).toHaveAttribute("href", /licences\.txt$/);
+  await expect(page.locator(".fam-foot .fam-notes")).toContainText("SCOWL");
+  await expect(page.locator(".fam-foot").getByRole("link", { name: "Data and credits" })).toHaveAttribute(
+    "href",
+    /licences\.txt$/,
+  );
   const text = await (await request.get("licences.txt")).text();
   for (const name of [
     "@3leaps/string-metrics-wasm",
@@ -335,8 +360,8 @@ test("fits at 360 pixels, on every tab", async ({ page }) => {
   for (const lang of ["en", "ja"]) {
     await page.goto(`./?lang=${lang}`);
     await expect(page.locator("#timing b")).toBeVisible();
-    for (const tab of ["find", "duplicates", "benchmarks"]) {
-      await page.locator(`#tab-${tab}`).click();
+    for (const id of ["try", "works", "compare", "duplicates", "more", "use"]) {
+      await tab(page, id).click();
       await fits(page);
     }
   }
@@ -349,12 +374,12 @@ for (const scheme of ["light", "dark"] as const) {
       await page.goto(`./?lang=${lang}`);
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.locator("#timing b")).toBeVisible();
-      for (const tab of ["find", "duplicates", "benchmarks"]) {
-        await page.locator(`#tab-${tab}`).click();
+      for (const id of ["try", "works", "compare", "duplicates", "more", "use"]) {
+        await tab(page, id).click();
         await page.screenshot({
           fullPage: info.project.name === "desk",
           scale: "css",
-          path: info.outputPath(`${tab}.png`),
+          path: info.outputPath(`${id}.png`),
         });
         await fits(page);
         await accessible(page);
@@ -363,7 +388,7 @@ for (const scheme of ["light", "dark"] as const) {
   }
 }
 
-test("the packages are compared right under the search, in three kinds of table for each language", async ({
+test("the packages are compared in the Compare tab, in three kinds of table for each language", async ({
   page,
 }, info) => {
   type Ranked = { packages: unknown[]; partial?: unknown[] };
@@ -372,7 +397,7 @@ test("the packages are compared right under the search, in three kinds of table 
   };
   test.skip(languages.length === 0, "There are no rankings in this build.");
   await page.goto("./");
-  await page.getByRole("link", { name: "Compare", exact: true }).click();
+  await tab(page, "compare").click();
   await expect(page.getByRole("heading", { name: "How the packages compare" })).toBeInViewport();
   const rows = page.locator("#ranking tbody tr:not(.detail)");
   for (const [id, title] of [
@@ -423,6 +448,11 @@ test("the packages are compared right under the search, in three kinds of table 
     await expect(page.locator("#ranking tr.detail").first()).toContainText("Closest word in a list");
   }
   await accessible(page);
+  await tab(page, "try").click();
+  await page.goto("./#benchmarks/python/pairs");
+  await expect(tab(page, "compare")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator('#languages [data-language="python"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('#compared [data-compared="pairs"]')).toHaveAttribute("aria-pressed", "true");
 });
 
 test.describe("without JavaScript", () => {
@@ -433,5 +463,6 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("noscript p")).toContainText("need JavaScript");
     await expect(page.locator("noscript p")).toBeVisible();
     await expect(page.locator('noscript a[href="docs/"]')).toBeVisible();
+    await expect(page.locator('noscript a[href="docs/ja/"]')).toBeVisible();
   });
 });

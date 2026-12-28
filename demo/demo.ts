@@ -6,7 +6,7 @@ import { duplicates } from "./duplicates.js";
 import type { Answered, Asked, ListName } from "./finder.js";
 import { FRONT_WORDS } from "./front-words.js";
 import headline from "./headline.json" with { type: "json" };
-import { editsSaid, say, WORDS, type Word } from "./page-words.js";
+import { editsSaid, say, WORDS } from "./page-words.js";
 import { drawWay } from "./project.js";
 import { drawRanking, setUpRanking } from "./ranking.js";
 
@@ -158,7 +158,7 @@ function drawTypos() {
     ...TYPOS[listName].map((word) => {
       const button = element("button", word) as HTMLButtonElement;
       button.type = "button";
-      button.className = "fam-button";
+      button.className = "fam-chip";
       if (listName === "japanese") button.lang = "ja";
       button.addEventListener("click", () => {
         typed.value = word;
@@ -234,69 +234,22 @@ for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")
   });
 }
 
-// ---- Tabs and words ----
+// ---- Words ----
 
-const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-function show(tab: HTMLButtonElement) {
-  for (const one of tabs) {
-    one.setAttribute("aria-selected", String(one === tab));
-    one.tabIndex = one === tab ? 0 : -1;
-    $(one.getAttribute("aria-controls") as string).hidden = one !== tab;
-  }
-}
-for (const [at, tab] of tabs.entries()) {
-  tab.addEventListener("click", () => {
-    show(tab);
-    history.replaceState(history.state, "", `#${tab.getAttribute("aria-controls")}`);
-  });
-  tab.addEventListener("keydown", (event) => {
-    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-    const next = tabs[(at + step + tabs.length) % tabs.length] as HTMLButtonElement;
-    if (step === 0) return;
-    next.focus();
-    next.click();
-  });
-}
-const fromAddress = () =>
-  show(tabs.find((tab) => `#${tab.getAttribute("aria-controls")}` === location.hash) ?? (tabs[0] as HTMLButtonElement));
-addEventListener("hashchange", () => {
-  fromAddress();
-  if (location.hash === "#benchmarks") $("tab-benchmarks").scrollIntoView();
-});
+declare function familyLanguage(options: { id: string; words: typeof WORDS; onChange: () => void }): void;
 
 function speak() {
-  for (const node of document.querySelectorAll<HTMLElement>("[data-say]"))
-    node.textContent = say(node.dataset.say as Word);
-  for (const node of document.querySelectorAll<HTMLElement>("[data-say-label]"))
-    node.setAttribute("aria-label", say(node.dataset.sayLabel as Word));
   for (const node of document.querySelectorAll<HTMLElement>("[data-front]"))
     node.textContent = FRONT_WORDS[language()][node.dataset.front as keyof typeof FRONT_WORDS.en];
-  for (const node of document.querySelectorAll<HTMLElement>("[data-en]"))
-    node.textContent = node.dataset[language()] ?? "";
-  $("site").setAttribute("aria-label", say("site"));
   const folder = language() === "ja" ? "ja/" : "";
-  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-docs]"))
-    link.setAttribute("href", `docs/${folder}`);
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('header a[data-say="learn"]'))
+    link.href = `docs/${folder}guides/learn-edit-distance.html`;
   for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-guide]")) {
     const anchor = language() === "ja" ? link.dataset.anchorJa : link.dataset.anchor;
     link.setAttribute("href", `docs/${folder}guides/${link.dataset.guide}.html${anchor ? `#${anchor}` : ""}`);
   }
   for (const figure of document.querySelectorAll<HTMLImageElement>("[data-figure]"))
     figure.src = `figures/${figure.dataset.figure}${language() === "ja" ? ".ja" : ""}.svg`;
-  const header = document.querySelector("kazoku-page-header") as HTMLElement & { texts: unknown };
-  header.texts = Object.fromEntries(
-    Object.entries(WORDS).map(([name, words]) => [
-      name,
-      { name: "Ludishtein", what: words.what, description: words.description },
-    ]),
-  );
-  const credits = document.querySelector("kazoku-page-credits") as HTMLElement & { credits: unknown };
-  credits.credits = Object.fromEntries(
-    Object.entries(WORDS).map(([name, words]) => [
-      name,
-      [words.credits, { text: words.licences, href: "licences.txt" }],
-    ]),
-  );
   drawCode();
   drawAnswer();
   showTime();
@@ -307,11 +260,10 @@ function speak() {
   drawBenchmarks();
   drawRanking();
 }
-new MutationObserver(speak).observe(document.documentElement, { attributeFilter: ["lang"] });
 
+familyLanguage({ id: "ludishtein", words: WORDS, onChange: speak });
 setUpBenchmarks();
 void setUpRanking();
-fromAddress();
 drawTypos();
 speak();
 prepare();

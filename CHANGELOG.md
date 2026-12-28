@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-28
+
+- The demo and guides now use the shared family header and footer. The demo has tabs for the search, how it works, comparisons, duplicates, other text packages and installation.
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
+
 ## [1.4.0] - 2026-12-27
 
 - `fold` now writes `ß` as `ss`, `æ` as `ae`, `œ` as `oe` and `þ` as `th`, and `ø`, `ł`, `đ`, `ð`, `ħ`, `ŧ` and `ı` as `o`, `l`, `d`, `d`, `h`, `t` and `i`, in TypeScript and Python. **Searches with `fold`, and the `ludishtein` command, can now find more matches**, and folded strings can be longer than before. `matchRating` can give other codes for names with these letters.

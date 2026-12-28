@@ -26,6 +26,7 @@ function sorted({ heads, rows }: Table, title: string, state: State) {
   const columns = heads.map((words, at) => {
     const button = element("button", words);
     button.type = "button";
+    button.className = "fam-button";
     button.title = say("sort");
     const head = element("th", button);
     head.scope = "col";
